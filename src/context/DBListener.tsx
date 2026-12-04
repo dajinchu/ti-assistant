@@ -12,6 +12,11 @@ import {
 import { use, useEffect } from "react";
 import DBConnection from "../../src/data/DBConnection";
 import { ActionLog } from "../../src/util/types/types";
+import {
+  mergeServerTimers,
+  resetKnownServerTimers,
+  setKnownServerTimers,
+} from "../util/timerSync";
 import { DatabaseFnsContext } from "./contexts";
 
 export default function DBListener({
@@ -27,6 +32,7 @@ export default function DBListener({
     const db = DBConnection.get();
 
     const unlistenFns: Unsubscribe[] = [];
+    resetKnownServerTimers();
 
     const gameCollection = archive ? "archive" : "games";
     const timerCollection = archive ? "archiveTimers" : "timers";
@@ -55,12 +61,16 @@ export default function DBListener({
     unlistenFns.push(
       onSnapshot(doc(db, timerCollection, gameId), (doc) => {
         const storedTimers = doc.data() as Timers;
+        const prevServerTimers = setKnownServerTimers(storedTimers);
 
         databaseFns.update((storedData) => {
-          if ((storedData.timers?.game ?? 0) > (storedTimers.game ?? 0)) {
-            return storedData;
-          }
-          storedData.timers = storedTimers;
+          // Each device may have counted time the others haven't seen yet, so
+          // keep the larger value for every timer rather than replacing them.
+          storedData.timers = mergeServerTimers(
+            storedData.timers,
+            storedTimers,
+            prevServerTimers,
+          );
           return storedData;
         }, "SERVER");
       }),
