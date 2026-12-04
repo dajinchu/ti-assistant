@@ -22,6 +22,7 @@ import FactionComponents from "../FactionComponents/FactionComponents";
 import LabeledDiv from "../LabeledDiv/LabeledDiv";
 import NumberInput from "../NumberInput/NumberInput";
 import TechIcon from "../TechIcon/TechIcon";
+import TurnAlertSettings from "./TurnAlertSettings";
 import { DummyTechTree } from "../TechTree/TechTree";
 
 export default function SettingsModal() {
@@ -467,6 +468,10 @@ function SettingsModalContent() {
                 </ChipGroup>
               </div>
             </div>
+            <TurnAlertSettings
+              settings={localSettings}
+              updateSetting={updateLocalSetting}
+            />
           </>
         ) : null}
         {selectedTab === "GAME SETTINGS" ? (
