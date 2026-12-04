@@ -1,4 +1,5 @@
 "use client";
+import { getSiteUrl } from "../../util/siteUrl";
 import QRCode from "qrcode";
 import { useEffect, useState } from "react";
 import { useGameId } from "../../context/dataHooks";
@@ -6,10 +7,7 @@ import QRCodeButton from "./QRCodeButton";
 import { usePathname } from "next/navigation";
 import UndoButton from "../UndoButton/UndoButton";
 
-const BASE_URL =
-  process.env.GAE_SERVICE === "dev"
-    ? "https://dev.ti-assistant.com"
-    : "https://ti-assistant.com";
+const BASE_URL = getSiteUrl("https://dev.ti-assistant.com");
 
 function getQRCode(gameId: string, size: number): Promise<string> {
   return new Promise<string>((resolve) => {

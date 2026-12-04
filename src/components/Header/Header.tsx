@@ -1,4 +1,5 @@
 "use client";
+import { getSiteUrl } from "../../util/siteUrl";
 
 import QRCode from "qrcode";
 import React, { useRef, useState } from "react";
@@ -22,10 +23,9 @@ import { rem } from "../../util/util";
 import GameTimer from "../GameTimer/GameTimer";
 import styles from "./Header.module.scss";
 
-const BASE_URL =
-  process.env.GAE_SERVICE === "dev"
-    ? "https://dev-dot-twilight-imperium-360307.wm.r.appspot.com"
-    : "https://ti-assistant.com";
+const BASE_URL = getSiteUrl(
+  "https://dev-dot-twilight-imperium-360307.wm.r.appspot.com",
+);
 
 export default function Header({ archive }: { archive?: boolean }) {
   const dataUpdate = useDataUpdate();
