@@ -51,6 +51,7 @@ export default function Timers({
 
         let time = val;
         let secondary = timers[`${key}-secondary`];
+        let combat = timers[`${key}-combat`];
         let numTurns = data?.numTurns ?? 0;
         let longestTurn = data?.longestTurn ?? 0;
 
@@ -62,6 +63,7 @@ export default function Timers({
           );
           time += timers["Firmament"] ?? 0;
           secondary += timers["Firmament-secondary"] ?? 0;
+          combat = (combat ?? 0) + (timers["Firmament-combat"] ?? 0);
         }
 
         return (
@@ -100,6 +102,12 @@ export default function Timers({
                 <div className="flexRow">
                   Secondary:
                   <TimerDisplay time={secondary} width={100} />
+                </div>
+              ) : null}
+              {combat ? (
+                <div className="flexRow">
+                  Combat:
+                  <TimerDisplay time={combat} width={100} />
                 </div>
               ) : null}
             </div>

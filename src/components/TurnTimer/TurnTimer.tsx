@@ -1,8 +1,13 @@
 import { useContext } from "react";
 import { SettingsContext } from "../../context/contexts";
-import { useActionLog, usePrimaryCompleted } from "../../context/dataHooks";
+import {
+  useActionLog,
+  useCombats,
+  usePrimaryCompleted,
+} from "../../context/dataHooks";
 import { useAllSecondariesCompleted } from "../../context/factionDataHooks";
 import { useGameState } from "../../context/stateDataHooks";
+import { getCombatSeconds } from "../../util/actionLog";
 import { getFinalActionOfPreviousTurn } from "../../util/api/actionLog";
 import { rem } from "../../util/util";
 import TimerDisplay from "../TimerDisplay/TimerDisplay";
@@ -24,13 +29,21 @@ export default function TurnTimer({ gameTime }: { gameTime: number }) {
   const actionLog = useActionLog();
   const state = useGameState();
   const finalAction = getFinalActionOfPreviousTurn(actionLog);
+  const combats = useCombats();
 
   const { settings } = useContext(SettingsContext);
   const primaryCompleted = usePrimaryCompleted();
   const allSecondariesCompleted = useAllSecondariesCompleted();
 
+  // Combat time is tracked separately, so it does not count toward the turn.
+  // This also keeps alerts quiet during combat.
   const turnTime = finalAction
-    ? Math.max(gameTime - (finalAction.gameSeconds ?? 0), 0)
+    ? Math.max(
+        gameTime -
+          (finalAction.gameSeconds ?? 0) -
+          getCombatSeconds(combats, gameTime),
+        0,
+      )
     : 0;
   // Alerts only apply to individual player turns, not whole phases.
   const isPlayerTurn = state.phase === "STRATEGY" || state.phase === "ACTION";

@@ -24,6 +24,7 @@ import {
 } from "../../../../../../../src/context/actionLogDataHooks";
 import {
   useActionCard,
+  useActiveCombat,
   useCurrentTurn,
   useGameId,
   useLeader,
@@ -1673,6 +1674,7 @@ function ActivePlayerColumn({
   activeFactionId,
   onDeckFactionId,
 }: ActivePlayerColumnProps) {
+  const activeCombat = useActiveCombat();
   const allSecondariesCompleted = useAllSecondariesCompleted();
   const dataUpdate = useDataUpdate();
   const intl = useIntl();
@@ -1702,7 +1704,10 @@ function ActivePlayerColumn({
             factionId={activeFactionId}
             rightLabel={
               <FactionTimer
-                active={!primaryCompleted || allSecondariesCompleted}
+                active={
+                  (!primaryCompleted || allSecondariesCompleted) &&
+                  !activeCombat
+                }
                 factionId={activeFactionId}
                 style={{
                   fontSize: rem(24),

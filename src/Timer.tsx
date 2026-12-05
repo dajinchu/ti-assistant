@@ -59,3 +59,24 @@ export function FactionSecondaryTimer({
 
   return <TimerDisplay time={factionTimer} hideHours style={style} />;
 }
+
+export function FactionCombatTimer({
+  factionId,
+  active,
+  style,
+}: FactionTimerProps & { active: boolean }) {
+  const timers = useTimers();
+  const timerFns = use(TimerContext);
+  const viewOnly = useViewOnly();
+
+  const factionTimer = timers[`${factionId}-combat`] ?? 0;
+
+  useEffect(() => {
+    if (viewOnly || !active) {
+      return;
+    }
+    return timerFns.activateTimer(`${factionId}-combat`);
+  }, [factionId, viewOnly, timerFns, active]);
+
+  return <TimerDisplay time={factionTimer} hideHours style={style} />;
+}

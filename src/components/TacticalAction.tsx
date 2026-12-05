@@ -29,6 +29,7 @@ import { getMapString } from "../util/options";
 import { objectKeys, rem } from "../util/util";
 import GainRelic from "./Actions/GainRelic";
 import Card from "./Card/Card";
+import CombatSection from "./CombatSection/CombatSection";
 import ClaimPlanetsSection from "./ClaimPlanetsSection/ClaimPlanetsSection";
 import Conditional from "./Conditional/Conditional";
 import FrontierExploration from "./FrontierExploration/FrontierExploration";
@@ -111,6 +112,7 @@ export function TacticalAction({
       className={`flexColumn largeFont ${styles.TacticalAction}`}
       style={{ ...style }}
     >
+      <CombatSection activeFactionId={activeFactionId} />
       <ClaimPlanetsSection
         availablePlanets={claimablePlanets}
         factionId={activeFactionId}

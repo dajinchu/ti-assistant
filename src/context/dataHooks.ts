@@ -1,7 +1,13 @@
 import { use, useEffect, useState } from "react";
 import stableHash from "stable-hash";
 import { BASE_OPTIONS } from "../../server/data/options";
-import { getLogEntries, isPrimaryComplete } from "../util/actionLog";
+import {
+  Combat,
+  getActiveCombat,
+  getCombats,
+  getLogEntries,
+  isPrimaryComplete,
+} from "../util/actionLog";
 import {
   getCurrentPhaseLogEntries,
   getCurrentTurnLogEntries,
@@ -95,6 +101,18 @@ export function useCurrentPhase() {
     "actionLog",
     [],
     (log) => getCurrentPhaseLogEntries(log),
+  );
+}
+export function useCombats() {
+  return useMemoizedGameDataValue<ActionLog, Combat[]>("actionLog", [], (log) =>
+    getCombats(getCurrentTurnLogEntries(log)),
+  );
+}
+export function useActiveCombat() {
+  return useMemoizedGameDataValue<ActionLog, Optional<Combat>>(
+    "actionLog",
+    undefined,
+    (log) => getActiveCombat(getCurrentTurnLogEntries(log)),
   );
 }
 export function usePrimaryCompleted() {

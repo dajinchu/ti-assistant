@@ -431,3 +431,53 @@ export function getSpliceParticipants(actionLog: ActionLog) {
     (entry) => entry.data.event.factionId,
   );
 }
+
+export interface Combat extends CombatEvent {
+  startSeconds: number;
+  endSeconds?: number;
+}
+
+// Combats in the order they started. Expects the current turn's log entries.
+export function getCombats(currentTurn: ActionLog) {
+  const entries = currentTurn
+    .filter(
+      (logEntry) =>
+        logEntry.data.action === "START_COMBAT" ||
+        logEntry.data.action === "END_COMBAT",
+    )
+    .sort((a, b) => a.timestampMillis - b.timestampMillis);
+
+  const combats: Combat[] = [];
+  for (const logEntry of entries) {
+    if (logEntryIsType<StartCombatData>(logEntry, "START_COMBAT")) {
+      combats.push({
+        ...logEntry.data.event,
+        startSeconds: logEntry.gameSeconds ?? 0,
+      });
+      continue;
+    }
+    const combat = combats[combats.length - 1];
+    if (combat && combat.endSeconds === undefined) {
+      combat.endSeconds = logEntry.gameSeconds ?? 0;
+    }
+  }
+  return combats;
+}
+
+export function getActiveCombat(currentTurn: ActionLog) {
+  const combat = getCombats(currentTurn).at(-1);
+  if (!combat || combat.endSeconds !== undefined) {
+    return undefined;
+  }
+  return combat;
+}
+
+// Total seconds spent in combat, counting an active combat up to `gameTime`.
+export function getCombatSeconds(combats: Combat[], gameTime: number) {
+  return combats.reduce(
+    (total, combat) =>
+      total +
+      Math.max((combat.endSeconds ?? gameTime) - combat.startSeconds, 0),
+    0,
+  );
+}

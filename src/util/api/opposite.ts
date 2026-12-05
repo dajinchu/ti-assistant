@@ -31,6 +31,7 @@ import {
 } from "../model/markSecondary";
 import { UnplayActionCardHandler } from "../model/playActionCard";
 import { UndoAdjudicatorBaalHandler } from "../model/playAdjudicatorBaal";
+import { CancelCombatHandler, ResumeCombatHandler } from "../model/combat";
 import { UnplayComponentHandler } from "../model/playComponent";
 import { PlayLeaderHandler, UnplayLeaderHandler } from "../model/playLeader";
 import { UnplayPromissoryNoteHandler } from "../model/playPromissoryNote";
@@ -535,6 +536,20 @@ export function getOppositeHandler(
       });
     case "UNDO_ADJUDICATOR_BAAL":
       throw new Error("UNDO_ADJUDICATOR_BAAL should not be in log");
+    case "START_COMBAT":
+      return new CancelCombatHandler(gameData, {
+        action: "CANCEL_COMBAT",
+        event: data.event,
+      });
+    case "CANCEL_COMBAT":
+      throw new Error("CANCEL_COMBAT should not be in log");
+    case "END_COMBAT":
+      return new ResumeCombatHandler(gameData, {
+        action: "RESUME_COMBAT",
+        event: data.event,
+      });
+    case "RESUME_COMBAT":
+      throw new Error("RESUME_COMBAT should not be in log");
     case "SWAP_MAP_TILES":
       return new SwapMapTilesHandler(gameData, {
         action: "SWAP_MAP_TILES",

@@ -79,6 +79,12 @@ import {
   UndoAdjudicatorBaalHandler,
 } from "../../../../src/util/model/playAdjudicatorBaal";
 import {
+  CancelCombatHandler,
+  EndCombatHandler,
+  ResumeCombatHandler,
+  StartCombatHandler,
+} from "../../../../src/util/model/combat";
+import {
   PlayComponentHandler,
   UnplayComponentHandler,
 } from "../../../../src/util/model/playComponent";
@@ -654,6 +660,18 @@ function updateInTransaction(
       case "UNDO_ADJUDICATOR_BAAL":
         handler = new UndoAdjudicatorBaalHandler(gameData, data);
         break;
+      case "START_COMBAT":
+        handler = new StartCombatHandler(gameData, data);
+        break;
+      case "CANCEL_COMBAT":
+        handler = new CancelCombatHandler(gameData, data);
+        break;
+      case "END_COMBAT":
+        handler = new EndCombatHandler(gameData, data);
+        break;
+      case "RESUME_COMBAT":
+        handler = new ResumeCombatHandler(gameData, data);
+        break;
       case "SWAP_MAP_TILES":
         handler = new SwapMapTilesHandler(gameData, data);
         break;
@@ -760,8 +778,10 @@ function updateInTransaction(
     ) {
       timerUpdates["Obsidian"] = timers["Firmament"] ?? 0;
       timerUpdates["Obsidian-secondary"] = timers["Firmament-secondary"] ?? 0;
+      timerUpdates["Obsidian-combat"] = timers["Firmament-combat"] ?? 0;
       timerUpdates["Firmament"] = "DELETE";
       timerUpdates["Firmament-secondary"] = "DELETE";
+      timerUpdates["Firmament-combat"] = "DELETE";
     }
     if (
       data.action === "UNPLAY_COMPONENT" &&
@@ -769,8 +789,10 @@ function updateInTransaction(
     ) {
       timerUpdates["Firmament"] = timers["Obsidian"] ?? 0;
       timerUpdates["Firmament-secondary"] = timers["Obsidian-secondary"] ?? 0;
+      timerUpdates["Firmament-combat"] = timers["Obsidian-combat"] ?? 0;
       timerUpdates["Obsidian"] = "DELETE";
       timerUpdates["Obsidian-secondary"] = "DELETE";
+      timerUpdates["Obsidian-combat"] = "DELETE";
     }
     t.update(timerRef, convertToServerUpdates(timerUpdates));
 
