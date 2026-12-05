@@ -2,8 +2,8 @@ import { useRef } from "react";
 import { Settings } from "../../util/settings";
 import { playChime, playTick, playTimeUp } from "../../util/turnAlertSounds";
 import { rem } from "../../util/util";
-import Chip from "../Chip/Chip";
 import NumberInput from "../NumberInput/NumberInput";
+import Toggle from "../Toggle/Toggle";
 
 type UpdateSetting = <T extends keyof Settings>(
   setting: T,
@@ -60,13 +60,12 @@ export default function TurnAlertSettings({
           rowGap: rem(8),
         }}
       >
-        <Chip
+        <Toggle
           selected={settings["turn-chime-enabled"]}
-          fontSize={16}
           toggleFn={(prev) => updateSetting("turn-chime-enabled", !prev)}
         >
           Chime
-        </Chip>
+        </Toggle>
         <div className="flexRow" style={controlsStyle}>
           at
           <NumberInput
@@ -85,13 +84,12 @@ export default function TurnAlertSettings({
           </button>
         </div>
 
-        <Chip
+        <Toggle
           selected={settings["turn-countdown-enabled"]}
-          fontSize={16}
           toggleFn={(prev) => updateSetting("turn-countdown-enabled", !prev)}
         >
           Countdown
-        </Chip>
+        </Toggle>
         <div className="flexRow" style={controlsStyle}>
           last
           <NumberInput
