@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PropsWithChildren } from "react";
+import GameViewsLink from "../../src/components/GameViewsLink/GameViewsLink";
 import LangSelectHoverMenu from "../../src/components/LangSelectHoverMenu/LangSelectHoverMenu";
 import Sidebars from "../../src/components/Sidebars/Sidebars";
 import SiteLogo from "../../src/components/SiteLogo/SiteLogo";
@@ -30,15 +31,17 @@ export async function InnerLayout({
             <ModalProvider>
               <div className={styles.NavBar}>
                 <div className="flexRow" style={{ marginInlineEnd: "auto" }}>
-                  <Link href={"/"} className={styles.HomeLink}>
-                    <div className={styles.Logo}>
-                      <SiteLogo />
-                    </div>
-                    <span className={styles.FullName}>
-                      Twilight Imperium Assistant
-                    </span>
-                    <span className={styles.ShortName}>TI Assistant</span>
-                  </Link>
+                  <GameViewsLink>
+                    <Link href={"/"} className={styles.HomeLink}>
+                      <div className={styles.Logo}>
+                        <SiteLogo />
+                      </div>
+                      <span className={styles.FullName}>
+                        Twilight Imperium Assistant
+                      </span>
+                      <span className={styles.ShortName}>TI Assistant</span>
+                    </Link>
+                  </GameViewsLink>
                   <div className={styles.LangSelect}>
                     <LangSelectHoverMenu
                       selectedLocale={locale}
