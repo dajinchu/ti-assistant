@@ -140,8 +140,8 @@ export default function TurnAlertSettings({
           maxWidth: rem(360),
         }}
       >
-        This device only. Alerts play during Strategy and Action phase turns
-        and stop while the game is paused.
+        This device only. Alerts play during Strategy and Action phase turns,
+        but not while secondaries are resolved or the game is paused.
       </div>
     </>
   );

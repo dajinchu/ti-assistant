@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { SettingsContext } from "../../context/contexts";
-import { useActionLog } from "../../context/dataHooks";
+import { useActionLog, usePrimaryCompleted } from "../../context/dataHooks";
+import { useAllSecondariesCompleted } from "../../context/factionDataHooks";
 import { useGameState } from "../../context/stateDataHooks";
 import { getFinalActionOfPreviousTurn } from "../../util/api/actionLog";
 import { rem } from "../../util/util";
@@ -25,13 +26,20 @@ export default function TurnTimer({ gameTime }: { gameTime: number }) {
   const finalAction = getFinalActionOfPreviousTurn(actionLog);
 
   const { settings } = useContext(SettingsContext);
+  const primaryCompleted = usePrimaryCompleted();
+  const allSecondariesCompleted = useAllSecondariesCompleted();
 
   const turnTime = finalAction
     ? Math.max(gameTime - (finalAction.gameSeconds ?? 0), 0)
     : 0;
   // Alerts only apply to individual player turns, not whole phases.
   const isPlayerTurn = state.phase === "STRATEGY" || state.phase === "ACTION";
-  useTurnAlerts(turnTime, !!finalAction && isPlayerTurn);
+  // Secondaries are usually quick, so stay quiet while they are resolved.
+  const resolvingSecondaries = primaryCompleted && !allSecondariesCompleted;
+  useTurnAlerts(
+    turnTime,
+    !!finalAction && isPlayerTurn && !resolvingSecondaries,
+  );
 
   if (!settings["show-turn-timer"]) {
     return null;
