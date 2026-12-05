@@ -62,6 +62,7 @@ export default function TurnAlertSettings({
       >
         <Chip
           selected={settings["turn-chime-enabled"]}
+          fontSize={16}
           toggleFn={(prev) => updateSetting("turn-chime-enabled", !prev)}
         >
           Chime
@@ -86,6 +87,7 @@ export default function TurnAlertSettings({
 
         <Chip
           selected={settings["turn-countdown-enabled"]}
+          fontSize={16}
           toggleFn={(prev) => updateSetting("turn-countdown-enabled", !prev)}
         >
           Countdown
