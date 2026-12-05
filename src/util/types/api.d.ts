@@ -74,6 +74,8 @@ type GameUpdateData =
   | (JoinSpliceData | LeaveSpliceData)
   | (ChooseEdictData | HideEdictData)
   | (PlayLeaderData | UnplayLeaderData)
+  | (StartCombatData | CancelCombatData)
+  | (EndCombatData | ResumeCombatData)
   | UndoData;
 
 type Secondary = "PENDING" | "DONE" | "SKIPPED";
@@ -983,4 +985,33 @@ interface ChooseEdictData {
 interface HideEdictData {
   action: "HIDE_EDICT";
   event: EdictEvent;
+}
+
+type CombatType = "SPACE" | "GROUND";
+
+interface CombatEvent {
+  type: CombatType;
+  // The active player.
+  attacker: FactionId;
+  defender: FactionId;
+}
+
+interface StartCombatData {
+  action: "START_COMBAT";
+  event: CombatEvent;
+}
+
+interface CancelCombatData {
+  action: "CANCEL_COMBAT";
+  event: CombatEvent;
+}
+
+interface EndCombatData {
+  action: "END_COMBAT";
+  event: CombatEvent;
+}
+
+interface ResumeCombatData {
+  action: "RESUME_COMBAT";
+  event: CombatEvent;
 }

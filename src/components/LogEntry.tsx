@@ -295,6 +295,35 @@ export function LogEntryElement({
         </div>
       );
     }
+    case "START_COMBAT": {
+      return (
+        <div
+          className="flexRow"
+          style={{
+            padding: `0 ${rem(10)}`,
+            gap: rem(4),
+          }}
+        >
+          {logEntry.data.event.type === "SPACE" ? (
+            <FormattedMessage
+              id="t+oOsP"
+              description="Name of a combat that happens in space."
+              defaultMessage="Space Combat"
+            />
+          ) : (
+            <FormattedMessage
+              id="9+UuFt"
+              description="Name of a combat that happens on a planet."
+              defaultMessage="Ground Combat"
+            />
+          )}
+          :
+          <ColoredFactionName factionId={logEntry.data.event.attacker} />
+          vs
+          <ColoredFactionName factionId={logEntry.data.event.defender} />
+        </div>
+      );
+    }
     case "SET_TYRANT": {
       if (!logEntry.data.event.newTyrant) {
         return null;
@@ -901,6 +930,7 @@ export function LogEntryElement({
     case "PLAY_ACTION_CARD":
     case "START_VOTING":
     case "MARK_PRIMARY":
+    case "END_COMBAT":
     case "MARK_SECONDARY":
     case "END_TURN":
     case "END_GAME":

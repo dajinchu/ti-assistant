@@ -10,6 +10,7 @@ export const Events = {
   ChooseStartingTechEvent,
   ChooseSubFactionEvent,
   ChooseTFFactionEvent,
+  EndCombatEvent,
   ClaimPlanetEvent,
   CommitToExpeditionEvent,
   ContinueGameEvent,
@@ -59,6 +60,7 @@ export const Events = {
   SetSpeakerEvent,
   SetTyrantEvent,
   SpeakerTieBreakEvent,
+  StartCombatEvent,
   StartVotingEvent,
   SwapMapTilesEvent,
   SwapStrategyCardsEvent,
@@ -1005,6 +1007,36 @@ function UseGenomeEvent(genomeId: TFGenomeId): UseGenomeData {
     action: "USE_GENOME",
     event: {
       genomeId,
+    },
+  };
+}
+
+function StartCombatEvent(
+  type: CombatType,
+  attacker: FactionId,
+  defender: FactionId,
+): StartCombatData {
+  return {
+    action: "START_COMBAT",
+    event: {
+      type,
+      attacker,
+      defender,
+    },
+  };
+}
+
+function EndCombatEvent(
+  type: CombatType,
+  attacker: FactionId,
+  defender: FactionId,
+): EndCombatData {
+  return {
+    action: "END_COMBAT",
+    event: {
+      type,
+      attacker,
+      defender,
     },
   };
 }

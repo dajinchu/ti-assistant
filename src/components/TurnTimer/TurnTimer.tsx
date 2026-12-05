@@ -1,7 +1,8 @@
 import { useContext } from "react";
 import { SettingsContext } from "../../context/contexts";
-import { useActionLog } from "../../context/dataHooks";
+import { useActionLog, useCombats } from "../../context/dataHooks";
 import { useGameState } from "../../context/stateDataHooks";
+import { getCombatSeconds } from "../../util/actionLog";
 import { getFinalActionOfPreviousTurn } from "../../util/api/actionLog";
 import { rem } from "../../util/util";
 import TimerDisplay from "../TimerDisplay/TimerDisplay";
@@ -11,6 +12,7 @@ export default function TurnTimer({ gameTime }: { gameTime: number }) {
   const actionLog = useActionLog();
   const state = useGameState();
   const finalAction = getFinalActionOfPreviousTurn(actionLog);
+  const combats = useCombats();
 
   const { settings } = useContext(SettingsContext);
 
@@ -54,7 +56,10 @@ export default function TurnTimer({ gameTime }: { gameTime: number }) {
         }}
       >
         <TimerDisplay
-          time={Math.max(gameTime - prevTurnStartTime, 0)}
+          time={Math.max(
+            gameTime - prevTurnStartTime - getCombatSeconds(combats, gameTime),
+            0,
+          )}
           label={label}
           width={120}
           style={{

@@ -99,6 +99,10 @@
     "defaultMessage": "Large",
     "description": "Text on a button specifying that the map style should be large."
   },
+  "0uJeam": {
+    "defaultMessage": "End Combat",
+    "description": "Text on a button that ends the current combat."
+  },
   "1bUwOq": {
     "defaultMessage": "Thunder's Edge Expedition",
     "description": "Text shown on a menu for selecting an expedition."
@@ -142,6 +146,10 @@
   "3Taw9H": {
     "defaultMessage": "Codex I",
     "description": "Text on a button that will enable/disable Codex I."
+  },
+  "3Y3byU": {
+    "defaultMessage": "Combat",
+    "description": "Label for a section for tracking combats during a tactical action."
   },
   "3qIvsL": {
     "defaultMessage": "Research Tech",
@@ -270,6 +278,10 @@
   "8ntyP0": {
     "defaultMessage": "Win Rate",
     "description": "Label for a section describing the win rate."
+  },
+  "9+UuFt": {
+    "defaultMessage": "Ground Combat",
+    "description": "Name of a combat that happens on a planet."
   },
   "9DZz2w": {
     "defaultMessage": "Setup Game",
@@ -7655,6 +7667,10 @@
     "defaultMessage": "{cardName} Secondary",
     "description": "The secondary ability for a strategy card, including the card name."
   },
+  "Ro+y1E": {
+    "defaultMessage": "Start Ground Combat",
+    "description": "Text on a button that starts a ground combat."
+  },
   "S0vXJt": {
     "defaultMessage": "On Deck",
     "description": "Label showing that the specific player is up next."
@@ -10915,6 +10931,10 @@
     "defaultMessage": "Reveal and Read one Agenda",
     "description": "Instruction telling the speaker to reveal an agenda."
   },
+  "ZHlItC": {
+    "defaultMessage": "Start Space Combat",
+    "description": "Text on a button that starts a space combat."
+  },
   "ZZ/Lhe": {
     "defaultMessage": "Map Type",
     "description": "A label for a selector for selecting which map style to use."
@@ -11278,6 +11298,10 @@
   "ssIhWl": {
     "defaultMessage": "Average Game Length",
     "description": "Label for the average game length."
+  },
+  "t+oOsP": {
+    "defaultMessage": "Space Combat",
+    "description": "Name of a combat that happens in space."
   },
   "t0EFbu": {
     "defaultMessage": "Exploration/Relic",

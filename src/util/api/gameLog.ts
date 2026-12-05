@@ -44,6 +44,12 @@ import {
   UndoAdjudicatorBaalHandler,
 } from "../model/playAdjudicatorBaal";
 import {
+  CancelCombatHandler,
+  EndCombatHandler,
+  ResumeCombatHandler,
+  StartCombatHandler,
+} from "../model/combat";
+import {
   PlayComponentHandler,
   UnplayComponentHandler,
 } from "../model/playComponent";
@@ -227,6 +233,14 @@ export function getHandler(gameData: StoredGameData, data: GameUpdateData) {
       return new UpdatePlanetStateHandler(gameData, data);
     case "PLAY_ADJUDICATOR_BAAL":
       return new PlayAdjudicatorBaalHandler(gameData, data);
+    case "START_COMBAT":
+      return new StartCombatHandler(gameData, data);
+    case "CANCEL_COMBAT":
+      return new CancelCombatHandler(gameData, data);
+    case "END_COMBAT":
+      return new EndCombatHandler(gameData, data);
+    case "RESUME_COMBAT":
+      return new ResumeCombatHandler(gameData, data);
     case "SWAP_MAP_TILES":
       return new SwapMapTilesHandler(gameData, data);
     case "COMMIT_TO_EXPEDITION":
