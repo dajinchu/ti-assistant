@@ -62,6 +62,7 @@ export default function TurnAlertSettings({
       >
         <Toggle
           selected={settings["turn-chime-enabled"]}
+          style={{ fontSize: "inherit" }}
           toggleFn={(prev) => updateSetting("turn-chime-enabled", !prev)}
         >
           Chime
@@ -86,6 +87,7 @@ export default function TurnAlertSettings({
 
         <Toggle
           selected={settings["turn-countdown-enabled"]}
+          style={{ fontSize: "inherit" }}
           toggleFn={(prev) => updateSetting("turn-countdown-enabled", !prev)}
         >
           Countdown
