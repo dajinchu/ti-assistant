@@ -7,10 +7,10 @@ export const DEFAULT_SETTINGS: Settings = {
   "show-turn-timer": true,
   // Turn Alert Settings (per device)
   "turn-chime-enabled": false,
-  "turn-chime-minutes": 5,
+  "turn-chime-minutes": 3,
   "turn-countdown-enabled": false,
-  "turn-countdown-minutes": 10,
-  "turn-countdown-seconds": 30,
+  "turn-countdown-minutes": 5,
+  "turn-countdown-seconds": 15,
   "turn-alert-volume": 70,
   // Faction Summary Settings
   "fs-tech-summary-display": "NUMBER+ICON+TREE",
