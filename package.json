@@ -8,7 +8,6 @@
     "edge >= 111"
   ],
   "dependencies": {
-    "@google-cloud/profiler": "^6.0.4",
     "@google-cloud/storage": "^5.18.3",
     "crypto": "^1.0.1",
     "firebase": "^12.9.0",
@@ -28,6 +27,9 @@
     "sharp": "^0.34.5",
     "stable-hash": "^0.0.6",
     "typescript": "^5.9.3"
+  },
+  "optionalDependencies": {
+    "@google-cloud/profiler": "^6.0.4"
   },
   "main": "index.js",
   "scripts": {
