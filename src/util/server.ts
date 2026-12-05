@@ -70,10 +70,16 @@ function getAdminCredential() {
   return applicationDefault();
 }
 
+// Self-hosted projects may use a named database instead of "(default)".
+function getAdminDatabase() {
+  const databaseId = process.env.NEXT_PUBLIC_FIREBASE_DATABASE_ID;
+  return databaseId ? getFirestore(databaseId) : getFirestore();
+}
+
 export async function getFirestoreAdmin() {
   const apps = getApps();
   if (apps.length > 0) {
-    return getFirestore();
+    return getAdminDatabase();
   }
   const env = process.env.NODE_ENV;
   const emulator = process.env.FIRESTORE_EMULATOR_HOST;
@@ -86,5 +92,5 @@ export async function getFirestoreAdmin() {
     initializeApp({ projectId });
   }
 
-  return getFirestore();
+  return getAdminDatabase();
 }

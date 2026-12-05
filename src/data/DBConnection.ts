@@ -44,7 +44,8 @@ export default class DBConnection {
     }
 
     const app = initializeApp(firebaseConfig);
-    this.db = getFirestore(app);
+    const databaseId = process.env.NEXT_PUBLIC_FIREBASE_DATABASE_ID;
+    this.db = databaseId ? getFirestore(app, databaseId) : getFirestore(app);
 
     if (isDev) {
       connectFirestoreEmulator(this.db, "127.0.0.1", 8020);
