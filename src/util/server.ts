@@ -1,4 +1,11 @@
-import { cert, getApps, initializeApp } from "firebase-admin/app";
+import {
+  applicationDefault,
+  cert,
+  getApps,
+  initializeApp,
+} from "firebase-admin/app";
+import fs from "fs";
+import path from "path";
 import { getFirestore } from "firebase-admin/firestore";
 import jsSHA from "jssha";
 import { cookies } from "next/headers";
@@ -43,9 +50,27 @@ export function hashPassword(password: string) {
   return sha.getHash("HEX");
 }
 
+// Service account credentials, in order of preference:
+// 1. FIREBASE_SERVICE_ACCOUNT env var containing the JSON key (e.g. Vercel).
+// 2. The key file in server/ (ti-assistant.com's App Engine deployment).
+// 3. Application default credentials.
+function getAdminCredential() {
+  const fromEnv = process.env.FIREBASE_SERVICE_ACCOUNT;
+  if (fromEnv) {
+    return cert(JSON.parse(fromEnv));
+  }
+  const keyPath = path.join(
+    process.cwd(),
+    "server",
+    "twilight-imperium-360307-ea7cce25efeb.json",
+  );
+  if (fs.existsSync(keyPath)) {
+    return cert(JSON.parse(fs.readFileSync(keyPath, "utf8")));
+  }
+  return applicationDefault();
+}
+
 export async function getFirestoreAdmin() {
-  const serviceAccount =
-    await import("../../server/twilight-imperium-360307-ea7cce25efeb.json");
   const apps = getApps();
   if (apps.length > 0) {
     return getFirestore();
@@ -55,7 +80,7 @@ export async function getFirestoreAdmin() {
   const projectId = process.env.NEXT_PUBLIC_TI_PROJECT;
   if (env === "production" || !emulator) {
     initializeApp({
-      credential: cert(serviceAccount as any),
+      credential: getAdminCredential(),
     });
   } else {
     initializeApp({ projectId });

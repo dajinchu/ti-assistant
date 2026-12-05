@@ -5,6 +5,7 @@ import {
   getTimersInTransaction,
 } from "../../../../server/util/fetch";
 import { getFirestoreAdmin } from "../../../../src/util/server";
+import { getServerTimerUpdates } from "../../../../src/util/timerSync";
 
 export async function POST(
   req: Request,
@@ -35,14 +36,16 @@ export async function POST(
         });
       }
 
-      if ((timers.game ?? 0) > (data.timers.game ?? 0)) {
-        return NextResponse.json(timers);
+      // Only move timers forward. Different devices count different timers
+      // (e.g. the active faction's), so merge per timer instead of letting
+      // whichever device has the highest game time overwrite the rest.
+      // Paused is set elsewhere and is ignored here.
+      const updates = getServerTimerUpdates(timers, data.timers);
+      if (Object.keys(updates).length === 0) {
+        return;
       }
 
-      // Paused should be set elsewhere.
-      delete data.timers.paused;
-
-      t.update(timersRef, data.timers);
+      t.update(timersRef, updates);
     });
   } catch (e) {
     console.log("Transaction failed", e);

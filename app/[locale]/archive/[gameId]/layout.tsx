@@ -1,4 +1,5 @@
 import QRCode from "qrcode";
+import { getSiteUrl } from "../../../../src/util/siteUrl";
 import { Suspense } from "react";
 import "server-only";
 import { getGameData, getTimers } from "../../../../server/util/fetch";
@@ -9,10 +10,9 @@ import SummaryColumn from "../../game/[gameId]/main/summary-column/SummaryColumn
 import styles from "./main.module.scss";
 import Phase from "./phase";
 
-const BASE_URL =
-  process.env.GAE_SERVICE === "dev"
-    ? "https://dev-dot-twilight-imperium-360307.wm.r.appspot.com"
-    : "https://ti-assistant.com";
+const BASE_URL = getSiteUrl(
+  "https://dev-dot-twilight-imperium-360307.wm.r.appspot.com",
+);
 
 async function fetchGameData(gameId: string) {
   const dataPromise = getGameData(gameId, "archive");
