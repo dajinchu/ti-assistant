@@ -131,11 +131,12 @@ export function playTick(volume: number, tock: boolean, urgent: boolean) {
   const filter = ctx.createBiquadFilter();
   filter.type = "bandpass";
   filter.frequency.value = (tock ? 2200 : 3200) * (urgent ? 1.3 : 1);
-  filter.Q.value = 6;
+  // A wide band keeps most of the noise energy; a narrow one sounds thin.
+  filter.Q.value = 1.5;
   const noiseGain = ctx.createGain();
-  const level = urgent ? 1.0 : 0.7;
+  const level = urgent ? 2.4 : 1.8;
   noiseGain.gain.setValueAtTime(level, now);
-  noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
+  noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
   noise.connect(filter);
   filter.connect(noiseGain);
   noiseGain.connect(out);
@@ -147,8 +148,8 @@ export function playTick(volume: number, tock: boolean, urgent: boolean) {
   const oscGain = ctx.createGain();
   osc.type = "triangle";
   osc.frequency.value = tock ? 700 : 950;
-  oscGain.gain.setValueAtTime(level * 0.25, now);
-  oscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+  oscGain.gain.setValueAtTime(level * 0.3, now);
+  oscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
   osc.connect(oscGain);
   oscGain.connect(out);
   osc.start(now);

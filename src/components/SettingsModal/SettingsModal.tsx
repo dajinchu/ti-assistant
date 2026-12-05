@@ -65,7 +65,7 @@ export default function SettingsModal() {
   );
 }
 
-type SettingsTab = "DISPLAY SETTINGS" | "GAME SETTINGS";
+type SettingsTab = "DISPLAY SETTINGS" | "TIMER SETTINGS" | "GAME SETTINGS";
 
 function SettingsModalContent() {
   const gameId = useGameId();
@@ -100,6 +100,13 @@ function SettingsModalContent() {
           style={{ fontSize: rem(16) }}
         >
           Display Settings
+        </Chip>
+        <Chip
+          toggleFn={() => setSelectedTab("TIMER SETTINGS")}
+          selected={selectedTab === "TIMER SETTINGS"}
+          style={{ fontSize: rem(16) }}
+        >
+          Timer Settings
         </Chip>
         {gameId && !viewOnly ? (
           <Chip
@@ -468,11 +475,13 @@ function SettingsModalContent() {
                 </ChipGroup>
               </div>
             </div>
-            <TurnAlertSettings
-              settings={localSettings}
-              updateSetting={updateLocalSetting}
-            />
           </>
+        ) : null}
+        {selectedTab === "TIMER SETTINGS" ? (
+          <TurnAlertSettings
+            settings={localSettings}
+            updateSetting={updateLocalSetting}
+          />
         ) : null}
         {selectedTab === "GAME SETTINGS" ? (
           <>

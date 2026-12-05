@@ -3,7 +3,6 @@ import { Settings } from "../../util/settings";
 import { playChime, playTick, playTimeUp } from "../../util/turnAlertSounds";
 import { rem } from "../../util/util";
 import Chip from "../Chip/Chip";
-import LabeledDiv from "../LabeledDiv/LabeledDiv";
 import NumberInput from "../NumberInput/NumberInput";
 
 type UpdateSetting = <T extends keyof Settings>(
@@ -41,61 +40,83 @@ export default function TurnAlertSettings({
     );
   }
 
-  const rowStyle = {
+  const controlsStyle = {
     alignItems: "center",
     flexWrap: "wrap",
-    gap: rem(8),
+    gap: rem(6),
+    justifyContent: "flex-start",
   } as const;
+  const previewStyle = { fontSize: rem(12), padding: `${rem(2)} ${rem(6)}` };
 
   return (
-    <div style={{ width: "fit-content" }}>
-      <LabeledDiv
-        label="Turn Alerts (this device only)"
-        innerStyle={{ gap: rem(12), alignItems: "flex-start" }}
+    <>
+      Turn Alerts
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "auto auto",
+          alignItems: "center",
+          columnGap: rem(12),
+          rowGap: rem(8),
+        }}
       >
-        <div className="flexRow" style={rowStyle}>
-          <Chip
-            selected={settings["turn-chime-enabled"]}
-            toggleFn={(prev) => updateSetting("turn-chime-enabled", !prev)}
-          >
-            Chime
-          </Chip>
-          play a chime once a turn reaches
+        <Chip
+          selected={settings["turn-chime-enabled"]}
+          toggleFn={(prev) => updateSetting("turn-chime-enabled", !prev)}
+        >
+          Chime
+        </Chip>
+        <div className="flexRow" style={controlsStyle}>
+          at
           <NumberInput
             value={settings["turn-chime-minutes"]}
             onChange={(value) => updateSetting("turn-chime-minutes", value)}
             minValue={1}
             maxValue={120}
           />
-          minutes
-          <button onClick={() => playChime(volume)}>Test</button>
-        </div>
-        <div className="flexRow" style={rowStyle}>
-          <Chip
-            selected={settings["turn-countdown-enabled"]}
-            toggleFn={(prev) => updateSetting("turn-countdown-enabled", !prev)}
+          min
+          <button
+            style={previewStyle}
+            onClick={() => playChime(volume)}
+            title="Preview"
           >
-            Countdown
-          </Chip>
-          tick for the last
+            ▶
+          </button>
+        </div>
+
+        <Chip
+          selected={settings["turn-countdown-enabled"]}
+          toggleFn={(prev) => updateSetting("turn-countdown-enabled", !prev)}
+        >
+          Countdown
+        </Chip>
+        <div className="flexRow" style={controlsStyle}>
+          last
           <NumberInput
             value={settings["turn-countdown-seconds"]}
             onChange={(value) => updateSetting("turn-countdown-seconds", value)}
             minValue={5}
             maxValue={600}
           />
-          seconds before a turn reaches
+          s before
           <NumberInput
             value={settings["turn-countdown-minutes"]}
             onChange={(value) => updateSetting("turn-countdown-minutes", value)}
             minValue={1}
             maxValue={120}
           />
-          minutes
-          <button onClick={previewCountdown}>Test</button>
+          min
+          <button
+            style={previewStyle}
+            onClick={previewCountdown}
+            title="Preview"
+          >
+            ▶
+          </button>
         </div>
-        <div className="flexRow" style={rowStyle}>
-          Volume
+
+        <div style={{ textAlign: "right" }}>Volume</div>
+        <div className="flexRow" style={controlsStyle}>
           <input
             type="range"
             min={0}
@@ -105,15 +126,21 @@ export default function TurnAlertSettings({
             onChange={(e) =>
               updateSetting("turn-alert-volume", parseInt(e.target.value))
             }
-            style={{ width: rem(160) }}
+            style={{ width: rem(140) }}
           />
           {volume}%
         </div>
-        <div style={{ fontSize: rem(12), color: "var(--muted-text)" }}>
-          Alerts play during Strategy and Action phase turns, and stop while the
-          game is paused. Turn this on for the device at the table.
-        </div>
-      </LabeledDiv>
-    </div>
+      </div>
+      <div
+        style={{
+          fontSize: rem(12),
+          color: "var(--muted-text)",
+          maxWidth: rem(360),
+        }}
+      >
+        This device only. Alerts play during Strategy and Action phase turns
+        and stop while the game is paused.
+      </div>
+    </>
   );
 }
