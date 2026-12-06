@@ -384,13 +384,14 @@ export function getCombatPromissories({
   expansions: Expansion[];
   factions: Partial<Record<FactionId, Faction>>;
 }) {
-  const hints: CombatHint[] = [];
+  const hints: CombatHints = {};
   for (const data of COMBAT_PROMISSORIES) {
     const owner = factions[data.faction];
     if (!owner) {
       continue;
     }
-    if (combatType === "SPACE" ? !data.space : !data.ground) {
+    const steps = combatType === "SPACE" ? data.space : data.ground;
+    if (steps.length === 0) {
       continue;
     }
     if (
@@ -414,13 +415,15 @@ export function getCombatPromissories({
     if (!note) {
       continue;
     }
-    hints.push({
-      key: `promissory-${data.id}`,
-      kind: "PROMISSORY",
-      name: note.name,
-      description: note.description,
-      fromFaction: data.faction,
-    });
+    for (const step of steps) {
+      addHint(hints, step, {
+        key: `promissory-${data.id}`,
+        kind: "PROMISSORY",
+        name: note.name,
+        description: note.description,
+        fromFaction: data.faction,
+      });
+    }
   }
   return hints;
 }

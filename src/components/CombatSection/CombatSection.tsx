@@ -71,20 +71,32 @@ export default function CombatSection({
         />
       }
     >
-      <div className="flexColumn" style={{ width: "100%", gap: rem(8) }}>
+      <div
+        className="flexColumn"
+        style={{ width: "100%", gap: rem(8), alignItems: "flex-start" }}
+      >
         {finishedCombats.map((combat, index) => (
           <FinishedCombat key={index} combat={combat} />
         ))}
         {activeCombat ? (
-          <div className="flexColumn" style={{ gap: rem(4) }}>
+          <div
+            className="flexColumn"
+            style={{ gap: rem(4), alignItems: "flex-start" }}
+          >
             <CombatTypeName type={activeCombat.type} />
-            <div className="flexRow" style={{ gap: rem(12) }}>
+            <div
+              className="flexRow"
+              style={{ gap: rem(12), justifyContent: "flex-start" }}
+            >
               <CombatParticipant factionId={activeCombat.attacker} />
               vs
               <CombatParticipant factionId={activeCombat.defender} />
               <CombatDuration combat={activeCombat} />
             </div>
-            <div className="flexRow" style={{ gap: rem(8) }}>
+            <div
+              className="flexRow"
+              style={{ gap: rem(8), justifyContent: "flex-start" }}
+            >
               <button onClick={() => openModal(<CombatHelper />)}>
                 <FormattedMessage
                   id="ajKJpO"
@@ -113,7 +125,14 @@ export default function CombatSection({
             </div>
           </div>
         ) : (
-          <div className="flexRow" style={{ gap: rem(8), flexWrap: "wrap" }}>
+          <div
+            className="flexRow"
+            style={{
+              gap: rem(8),
+              flexWrap: "wrap",
+              justifyContent: "flex-start",
+            }}
+          >
             <FactionSelectRadialMenu
               factions={factionIds.filter(
                 (factionId) => factionId !== activeFactionId,
