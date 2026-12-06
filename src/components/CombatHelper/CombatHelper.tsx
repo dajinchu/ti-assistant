@@ -206,10 +206,7 @@ export default function CombatHelper() {
                     const empty =
                       forAttacker.length === 0 && forDefender.length === 0;
                     return (
-                      <div
-                        key={step}
-                        className={`${styles.Step} ${empty ? styles.EmptyStep : ""}`}
-                      >
+                      <div key={step} className={styles.Step}>
                         <span className={styles.StepNumber}>{stepNumber}</span>
                         <span className={styles.StepName}>
                           <StepName step={step} />
