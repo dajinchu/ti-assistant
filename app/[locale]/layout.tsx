@@ -55,6 +55,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "dark light",
   themeColor: "#050608",
+  // Lets env(safe-area-inset-*) report the home indicator, so the phone tab
+  // bar can pad itself clear of it.
+  viewportFit: "cover",
 };
 
 export async function generateStaticParams() {
