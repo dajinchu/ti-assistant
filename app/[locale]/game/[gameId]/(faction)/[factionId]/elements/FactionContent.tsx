@@ -1,21 +1,49 @@
-import { useState } from "react";
+import { ReactNode, useState } from "react";
 import { FormattedMessage } from "react-intl";
 import Conditional from "../../../../../../../src/components/Conditional/Conditional";
-import LabeledLine from "../../../../../../../src/components/LabeledLine/LabeledLine";
-import { FactionSummary } from "../../../../../../../src/FactionSummary";
-import { Tab, TabBody } from "../../../../../../../src/Tab";
-import { rem } from "../../../../../../../src/util/util";
+import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
+import TechSkipIcon from "../../../../../../../src/components/TechSkipIcon/TechSkipIcon";
+import ObjectivesMenuSVG from "../../../../../../../src/icons/ui/ObjectivesMenu";
+import PlanetMenuSVG from "../../../../../../../src/icons/ui/PlanetMenu";
+import { TabBody } from "../../../../../../../src/Tab";
+import styles from "./FactionContent.module.scss";
 import ObjectiveTab from "./ObjectiveTab";
 import PhaseSection from "./PhaseSection";
 import PlanetTab from "./PlanetTab";
 import TechTab from "./TechTab";
-import ChipGroup from "../../../../../../../src/components/Chip/ChipGroup";
+
+function NavItem({
+  id,
+  selectedId,
+  select,
+  icon,
+  children,
+}: {
+  id: string;
+  selectedId: string;
+  select: (id: string) => void;
+  icon: ReactNode;
+  children: ReactNode;
+}) {
+  const selected = selectedId === id;
+  return (
+    <button
+      className={`${styles.NavItem} ${selected ? styles.selected : ""}`}
+      aria-pressed={selected}
+      onClick={() => select(id)}
+    >
+      <span className={styles.NavIcon}>{icon}</span>
+      <span>{children}</span>
+    </button>
+  );
+}
 
 export default function FactionContent({
   factionId,
 }: {
   factionId: FactionId;
 }) {
+  // "" is the turn view: just the phase controls.
   const [tabShown, setTabShown] = useState<string>("");
 
   function toggleTabShown(tab: string) {
@@ -27,111 +55,83 @@ export default function FactionContent({
   }
 
   return (
-    <div className="flexColumn" style={{ gap: rem(8), width: "100%" }}>
-      <FactionSummary factionId={factionId} />
-      <div
-        style={{
-          width: "100%",
-          maxWidth: rem(800),
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "center",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            flexBasis: "100%",
-          }}
+    <div className={styles.Content}>
+      {/* Hidden rather than unmounted: its hooks keep running. */}
+      <div style={{ display: tabShown === "" ? "block" : "none" }}>
+        <PhaseSection factionId={factionId} />
+      </div>
+      <nav className={styles.Nav}>
+        <NavItem
+          id=""
+          selectedId={tabShown}
+          select={setTabShown}
+          icon={<FactionIcon factionId={factionId} size={22} />}
         >
-          <div
-            className="flexColumn"
-            style={{
-              width: "100%",
-              alignItems: "stretch",
-              padding: `0 ${rem(8)}`,
-            }}
+          <FormattedMessage
+            id="Hp1kqe"
+            description="A single player's turn."
+            defaultMessage="Turn"
+          />
+        </NavItem>
+        <Conditional appSection="PLANETS">
+          <NavItem
+            id="planets"
+            selectedId={tabShown}
+            select={toggleTabShown}
+            icon={<PlanetMenuSVG />}
           >
-            <PhaseSection factionId={factionId} />
-            <LabeledLine
-              label={
-                <FormattedMessage
-                  id="NUNF0C"
-                  defaultMessage="Faction Details"
-                  description="Label for a section of faction details."
-                />
-              }
+            <FormattedMessage
+              id="1fNqTf"
+              description="Planets."
+              defaultMessage="Planets"
             />
-            <div
-              className="flexColumn"
-              style={{ gap: 0, alignItems: "stretch" }}
-            >
-              {/* Tabs */}
-              <ChipGroup style={{ margin: "auto" }}>
-                <Conditional appSection="TECHS">
-                  <Tab
-                    selectTab={toggleTabShown}
-                    id="techs"
-                    selectedId={tabShown}
-                  >
-                    <FormattedMessage
-                      id="ys7uwX"
-                      description="Shortened version of technologies."
-                      defaultMessage="Techs"
-                    />
-                  </Tab>
-                </Conditional>
-                <Conditional appSection="PLANETS">
-                  <Tab
-                    selectTab={toggleTabShown}
-                    id="planets"
-                    selectedId={tabShown}
-                  >
-                    <FormattedMessage
-                      id="1fNqTf"
-                      description="Planets."
-                      defaultMessage="Planets"
-                    />
-                  </Tab>
-                </Conditional>
-                <Conditional appSection="OBJECTIVES">
-                  <Tab
-                    selectTab={toggleTabShown}
-                    id="objectives"
-                    selectedId={tabShown}
-                  >
-                    <FormattedMessage
-                      id="5Bl4Ek"
-                      description="Cards that define how to score victory points."
-                      defaultMessage="Objectives"
-                    />
-                  </Tab>
-                </Conditional>
-              </ChipGroup>
-              <Conditional appSection="TECHS">
-                <TabBody id="techs" selectedId={tabShown}>
-                  <LabeledLine />
-                  <TechTab factionId={factionId} />
-                </TabBody>
-              </Conditional>
-              <Conditional appSection="PLANETS">
-                <TabBody id="planets" selectedId={tabShown}>
-                  <LabeledLine />
-                  <PlanetTab factionId={factionId} />
-                </TabBody>
-              </Conditional>
-
-              <Conditional appSection="OBJECTIVES">
-                <TabBody id="objectives" selectedId={tabShown}>
-                  <LabeledLine />
-                  <ObjectiveTab factionId={factionId} />
-                </TabBody>
-              </Conditional>
-            </div>
-          </div>
-        </div>
+          </NavItem>
+        </Conditional>
+        <Conditional appSection="TECHS">
+          <NavItem
+            id="techs"
+            selectedId={tabShown}
+            select={toggleTabShown}
+            icon={<TechSkipIcon size={22} outline />}
+          >
+            <FormattedMessage
+              id="ys7uwX"
+              description="Shortened version of technologies."
+              defaultMessage="Techs"
+            />
+          </NavItem>
+        </Conditional>
+        <Conditional appSection="OBJECTIVES">
+          <NavItem
+            id="objectives"
+            selectedId={tabShown}
+            select={toggleTabShown}
+            icon={<ObjectivesMenuSVG />}
+          >
+            <FormattedMessage
+              id="5Bl4Ek"
+              description="Cards that define how to score victory points."
+              defaultMessage="Objectives"
+            />
+          </NavItem>
+        </Conditional>
+      </nav>
+      <div className={styles.Lists}>
+        <Conditional appSection="PLANETS">
+          <TabBody id="planets" selectedId={tabShown}>
+            <PlanetTab factionId={factionId} />
+          </TabBody>
+        </Conditional>
+        <Conditional appSection="TECHS">
+          <TabBody id="techs" selectedId={tabShown}>
+            <TechTab factionId={factionId} />
+          </TabBody>
+        </Conditional>
+        <Conditional appSection="OBJECTIVES">
+          <TabBody id="objectives" selectedId={tabShown}>
+            <ObjectiveTab factionId={factionId} />
+          </TabBody>
+        </Conditional>
       </div>
     </div>
   );

@@ -45,10 +45,7 @@ export function FactionSummary({ factionId }: FactionSummaryProps) {
   const { settings } = use(SettingsContext);
 
   return (
-    <div
-      className={styles.FactionSummary}
-      style={{ justifyContent: "space-evenly" }}
-    >
+    <div className={styles.FactionSummary}>
       <FactionSummarySection
         factionId={factionId}
         section={settings["fs-left"]}
@@ -358,6 +355,16 @@ function FactionPlanetSummary({ factionId }: { factionId: FactionId }) {
 }
 
 function FactionObjectiveSummary({ factionId }: { factionId: FactionId }) {
+  return (
+    <div className={styles.VPGrid}>
+      <FactionVPControl factionId={factionId} />
+      <ObjectiveDots factionId={factionId} />
+    </div>
+  );
+}
+
+// The VP hexagon with the manual adjustment arrows.
+export function FactionVPControl({ factionId }: { factionId: FactionId }) {
   const manualVPs = useManualFactionVPs(factionId);
   const scoredVPs = useScoredFactionVPs(factionId);
   const dataUpdate = useDataUpdate();
@@ -374,24 +381,18 @@ function FactionObjectiveSummary({ factionId }: { factionId: FactionId }) {
   const editable = phase !== "END" && !viewOnly;
 
   return (
-    <div className={styles.VPGrid}>
-      <div className={styles.VPRow}>
-        {VPs > 0 && editable ? (
-          <div
-            className="arrowDown"
-            onClick={() => manualVpAdjust(false)}
-          ></div>
-        ) : (
-          <div style={{ width: rem(12) }}></div>
-        )}
-        <VPHexagon value={VPs} />
-        {editable ? (
-          <div className="arrowUp" onClick={() => manualVpAdjust(true)}></div>
-        ) : (
-          <div style={{ width: rem(12) }}></div>
-        )}
-      </div>
-      <ObjectiveDots factionId={factionId} />
+    <div className={styles.VPRow}>
+      {VPs > 0 && editable ? (
+        <div className="arrowDown" onClick={() => manualVpAdjust(false)}></div>
+      ) : (
+        <div style={{ width: rem(12) }}></div>
+      )}
+      <VPHexagon value={VPs} />
+      {editable ? (
+        <div className="arrowUp" onClick={() => manualVpAdjust(true)}></div>
+      ) : (
+        <div style={{ width: rem(12) }}></div>
+      )}
     </div>
   );
 }
@@ -457,7 +458,7 @@ function FactionTechSummary({ factionId }: { factionId: FactionId }) {
   );
 }
 
-function FactionCCSummary({ factionId }: { factionId: FactionId }) {
+export function FactionCCSummary({ factionId }: { factionId: FactionId }) {
   const faction = useFaction(factionId);
   const dataUpdate = useDataUpdate();
   const phase = usePhase();

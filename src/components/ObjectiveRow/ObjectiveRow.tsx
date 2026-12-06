@@ -38,6 +38,7 @@ interface ObjectiveRowProps {
   addObjective?: (objectiveId: ObjectiveId) => void;
   removeObjective?: (objectiveId: ObjectiveId) => void;
   scoreObjective?: (objectiveId: ObjectiveId, score: boolean) => void;
+  showDescription?: boolean;
 }
 
 export default function ObjectiveRow({
@@ -46,6 +47,7 @@ export default function ObjectiveRow({
   addObjective,
   removeObjective,
   scoreObjective,
+  showDescription,
 }: ObjectiveRowProps) {
   const objective = useObjective(objectiveId);
   const { openModal } = use(ModalContext);
@@ -121,6 +123,21 @@ export default function ObjectiveRow({
             </button>
           ) : null}
         </div>
+        {showDescription && objective.description ? (
+          <div
+            style={{
+              width: "100%",
+              fontFamily: "var(--primary-font)",
+              fontSize: em(14),
+              fontWeight: 400,
+              textAlign: "left",
+              lineHeight: 1.25,
+              paddingBottom: em(2),
+            }}
+          >
+            <FormattedDescription description={objective.description} />
+          </div>
+        ) : null}
         {!scoreObjective ? null : (
           <div
             className="flexRow"

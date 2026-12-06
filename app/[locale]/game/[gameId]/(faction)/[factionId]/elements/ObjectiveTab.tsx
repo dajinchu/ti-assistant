@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { CSSProperties, ReactNode, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
-import LabeledLine from "../../../../../../../src/components/LabeledLine/LabeledLine";
+import styles from "./Lists.module.scss";
 import ObjectiveRow from "../../../../../../../src/components/ObjectiveRow/ObjectiveRow";
 import { useObjectives } from "../../../../../../../src/context/objectiveDataHooks";
 import { Tab, TabBody } from "../../../../../../../src/Tab";
@@ -17,6 +17,35 @@ function sortObjectivesByName(objectives: Objective[]) {
     }
     return -1;
   });
+}
+
+function objectiveEdge(type: ObjectiveType) {
+  switch (type) {
+    case "STAGE ONE":
+      return "orange";
+    case "STAGE TWO":
+      return "royalblue";
+    case "SECRET":
+      return "red";
+  }
+  return "var(--foreground-color)";
+}
+
+function ObjectiveCard({
+  objective,
+  children,
+}: {
+  objective: Objective;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={styles.Card}
+      style={{ "--edge": objectiveEdge(objective.type) } as CSSProperties}
+    >
+      {children}
+    </div>
+  );
 }
 
 function SecretTab({ factionId }: { factionId: FactionId }) {
@@ -88,27 +117,18 @@ function SecretTab({ factionId }: { factionId: FactionId }) {
   return (
     <div>
       <div>
-        <LabeledLine />
         {factionSecrets.size !== 0 ? (
-          <div
-            className="flexColumn largeFont"
-            style={{
-              maxHeight: maxHeight,
-              overflow: "auto",
-              display: "flex",
-              padding: `${rem(4)} 0px`,
-              justifyContent: "stretch",
-              alignItems: "stretch",
-            }}
-          >
+          <div className={styles.Cards}>
             {Array.from(factionSecrets).map((obj) => {
               return (
-                <ObjectiveRow
-                  key={obj.id}
-                  factionId={factionId}
-                  objectiveId={obj.id}
-                  scoreObjective={scoreObj}
-                />
+                <ObjectiveCard key={obj.id} objective={obj}>
+                  <ObjectiveRow
+                    showDescription
+                    factionId={factionId}
+                    objectiveId={obj.id}
+                    scoreObjective={scoreObj}
+                  />
+                </ObjectiveCard>
               );
             })}
           </div>
@@ -295,33 +315,24 @@ export default function ObjectiveTab({ factionId }: { factionId: FactionId }) {
       </ChipGroup>
       <TabBody id="STAGE ONE" selectedId={tabShown}>
         <div className="largeFont">
-          <LabeledLine />
           {stageOneObjectives.length !== 0 ? (
-            <div
-              className="flexColumn"
-              style={{
-                maxHeight: maxHeight,
-                overflow: "auto",
-                display: "flex",
-                padding: `${rem(4)} 0px`,
-                justifyContent: "stretch",
-                alignItems: "stretch",
-              }}
-            >
+            <div className={styles.Cards}>
               {stageOneObjectives.map((obj) => {
                 return (
-                  <ObjectiveRow
-                    key={obj.id}
-                    factionId={factionId}
-                    objectiveId={obj.id}
-                    scoreObjective={scoreObj}
-                    removeObjective={
-                      editMode || (obj.scorers ?? []).length > 0
-                        ? undefined
-                        : () => dataUpdate(Events.HideObjectiveEvent(obj.id))
-                    }
-                    addObjective={editMode ? () => addObj(obj.id) : undefined}
-                  />
+                  <ObjectiveCard key={obj.id} objective={obj}>
+                    <ObjectiveRow
+                      showDescription
+                      factionId={factionId}
+                      objectiveId={obj.id}
+                      scoreObjective={scoreObj}
+                      removeObjective={
+                        editMode || (obj.scorers ?? []).length > 0
+                          ? undefined
+                          : () => dataUpdate(Events.HideObjectiveEvent(obj.id))
+                      }
+                      addObjective={editMode ? () => addObj(obj.id) : undefined}
+                    />
+                  </ObjectiveCard>
                 );
               })}
             </div>
@@ -335,33 +346,24 @@ export default function ObjectiveTab({ factionId }: { factionId: FactionId }) {
       </TabBody>
       <TabBody id="STAGE TWO" selectedId={tabShown}>
         <div className="largeFont">
-          <LabeledLine />
           {stageTwoObjectives.length !== 0 ? (
-            <div
-              className="flexColumn"
-              style={{
-                maxHeight: maxHeight,
-                overflow: "auto",
-                display: "flex",
-                padding: `${rem(4)} 0px`,
-                justifyContent: "stretch",
-                alignItems: "stretch",
-              }}
-            >
+            <div className={styles.Cards}>
               {stageTwoObjectives.map((obj) => {
                 return (
-                  <ObjectiveRow
-                    key={obj.id}
-                    factionId={factionId}
-                    objectiveId={obj.id}
-                    scoreObjective={scoreObj}
-                    removeObjective={
-                      editMode
-                        ? undefined
-                        : () => dataUpdate(Events.HideObjectiveEvent(obj.id))
-                    }
-                    addObjective={editMode ? () => addObj(obj.id) : undefined}
-                  />
+                  <ObjectiveCard key={obj.id} objective={obj}>
+                    <ObjectiveRow
+                      showDescription
+                      factionId={factionId}
+                      objectiveId={obj.id}
+                      scoreObjective={scoreObj}
+                      removeObjective={
+                        editMode
+                          ? undefined
+                          : () => dataUpdate(Events.HideObjectiveEvent(obj.id))
+                      }
+                      addObjective={editMode ? () => addObj(obj.id) : undefined}
+                    />
+                  </ObjectiveCard>
                 );
               })}
             </div>
@@ -378,33 +380,24 @@ export default function ObjectiveTab({ factionId }: { factionId: FactionId }) {
       </TabBody>
       <TabBody id="other" selectedId={tabShown}>
         <div className="largeFont">
-          <LabeledLine />
           {otherObjectives.length !== 0 ? (
-            <div
-              className="flexColumn"
-              style={{
-                maxHeight: maxHeight,
-                overflow: "auto",
-                display: "flex",
-                padding: `${rem(4)} 0px`,
-                justifyContent: "stretch",
-                alignItems: "stretch",
-              }}
-            >
+            <div className={styles.Cards}>
               {otherObjectives.map((obj) => {
                 return (
-                  <ObjectiveRow
-                    key={obj.id}
-                    factionId={factionId}
-                    objectiveId={obj.id}
-                    scoreObjective={scoreObj}
-                    removeObjective={
-                      editMode
-                        ? undefined
-                        : () => dataUpdate(Events.HideObjectiveEvent(obj.id))
-                    }
-                    addObjective={editMode ? () => addObj(obj.id) : undefined}
-                  />
+                  <ObjectiveCard key={obj.id} objective={obj}>
+                    <ObjectiveRow
+                      showDescription
+                      factionId={factionId}
+                      objectiveId={obj.id}
+                      scoreObjective={scoreObj}
+                      removeObjective={
+                        editMode
+                          ? undefined
+                          : () => dataUpdate(Events.HideObjectiveEvent(obj.id))
+                      }
+                      addObjective={editMode ? () => addObj(obj.id) : undefined}
+                    />
+                  </ObjectiveCard>
                 );
               })}
             </div>

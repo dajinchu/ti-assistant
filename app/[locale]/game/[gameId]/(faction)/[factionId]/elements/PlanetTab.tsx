@@ -16,7 +16,7 @@ import {
   applyAllPlanetAttachments,
   filterToClaimedPlanets,
 } from "../../../../../../../src/util/planets";
-import { rem } from "../../../../../../../src/util/util";
+import styles from "./Lists.module.scss";
 
 export default function PlanetTab({ factionId }: { factionId: FactionId }) {
   const attachments = useAttachments();
@@ -29,10 +29,29 @@ export default function PlanetTab({ factionId }: { factionId: FactionId }) {
   const claimedPlanets = filterToClaimedPlanets(planets, factionId);
   const updatedPlanets = applyAllPlanetAttachments(claimedPlanets, attachments);
 
+  let totalResources = 0;
+  let totalInfluence = 0;
+  for (const planet of updatedPlanets) {
+    totalResources += planet.resources;
+    totalInfluence += planet.influence;
+  }
+
   return (
-    <>
-      <div className="flexRow" style={{ height: rem(40) }}>
+    <div className={styles.Section}>
+      <div className={styles.SectionHead}>
+        <h3 className={styles.SectionTitle}>
+          <FormattedMessage
+            id="1fNqTf"
+            description="Planets."
+            defaultMessage="Planets"
+          />
+        </h3>
+        <div className={styles.Totals}>
+          <span className={styles.Resources}>{totalResources}</span>
+          <span className={styles.Influence}>{totalInfluence}</span>
+        </div>
         <button
+          className={styles.HeadAction}
           onClick={() =>
             openModal(
               <ModalContent
@@ -63,26 +82,21 @@ export default function PlanetTab({ factionId }: { factionId: FactionId }) {
           />
         </button>
       </div>
-      <div
-        className="largeFont"
-        style={{
-          boxSizing: "border-box",
-          paddingBottom: rem(4),
-        }}
-      >
+      <div className={styles.Cards}>
         {updatedPlanets.map((planet) => {
           return (
-            <PlanetRow
-              key={planet.id}
-              factionId={factionId}
-              planet={planet}
-              removePlanet={(planetId) =>
-                dataUpdate(Events.UnclaimPlanetEvent(factionId, planetId))
-              }
-            />
+            <div key={planet.id} className={styles.Card}>
+              <PlanetRow
+                factionId={factionId}
+                planet={planet}
+                removePlanet={(planetId) =>
+                  dataUpdate(Events.UnclaimPlanetEvent(factionId, planetId))
+                }
+              />
+            </div>
           );
         })}
       </div>
-    </>
+    </div>
   );
 }
