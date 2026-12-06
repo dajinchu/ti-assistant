@@ -6,6 +6,8 @@ import { Events } from "../../util/api/events";
 import { getRadialPosition } from "../../util/util";
 import PlanetIcon from "../PlanetIcon/PlanetIcon";
 import LegendaryPlanetIcon from "../PlanetIcons/LegendaryPlanetIcon";
+import InfluenceSVG from "../../icons/planets/Influence";
+import ResourcesSVG from "../../icons/planets/Resources";
 import ResourcesIcon from "../ResourcesIcon/ResourcesIcon";
 import TechSkipIcon from "../TechSkipIcon/TechSkipIcon";
 import styles from "./PlanetSummary.module.scss";
@@ -14,6 +16,8 @@ interface PlanetSummaryProps {
   factionId: FactionId;
   planets: Planet[];
   hasXxchaHero: boolean;
+  // One-line resources and influence for the speaker-order rows.
+  compact?: boolean;
 }
 
 // TODO: Figure out how to display oceans.
@@ -21,6 +25,7 @@ export default function PlanetSummary({
   factionId,
   planets,
   hasXxchaHero,
+  compact = false,
 }: PlanetSummaryProps) {
   const dataUpdate = useDataUpdate();
   const oceans = useOceans();
@@ -83,6 +88,57 @@ export default function PlanetSummary({
     if ((planet.attachments ?? []).length > 0) {
       ++attachments;
     }
+  }
+
+  if (compact) {
+    // The counts that do not fit on the line stay in the tooltip.
+    const details = [
+      `${numPlanets} planets`,
+      `${cultural} cultural`,
+      `${hazardous} hazardous`,
+      `${industrial} industrial`,
+      `${legendary} legendary`,
+      `${techSkips} tech skips`,
+      `${attachments} attachments`,
+    ].join(", ");
+    return (
+      <div className={styles.CompactPlanets} title={details}>
+        <div className={styles.CompactShape}>
+          <ResourcesSVG resources={resources} />
+        </div>
+        <div className={styles.CompactShape}>
+          <InfluenceSVG influence={influence} />
+        </div>
+        {factionId === "Deepwrought Scholarate" ? (
+          <div className={styles.CompactOceans}>
+            {oceans.map((ocean) => (
+              <div
+                key={ocean.id}
+                title={ocean.name}
+                className={`${styles.CompactOcean} ${
+                  ocean.owner ? styles.owned : ""
+                } ${viewOnly ? styles.viewOnly : ""}`}
+                onClick={
+                  viewOnly
+                    ? undefined
+                    : () => {
+                        if (ocean.owner) {
+                          dataUpdate(
+                            Events.UnclaimPlanetEvent(factionId, ocean.id),
+                          );
+                        } else {
+                          dataUpdate(
+                            Events.ClaimPlanetEvent(factionId, ocean.id),
+                          );
+                        }
+                      }
+                }
+              ></div>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    );
   }
 
   return (

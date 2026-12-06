@@ -61,6 +61,65 @@ function getTechCounts(techs: Techs, ownedTechs: TechId[]) {
   return techsByType;
 }
 
+
+// One line of tech counts for the speaker-order rows: a number and the colour
+// icon per tech type. Trees, when asked for, stack under each count.
+function CompactTechRow({
+  counts,
+  factionId,
+  techs,
+  ownedTechs,
+  showNumbers,
+  showIcons,
+  showTrees,
+}: {
+  counts: Record<"green" | "blue" | "yellow" | "red" | "upgrade", number>;
+  factionId: FactionId;
+  techs: Techs;
+  ownedTechs: Set<TechId>;
+  showNumbers: boolean;
+  showIcons: boolean;
+  showTrees: boolean;
+}) {
+  const viewOnly = useViewOnly();
+  const entries: [keyof typeof counts, TechType][] = [
+    ["green", "GREEN"],
+    ["blue", "BLUE"],
+    ["yellow", "YELLOW"],
+    ["red", "RED"],
+    ["upgrade", "UPGRADE"],
+  ];
+  return (
+    <div className={styles.CompactTechs}>
+      {entries.map(([key, type]) => (
+        <div key={type} className={styles.CompactTech}>
+          <div className={styles.CompactTechCount}>
+            {showNumbers ? (
+              <span
+                className={`${styles.CompactTechNumber} ${
+                  counts[key] === 0 ? styles.zero : ""
+                }`}
+              >
+                {counts[key]}
+              </span>
+            ) : null}
+            {showIcons ? <TechIcon type={type} size={16} /> : null}
+          </div>
+          {showTrees ? (
+            <TechTree
+              factionId={factionId}
+              techs={techs}
+              ownedTechs={ownedTechs}
+              type={type}
+              viewOnly={viewOnly}
+            />
+          ) : null}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function FullTechSummary({
   techs,
   ownedTechs,
@@ -193,11 +252,17 @@ export default function TechSummary({
   techs,
   ownedTechs,
   settingOverride,
+  compact = false,
+  allowTrees = true,
 }: {
   factionId: FactionId;
   techs: Techs;
   ownedTechs: Set<TechId>;
   settingOverride?: Settings;
+  // One-line layout for the speaker-order rows.
+  compact?: boolean;
+  // Compact rows only draw trees when there is room for them.
+  allowTrees?: boolean;
 }) {
   const options = useOptions();
   const { settings } = useContext(SettingsContext);
@@ -217,6 +282,20 @@ export default function TechSummary({
   const showTrees =
     localSettings["fs-tech-summary-display"].includes("TREE") &&
     !options.expansions.includes("TWILIGHTS FALL");
+
+  if (compact) {
+    return (
+      <CompactTechRow
+        counts={techCounts}
+        factionId={factionId}
+        techs={techs}
+        ownedTechs={ownedTechs}
+        showNumbers={showNumbers}
+        showIcons={showIcons || !showNumbers}
+        showTrees={showTrees && allowTrees}
+      />
+    );
+  }
 
   return (
     <>
@@ -357,10 +436,14 @@ export function TFTechSummary({
   factionId,
   techs,
   ownedTechs,
+  compact = false,
+  allowTrees = true,
 }: {
   factionId: FactionId;
   techs: Techs;
   ownedTechs: Set<TechId>;
+  compact?: boolean;
+  allowTrees?: boolean;
 }) {
   const abilities = useAbilities();
   const { settings } = useContext(SettingsContext);
@@ -415,6 +498,26 @@ export function TFTechSummary({
 
   const showNumbers = settings["fs-tech-summary-display"].includes("NUMBER");
   const showIcons = settings["fs-tech-summary-display"].includes("ICON");
+
+  if (compact) {
+    return (
+      <CompactTechRow
+        counts={{
+          green: greenTechs.length,
+          blue: blueTechs.length,
+          yellow: yellowTechs.length,
+          red: redTechs.length,
+          upgrade: upgradeTechs.length,
+        }}
+        factionId={factionId}
+        techs={techs}
+        ownedTechs={ownedTechs}
+        showNumbers={showNumbers}
+        showIcons={showIcons || !showNumbers}
+        showTrees={showTrees && allowTrees}
+      />
+    );
+  }
 
   return (
     <>

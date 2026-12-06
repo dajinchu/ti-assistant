@@ -15,7 +15,7 @@ import {
   useTechs,
   useViewOnly,
 } from "./context/dataHooks";
-import { useFaction, useFactionTechs } from "./context/factionDataHooks";
+import { useFaction, useFactionTechs, useNumFactions } from "./context/factionDataHooks";
 import {
   useManualFactionVPs,
   useScoredFactionVPs,
@@ -327,7 +327,13 @@ function ObjectiveDots({ factionId }: { factionId: FactionId }) {
   );
 }
 
-function FactionPlanetSummary({ factionId }: { factionId: FactionId }) {
+function FactionPlanetSummary({
+  factionId,
+  compact = false,
+}: {
+  factionId: FactionId;
+  compact?: boolean;
+}) {
   const attachments = useAttachments();
   const xxekirGrom = useLeader("Xxekir Grom");
   const options = useOptions();
@@ -350,6 +356,7 @@ function FactionPlanetSummary({ factionId }: { factionId: FactionId }) {
       factionId={factionId}
       planets={updatedPlanets}
       hasXxchaHero={hasXxchaHero}
+      compact={compact}
     />
   );
 }
@@ -430,10 +437,19 @@ export function VPHexagon({ value, size = 36 }: { value: number; size?: number }
   );
 }
 
-function FactionTechSummary({ factionId }: { factionId: FactionId }) {
+function FactionTechSummary({
+  factionId,
+  compact = false,
+}: {
+  factionId: FactionId;
+  compact?: boolean;
+}) {
   const factionTechs = useFactionTechs(factionId);
+  const numFactions = useNumFactions();
   const options = useOptions();
   const techs = useTechs();
+  // The trees only fit when the rail is not crowded.
+  const allowTrees = numFactions <= 6;
 
   if (options.hide?.includes("TECHS")) {
     return null;
@@ -445,6 +461,8 @@ function FactionTechSummary({ factionId }: { factionId: FactionId }) {
         factionId={factionId}
         techs={techs}
         ownedTechs={factionTechs}
+        compact={compact}
+        allowTrees={allowTrees}
       />
     );
   }
@@ -454,6 +472,8 @@ function FactionTechSummary({ factionId }: { factionId: FactionId }) {
       factionId={factionId}
       techs={techs}
       ownedTechs={factionTechs}
+      compact={compact}
+      allowTrees={allowTrees}
     />
   );
 }
@@ -494,6 +514,109 @@ export function FactionCCSummary({ factionId }: { factionId: FactionId }) {
       ) : (
         <div style={{ width: rem(12), height: rem(8), flexShrink: 0 }}></div>
       )}
+    </div>
+  );
+}
+
+// The sections of a speaker-order row, in the order the user chose. The
+// objectives section is the VP hexagon beside the row, so it is not part of
+// this line.
+export function FactionSummaryBody({ factionId }: { factionId: FactionId }) {
+  const { settings } = use(SettingsContext);
+  const sections = [
+    settings["fs-left"],
+    settings["fs-center"],
+    settings["fs-right"],
+  ].filter((section) => section !== "NONE" && section !== "OBJECTIVES");
+
+  return (
+    <div className={styles.RowBody}>
+      {sections.map((section, index) => {
+        switch (section) {
+          case "TECHS":
+            return (
+              <FactionTechSummary key={index} factionId={factionId} compact />
+            );
+          case "PLANETS":
+            return (
+              <FactionPlanetSummary key={index} factionId={factionId} compact />
+            );
+          case "TIMER":
+            return (
+              <StaticFactionTimer
+                key={index}
+                factionId={factionId}
+                active={false}
+                style={{ fontSize: "1.0625rem" }}
+              />
+            );
+          default:
+            return null;
+        }
+      })}
+    </div>
+  );
+}
+
+// Whether the user kept the objectives section in any slot.
+export function useShowsObjectiveSummary() {
+  const { settings } = use(SettingsContext);
+  return (
+    settings["fs-left"] === "OBJECTIVES" ||
+    settings["fs-center"] === "OBJECTIVES" ||
+    settings["fs-right"] === "OBJECTIVES"
+  );
+}
+
+// The big VP hexagon for a speaker-order row. The manual +/- arrows and the
+// objective dots appear on hover or keyboard focus.
+export function FactionVPCompact({ factionId }: { factionId: FactionId }) {
+  const manualVPs = useManualFactionVPs(factionId);
+  const scoredVPs = useScoredFactionVPs(factionId);
+  const dataUpdate = useDataUpdate();
+  const phase = usePhase();
+  const viewOnly = useViewOnly();
+
+  const VPs = manualVPs + scoredVPs;
+  const editable = phase !== "END" && !viewOnly;
+
+  function manualVpAdjust(increase: boolean) {
+    dataUpdate(Events.ManualVPUpdateEvent(factionId, increase ? 1 : -1));
+  }
+
+  function onKey(event: React.KeyboardEvent, increase: boolean) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      manualVpAdjust(increase);
+    }
+  }
+
+  return (
+    <div className={styles.VPCell} tabIndex={0}>
+      <VPHexagon value={VPs} size={48} />
+      <div className={styles.VPReveal}>
+        {editable ? (
+          <div
+            className={`arrowUp ${styles.VPArrow} ${styles.up}`}
+            role="button"
+            tabIndex={0}
+            onClick={() => manualVpAdjust(true)}
+            onKeyDown={(event) => onKey(event, true)}
+          ></div>
+        ) : null}
+        {editable && VPs > 0 ? (
+          <div
+            className={`arrowDown ${styles.VPArrow} ${styles.down}`}
+            role="button"
+            tabIndex={0}
+            onClick={() => manualVpAdjust(false)}
+            onKeyDown={(event) => onKey(event, false)}
+          ></div>
+        ) : null}
+        <div className={styles.VPDots}>
+          <ObjectiveDots factionId={factionId} />
+        </div>
+      </div>
     </div>
   );
 }

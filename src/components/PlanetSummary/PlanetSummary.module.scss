@@ -90,3 +90,40 @@
 .centered {
   text-align: center;
 }
+
+.CompactPlanets {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.CompactShape {
+  width: 1.5rem;
+  height: 1.625rem;
+  flex: none;
+}
+
+.CompactOceans {
+  display: grid;
+  grid-template-columns: repeat(3, 0.5rem);
+  gap: 0.125rem;
+}
+
+.CompactOcean {
+  width: 0.5rem;
+  height: 0.5rem;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1px solid var(--muted-text);
+  cursor: pointer;
+
+  &.owned {
+    border-color: var(--foreground-color);
+    background-color: var(--foreground-color);
+  }
+
+  &.viewOnly {
+    cursor: default;
+  }
+}

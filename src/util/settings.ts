@@ -13,7 +13,7 @@ export const DEFAULT_SETTINGS: Settings = {
   "turn-countdown-seconds": 15,
   "turn-alert-volume": 70,
   // Faction Summary Settings
-  "fs-tech-summary-display": "NUMBER+ICON+TREE",
+  "fs-tech-summary-display": "NUMBER+ICON",
   "fs-left": "TECHS",
   "fs-center": "OBJECTIVES",
   "fs-right": "PLANETS",

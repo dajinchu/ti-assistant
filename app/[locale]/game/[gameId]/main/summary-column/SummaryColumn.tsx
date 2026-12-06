@@ -9,6 +9,7 @@ import { SettingsContext } from "../../../../../../src/context/contexts";
 import { useOptions } from "../../../../../../src/context/dataHooks";
 import {
   useFactionColors,
+  useFactionDisplayNameObject,
   useIsFactionPassed,
   useNumFactions,
 } from "../../../../../../src/context/factionDataHooks";
@@ -22,7 +23,13 @@ import {
   usePhase,
   useSpeaker,
 } from "../../../../../../src/context/stateDataHooks";
-import { FactionSummary } from "../../../../../../src/FactionSummary";
+import Conditional from "../../../../../../src/components/Conditional/Conditional";
+import {
+  FactionCCSummary,
+  FactionSummaryBody,
+  FactionVPCompact,
+  useShowsObjectiveSummary,
+} from "../../../../../../src/FactionSummary";
 import { StaticFactionTimer } from "../../../../../../src/Timer";
 import { SummaryLabel } from "../../../../../../src/util/settings";
 import { rem } from "../../../../../../src/util/util";
@@ -99,6 +106,7 @@ function FactionDiv({ factionId }: { factionId: FactionId }) {
   const speaker = useSpeaker();
   const activeFactionId = useActiveFactionId();
   const { settings } = use(SettingsContext);
+  const showsObjectives = useShowsObjectiveSummary();
 
   const fadeFaction = phase !== "END" && isPassed;
   const isActive = phase !== "END" && activeFactionId === factionId;
@@ -109,37 +117,79 @@ function FactionDiv({ factionId }: { factionId: FactionId }) {
       style={{ "--fc": colors.color } as CSSProperties}
     >
       <div
-        className={styles.RowHead}
+        className={styles.Main}
         style={{ opacity: fadeFaction ? 0.55 : undefined }}
       >
-        <FactionSummaryLabel
-          factionId={factionId}
-          options={options}
-          label={settings["fs-left-label"]}
-        />
-        {speaker === factionId && phase !== "END" ? (
-          <span className={styles.Tag}>
-            <FormattedMessage
-              id="knjCH0"
-              description="The title of the player that has the Speaker token."
-              defaultMessage="Speaker"
-            />
-          </span>
-        ) : null}
-        <span className={styles.RowRight}>
+        <div className={styles.RowHead}>
           <FactionSummaryLabel
             factionId={factionId}
             options={options}
-            label={settings["fs-right-label"]}
+            label={settings["fs-left-label"]}
           />
-        </span>
+          {speaker === factionId && phase !== "END" ? (
+            <span className={styles.Tag}>
+              <FormattedMessage
+                id="knjCH0"
+                description="The title of the player that has the Speaker token."
+                defaultMessage="Speaker"
+              />
+            </span>
+          ) : null}
+          <span className={styles.RowRight}>
+            <FactionSummaryLabel
+              factionId={factionId}
+              options={options}
+              label={settings["fs-right-label"]}
+            />
+          </span>
+        </div>
+        <FactionSummaryBody factionId={factionId} />
       </div>
-      <div
-        className={styles.RowBody}
-        style={{ filter: fadeFaction ? "brightness(0.6)" : undefined }}
-      >
-        <FactionSummary factionId={factionId} />
-      </div>
+      <Conditional appSection="COMMAND_COUNTERS">
+        <FactionCCSummary factionId={factionId} />
+      </Conditional>
+      {showsObjectives ? (
+        <div style={{ opacity: fadeFaction ? 0.55 : undefined }}>
+          <FactionVPCompact factionId={factionId} />
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+// "Player · Faction": the player's own name when one is set, then the faction
+// in its colour. Without a player name it is just the faction.
+function FactionRowName({
+  factionId,
+  options,
+}: {
+  factionId: FactionId;
+  options: Options;
+}) {
+  const names = useFactionDisplayNameObject(factionId);
+
+  let player = names.playerName;
+  if (player && player.length > 12) {
+    player = `${player.substring(0, 12).trim()}...`;
+  }
+
+  return (
+    <div className={styles.Name}>
+      <FactionIcon factionId={factionId} size={20} />
+      <span className={styles.NameText}>
+        {player ? (
+          <>
+            <span className={styles.Player}>{player}</span>
+            <span className={styles.Dot}>·</span>
+            <span className={styles.FactionName}>{names.shortName}</span>
+          </>
+        ) : (
+          <span className={styles.FactionName}>
+            {names.name.length > 16 ? names.shortName : names.name}
+          </span>
+        )}
+      </span>
+      <FactionPanel factionId={factionId} options={options} />
     </div>
   );
 }
@@ -159,28 +209,13 @@ function FactionSummaryLabel({
     case "NONE":
       return null;
     case "NAME":
-      return (
-        <div
-          className="flexRow"
-          style={{
-            gap: "0.25rem",
-            fontFamily: isActive ? "var(--main-font)" : undefined,
-          }}
-        >
-          <FactionIcon factionId={factionId} size={16} />
-          <FactionComponents.Name factionId={factionId} />
-          <FactionPanel factionId={factionId} options={options} />
-        </div>
-      );
+      return <FactionRowName factionId={factionId} options={options} />;
     case "TIMER":
       return (
         <StaticFactionTimer
           active={false}
           factionId={factionId}
-          style={{
-            fontFamily: isActive ? "var(--main-font)" : undefined,
-          }}
-          width={isActive ? 84 : 72}
+          style={{ fontSize: "1rem" }}
         />
       );
     case "VPS":
