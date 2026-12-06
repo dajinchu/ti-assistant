@@ -92,17 +92,6 @@
   font-size: 0.75rem;
 }
 
-.HintSummary {
-  color: var(--muted-text);
-  font-size: 0.8rem;
-  font-style: italic;
-}
-
-.SideSwitch,
-.Folded {
-  display: none;
-}
-
 .Units {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
@@ -126,36 +115,5 @@
     text-align: right;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-  }
-}
-
-// On narrow screens show one player's items at a time.
-@media (max-width: 700px) {
-  .SideSwitch {
-    display: flex;
-    justify-content: center;
-  }
-
-  .Folded {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    border-top: 1px dashed var(--hidden-border);
-    padding-top: 0.5rem;
-    text-align: left;
-  }
-
-  .CombatHelper[data-focus="attacker"] .DefenderHints,
-  .CombatHelper[data-focus="defender"] .AttackerHints {
-    display: none;
-  }
-
-  .CombatHelper[data-focus="attacker"] .FoldedAttacker,
-  .CombatHelper[data-focus="defender"] .FoldedDefender {
-    display: none;
-  }
-
-  .FactionLabel {
-    display: none;
   }
 }
