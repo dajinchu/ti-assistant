@@ -24,17 +24,6 @@
   padding-top: 0.75rem;
 }
 
-// Buttons share the modal's background, so outline this one like a.outline.
-.Footer button {
-  padding: 0.25em 0.75em;
-  border: var(--border-size) solid var(--interactive-bg);
-}
-
-.Footer button:not(:disabled):hover {
-  background-color: var(--disabled-bg);
-  border-color: var(--accent-color);
-}
-
 .Role {
   display: flex;
   flex-direction: column;
