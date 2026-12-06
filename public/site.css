@@ -571,6 +571,12 @@ input[type="textbox"]:invalid {
   position: relative;
 }
 
+/* Closed menus keep their size so they can measure which way to open, but
+   must not make narrow pages scroll sideways. */
+.hoverParent:not(.hover):not(:focus-within) {
+  overflow: clip;
+}
+
 .hoverParent.hover,
 .hoverParent:focus-within {
   z-index: 1005;
