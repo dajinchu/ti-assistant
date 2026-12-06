@@ -77,6 +77,18 @@
   color: var(--muted-text);
 }
 
+// Small inline undo next to the Completed / Skipped tag.
+button.PromptUndo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0.3125rem;
+  flex: none;
+}
+
 .PromptButtons {
   display: flex;
   flex-direction: row;

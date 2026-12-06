@@ -1,4 +1,5 @@
-import { FormattedMessage } from "react-intl";
+import { FormattedMessage, useIntl } from "react-intl";
+import UndoSVG from "../../../../../../../src/icons/ui/Undo";
 import {
   StrategyCardNumber,
   strategyCardNumber,
@@ -61,11 +62,18 @@ export default function SecondaryPrompt({
   factionId: FactionId;
   action: Action;
 }) {
+  const intl = useIntl();
   const dataUpdate = useDataUpdate();
   const secondaryState = useFactionSecondary(factionId);
   const viewOnly = useViewOnly();
   const card = useStrategyCards()[action as StrategyCardId];
   const pending = secondaryState === "PENDING";
+  const undoLabel = intl.formatMessage({
+    id: "pvqbdM",
+    description:
+      "Text on a button that undoes completing or skipping a strategy card secondary.",
+    defaultMessage: "Not Done Yet",
+  });
 
   return (
     <div className={`${styles.Prompt} ${pending ? "" : styles.settled}`}>
@@ -94,6 +102,19 @@ export default function SecondaryPrompt({
             )}
           </span>
         )}
+        {pending ? null : (
+          <button
+            className={styles.PromptUndo}
+            disabled={viewOnly}
+            aria-label={undoLabel}
+            title={undoLabel}
+            onClick={() =>
+              dataUpdate(Events.MarkSecondaryEvent(factionId, "PENDING"))
+            }
+          >
+            <UndoSVG />
+          </button>
+        )}
       </div>
       {action === "Technology" ? (
         <AdditionalActions
@@ -103,50 +124,35 @@ export default function SecondaryPrompt({
         />
       ) : null}
       <CardSecondary factionId={factionId} action={action} />
-      <div className={styles.PromptButtons}>
-        {pending ? (
-          <>
-            <button
-              className={styles.Primary}
-              disabled={viewOnly}
-              onClick={() =>
-                dataUpdate(Events.MarkSecondaryEvent(factionId, "DONE"))
-              }
-            >
-              <FormattedMessage
-                id="G4Btu5"
-                description="Text on a button that marks the viewing player's strategy card secondary as completed."
-                defaultMessage="Mark Completed"
-              />
-            </button>
-            <button
-              disabled={viewOnly}
-              onClick={() =>
-                dataUpdate(Events.MarkSecondaryEvent(factionId, "SKIPPED"))
-              }
-            >
-              <FormattedMessage
-                id="+elobu"
-                description="Text on a button that skips the viewing player's strategy card secondary."
-                defaultMessage="Skip"
-              />
-            </button>
-          </>
-        ) : (
+      {pending ? (
+        <div className={styles.PromptButtons}>
           <button
+            className={styles.Primary}
             disabled={viewOnly}
             onClick={() =>
-              dataUpdate(Events.MarkSecondaryEvent(factionId, "PENDING"))
+              dataUpdate(Events.MarkSecondaryEvent(factionId, "DONE"))
             }
           >
             <FormattedMessage
-              id="pvqbdM"
-              description="Text on a button that undoes completing or skipping a strategy card secondary."
-              defaultMessage="Not Done Yet"
+              id="G4Btu5"
+              description="Text on a button that marks the viewing player's strategy card secondary as completed."
+              defaultMessage="Mark Completed"
             />
           </button>
-        )}
-      </div>
+          <button
+            disabled={viewOnly}
+            onClick={() =>
+              dataUpdate(Events.MarkSecondaryEvent(factionId, "SKIPPED"))
+            }
+          >
+            <FormattedMessage
+              id="+elobu"
+              description="Text on a button that skips the viewing player's strategy card secondary."
+              defaultMessage="Skip"
+            />
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
