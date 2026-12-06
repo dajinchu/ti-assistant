@@ -102,6 +102,22 @@
     backdrop-filter: blur(1rem) saturate(1.4);
   }
 
+  // In a Safari tab, leave room under the tabs for Safari's collapsed
+  // address pill so it rests inside the bar instead of over the tabs.
+  @media not all and (display-mode: standalone) {
+    .Nav {
+      padding-bottom: max(3.25rem, calc(env(safe-area-inset-bottom) + 1.75rem));
+    }
+
+    .Content {
+      padding-bottom: 8rem;
+    }
+
+    .Content.HasStrip {
+      padding-bottom: 11.5rem;
+    }
+  }
+
   .NavItem {
     gap: 0.1875rem;
     padding: 0.3125rem 0 0.125rem;
