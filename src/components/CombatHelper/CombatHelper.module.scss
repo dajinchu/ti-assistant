@@ -82,7 +82,9 @@
   gap: 0.3rem;
   font-size: 0.9rem;
   padding: 0.1rem 0.45rem;
-  white-space: nowrap;
+  max-width: 100%;
+  text-align: left;
+  flex-wrap: wrap;
 }
 
 .HintTag {
