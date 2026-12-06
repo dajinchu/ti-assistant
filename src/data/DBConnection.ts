@@ -48,7 +48,14 @@ export default class DBConnection {
     this.db = databaseId ? getFirestore(app, databaseId) : getFirestore(app);
 
     if (isDev) {
-      connectFirestoreEmulator(this.db, "127.0.0.1", 8020);
+      // Reach the emulator on whichever host served the page, so a phone on
+      // the LAN can use a dev server running on this machine.
+      const host =
+        typeof window !== "undefined" &&
+        window.location.hostname !== "localhost"
+          ? window.location.hostname
+          : "127.0.0.1";
+      connectFirestoreEmulator(this.db, host, 8020);
     }
 
     return this.db;

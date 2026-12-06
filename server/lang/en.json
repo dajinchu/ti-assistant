@@ -7787,6 +7787,10 @@
     "defaultMessage": "Warfare Rider",
     "description": "Title of Rider: Warfare Rider"
   },
+  "RjqqnF": {
+    "defaultMessage": "Give Promissory Note",
+    "description": "Title of a section for handing a promissory note to another player."
+  },
   "RlIQB2": {
     "defaultMessage": "Sub-Faction",
     "description": "The faction that Council Keleres chooses."
@@ -11102,10 +11106,6 @@
   "a1rHE+": {
     "defaultMessage": "+1 VP for controlling Mecatol Rex",
     "description": "Message telling a player that they get a victory point."
-  },
-  "aNTmiy": {
-    "defaultMessage": "Give",
-    "description": "Title of a section for handing a promissory note to another player."
   },
   "aO0PYJ": {
     "defaultMessage": "Stats",

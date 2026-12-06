@@ -13,6 +13,7 @@ import { getRememberedTab, setRememberedTab } from "./tabState";
 import PhaseSection from "./PhaseSection";
 import PlanetsTab from "./PlanetsTab";
 import TechsTab from "./TechsTab";
+import { useWakeLock } from "../../../../../../../src/util/useWakeLock";
 
 function NavItem({
   id,
@@ -57,6 +58,8 @@ export default function FactionContent({
   factionId: FactionId;
 }) {
   const options = useOptions();
+  // Phones sit on the table between turns; don't let them lock.
+  useWakeLock();
 
   // Turn is the default; after that the user's choice sticks.
   const [chosenTab, setTabState] = useState<string>(

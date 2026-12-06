@@ -1,6 +1,7 @@
 import { PropsWithChildren, ReactNode, useRef } from "react";
 import { CSSTransition } from "react-transition-group";
 import styles from "./Modal.module.scss";
+import { useEscapeToClose } from "../../util/useEscapeToClose";
 
 interface ModalProps {
   closeMenu?: () => void;
@@ -17,6 +18,7 @@ export default function Modal({
   visible,
 }: PropsWithChildren<ModalProps>) {
   const zIndex = 900 * (level ?? 1);
+  useEscapeToClose(visible, closeMenu);
   const nodeRef = useRef<HTMLDivElement>(null);
   const innerNodeRef = useRef<HTMLDivElement>(null);
 

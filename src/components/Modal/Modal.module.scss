@@ -43,6 +43,9 @@
 .ModalContent .Content {
   position: relative;
   isolation: isolate;
+  // Never shrink to the screen height: long content (the combat helper) would
+  // overflow the box and scroll past the end of its background.
+  flex: none;
   --local-background: var(--light-bg);
   max-width: 85%;
   margin-block: auto;
@@ -112,6 +115,28 @@
   align-items: flex-start;
 
   padding: 0 0.25rem 0.25rem 0.25rem;
+}
+
+// Phones: detail modals (a tech, a unit, an action card) stay compact.
+@media (max-width: 700px) {
+  .ModalContent {
+    padding: 4%;
+  }
+
+  .ModalContent .Content {
+    max-width: 100%;
+  }
+
+  .ModalContent .Title {
+    font-size: 1.375rem;
+    line-height: 1.15;
+    padding-block: 0.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .ModalContent .Header {
+    padding: 0.25rem 1.5rem;
+  }
 }
 
 // Uses the whole screen on phones, for modals with a lot of content.

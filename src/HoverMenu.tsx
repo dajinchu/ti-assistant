@@ -154,9 +154,45 @@ export function HoverMenu({
       return;
     }
     menu.current.classList.remove("hover");
+    // :focus-within also holds the menu open, so let go of focus inside it.
+    const focused = document.activeElement;
+    if (focused instanceof HTMLElement && menu.current.contains(focused)) {
+      focused.blur();
+    }
     setClosing(true);
     setTimeout(() => setClosing(false), 200);
   }
+
+  // Touch screens never send mouseleave, so a tap outside the menu (or Escape)
+  // closes it without having to pick something.
+  useEffect(() => {
+    function isOpen() {
+      const current = menu.current;
+      return (
+        !!current &&
+        (current.classList.contains("hover") ||
+          current.contains(document.activeElement))
+      );
+    }
+    function onPointerDown(event: PointerEvent) {
+      if (isOpen() && !menu.current?.contains(event.target as Node)) {
+        closeFn();
+      }
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape" && isOpen()) {
+        // Tells a modal underneath that this Escape was used up.
+        event.preventDefault();
+        closeFn();
+      }
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  });
 
   const hoverMenuStyle: CSSProperties & {
     "--local-background": "var(--panel-2)";
@@ -230,6 +266,11 @@ export function HoverMenu({
           <div
             className={`${styles.innerHoverLabel} ${edged ? styles.edged : ""}`}
             style={{ "--edge-color": borderColor } as CSSProperties}
+            onClick={(event) => {
+              // Tapping the label again closes the menu.
+              event.stopPropagation();
+              closeFn();
+            }}
           >
             {label}
           </div>
@@ -241,6 +282,11 @@ export function HoverMenu({
           <div
             className={`${styles.innerHoverLabel} ${edged ? styles.edged : ""}`}
             style={{ "--edge-color": borderColor } as CSSProperties}
+            onClick={(event) => {
+              // Tapping the label again closes the menu.
+              event.stopPropagation();
+              closeFn();
+            }}
           >
             {label}
           </div>

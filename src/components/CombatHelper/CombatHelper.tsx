@@ -380,7 +380,11 @@ function CombatHintDetails({ hint }: { hint: CombatHint }) {
                 {ability}
               </div>
             ))}
-            <UnitStats stats={hint.unit.stats} type={hint.unit.type} />
+            <UnitStats
+              stats={hint.unit.stats}
+              type={hint.unit.type}
+              className={styles.UnitStats}
+            />
           </>
         ) : null}
       </div>

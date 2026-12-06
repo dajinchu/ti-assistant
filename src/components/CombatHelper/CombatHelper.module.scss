@@ -232,3 +232,8 @@
   background-color: var(--light-bg);
   border-top: 2px solid var(--ivory, var(--foreground-color));
 }
+
+// The stat block scales with font size; same size as the faction sheet.
+.UnitStats {
+  font-size: 5.125rem;
+}
