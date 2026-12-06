@@ -106,7 +106,7 @@ export default function Timers({
               ) : null}
               {combat ? (
                 <div className="flexRow">
-                  Combat:
+                  Combat (not in total):
                   <TimerDisplay time={combat} width={100} />
                 </div>
               ) : null}
