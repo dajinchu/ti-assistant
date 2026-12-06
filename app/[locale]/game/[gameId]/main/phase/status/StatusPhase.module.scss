@@ -61,9 +61,15 @@
   display: none;
 }
 
+@media only screen and (max-width: 68.75rem) {
+  .MainColumn {
+    min-height: 0;
+  }
+}
+
 @media only screen and (max-width: 56.25rem) {
   .LeftColumn {
-    height: calc(100svh - 15rem);
+    height: fit-content;
   }
 
   .MainColumn {

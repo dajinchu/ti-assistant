@@ -19,6 +19,13 @@
   min-height: calc(100dvh - 6.5rem);
 }
 
+// Tablets: the speaker order sits right under the phase, not a screen away.
+@media only screen and (max-width: 68.75rem) {
+  .MiddleColumn.MiddleColumn {
+    min-height: 0;
+  }
+}
+
 @media only screen and (max-width: 37.5rem) {
   .LeftColumn.LeftColumn {
     padding-top: 3.5rem;

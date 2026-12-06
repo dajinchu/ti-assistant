@@ -11339,10 +11339,6 @@
     "defaultMessage": "{count} {count, plural, one {War Sun} other {War Suns}}",
     "description": "A number of War Sun units."
   },
-  "rbtRWF": {
-    "defaultMessage": "Voting Order",
-    "description": "An ordering of factions based on voting."
-  },
   "rlGbdz": {
     "defaultMessage": "Starting Components",
     "description": "A label for a section of components that a faction starts with."
