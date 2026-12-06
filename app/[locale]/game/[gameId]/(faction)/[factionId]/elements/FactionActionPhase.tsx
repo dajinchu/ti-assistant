@@ -1,12 +1,11 @@
-import React from "react";
 import { useSelectedAction } from "../../../../../../../src/context/actionLogDataHooks";
-import { useViewOnly } from "../../../../../../../src/context/dataHooks";
-import { useFactionSecondary } from "../../../../../../../src/context/factionDataHooks";
 import { useActiveFactionId } from "../../../../../../../src/context/gameDataHooks";
-import { useDataUpdate } from "../../../../../../../src/util/api/dataUpdate";
-import { Events } from "../../../../../../../src/util/api/events";
+import CombatBanner from "./CombatBanner";
 import GiveNotes from "./GiveNotes";
+import styles from "./OffTurn.module.scss";
+import SecondaryPrompt, { isStrategyCardAction } from "./SecondaryPrompt";
 import TurnBanner from "./TurnBanner";
+import WaitingCard from "./WaitingCard";
 import { useCombatHelperAutoOpen } from "../../../../../../../src/components/CombatHelper/useCombatHelperAutoOpen";
 import {
   AdditionalActions,
@@ -29,11 +28,27 @@ export default function FactionActionPhase({
   }
 
   if (factionId !== activeFactionId) {
-    const secondary = secondaryControls(factionId, selectedAction);
+    const secondary = isStrategyCardAction(selectedAction);
     return (
       <>
-        <StrategyCardColumn activeFactionId={activeFactionId} inline />
-        {secondary}
+        {secondary && selectedAction ? (
+          <SecondaryPrompt factionId={factionId} action={selectedAction} />
+        ) : null}
+        <CombatBanner factionId={factionId} />
+        <WaitingCard factionId={factionId} activeFactionId={activeFactionId} />
+        <div style={{ width: "95%" }}>
+          <GiveNotes factionId={factionId} onlyTo={activeFactionId} />
+        </div>
+        {secondary && selectedAction !== "Technology" ? (
+          <AdditionalActions
+            factionId={factionId}
+            style={{ width: "100%" }}
+            secondaryOnly={true}
+          />
+        ) : null}
+        <div className={styles.Rail}>
+          <StrategyCardColumn activeFactionId={activeFactionId} inline small />
+        </div>
       </>
     );
   }
@@ -61,80 +76,5 @@ export default function FactionActionPhase({
         </div>
       ) : null}
     </>
-  );
-}
-
-// Off-turn controls: secondaries, while a strategy card is being resolved.
-function secondaryControls(
-  factionId: FactionId,
-  selectedAction: ReturnType<typeof useSelectedAction>,
-) {
-  switch (selectedAction) {
-    case "Leadership":
-    case "Diplomacy":
-    case "Politics":
-    case "Construction":
-    case "Trade":
-    case "Warfare":
-    case "Technology":
-    case "Imperial":
-    case "Lux":
-    case "Noctis":
-    case "Aeterna":
-    case "Amicus":
-    case "Calamitas":
-    case "Civitas":
-    case "Magus":
-    case "Tyrannus":
-      return (
-        <>
-          <SecondaryCheck factionId={factionId} />
-          <AdditionalActions
-            factionId={factionId}
-            style={{ width: "100%" }}
-            secondaryOnly={true}
-          />
-        </>
-      );
-  }
-  return null;
-}
-
-function SecondaryCheck({ factionId }: { factionId: FactionId }) {
-  const dataUpdate = useDataUpdate();
-  const secondaryState = useFactionSecondary(factionId);
-  const viewOnly = useViewOnly();
-  return (
-    <div className="flexRow">
-      {secondaryState === "PENDING" ? (
-        <React.Fragment>
-          <button
-            onClick={() => {
-              dataUpdate(Events.MarkSecondaryEvent(factionId, "DONE"));
-            }}
-            disabled={viewOnly}
-          >
-            Mark Completed
-          </button>
-          <button
-            onClick={() => {
-              dataUpdate(Events.MarkSecondaryEvent(factionId, "SKIPPED"));
-            }}
-            disabled={viewOnly}
-          >
-            Skip
-          </button>
-        </React.Fragment>
-      ) : (
-        <button
-          onClick={() => {
-            dataUpdate(Events.MarkSecondaryEvent(factionId, "PENDING"));
-          }}
-          disabled={viewOnly}
-        >
-          Not Done Yet
-        </button>
-      )}
-    </div>
   );
 }

@@ -1806,10 +1806,13 @@ type CardWithFaction = StrategyCard & { faction: FactionId };
 export function StrategyCardColumn({
   activeFactionId,
   inline = false,
+  small = false,
 }: {
   activeFactionId: Optional<FactionId>;
   // Show at any width, in the flow of the page (the phone faction page).
   inline?: boolean;
+  // The tighter blocks used for large tables, for a secondary rail.
+  small?: boolean;
 }) {
   const strategyCards = useStrategyCards();
   const numFactions = useNumFactions();
@@ -1846,7 +1849,7 @@ export function StrategyCardColumn({
           <InitiativeBlock
             key={first.id}
             cards={cards}
-            compact={numFactions > 6}
+            compact={small || numFactions > 6}
             isActive={first.faction === activeFactionId}
           />
         );

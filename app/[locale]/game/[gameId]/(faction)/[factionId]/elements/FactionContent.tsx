@@ -13,6 +13,7 @@ import { getRememberedTab, setRememberedTab } from "./tabState";
 import PhaseSection from "./PhaseSection";
 import PlanetsTab from "./PlanetsTab";
 import TechsTab from "./TechsTab";
+import YourTurnAlert from "./YourTurnAlert";
 import { useWakeLock } from "../../../../../../../src/util/useWakeLock";
 
 function NavItem({
@@ -172,6 +173,11 @@ export default function FactionContent({
           <PlayersTab factionId={factionId} />
         </div>
       ) : null}
+      <YourTurnAlert
+        factionId={factionId}
+        onTurnTab={tabShown === "turn"}
+        goToTurn={() => setTabShown("turn")}
+      />
     </div>
   );
 }

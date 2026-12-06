@@ -31,6 +31,10 @@
     "defaultMessage": "Game",
     "description": "Text used to identify the current game."
   },
+  "+elobu": {
+    "defaultMessage": "Skip",
+    "description": "Text on a button that skips the viewing player's strategy card secondary."
+  },
   "+kc61r": {
     "defaultMessage": "Research Rate",
     "description": "Label for a section describing the percentage that a tech was researched."
@@ -75,6 +79,10 @@
     "defaultMessage": "Score Crown of Emphidia?",
     "description": "Message asking if a specific player scored the Crown of Emphidia relic."
   },
+  "/rOy8m": {
+    "defaultMessage": "Go to Turn",
+    "description": "Label on the alert that switches to the Turn tab when it becomes the viewing player's turn."
+  },
   "/sF4zW": {
     "defaultMessage": "Choose Starting Tech",
     "description": "Label on a hover menu used to select starting techs."
@@ -110,6 +118,10 @@
   "0uJeam": {
     "defaultMessage": "End Combat",
     "description": "Text on a button that ends the current combat."
+  },
+  "1FJW5b": {
+    "defaultMessage": "Passed",
+    "description": "Shows that the viewing player has passed and takes no more turns this round."
   },
   "1bUwOq": {
     "defaultMessage": "Thunder's Edge Expedition",
@@ -2471,6 +2483,10 @@
     "defaultMessage": "Draw 3 Edicts and choose 1 to resolve.",
     "description": "Instructions for the Tyrant to resolve the Edict phase."
   },
+  "BBDoHe": {
+    "defaultMessage": "In combat with {faction}",
+    "description": "Shows the active player is in combat with another faction."
+  },
   "BMcDn8": {
     "defaultMessage": "Play As",
     "description": "Title of the menu for switching which player the device is acting as."
@@ -4391,9 +4407,17 @@
     "defaultMessage": "Viper EX-23",
     "description": "Title of Faction Unit: Viper EX-23"
   },
+  "G4Btu5": {
+    "defaultMessage": "Mark Completed",
+    "description": "Text on a button that marks the viewing player's strategy card secondary as completed."
+  },
   "GFfdMB": {
     "defaultMessage": "Confirm Swap",
     "description": "Text on a button that will apply a Strategy Card swap."
+  },
+  "GLSbgH": {
+    "defaultMessage": "Attacking {faction}",
+    "description": "Shows the viewing player is the attacker in the current combat."
   },
   "GR4fXA": {
     "defaultMessage": "Resolve with Outcome: {outcome}",
@@ -10159,6 +10183,10 @@
     "defaultMessage": "Update Techs",
     "description": "Text shown on a button that opens the update techs panel."
   },
+  "UbdHz9": {
+    "defaultMessage": "Skipped",
+    "description": "Shows the viewing player's strategy card secondary was skipped."
+  },
   "Unit.Stats.Capacity": {
     "defaultMessage": "CAPACITY",
     "description": "Label for unit stat block - capacity value of the unit."
@@ -10799,6 +10827,10 @@
     "defaultMessage": "Each round",
     "description": "Label for combat steps that repeat every combat round."
   },
+  "YaZIe9": {
+    "defaultMessage": "Completed",
+    "description": "Shows the viewing player's strategy card secondary is completed."
+  },
   "Yin Brotherhood.Abilities.Devotion.Description": {
     "defaultMessage": "After each space battle round, you may destroy 1 of your cruisers or destroyers in the active system to produce 1 hit and assign it to 1 of your opponent's ships in that system.",
     "description": "Description for Faction Ability: Devotion"
@@ -11307,6 +11339,10 @@
     "defaultMessage": "End of combat",
     "description": "Label for abilities used at the end of a combat."
   },
+  "hAShWw": {
+    "defaultMessage": "Active Player",
+    "description": "Label for the card showing whose turn it currently is."
+  },
   "hIFcXI": {
     "defaultMessage": "PLANETARY SHIELD",
     "description": "A unit ability that prevents BOMBARDMENT."
@@ -11334,6 +11370,10 @@
   "hl6LkY": {
     "defaultMessage": "Entropic Scar",
     "description": "Name of an amomaly that grants techs."
+  },
+  "hwMqQe": {
+    "defaultMessage": "{count, plural, one {# turn away} other {# turns away}}",
+    "description": "Shows how many turns before the viewing player's turn, counting only players who have not passed."
   },
   "i3D47t": {
     "defaultMessage": "Faction Games",
@@ -11471,6 +11511,10 @@
     "defaultMessage": "None",
     "description": "Text on a button that will show no overlay."
   },
+  "nBvrHx": {
+    "defaultMessage": "You're next",
+    "description": "Shows that the viewing player's turn comes right after the active player's."
+  },
   "nYgb4V": {
     "defaultMessage": "Non-Faction",
     "description": "Techs that are not specific to any faction."
@@ -11486,6 +11530,10 @@
   "o+O/Bq": {
     "defaultMessage": "Purge Tech",
     "description": "Label on a hover menu used to purge a tech."
+  },
+  "opWnkD": {
+    "defaultMessage": "Defending against {faction}",
+    "description": "Shows the viewing player is the defender in the current combat."
   },
   "p4V2Yv": {
     "defaultMessage": "Draw 5 stage I objectives",
@@ -11510,6 +11558,10 @@
   "pc+Kw3": {
     "defaultMessage": "No matches",
     "description": "Shown when a search for component actions finds nothing."
+  },
+  "pvqbdM": {
+    "defaultMessage": "Not Done Yet",
+    "description": "Text on a button that undoes completing or skipping a strategy card secondary."
   },
   "qUri/M": {
     "defaultMessage": "Retreat",

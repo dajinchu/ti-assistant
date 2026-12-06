@@ -1,0 +1,120 @@
+import { FormattedMessage } from "react-intl";
+import {
+  StrategyCardNumber,
+  strategyCardNumber,
+} from "../../../../../../../src/components/StrategyCardMark/StrategyCardMark";
+import {
+  useStrategyCards,
+  useViewOnly,
+} from "../../../../../../../src/context/dataHooks";
+import { useFactionSecondary } from "../../../../../../../src/context/factionDataHooks";
+import { Optional } from "../../../../../../../src/util/types/types";
+import { useDataUpdate } from "../../../../../../../src/util/api/dataUpdate";
+import { Events } from "../../../../../../../src/util/api/events";
+import { AdditionalActions } from "../../../main/phase/action/ActionPhase";
+import styles from "./OffTurn.module.scss";
+
+// Whether the selected action is a strategy card, whose secondary the other
+// players may use.
+export function isStrategyCardAction(action: Optional<Action>) {
+  return !!action && !["Tactical", "Component", "Pass"].includes(action);
+}
+
+// The viewer's turn to use (or skip) the active player's secondary. Same
+// events as the main screen's secondary toggles, as a prompt at the top of the
+// Turn tab. Once answered it settles into a quiet row with a way back.
+export default function SecondaryPrompt({
+  factionId,
+  action,
+}: {
+  factionId: FactionId;
+  action: Action;
+}) {
+  const dataUpdate = useDataUpdate();
+  const secondaryState = useFactionSecondary(factionId);
+  const viewOnly = useViewOnly();
+  const card = useStrategyCards()[action as StrategyCardId];
+  const pending = secondaryState === "PENDING";
+
+  return (
+    <div className={`${styles.Prompt} ${pending ? "" : styles.settled}`}>
+      <div className={styles.PromptHead}>
+        {card ? <StrategyCardNumber number={strategyCardNumber(card)} /> : null}
+        <FormattedMessage
+          id="RnB2IL"
+          description="The secondary ability for a strategy card, including the card name."
+          defaultMessage="{cardName} Secondary"
+          values={{ cardName: card?.name }}
+        />
+        {pending ? null : (
+          <span className={styles.PromptState}>
+            {secondaryState === "DONE" ? (
+              <FormattedMessage
+                id="YaZIe9"
+                description="Shows the viewing player's strategy card secondary is completed."
+                defaultMessage="Completed"
+              />
+            ) : (
+              <FormattedMessage
+                id="UbdHz9"
+                description="Shows the viewing player's strategy card secondary was skipped."
+                defaultMessage="Skipped"
+              />
+            )}
+          </span>
+        )}
+      </div>
+      {action === "Technology" ? (
+        <AdditionalActions
+          factionId={factionId}
+          style={{ width: "100%" }}
+          secondaryOnly={true}
+        />
+      ) : null}
+      <div className={styles.PromptButtons}>
+        {pending ? (
+          <>
+            <button
+              className={styles.Primary}
+              disabled={viewOnly}
+              onClick={() =>
+                dataUpdate(Events.MarkSecondaryEvent(factionId, "DONE"))
+              }
+            >
+              <FormattedMessage
+                id="G4Btu5"
+                description="Text on a button that marks the viewing player's strategy card secondary as completed."
+                defaultMessage="Mark Completed"
+              />
+            </button>
+            <button
+              disabled={viewOnly}
+              onClick={() =>
+                dataUpdate(Events.MarkSecondaryEvent(factionId, "SKIPPED"))
+              }
+            >
+              <FormattedMessage
+                id="+elobu"
+                description="Text on a button that skips the viewing player's strategy card secondary."
+                defaultMessage="Skip"
+              />
+            </button>
+          </>
+        ) : (
+          <button
+            disabled={viewOnly}
+            onClick={() =>
+              dataUpdate(Events.MarkSecondaryEvent(factionId, "PENDING"))
+            }
+          >
+            <FormattedMessage
+              id="pvqbdM"
+              description="Text on a button that undoes completing or skipping a strategy card secondary."
+              defaultMessage="Not Done Yet"
+            />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
