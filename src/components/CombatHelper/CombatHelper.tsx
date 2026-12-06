@@ -302,6 +302,9 @@ function HintButton({ hint }: { hint: CombatHint }) {
           {leaderTypeString(hint.leaderType, intl)}
         </span>
       ) : null}
+      {hint.fromFaction ? (
+        <FactionIcon factionId={hint.fromFaction} size={14} />
+      ) : null}
     </button>
   );
 }

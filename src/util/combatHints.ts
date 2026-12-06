@@ -20,6 +20,8 @@ export interface CombatHint {
   name: string;
   description?: string;
   leaderType?: LeaderType;
+  // Set for another player's commander used through an alliance.
+  fromFaction?: FactionId;
   techType?: TechType;
   unit?: Unit;
 }
@@ -216,7 +218,17 @@ export function getCombatHints({
     : undefined;
   for (const data of COMBAT_HINTS) {
     // Techs only need to be owned: Nekro can gain other factions' techs.
-    if (data.kind !== "TECH" && data.faction && data.faction !== faction.id) {
+    // Commanders can also be used through an alliance.
+    const viaAlliance =
+      data.kind === "LEADER" &&
+      !!data.faction &&
+      (faction.alliances ?? []).includes(data.faction);
+    if (
+      data.kind !== "TECH" &&
+      data.faction &&
+      data.faction !== faction.id &&
+      !viaAlliance
+    ) {
       continue;
     }
     if (data.role === "ATTACKER" && !isAttacker) {
@@ -274,7 +286,14 @@ function getHint(
     }
     case "LEADER": {
       const leader = leaders[data.id as LeaderId];
-      if (!leader || leader.faction !== faction.id) {
+      if (!leader) {
+        return undefined;
+      }
+      const fromAlliance =
+        leader.faction !== faction.id &&
+        leader.type === "COMMANDER" &&
+        (faction.alliances ?? []).includes(leader.faction);
+      if (leader.faction !== faction.id && !fromAlliance) {
         return undefined;
       }
       // Agents start readied; commanders and heroes need to be unlocked.
@@ -289,6 +308,7 @@ function getHint(
         name: leader.name,
         description: leader.description,
         leaderType: leader.type,
+        fromFaction: fromAlliance ? leader.faction : undefined,
       };
     }
     case "ABILITY": {
