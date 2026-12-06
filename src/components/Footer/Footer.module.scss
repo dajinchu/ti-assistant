@@ -176,7 +176,8 @@ div.UpdateBox {
 }
 
 // Wide screens: the Update panel sits in the left column, under the
-// initiative order, so it never covers the phase content.
+// initiative order, so it never covers the phase content. Buttons wrap
+// three to a row so the labels stay legible.
 @media only screen and (min-width: 68.8125rem) {
   div.UpdateBox {
     left: 1.25rem;
@@ -186,11 +187,13 @@ div.UpdateBox {
   }
 
   .UpdateBox .UpdateBoxContent {
-    column-gap: 0.125rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 0.25rem;
+    row-gap: 0.5rem;
   }
 
   .UpdateBox .ButtonLabel {
-    font-size: 0.4375rem;
-    letter-spacing: 0;
+    font-size: 0.625rem;
+    letter-spacing: 0.04em;
   }
 }
