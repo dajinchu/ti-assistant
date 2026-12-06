@@ -9,10 +9,12 @@ import {
   markLaunched,
   writeLastGame,
 } from "../../../../src/util/lastGame";
+import { useDevReloadOnReturn } from "../../../../src/util/useDevReloadOnReturn";
 
 // Stores the game (and faction page) being viewed so the home page can offer
 // to resume it. Renders nothing.
 export default function RememberGame() {
+  useDevReloadOnReturn();
   const pathname = usePathname();
   const gameId = useGameId();
   const factionId = gameId ? factionFromPathname(pathname, gameId) : undefined;
