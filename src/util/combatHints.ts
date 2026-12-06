@@ -1,6 +1,7 @@
 import { createIntl, createIntlCache, IntlShape } from "react-intl";
 import {
   COMBAT_HINTS,
+  COMBAT_PROMISSORIES,
   CombatHintData,
   CombatStep,
   getGenericUnits,
@@ -16,7 +17,7 @@ import { objectKeys } from "./util";
 
 export interface CombatHint {
   key: string;
-  kind: CombatHintData["kind"];
+  kind: CombatHintData["kind"] | "PROMISSORY";
   name: string;
   description?: string;
   leaderType?: LeaderType;
@@ -365,4 +366,61 @@ function getHint(
       };
     }
   }
+}
+
+// Combat-relevant promissory notes of the factions in this game. Players can't
+// play their own notes, and who holds which note isn't tracked, so these are
+// notes either player might have.
+export function getCombatPromissories({
+  attacker,
+  combatType,
+  defender,
+  expansions,
+  factions,
+}: {
+  attacker: FactionId;
+  combatType: CombatType;
+  defender: FactionId;
+  expansions: Expansion[];
+  factions: Partial<Record<FactionId, Faction>>;
+}) {
+  const hints: CombatHint[] = [];
+  for (const data of COMBAT_PROMISSORIES) {
+    const owner = factions[data.faction];
+    if (!owner) {
+      continue;
+    }
+    if (combatType === "SPACE" ? !data.space : !data.ground) {
+      continue;
+    }
+    if (
+      data.ownerInCombat &&
+      data.faction !== attacker &&
+      data.faction !== defender
+    ) {
+      continue;
+    }
+    const baseFaction = getEnglishData().factions[data.faction];
+    const index = (baseFaction?.promissories ?? []).findIndex(
+      (note) => note.name === data.id,
+    );
+    if (
+      getActiveVersion(baseFaction?.promissories?.[index], expansions) !==
+      data.expansion
+    ) {
+      continue;
+    }
+    const note = owner.promissories?.[index];
+    if (!note) {
+      continue;
+    }
+    hints.push({
+      key: `promissory-${data.id}`,
+      kind: "PROMISSORY",
+      name: note.name,
+      description: note.description,
+      fromFaction: data.faction,
+    });
+  }
+  return hints;
 }

@@ -9,13 +9,14 @@ import {
   useTechs,
   useViewOnly,
 } from "../../context/dataHooks";
-import { useFaction } from "../../context/factionDataHooks";
+import { useFaction, useFactions } from "../../context/factionDataHooks";
 import { useFactionCombatTimer } from "../../Timer";
 import { useDataUpdate } from "../../util/api/dataUpdate";
 import { Events } from "../../util/api/events";
 import {
   CombatHint,
   getCombatHints,
+  getCombatPromissories,
   getFactionUnits,
   GROUND_UNIT_TYPES,
   SPACE_UNIT_TYPES,
@@ -83,6 +84,7 @@ export default function CombatHelper() {
 
   useFactionCombatTimer(activeCombat?.attacker, !!activeCombat);
   useFactionCombatTimer(activeCombat?.defender, !!activeCombat);
+  const factions = useFactions();
   const attacker = useFaction(activeCombat?.attacker ?? "Vuil'raith Cabal");
   const defender = useFaction(activeCombat?.defender ?? "Vuil'raith Cabal");
 
@@ -117,6 +119,14 @@ export default function CombatHelper() {
     ...hintArgs,
     faction: defender,
     isAttacker: false,
+  });
+
+  const promissories = getCombatPromissories({
+    attacker: activeCombat.attacker,
+    combatType: activeCombat.type,
+    defender: activeCombat.defender,
+    expansions: options.expansions,
+    factions,
   });
 
   const stepGroups = activeCombat.type === "SPACE" ? SPACE_STEPS : GROUND_STEPS;
@@ -215,6 +225,23 @@ export default function CombatHelper() {
                 </Fragment>
               ))}
             </div>
+            {promissories.length > 0 ? (
+              <details className={styles.Promissories}>
+                <summary>
+                  <FormattedMessage
+                    id="EFuc7K"
+                    description="Toggle listing promissory notes in the game that could affect the current combat."
+                    defaultMessage="Promissory notes that may apply ({count})"
+                    values={{ count: promissories.length }}
+                  />
+                </summary>
+                <div className={styles.HintList}>
+                  {promissories.map((hint) => (
+                    <HintButton key={hint.key} hint={hint} />
+                  ))}
+                </div>
+              </details>
+            ) : null}
           </>
         ) : (
           <div className={styles.Units}>

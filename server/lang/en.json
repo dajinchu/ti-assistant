@@ -3555,6 +3555,10 @@
     "defaultMessage": "Elect {outcomeType}",
     "description": "Text explaining what players should be voting for."
   },
+  "EFuc7K": {
+    "defaultMessage": "Promissory notes that may apply ({count})",
+    "description": "Toggle listing promissory notes in the game that could affect the current combat."
+  },
   "Ecx237": {
     "defaultMessage": "Skinny",
     "description": "Text on a button specifying that the map style should be skinny."

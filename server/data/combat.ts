@@ -1096,6 +1096,76 @@ export const COMBAT_HINTS: CombatHintData[] = [
   },
 ];
 
+export interface CombatPromissoryData {
+  // The faction whose note it is.
+  faction: FactionId;
+  // The English name of the original version of the note.
+  id: string;
+  space: boolean;
+  ground: boolean;
+  // Only matters when the note's owner is in the combat.
+  ownerInCombat?: boolean;
+  expansion?: Expansion;
+}
+
+// Promissory notes that can change a combat. Who holds them isn't tracked, so
+// these are only listed as possibilities.
+export const COMBAT_PROMISSORIES: CombatPromissoryData[] = [
+  {
+    faction: "Argent Flight",
+    id: "Strike Wing Ambuscade",
+    space: true,
+    ground: true,
+  },
+  {
+    faction: "Barony of Letnev",
+    id: "War Funding",
+    space: true,
+    ground: false,
+  },
+  {
+    faction: "Barony of Letnev",
+    id: "War Funding",
+    space: true,
+    ground: false,
+    expansion: "CODEX ONE",
+  },
+  {
+    faction: "Clan of Saar",
+    id: "Ragh's Call",
+    space: false,
+    ground: true,
+    ownerInCombat: true,
+  },
+  {
+    faction: "Last Bastion",
+    id: "Raise the Standard",
+    space: true,
+    ground: true,
+  },
+  {
+    faction: "Nekro Virus",
+    id: "Antivirus",
+    space: true,
+    ground: true,
+    ownerInCombat: true,
+  },
+  { faction: "Nomad", id: "The Cavalry", space: true, ground: false },
+  {
+    faction: "Sardakk N'orr",
+    id: "Tekklar Legion",
+    space: false,
+    ground: true,
+  },
+  {
+    faction: "Yin Brotherhood",
+    id: "Greyfire Mutagen",
+    space: false,
+    ground: true,
+    expansion: "CODEX ONE",
+  },
+];
+
 // Level I versions of the units every faction starts with. Upgrades and
 // faction units come from technologies and faction data.
 export function getGenericUnits(
