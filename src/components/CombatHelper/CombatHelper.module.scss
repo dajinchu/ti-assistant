@@ -3,6 +3,7 @@
   flex-direction: column;
   gap: 0.75rem;
   width: min(48rem, 100%);
+  padding: 0.75rem 0.75rem 0.5rem;
   font-family: var(--main-font);
 }
 
@@ -12,6 +13,11 @@
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
+}
+
+.EndCombat {
+  display: flex;
+  justify-content: center;
 }
 
 .Role {
