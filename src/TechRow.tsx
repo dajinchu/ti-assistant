@@ -96,6 +96,9 @@ interface TechRowOptions {
   hideSymbols?: boolean;
   hideIcon?: boolean;
   fade?: boolean;
+  // Name in the normal text colour; the caller shows the tech colour some
+  // other way, e.g. an edge stripe.
+  plainName?: boolean;
 }
 
 export function TechRow({
@@ -140,7 +143,7 @@ export function TechRow({
             style={{
               position: "relative",
               // display: "flex",
-              color: getTechColor(tech),
+              color: opts.plainName ? undefined : getTechColor(tech),
               zIndex: 0,
               gap: "0.5em",
               fontFamily: "var(--main-font)",

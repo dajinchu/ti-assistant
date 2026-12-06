@@ -12,7 +12,6 @@ import {
 import {
   useFaction,
   useFactionColors,
-  useFactionDisplayNameObject,
   useFactions,
   useFactionTechs,
 } from "../../../../../../../src/context/factionDataHooks";
@@ -110,7 +109,6 @@ export function FactionTechBlock({
   isYou: boolean;
 }) {
   const colors = useFactionColors(factionId);
-  const names = useFactionDisplayNameObject(factionId);
   const factions = useFactions();
   const faction = useFaction(factionId);
   const factionTechs = useFactionTechs(factionId);
@@ -193,8 +191,7 @@ export function FactionTechBlock({
       <header className={styles.BlockHead}>
         <FactionIcon factionId={factionId} size={28} />
         <div className={styles.BlockTitle}>
-          {names.playerName ? `${names.playerName} · ` : ""}
-          <span className={styles.FactionWord}>{names.name}</span>
+          <FactionLabel factionId={factionId} />
           {isYou ? (
             <span className={styles.YouMark}>
               <FormattedMessage
@@ -238,7 +235,7 @@ export function FactionTechBlock({
           >
             <TechRow
               techId={tech.id}
-              opts={{ hideSymbols: true, hideIcon: true }}
+              opts={{ hideSymbols: true, hideIcon: true, plainName: true }}
               removeTech={
                 isYou
                   ? (techId) =>
@@ -320,7 +317,11 @@ function TechsByTech({ order }: { order: FactionId[] }) {
                   <div className={styles.TechOwnerName}>
                     <TechRow
                       techId={tech.id}
-                      opts={{ hideSymbols: true, hideIcon: true }}
+                      opts={{
+                        hideSymbols: true,
+                        hideIcon: true,
+                        plainName: true,
+                      }}
                     />
                   </div>
                   <div className={styles.EmblemRow}>
