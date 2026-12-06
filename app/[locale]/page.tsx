@@ -5,6 +5,7 @@ import { getIntl } from "../../src/util/server";
 import { rem } from "../../src/util/util";
 import styles from "./home-page.module.scss";
 import JoinGame from "./JoinGame";
+import ResumeGame from "./ResumeGame";
 import SupportSection from "./SupportSection";
 
 export default async function Page({ params }: PageProps<"/[locale]">) {
@@ -66,6 +67,7 @@ export default async function Page({ params }: PageProps<"/[locale]">) {
                 gap: "0.5rem",
               }}
             >
+              <ResumeGame prevGameId={prevGameId} />
               <Link
                 href={"/setup"}
                 className="primary"
@@ -77,19 +79,6 @@ export default async function Page({ params }: PageProps<"/[locale]">) {
                   description: "A button that will start a new game.",
                 })}
               </Link>
-              {prevGameId ? (
-                <Link
-                  href={`/game/${prevGameId}`}
-                  className="outline"
-                  style={{ fontSize: "2rem" }}
-                >
-                  {intl.formatMessage({
-                    id: "+/Qpw/",
-                    defaultMessage: "Continue Game",
-                    description: "A button that will rejoin the previous game.",
-                  })}
-                </Link>
-              ) : null}
               <JoinGame />
             </div>
             <div className={styles.OtherLinks}>

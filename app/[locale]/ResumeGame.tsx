@@ -1,0 +1,84 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useIntl } from "react-intl";
+import FactionIcon from "../../src/components/FactionIcon/FactionIcon";
+import {
+  gamePath,
+  hasLaunched,
+  isStandalone,
+  LastGame,
+  markLaunched,
+  readLastGame,
+  RESUME_WINDOW_MS,
+} from "../../src/util/lastGame";
+import styles from "./home-page.module.scss";
+
+// Home page entry for getting back into the last game. When the installed app
+// is launched (first page of the session, standalone display mode) within
+// RESUME_WINDOW_MS of the last game being opened, it goes straight there.
+// Browser tabs and in-app visits to the home page never auto-redirect.
+export default function ResumeGame({ prevGameId }: { prevGameId?: string }) {
+  const intl = useIntl();
+  const router = useRouter();
+  const [last, setLast] = useState<LastGame>();
+
+  useEffect(() => {
+    const stored = readLastGame();
+    const launch = !hasLaunched();
+    markLaunched();
+    if (
+      launch &&
+      stored &&
+      isStandalone() &&
+      Date.now() - stored.timestamp < RESUME_WINDOW_MS
+    ) {
+      router.replace(gamePath(stored.gameId, stored.factionId));
+      return;
+    }
+    setLast(stored);
+  }, [router]);
+
+  if (last) {
+    return (
+      <Link
+        href={gamePath(last.gameId, last.factionId)}
+        className={`outline ${styles.Resume}`}
+      >
+        <span className={styles.ResumeLabel}>
+          {intl.formatMessage({
+            id: "B4pfzo",
+            defaultMessage: "Resume",
+            description:
+              "Button on the home page that returns to the most recently opened game.",
+          })}
+        </span>
+        <span className={styles.ResumeGame}>{last.gameId}</span>
+        {last.factionId ? (
+          <span className={styles.ResumeFaction}>
+            <FactionIcon factionId={last.factionId as FactionId} size={24} />
+            {last.factionName ?? last.factionId}
+          </span>
+        ) : null}
+      </Link>
+    );
+  }
+  if (prevGameId) {
+    return (
+      <Link
+        href={`/game/${prevGameId}`}
+        className="outline"
+        style={{ fontSize: "2rem" }}
+      >
+        {intl.formatMessage({
+          id: "+/Qpw/",
+          defaultMessage: "Continue Game",
+          description: "A button that will rejoin the previous game.",
+        })}
+      </Link>
+    );
+  }
+  return null;
+}

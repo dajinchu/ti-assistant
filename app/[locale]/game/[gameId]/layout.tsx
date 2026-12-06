@@ -12,6 +12,7 @@ import { getSessionIdFromCookie } from "../../../../src/util/server";
 import { Optional } from "../../../../src/util/types/types";
 import DynamicSidebars from "./dynamic-sidebars";
 import GameLoader from "./game-loader";
+import RememberGame from "./RememberGame";
 
 async function fetchGameData(gameId: string, sessionId: Optional<string>) {
   const dataPromise = getGameData(gameId, "games");
@@ -55,6 +56,7 @@ export default async function Layout({
     <Suspense fallback={<GameLoader />}>
       <DataInitializer gameId={gameId} data={fetchGameData(gameId, sessionId)}>
         <DynamicSidebars />
+        <RememberGame />
         {children}
       </DataInitializer>
     </Suspense>

@@ -5,12 +5,12 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "TI Assistant",
     short_name: "TI Assistant",
     description: "Companion app for Twilight Imperium 4",
-    // start_url is deliberately omitted. Per the manifest spec it then defaults
-    // to the URL of the document that referenced the manifest, so adding a game
-    // page to the home screen reopens that game (Chrome Android uses the
-    // current page URL; iOS Safari already uses the page you added from). A
-    // fixed "/" would always open the home page. `id` is set explicitly so the
-    // app identity stays stable now that start_url no longer provides it.
+    // Always launch on the home page. The app remembers the last game in
+    // localStorage and, when launched from the home screen within a few hours
+    // of opening a game, resumes it (see ResumeGame). The next game night it
+    // opens the home page instead of a stale game. ?source=pwa marks launches.
+    start_url: "/?source=pwa",
+    // Explicit id so the app identity is stable.
     id: "/",
     scope: "/",
     display: "standalone",

@@ -2459,6 +2459,14 @@
     "defaultMessage": "Scintilla",
     "description": "Title of Faction Unit: Scintilla"
   },
+  "B+a6AR": {
+    "defaultMessage": "Not a TI Assistant game",
+    "description": "Error shown when a scanned QR code is not a link to a game."
+  },
+  "B4pfzo": {
+    "defaultMessage": "Resume",
+    "description": "Button on the home page that returns to the most recently opened game."
+  },
   "BATnO1": {
     "defaultMessage": "Draw 3 Edicts and choose 1 to resolve.",
     "description": "Instructions for the Tyrant to resolve the Edict phase."
@@ -7339,6 +7347,10 @@
     "defaultMessage": "Join Game",
     "description": "A button that will join the game with a specified ID."
   },
+  "QO5aTl": {
+    "defaultMessage": "Camera unavailable",
+    "description": "Error shown when the camera cannot be opened to scan a QR code."
+  },
   "Qo4+d0": {
     "defaultMessage": "w/ Tech",
     "description": "Label for a section for a stat with a tech."
@@ -11275,6 +11287,10 @@
     "defaultMessage": "Scored",
     "description": "Label on a button that scores an objective, once the objective is scored."
   },
+  "gEQ0re": {
+    "defaultMessage": "Scan QR Code",
+    "description": "Button on the home page that opens the camera to scan a game's QR code."
+  },
   "gJ0zvC": {
     "defaultMessage": "Promissory Notes",
     "description": "Heading for promissory notes that can be played as a component action."
@@ -11338,6 +11354,10 @@
   "iL4f7y": {
     "defaultMessage": "Settings",
     "description": "Title for a section about changing settings."
+  },
+  "iM4CUm": {
+    "defaultMessage": "Close",
+    "description": "Button that closes the QR code scanner."
   },
   "ifN0t/": {
     "defaultMessage": "Outcome",
