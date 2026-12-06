@@ -435,6 +435,7 @@ export function getSpliceParticipants(actionLog: ActionLog) {
 export interface Combat extends CombatEvent {
   startSeconds: number;
   endSeconds?: number;
+  startMillis: number;
 }
 
 // Combats in the order they started. Expects the current turn's log entries.
@@ -453,6 +454,7 @@ export function getCombats(currentTurn: ActionLog) {
       combats.push({
         ...logEntry.data.event,
         startSeconds: logEntry.gameSeconds ?? 0,
+        startMillis: logEntry.timestampMillis,
       });
       continue;
     }

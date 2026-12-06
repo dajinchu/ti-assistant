@@ -177,29 +177,24 @@ export function CombatParticipant({ factionId }: { factionId: FactionId }) {
   return <FactionIcon factionId={factionId} size={28} />;
 }
 
-// How long the current combat has lasted. The game clock only ticks on the
-// main screen, so other devices count locally between timer saves.
+// How long the current combat has lasted. Counted from when it started, since
+// the game clock only ticks on the main screen; it stops while paused.
 export function CombatDuration({ combat }: { combat: Combat }) {
-  const timers = useTimers();
-  const gameTime = timers.game ?? 0;
-  const paused = !!timers.paused;
-  const [sinceUpdate, setSinceUpdate] = useState(0);
+  const paused = !!useTimers().paused;
+  const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
-    setSinceUpdate(0);
     if (paused) {
       return;
     }
-    const interval = setInterval(
-      () => setSinceUpdate((seconds) => seconds + 1),
-      1000,
-    );
+    setNow(Date.now());
+    const interval = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(interval);
-  }, [gameTime, paused]);
+  }, [paused]);
 
   return (
     <TimerDisplay
-      time={Math.max(gameTime + sinceUpdate - combat.startSeconds, 0)}
+      time={Math.max(Math.floor((now - combat.startMillis) / 1000), 0)}
       hideHours
       width={64}
       style={{ fontSize: rem(18) }}
