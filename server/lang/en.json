@@ -403,6 +403,10 @@
     "defaultMessage": "Cultural Planets Exhausted",
     "description": "Label for section explaining which player has had their cultural planets exhausted."
   },
+  "AT42kr": {
+    "defaultMessage": "Not researched",
+    "description": "Tag on a faction tech or unit upgrade the player has not researched yet."
+  },
   "Action Cards.Ancient Burial Sites.Description": {
     "defaultMessage": "At the start of the agenda phase:{br}Choose 1 player. Exhause each cultural planet owned by that player.",
     "description": "Description of action card: Ancient Burial Sites"
@@ -2346,10 +2350,6 @@
   "Argent Flight.Units.Strike Wing Alpha I.Title": {
     "defaultMessage": "Strike Wing Alpha I",
     "description": "Title of Faction Unit: Strike Wing Alpha I"
-  },
-  "AskOfr": {
-    "defaultMessage": "Hero unlocked",
-    "description": "Badge on a player's row when their hero is unlocked."
   },
   "Attachments.Arcane Citadel.Title": {
     "defaultMessage": "Arcane Citadel",
@@ -11239,10 +11239,6 @@
     "defaultMessage": "Reveal Eligible Outcomes",
     "description": "Text on a hover menu for revealing eligible outcomes."
   },
-  "cLcQiC": {
-    "defaultMessage": "Unit",
-    "description": "Column header for the name of a unit."
-  },
   "cQ+Pn8": {
     "defaultMessage": "Purge tech",
     "description": "Badge on a component action: purge a technology next."
@@ -11726,10 +11722,6 @@
   "uxvbkq": {
     "defaultMessage": "Results",
     "description": "Label for section describing the results of voting on an agenda."
-  },
-  "vG/Y0H": {
-    "defaultMessage": "Hero purged",
-    "description": "Badge on a player's row when their hero has been purged."
   },
   "vHExhS": {
     "defaultMessage": "Tyrant",
