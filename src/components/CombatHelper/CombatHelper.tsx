@@ -132,9 +132,27 @@ export default function CombatHelper({
     <ModalContent title={<CombatTypeName type={activeCombat.type} />}>
       <div className={styles.CombatHelper} data-focus={focus}>
         <div className={styles.Participants}>
-          <CombatParticipant factionId={activeCombat.attacker} />
+          <div className={styles.Role}>
+            <span className={styles.RoleLabel}>
+              <FormattedMessage
+                id="CKRE5z"
+                description="Label for the active player in a combat."
+                defaultMessage="Attacker"
+              />
+            </span>
+            <CombatParticipant factionId={activeCombat.attacker} />
+          </div>
           vs
-          <CombatParticipant factionId={activeCombat.defender} />
+          <div className={styles.Role}>
+            <span className={styles.RoleLabel}>
+              <FormattedMessage
+                id="mMtYWF"
+                description="Label for the player defending against the active player in a combat."
+                defaultMessage="Defender"
+              />
+            </span>
+            <CombatParticipant factionId={activeCombat.defender} />
+          </div>
           <button
             disabled={viewOnly}
             onClick={() =>
@@ -350,6 +368,9 @@ function HintButton({ hint }: { hint: CombatHint }) {
         <span className={styles.HintTag}>
           {leaderTypeString(hint.leaderType, intl)}
         </span>
+      ) : null}
+      {hint.summary ? (
+        <span className={styles.HintSummary}>{hint.summary}</span>
       ) : null}
     </button>
   );
