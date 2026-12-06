@@ -163,6 +163,10 @@
     "defaultMessage": "Contributors",
     "description": "Label for section listing out people that worked on TI Assistant."
   },
+  "3AyLWK": {
+    "defaultMessage": "Holds your Alliance",
+    "description": "Line shown when the viewed player holds your Alliance promissory note."
+  },
   "3Taw9H": {
     "defaultMessage": "Codex I",
     "description": "Text on a button that will enable/disable Codex I."
@@ -2342,6 +2346,10 @@
   "Argent Flight.Units.Strike Wing Alpha I.Title": {
     "defaultMessage": "Strike Wing Alpha I",
     "description": "Title of Faction Unit: Strike Wing Alpha I"
+  },
+  "AskOfr": {
+    "defaultMessage": "Hero unlocked",
+    "description": "Badge on a player's row when their hero is unlocked."
   },
   "Attachments.Arcane Citadel.Title": {
     "defaultMessage": "Arcane Citadel",
@@ -4667,6 +4675,10 @@
     "defaultMessage": "Given to",
     "description": "Caption above the player a promissory note was given to."
   },
+  "J7mFd1": {
+    "defaultMessage": "You hold their Support for the Throne",
+    "description": "Line shown when you hold the viewed player's Support for the Throne promissory note."
+  },
   "JD52wC": {
     "defaultMessage": "Announce Retreats",
     "description": "Name of the Announce Retreats step of a space combat."
@@ -4675,6 +4687,10 @@
     "defaultMessage": "Choose Thunder's Edge Owner",
     "description": "Message for choosing the owner of Thunder's Edge"
   },
+  "JXq9uU": {
+    "defaultMessage": "You hold their Alliance",
+    "description": "Line shown when you hold the viewed player's Alliance promissory note."
+  },
   "Jdx9F+": {
     "defaultMessage": "Remove Command Tokens",
     "description": "Instruction telling players to remove command tokens."
@@ -4682,6 +4698,10 @@
   "Jh0WRk": {
     "defaultMessage": "Player Count",
     "description": "Label for a selector to change the number of players"
+  },
+  "Jo5jjG": {
+    "defaultMessage": "Cap.",
+    "description": "Short column header for a unit's capacity."
   },
   "K1ks2a": {
     "defaultMessage": "SPACE CANNON {value}",
@@ -7347,6 +7367,10 @@
     "defaultMessage": "{count} {count, plural, one {Mech} other {Mechs}}",
     "description": "A number of Mech units."
   },
+  "PqrdKV": {
+    "defaultMessage": "Abilities",
+    "description": "Heading for the list of a faction's abilities."
+  },
   "PrGqwQ": {
     "defaultMessage": "Add Planet",
     "description": "Label for adding a planet."
@@ -7394,6 +7418,10 @@
   "RBlsAq": {
     "defaultMessage": "Revealed stage I {count, plural, one {objective} other {objectives}}",
     "description": "A label for the stage I objectives that have been revealed"
+  },
+  "RSEqwu": {
+    "defaultMessage": "Move",
+    "description": "Column header for a unit's move value."
   },
   "Radiant Aur.Name": {
     "defaultMessage": "Radiant Aur",
@@ -7950,6 +7978,10 @@
   "Sardakk N'orr.Units.Valkyrie Exoskeleton.Title": {
     "defaultMessage": "Valkyrie Exoskeleton",
     "description": "Title of Faction Unit: Valkyrie Exoskeleton"
+  },
+  "SjDBam": {
+    "defaultMessage": "Holds your Support for the Throne",
+    "description": "Line shown when the viewed player holds your Support for the Throne promissory note."
   },
   "SpNTY7": {
     "defaultMessage": "Thunder's Edge",
@@ -10187,10 +10219,6 @@
     "defaultMessage": "Map String",
     "description": "Label for a textbox used to specify the map string."
   },
-  "UQxooV": {
-    "defaultMessage": "By player",
-    "description": "Switch that lists everything grouped by player."
-  },
   "USnh0f": {
     "defaultMessage": "Update Techs",
     "description": "Text shown on a button that opens the update techs panel."
@@ -10374,6 +10402,10 @@
   "Universities of Jol-Nar.Units.Shield Paling.Title": {
     "defaultMessage": "Shield Paling",
     "description": "Title of Faction Unit: Shield Paling"
+  },
+  "UvakpK": {
+    "defaultMessage": "Between us",
+    "description": "Heading for what the viewed player and you hold of each other's."
   },
   "V7viK1": {
     "defaultMessage": "Unclaimed Planets",
@@ -11207,6 +11239,10 @@
     "defaultMessage": "Reveal Eligible Outcomes",
     "description": "Text on a hover menu for revealing eligible outcomes."
   },
+  "cLcQiC": {
+    "defaultMessage": "Unit",
+    "description": "Column header for the name of a unit."
+  },
   "cQ+Pn8": {
     "defaultMessage": "Purge tech",
     "description": "Badge on a component action: purge a technology next."
@@ -11491,6 +11527,10 @@
     "defaultMessage": "{count, plural, =0 {Upgrades} one {Upgrade} other {Upgrades}}",
     "description": "Unit upgrade techs."
   },
+  "lJKk6P": {
+    "defaultMessage": "By faction",
+    "description": "Switch that lists techs grouped by faction."
+  },
   "lYD2yu": {
     "defaultMessage": "Start Game",
     "description": "Text on a button that will start a game."
@@ -11686,6 +11726,10 @@
   "uxvbkq": {
     "defaultMessage": "Results",
     "description": "Label for section describing the results of voting on an agenda."
+  },
+  "vG/Y0H": {
+    "defaultMessage": "Hero purged",
+    "description": "Badge on a player's row when their hero has been purged."
   },
   "vHExhS": {
     "defaultMessage": "Tyrant",

@@ -3,17 +3,20 @@ import { CSSProperties, KeyboardEvent, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { VPNumeral } from "../../../../../../../src/FactionSummary";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
+import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
+import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
+import { useOpenMap } from "../../../../../../../src/components/Footer/Footer";
 import {
   StrategyCardMini,
   strategyCardNumber,
 } from "../../../../../../../src/components/StrategyCardMark/StrategyCardMark";
 import { Strings } from "../../../../../../../src/components/strings";
-import { useOpenMap } from "../../../../../../../src/components/Footer/Footer";
 import {
   useAttachments,
   useLeaders,
   useOptions,
   usePlanets,
+  useRelics,
   useStrategyCards,
   useTechs,
 } from "../../../../../../../src/context/dataHooks";
@@ -22,7 +25,6 @@ import {
   useFaction,
   useFactionColors,
   useFactionDisplayNameObject,
-  useFactions,
 } from "../../../../../../../src/context/factionDataHooks";
 import {
   useCompleteOrderedFactionIds,
@@ -32,19 +34,14 @@ import {
 import { useObjectives } from "../../../../../../../src/context/objectiveDataHooks";
 import { useSpeaker } from "../../../../../../../src/context/stateDataHooks";
 import MapMenuSVG from "../../../../../../../src/icons/ui/MapMenu";
+import { getFactionUnits } from "../../../../../../../src/util/combatHints";
 import { getStrategyCardsForFaction } from "../../../../../../../src/util/helpers";
 import {
   applyAllPlanetAttachments,
   filterToClaimedPlanets,
 } from "../../../../../../../src/util/planets";
 import { leaderTypeString } from "../../../../../../../src/util/strings";
-import { getTechColor } from "../../../../../../../src/util/techs";
-import { objectEntries } from "../../../../../../../src/util/util";
-import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
-import { TechRow } from "../../../../../../../src/TechRow";
-import { ReadOnlyPlanetCards, useFactionPlanets } from "./FactionPlanets";
-import { Emblem } from "./ObjectivesTab";
-import { FactionTechBlock } from "./TechsTab";
+import { useFactionPlanets } from "./FactionPlanets";
 import styles from "./Tabs.module.scss";
 
 const FactionPanel = dynamic(
@@ -55,24 +52,6 @@ const FactionPanel = dynamic(
   },
 );
 
-type PlayersView = "player" | "tech";
-const VIEW_KEY = "tia.playersView";
-
-function getPlayersView(): PlayersView {
-  if (typeof window === "undefined") {
-    return "player";
-  }
-  return window.localStorage.getItem(VIEW_KEY) === "tech" ? "tech" : "player";
-}
-
-function setPlayersView(view: PlayersView) {
-  try {
-    window.localStorage.setItem(VIEW_KEY, view);
-  } catch {
-    // Private mode: the choice just won't stick.
-  }
-}
-
 // You first, then everyone else in speaker order. Tapping a row opens a read-only look at that
 // player without leaving the tab. Acting as another player is Play As.
 export default function PlayersTab({ factionId }: { factionId: FactionId }) {
@@ -80,62 +59,27 @@ export default function PlayersTab({ factionId }: { factionId: FactionId }) {
   const ordered = [factionId, ...order.filter((id) => id !== factionId)];
   const openMap = useOpenMap();
   const [viewing, setViewing] = useState<FactionId | undefined>(undefined);
-  const [view, setView] = useState<PlayersView>(getPlayersView);
 
   if (viewing) {
     return (
       <PlayerDetail
         factionId={viewing}
-        isYou={viewing === factionId}
+        viewer={factionId}
         back={() => setViewing(undefined)}
       />
     );
   }
 
-  function choose(next: PlayersView) {
-    setView(next);
-    setPlayersView(next);
-  }
-
   return (
     <div className={styles.Stack} style={{ gap: "0.375rem" }}>
-      <div className={styles.ViewSwitch} role="tablist">
-        <button
-          role="tab"
-          aria-selected={view === "player"}
-          className={view === "player" ? styles.on : ""}
-          onClick={() => choose("player")}
-        >
-          <FormattedMessage
-            id="UQxooV"
-            description="Switch that lists everything grouped by player."
-            defaultMessage="By player"
-          />
-        </button>
-        <button
-          role="tab"
-          aria-selected={view === "tech"}
-          className={view === "tech" ? styles.on : ""}
-          onClick={() => choose("tech")}
-        >
-          <FormattedMessage
-            id="tRSmnH"
-            description="Switch that lists every owned tech with the players who own it."
-            defaultMessage="By tech"
-          />
-        </button>
-      </div>
-      {view === "tech" ? <TechsByTech order={ordered} /> : null}
-      {view === "player"
-        ? ordered.map((id) => (
-            <PlayerRow
-              key={id}
-              factionId={id}
-              isYou={id === factionId}
-              open={() => setViewing(id)}
-            />
-          ))
-        : null}
+      {ordered.map((id) => (
+        <PlayerRow
+          key={id}
+          factionId={id}
+          isYou={id === factionId}
+          open={() => setViewing(id)}
+        />
+      ))}
       {openMap ? (
         <button className={styles.MapButton} onClick={openMap}>
           <span className={styles.MapIcon}>
@@ -152,22 +96,29 @@ export default function PlayersTab({ factionId }: { factionId: FactionId }) {
   );
 }
 
-function LeaderStatus({ factionId }: { factionId: FactionId }) {
-  const intl = useIntl();
+// The leaders that belong to this faction, with Keleres' choice of sub faction
+// applied.
+function useFactionLeaders(factionId: FactionId) {
   const leaders = useLeaders();
   const faction = useFaction(factionId);
-  // Alliance gives the holder these players' commanders, so it sits here.
-  const allianceGivers = useAllFactionAlliances()[factionId] ?? [];
-  if (!faction) {
-    return null;
-  }
-  const list = Object.values(leaders)
+  return Object.values(leaders)
     .filter((leader) => leader.faction === factionId)
     .filter((leader) =>
-      faction.startswith?.faction && leader.subFaction
+      faction?.startswith?.faction && leader.subFaction
         ? leader.subFaction === faction.startswith.faction
         : true,
     );
+}
+
+function LeaderStatus({ factionId }: { factionId: FactionId }) {
+  const intl = useIntl();
+  const faction = useFaction(factionId);
+  // Alliance gives the holder these players' commanders, so it sits here.
+  const allianceGivers = useAllFactionAlliances()[factionId] ?? [];
+  const list = useFactionLeaders(factionId);
+  if (!faction) {
+    return null;
+  }
   if (list.length === 0 && allianceGivers.length === 0) {
     return null;
   }
@@ -270,62 +221,6 @@ function AllianceLine({
   );
 }
 
-function ObjectiveStatus({ factionId }: { factionId: FactionId }) {
-  const objectives = useObjectives();
-  const all = Object.values(objectives);
-  const scoredPublic = all.filter(
-    (obj) =>
-      (obj.type === "STAGE ONE" || obj.type === "STAGE TWO") &&
-      (obj.scorers ?? []).includes(factionId),
-  );
-  const secrets = all.filter(
-    (obj) => obj.type === "SECRET" && (obj.scorers ?? []).includes(factionId),
-  ).length;
-  const others = all.filter(
-    (obj) =>
-      obj.type === "OTHER" &&
-      ((obj.scorers ?? []).includes(factionId) ||
-        Object.values(obj.keyedScorers ?? {}).some((list) =>
-          (list ?? []).includes(factionId),
-        )),
-  );
-  return (
-    <div className={styles.DetailList}>
-      {scoredPublic.map((obj) => (
-        <div
-          key={obj.id}
-          className={styles.DetailLine}
-          style={
-            {
-              "--edge": obj.type === "STAGE ONE" ? "orange" : "royalblue",
-            } as CSSProperties
-          }
-        >
-          <span className={styles.DetailMain}>{obj.name}</span>
-          <span className={styles.DetailMuted}>
-            {obj.type === "STAGE ONE" ? "I" : "II"}
-          </span>
-        </div>
-      ))}
-      <div className={styles.DetailLine}>
-        <span className={styles.DetailMain}>
-          <FormattedMessage
-            id="QrrIrN"
-            description="The title of secret objectives."
-            defaultMessage="Secrets"
-          />
-        </span>
-        <span className={styles.DetailMuted}>{secrets}</span>
-      </div>
-      {others.map((obj) => (
-        <div key={obj.id} className={styles.DetailLine}>
-          <span className={styles.DetailMain}>{obj.name}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function DetailSection({
   title,
   children,
@@ -341,23 +236,312 @@ function DetailSection({
   );
 }
 
-// One player's sheet, planets, techs, objectives and leaders. Read-only,
-// except that your own techs keep Research and remove.
+// What the two of you hold of each other's: Alliance and Support for the
+// Throne. Only lines that apply, and nothing at all when none do.
+function BetweenUs({
+  factionId,
+  viewer,
+}: {
+  factionId: FactionId;
+  viewer: FactionId;
+}) {
+  const options = useOptions();
+  const theirs = useFaction(factionId);
+  const mine = useFaction(viewer);
+  const objectives = useObjectives();
+  const support = objectives["Support for the Throne"]?.keyedScorers ?? {};
+  const showSupport = !options.hide?.includes("OBJECTIVES");
+
+  const lines: React.ReactNode[] = [];
+  if ((theirs?.alliances ?? []).includes(viewer)) {
+    lines.push(
+      <FormattedMessage
+        key="theirAlliance"
+        id="3AyLWK"
+        description="Line shown when the viewed player holds your Alliance promissory note."
+        defaultMessage="Holds your Alliance"
+      />,
+    );
+  }
+  if ((mine?.alliances ?? []).includes(factionId)) {
+    lines.push(
+      <FormattedMessage
+        key="myAlliance"
+        id="JXq9uU"
+        description="Line shown when you hold the viewed player's Alliance promissory note."
+        defaultMessage="You hold their Alliance"
+      />,
+    );
+  }
+  // Keyed by the player who gave it; the scorer is whoever holds it.
+  if (showSupport && (support[viewer] ?? []).includes(factionId)) {
+    lines.push(
+      <FormattedMessage
+        key="theirSupport"
+        id="SjDBam"
+        description="Line shown when the viewed player holds your Support for the Throne promissory note."
+        defaultMessage="Holds your Support for the Throne"
+      />,
+    );
+  }
+  if (showSupport && (support[factionId] ?? []).includes(viewer)) {
+    lines.push(
+      <FormattedMessage
+        key="mySupport"
+        id="J7mFd1"
+        description="Line shown when you hold the viewed player's Support for the Throne promissory note."
+        defaultMessage="You hold their Support for the Throne"
+      />,
+    );
+  }
+  if (lines.length === 0) {
+    return null;
+  }
+  return (
+    <DetailSection
+      title={
+        <FormattedMessage
+          id="UvakpK"
+          description="Heading for what the viewed player and you hold of each other's."
+          defaultMessage="Between us"
+        />
+      }
+    >
+      <div className={styles.DetailList}>
+        {lines.map((line, index) => (
+          <div
+            key={index}
+            className={styles.DetailLine}
+            style={{ "--edge": "var(--fc)" } as CSSProperties}
+          >
+            <span className={styles.DetailMain}>{line}</span>
+          </div>
+        ))}
+      </div>
+    </DetailSection>
+  );
+}
+
+function RelicLines({ factionId }: { factionId: FactionId }) {
+  const relics = useRelics();
+  const options = useOptions();
+  const intl = useIntl();
+  if (options.hide?.includes("RELICS")) {
+    return null;
+  }
+  const owned = Object.values(relics)
+    .filter((relic) => relic.owner === factionId)
+    .sort((a, b) => a.name.localeCompare(b.name));
+  if (owned.length === 0) {
+    return null;
+  }
+  return (
+    <DetailSection
+      title={
+        <FormattedMessage
+          id="pPpzkR"
+          description="The title of relic cards."
+          defaultMessage="Relics"
+        />
+      }
+    >
+      <div className={styles.DetailList}>
+        {owned.map((relic) => (
+          <div
+            key={relic.id}
+            className={styles.DetailLine}
+            style={relic.state === "purged" ? { opacity: 0.5 } : undefined}
+          >
+            <span className={styles.DetailMain}>{relic.name}</span>
+            {relic.state === "purged" || relic.state === "exhausted" ? (
+              <span className={styles.Tag}>
+                {relic.state === "purged"
+                  ? intl.formatMessage({
+                      id: "kcp2UK",
+                      description:
+                        "Status of a leader that has been purged from the game.",
+                      defaultMessage: "Purged",
+                    })
+                  : intl.formatMessage({
+                      id: "5j0hPQ",
+                      description:
+                        "Label on a component that has been exhausted.",
+                      defaultMessage: "Exhausted",
+                    })}
+              </span>
+            ) : null}
+          </div>
+        ))}
+      </div>
+    </DetailSection>
+  );
+}
+
+const UNIT_ORDER: UnitType[] = [
+  "War Sun",
+  "Flagship",
+  "Dreadnought",
+  "Carrier",
+  "Cruiser",
+  "Destroyer",
+  "Fighter",
+  "Mech",
+  "Infantry",
+  "PDS",
+  "Space Dock",
+];
+
+// Each unit the faction uses right now, with upgrades and faction units
+// already applied.
+function UnitStatTable({ faction }: { faction: Faction }) {
+  const intl = useIntl();
+  const techs = useTechs();
+  const units = getFactionUnits(faction, techs, intl);
+  const upgradeNames = new Set(
+    Object.values(techs)
+      .filter((tech) => tech.type === "UPGRADE")
+      .map((tech) => tech.name),
+  );
+  const dash = "–";
+  return (
+    <div className={styles.UnitTable}>
+      <div className={`${styles.UnitHead}`}>
+        <span>
+          <FormattedMessage
+            id="cLcQiC"
+            description="Column header for the name of a unit."
+            defaultMessage="Unit"
+          />
+        </span>
+        <span>
+          <FormattedMessage
+            id="KigTRK"
+            description="Column header for a unit's combat value."
+            defaultMessage="Combat"
+          />
+        </span>
+        <span>
+          <FormattedMessage
+            id="RSEqwu"
+            description="Column header for a unit's move value."
+            defaultMessage="Move"
+          />
+        </span>
+        <span>
+          <FormattedMessage
+            id="Jo5jjG"
+            description="Short column header for a unit's capacity."
+            defaultMessage="Cap."
+          />
+        </span>
+      </div>
+      {UNIT_ORDER.map((type) => {
+        const unit = units[type];
+        if (!unit) {
+          return null;
+        }
+        const upgraded = type !== "War Sun" && upgradeNames.has(unit.name);
+        const abilities = (unit.abilities ?? []).join(", ");
+        return (
+          <div
+            key={type}
+            className={`${styles.UnitRow} ${upgraded ? styles.upgraded : ""}`}
+          >
+            <span className={styles.UnitName}>{unit.name}</span>
+            <span className={styles.UnitStat}>{unit.stats.combat ?? dash}</span>
+            <span className={styles.UnitStat}>{unit.stats.move ?? dash}</span>
+            <span className={styles.UnitStat}>
+              {unit.stats.capacity ?? dash}
+            </span>
+            {abilities ? (
+              <span className={styles.UnitAbilities}>{abilities}</span>
+            ) : null}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function FactionAbilities({ faction }: { faction: Faction }) {
+  const options = useOptions();
+  const [open, setOpen] = useState(false);
+  const breakthrough = options.expansions.includes("THUNDERS EDGE")
+    ? faction.breakthrough
+    : undefined;
+  if ((faction.abilities ?? []).length === 0 && !breakthrough?.name) {
+    return null;
+  }
+  return (
+    <div className={styles.Stack} style={{ gap: "0.375rem" }}>
+      <button
+        className={styles.Disclosure}
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        <FormattedMessage
+          id="PqrdKV"
+          description="Heading for the list of a faction's abilities."
+          defaultMessage="Abilities"
+        />
+        <span aria-hidden>{open ? "▴" : "▾"}</span>
+      </button>
+      {open ? (
+        <div className={styles.DetailList}>
+          {(faction.abilities ?? []).map((ability) => (
+            <div key={ability.name} className={styles.AbilityCard}>
+              <div className={styles.AbilityName}>{ability.name}</div>
+              <FormattedDescription description={ability.description} />
+            </div>
+          ))}
+          {breakthrough?.name ? (
+            <div className={styles.AbilityCard}>
+              <div className={styles.AbilityName}>
+                {breakthrough.name}
+                <span className={styles.DetailMuted}>
+                  <FormattedMessage
+                    id="eQmF5i"
+                    description="Faction ability introduced in Thunder's Edge that usually includes a tech synergy."
+                    defaultMessage="Breakthrough"
+                  />
+                </span>
+              </div>
+              <FormattedDescription description={breakthrough.description} />
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+// One player's sheet: what matters when fighting, defending or dealing with
+// them. Read-only. Techs and planets have their own tabs.
 function PlayerDetail({
   factionId,
-  isYou,
+  viewer,
   back,
 }: {
   factionId: FactionId;
-  isYou: boolean;
+  viewer: FactionId;
   back: () => void;
 }) {
   const colors = useFactionColors(factionId);
+  const faction = useFaction(factionId);
   const options = useOptions();
   const speaker = useSpeaker();
+  const strategyCards = useStrategyCards();
   const manual = useManualFactionVPs(factionId);
   const scored = useScoredFactionVPs(factionId);
   const { resources, influence } = useFactionPlanets(factionId);
+
+  if (!faction) {
+    return null;
+  }
+  const cards = getStrategyCardsForFaction(strategyCards, factionId);
+  const showTokens =
+    !options.hide?.includes("COMMAND_COUNTERS") &&
+    faction.commandCounters !== undefined;
 
   return (
     <div
@@ -386,49 +570,49 @@ function PlayerDetail({
         <VPNumeral value={manual + scored} size={30} />
       </div>
       <div className={styles.PlayerMeta}>
+        {cards.map((card) => (
+          <StrategyCardMini
+            key={card.id}
+            number={strategyCardNumber(card)}
+            faded={card.used}
+            height={30}
+            label={card.name}
+          />
+        ))}
+        {faction.passed ? (
+          <span className={styles.Tag}>
+            <FormattedMessage
+              id="1FJW5b"
+              description="Shows that the viewing player has passed and takes no more turns this round."
+              defaultMessage="Passed"
+            />
+          </span>
+        ) : null}
         {speaker === factionId ? (
           <span className={styles.Tag}>
             <Strings.Speaker />
           </span>
         ) : null}
-        <span className={styles.Totals}>
-          <span className={styles.Res}>{resources}</span>
-          <span className={styles.Inf}>{influence}</span>
-        </span>
+        {showTokens ? (
+          <span className={styles.Tokens}>
+            <FormattedMessage
+              id="x+prCn"
+              description="Tokens used to perform tactical and strategic actions."
+              defaultMessage="Command Tokens"
+            />
+            <b>{faction.commandCounters}</b>
+          </span>
+        ) : null}
+        {options.hide?.includes("PLANETS") ? null : (
+          <span className={styles.Totals}>
+            <span className={styles.Res}>{resources}</span>
+            <span className={styles.Inf}>{influence}</span>
+          </span>
+        )}
       </div>
-      <DetailSection
-        title={
-          <FormattedMessage
-            id="1fNqTf"
-            description="Planets."
-            defaultMessage="Planets"
-          />
-        }
-      >
-        <ReadOnlyPlanetCards factionId={factionId} />
-      </DetailSection>
-      <DetailSection
-        title={
-          <FormattedMessage
-            id="ys7uwX"
-            description="Shortened version of technologies."
-            defaultMessage="Techs"
-          />
-        }
-      >
-        <FactionTechBlock factionId={factionId} isYou={isYou} />
-      </DetailSection>
-      <DetailSection
-        title={
-          <FormattedMessage
-            id="5Bl4Ek"
-            description="Cards that define how to score victory points."
-            defaultMessage="Objectives"
-          />
-        }
-      >
-        <ObjectiveStatus factionId={factionId} />
-      </DetailSection>
+      {viewer !== factionId ? (
+        <BetweenUs factionId={factionId} viewer={viewer} />
+      ) : null}
       <DetailSection
         title={
           <FormattedMessage
@@ -440,6 +624,19 @@ function PlayerDetail({
       >
         <LeaderStatus factionId={factionId} />
       </DetailSection>
+      <RelicLines factionId={factionId} />
+      <DetailSection
+        title={
+          <FormattedMessage
+            id="wv1gA8"
+            description="Tab showing the units of each player in a combat."
+            defaultMessage="Units"
+          />
+        }
+      >
+        <UnitStatTable faction={faction} />
+      </DetailSection>
+      <FactionAbilities faction={faction} />
     </div>
   );
 }
@@ -462,6 +659,9 @@ function PlayerRow({
   const attachments = useAttachments();
   const manual = useManualFactionVPs(factionId);
   const scored = useScoredFactionVPs(factionId);
+  const hero = useFactionLeaders(factionId).find(
+    (leader) => leader.type === "HERO",
+  );
 
   if (!faction) {
     return null;
@@ -546,6 +746,24 @@ function PlayerRow({
               />
             </span>
           ) : null}
+          {hero?.state === "readied" || hero?.state === "exhausted" ? (
+            <span className={`${styles.Tag} ${styles.HeroTag}`}>
+              <FormattedMessage
+                id="AskOfr"
+                description="Badge on a player's row when their hero is unlocked."
+                defaultMessage="Hero unlocked"
+              />
+            </span>
+          ) : null}
+          {hero?.state === "purged" ? (
+            <span className={`${styles.Tag} ${styles.dim}`}>
+              <FormattedMessage
+                id="vG/Y0H"
+                description="Badge on a player's row when their hero has been purged."
+                defaultMessage="Hero purged"
+              />
+            </span>
+          ) : null}
           <span className={styles.Totals}>
             <span className={styles.Res}>{resources}</span>
             <span className={styles.Inf}>{influence}</span>
@@ -557,144 +775,4 @@ function PlayerRow({
       </span>
     </div>
   );
-}
-
-const TECH_GROUPS = ["BLUE", "GREEN", "YELLOW", "RED", "UPGRADE"] as const;
-
-// Every tech anyone owns, grouped by colour, with an emblem per player lit for
-// the owners. Handy for Nekro, and for "who has Gravity Drive?".
-function TechsByTech({ order }: { order: FactionId[] }) {
-  const factions = useFactions();
-  const techs = useTechs();
-
-  const owners: Partial<Record<TechId, FactionId[]>> = {};
-  for (const id of order) {
-    for (const [techId, tech] of objectEntries(factions[id]?.techs ?? {})) {
-      if (tech.state === "purged") {
-        continue;
-      }
-      (owners[techId] ??= []).push(id);
-    }
-  }
-  const owned = objectEntries(owners)
-    .map(([techId]) => techs[techId])
-    .filter((tech): tech is Tech => !!tech)
-    .sort((a, b) => a.name.localeCompare(b.name));
-
-  const groups: { key: string; title: React.ReactNode; list: Tech[] }[] = [
-    ...TECH_GROUPS.map((type) => ({
-      key: type,
-      title: <TechGroupTitle type={type} />,
-      list: owned.filter((tech) => tech.type === type && !tech.faction),
-    })),
-    {
-      key: "FACTION",
-      title: (
-        <FormattedMessage
-          id="guDxd4"
-          description="Heading for technologies that belong to a specific faction."
-          defaultMessage="Faction Techs"
-        />
-      ),
-      list: owned.filter((tech) => !!tech.faction),
-    },
-  ];
-
-  return (
-    <div className={styles.Stack}>
-      <div className={styles.Legend}>
-        {order.map((id) => (
-          <FactionLabel key={id} factionId={id} iconSize={20} />
-        ))}
-      </div>
-      {groups
-        .filter((group) => group.list.length > 0)
-        .map((group) => (
-          <DetailSection key={group.key} title={group.title}>
-            <div className={styles.DetailList}>
-              {group.list.map((tech) => (
-                <div
-                  key={tech.id}
-                  className={styles.TechOwnerRow}
-                  style={{ "--edge": getTechColor(tech) } as CSSProperties}
-                >
-                  <div className={styles.TechOwnerName}>
-                    <TechRow
-                      techId={tech.id}
-                      opts={{ hideSymbols: true, hideIcon: true }}
-                    />
-                  </div>
-                  <div className={styles.EmblemRow}>
-                    {order.map((id) => (
-                      <Emblem
-                        key={id}
-                        factionId={id}
-                        lit={(owners[tech.id] ?? []).includes(id)}
-                        size={22}
-                      />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </DetailSection>
-        ))}
-    </div>
-  );
-}
-
-function TechGroupTitle({ type }: { type: (typeof TECH_GROUPS)[number] }) {
-  const intl = useIntl();
-  switch (type) {
-    case "BLUE":
-      return (
-        <>
-          {intl.formatMessage({
-            id: "fftyBH",
-            description: "Heading for blue (propulsion) technologies.",
-            defaultMessage: "Propulsion",
-          })}
-        </>
-      );
-    case "GREEN":
-      return (
-        <>
-          {intl.formatMessage({
-            id: "SBMJ7p",
-            description: "Heading for green (biotic) technologies.",
-            defaultMessage: "Biotic",
-          })}
-        </>
-      );
-    case "YELLOW":
-      return (
-        <>
-          {intl.formatMessage({
-            id: "hxMKZ3",
-            description: "Heading for yellow (cybernetic) technologies.",
-            defaultMessage: "Cybernetic",
-          })}
-        </>
-      );
-    case "RED":
-      return (
-        <>
-          {intl.formatMessage({
-            id: "bB51ok",
-            description: "Heading for red (warfare) technologies.",
-            defaultMessage: "Warfare",
-          })}
-        </>
-      );
-    case "UPGRADE":
-      return (
-        <>
-          {intl.formatMessage({
-            id: "KqLMjk",
-            description: "Heading for unit upgrade technologies.",
-            defaultMessage: "Unit Upgrades",
-          })}
-        </>
-      );
-  }
 }
