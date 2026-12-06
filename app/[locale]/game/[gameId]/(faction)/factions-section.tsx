@@ -36,6 +36,7 @@ import { Optional } from "../../../../../src/util/types/types";
 import { rem } from "../../../../../src/util/util";
 import { setupPhaseComplete } from "../main/phase/setup/SetupPhase";
 import { statusPhaseComplete } from "../main/phase/status/StatusPhase";
+import styles from "./factions-section.module.scss";
 import { useDataUpdate } from "../../../../../src/util/api/dataUpdate";
 import { Events } from "../../../../../src/util/api/events";
 
@@ -71,7 +72,7 @@ function NextPhaseButtons({}) {
                 onClick: () => {
                   dataUpdate(Events.AdvancePhaseEvent());
                 },
-                primary: true,
+                primary: setupPhaseComplete(factions, revealedObjectives, options),
               },
             ]}
             viewOnly={viewOnly}
@@ -120,7 +121,7 @@ function NextPhaseButtons({}) {
                 onClick: () => {
                   dataUpdate(Events.AdvancePhaseEvent());
                 },
-                primary: true,
+                primary: state.activeplayer === "None",
               },
             ]}
             viewOnly={viewOnly}
@@ -152,7 +153,7 @@ function NextPhaseButtons({}) {
           },
           { phase: phaseString("AGENDA", intl) },
         ),
-        primary: true,
+        primary: statusPhaseComplete(currentTurn),
         onClick: () => {
           dataUpdate(Events.AdvancePhaseEvent());
         },
@@ -182,7 +183,7 @@ function NextPhaseButtons({}) {
                 onClick: () => {
                   dataUpdate(Events.AdvancePhaseEvent(/* skipAgenda= */ true));
                 },
-                primary: true,
+                primary: state.agendaNum === 3,
               },
             ]}
             viewOnly={viewOnly}
@@ -252,23 +253,15 @@ export default function FactionsSection({}) {
   const orderedFactionIds = useCompleteOrderedFactionIds(ordering, tieBreak);
 
   return (
-    <div
-      className="flexColumn"
-      style={{
-        width: "100%",
-        gap: rem(4),
-        fontSize: rem(18),
-      }}
-    >
+    <div className={styles.Section}>
       <NextPhaseButtons />
-      {orderTitle}
-      <div
-        className="flexRow"
-        style={{ width: "100%", alignItems: "space-evenly", gap: 0 }}
-      >
-        {orderedFactionIds.map((factionId) => {
-          return <LocalFactionCircle key={factionId} factionId={factionId} />;
-        })}
+      <div className={styles.Order}>
+        <div className={styles.OrderTitle}>{orderTitle}</div>
+        <div className={styles.Circles}>
+          {orderedFactionIds.map((factionId) => {
+            return <LocalFactionCircle key={factionId} factionId={factionId} />;
+          })}
+        </div>
       </div>
     </div>
   );
@@ -317,6 +310,7 @@ function LocalFactionCircle({ factionId }: { factionId: FactionId }) {
           </div>
         ) : undefined
       }
+      size={40}
       tagBorderColor={cards[0]?.used ? "var(--passed-text)" : cards[0]?.color}
     />
   );

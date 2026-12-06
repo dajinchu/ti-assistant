@@ -30,5 +30,7 @@ export default function PhaseSection({ factionId }: { factionId: FactionId }) {
     return null;
   }
 
-  return <div className="flexColumn largeFont">{phaseContent}</div>;
+  return <div className="flexColumn largeFont" style={{ gap: "0.75rem" }}>
+      {phaseContent}
+    </div>;
 }

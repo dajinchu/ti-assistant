@@ -6,11 +6,35 @@ import TechSkipIcon from "../../../../../../../src/components/TechSkipIcon/TechS
 import ObjectivesMenuSVG from "../../../../../../../src/icons/ui/ObjectivesMenu";
 import PlanetMenuSVG from "../../../../../../../src/icons/ui/PlanetMenu";
 import { TabBody } from "../../../../../../../src/Tab";
+import { useSelectedAction } from "../../../../../../../src/context/actionLogDataHooks";
+import { useOptions } from "../../../../../../../src/context/dataHooks";
+import { useActiveFactionId } from "../../../../../../../src/context/gameDataHooks";
+import { usePhase } from "../../../../../../../src/context/stateDataHooks";
 import styles from "./FactionContent.module.scss";
 import ObjectiveTab from "./ObjectiveTab";
 import PhaseSection from "./PhaseSection";
 import PlanetTab from "./PlanetTab";
 import TechTab from "./TechTab";
+
+// Actions that give the other factions a secondary to resolve.
+const STRATEGIC_ACTIONS = new Set([
+  "Leadership",
+  "Diplomacy",
+  "Politics",
+  "Construction",
+  "Trade",
+  "Warfare",
+  "Technology",
+  "Imperial",
+  "Lux",
+  "Noctis",
+  "Aeterna",
+  "Amicus",
+  "Calamitas",
+  "Civitas",
+  "Magus",
+  "Tyrannus",
+]);
 
 function NavItem({
   id,
@@ -43,8 +67,26 @@ export default function FactionContent({
 }: {
   factionId: FactionId;
 }) {
-  // "" is the turn view: just the phase controls.
-  const [tabShown, setTabShown] = useState<string>("");
+  const phase = usePhase();
+  const activeFactionId = useActiveFactionId();
+  const selectedAction = useSelectedAction();
+  const options = useOptions();
+
+  // "" is the turn view: just the phase controls. Until the user picks a tab,
+  // fall back to planets when the turn view has nothing to offer: during the
+  // action phase, for a faction that is not up and has no secondary pending.
+  const [chosenTab, setChosenTab] = useState<string | undefined>(undefined);
+  const turnIsEmpty =
+    phase === "EDICT" ||
+    phase === "END" ||
+    phase === "UNKNOWN" ||
+    (phase === "ACTION" &&
+      activeFactionId !== factionId &&
+      !STRATEGIC_ACTIONS.has(selectedAction ?? ""));
+  const defaultTab =
+    turnIsEmpty && !options.hide?.includes("PLANETS") ? "planets" : "";
+  const tabShown = chosenTab ?? defaultTab;
+  const setTabShown = setChosenTab;
 
   function toggleTabShown(tab: string) {
     if (tabShown === tab) {
