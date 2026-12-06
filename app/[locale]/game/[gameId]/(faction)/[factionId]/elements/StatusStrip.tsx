@@ -19,6 +19,7 @@ import {
 import { useActiveFactionId } from "../../../../../../../src/context/gameDataHooks";
 import { usePhase } from "../../../../../../../src/context/stateDataHooks";
 import { useNeedsInfluence } from "./InfluenceCard";
+import { useNeedsScoring } from "./scoring";
 import styles from "./Strip.module.scss";
 import { isStrategyCardAction } from "./SecondaryPrompt";
 import { useTurnQueue } from "./turnOrder";
@@ -31,6 +32,7 @@ export type StripState =
       attacking: boolean;
     }
   | { kind: "influence" }
+  | { kind: "score" }
   | { kind: "turn" }
   | { kind: "waiting"; queue: FactionId[] }
   | { kind: "passed" };
@@ -42,7 +44,8 @@ export function stripLeadsToTurn(state: StripState | undefined) {
     state?.kind === "turn" ||
     state?.kind === "secondary" ||
     state?.kind === "combat" ||
-    state?.kind === "influence"
+    state?.kind === "influence" ||
+    state?.kind === "score"
   );
 }
 
@@ -54,13 +57,17 @@ export function useStripState(factionId: FactionId): StripState | undefined {
   const secondary = useFactionSecondary(factionId);
   const queue = useTurnQueue(factionId);
   const needsInfluence = useNeedsInfluence(factionId);
+  const needsScoring = useNeedsScoring(factionId);
 
   const myTurn =
     activeFactionId === factionId &&
     (phase === "STRATEGY" || phase === "ACTION");
   if (phase !== "ACTION" && !myTurn) {
-    // Agenda phase: no secondary or combat to outrank it.
-    return needsInfluence ? { kind: "influence" } : undefined;
+    // Agenda and status phases: no secondary or combat to outrank these.
+    if (needsInfluence) {
+      return { kind: "influence" };
+    }
+    return needsScoring ? { kind: "score" } : undefined;
   }
   if (activeFactionId && activeFactionId !== factionId) {
     if (isStrategyCardAction(action) && secondary === "PENDING") {
@@ -234,6 +241,23 @@ export default function StatusStrip({
               id="I6Ero5"
               description="Status strip prompt asking the player to enter their influence."
               defaultMessage="Enter your influence"
+            />
+          </span>
+          {chevron}
+        </button>
+      );
+    case "score":
+      return (
+        <button
+          data-strip={state.kind}
+          className={`${styles.Strip} ${styles.act}`}
+          onClick={goToTurn}
+        >
+          <span className={styles.Text}>
+            <FormattedMessage
+              id="WHJC8f"
+              description="Text telling the players to score objectives."
+              defaultMessage="Score Objectives"
             />
           </span>
           {chevron}

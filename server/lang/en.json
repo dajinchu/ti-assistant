@@ -2635,6 +2635,10 @@
     "defaultMessage": "End of {phase} Phase",
     "description": "Text showing that something will occur at the end of a specific phase."
   },
+  "CGZwXC": {
+    "defaultMessage": "Secret",
+    "description": "Heading above the secret objectives a player can score."
+  },
   "CH11Yw": {
     "defaultMessage": "Promissories",
     "description": "The title of promissory notes."
@@ -3654,6 +3658,10 @@
   "EAsvAe": {
     "defaultMessage": "Elect {outcomeType}",
     "description": "Text explaining what players should be voting for."
+  },
+  "EYPr+f": {
+    "defaultMessage": "Extra votes",
+    "description": "Button that opens extra vote sources such as action cards."
   },
   "EcnFw7": {
     "defaultMessage": "Attach",
@@ -7439,6 +7447,10 @@
     "defaultMessage": "Scored in {number}% of games - ({total} of {games})",
     "description": "Statistic about the number of games a secret objective was scored in."
   },
+  "Q5RisO": {
+    "defaultMessage": "Public",
+    "description": "Heading above the public objectives a player can score."
+  },
   "QFhw/l": {
     "defaultMessage": "Join Game",
     "description": "A button that will join the game with a specified ID."
@@ -7918,6 +7930,10 @@
   "SBMJ7p": {
     "defaultMessage": "Biotic",
     "description": "Heading for green (biotic) technologies."
+  },
+  "SHCcel": {
+    "defaultMessage": "Undo",
+    "description": "Label on a button that takes back a choice."
   },
   "SOC2Bh": {
     "defaultMessage": "Against",
@@ -10263,6 +10279,10 @@
     "defaultMessage": "Your ships can move into and through asteroid fields.{br}When you activate a system, you may explore 1 planet in that system that contains 1 or more of your units.",
     "description": "Description for Tech: Wavelength"
   },
+  "U0PpbH": {
+    "defaultMessage": "Max",
+    "description": "Button that fills in the largest number allowed."
+  },
   "UJSVtn": {
     "defaultMessage": "Map String",
     "description": "Label for a textbox used to specify the map string."
@@ -11339,6 +11359,10 @@
     "defaultMessage": "Factions",
     "description": "Label for the tab that shows each faction in the game."
   },
+  "dCu+X7": {
+    "defaultMessage": "+{count} from Zeal",
+    "description": "Shows how many votes Argent Flight gets from its Zeal ability."
+  },
   "dENKlQ": {
     "defaultMessage": "Supporters",
     "description": "Label for section listing out everyone that has donated to TI Assistant."
@@ -11651,6 +11675,10 @@
     "defaultMessage": "You're next",
     "description": "Shows that the viewing player's turn comes right after the active player's."
   },
+  "nQZLn+": {
+    "defaultMessage": "Your vote",
+    "description": "Title of the card where the viewing player chooses an agenda outcome and votes."
+  },
   "nYgb4V": {
     "defaultMessage": "Non-Faction",
     "description": "Techs that are not specific to any faction."
@@ -11799,9 +11827,17 @@
     "defaultMessage": "Reset",
     "description": "Text on a button that will reset selections."
   },
+  "uCcpFD": {
+    "defaultMessage": "You abstained",
+    "description": "Shows the viewing player abstained from the agenda vote."
+  },
   "uQ2Hvx": {
     "defaultMessage": "{planets, plural, one {# planet} other {# planets}}, {cultural} cultural, {hazardous} hazardous, {industrial} industrial, {legendary} legendary, {techSkips, plural, one {# tech skip} other {# tech skips}}, {attachments, plural, one {# attachment} other {# attachments}}",
     "description": "Tooltip summarizing a player's planets by number and type."
+  },
+  "uSODsX": {
+    "defaultMessage": "{count, plural, one {Cast # vote} other {Cast # votes}}",
+    "description": "Button that casts the chosen number of votes."
   },
   "umQLdD": {
     "defaultMessage": "Promissory note that either player might hold",
@@ -11883,6 +11919,10 @@
     "defaultMessage": "Repair Units",
     "description": "Instruction telling players to repair units."
   },
+  "xpaaYT": {
+    "defaultMessage": "You voted {votes} for {outcome}",
+    "description": "Shows how many votes the viewing player cast, and for which outcome."
+  },
   "xps7l+": {
     "defaultMessage": "Discard {count} {count, plural, one {Unit Upgrade} other {Unit Upgrades}}",
     "description": "Label for a section used to discard unit upgrades."
@@ -11926,6 +11966,10 @@
   "zOtJ5A": {
     "defaultMessage": "Archive",
     "description": "A button that will open the archive page."
+  },
+  "zP93Lx": {
+    "defaultMessage": "Scored: {objective}",
+    "description": "Shows which objective the viewing player scored."
   },
   "zXrdrP": {
     "defaultMessage": "Codex III",
