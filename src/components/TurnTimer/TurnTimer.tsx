@@ -57,7 +57,9 @@ export default function TurnTimer({ gameTime }: { gameTime: number }) {
       >
         <TimerDisplay
           time={Math.max(
-            gameTime - prevTurnStartTime - getCombatSeconds(combats, gameTime),
+            gameTime -
+              prevTurnStartTime -
+              getCombatSeconds(combats, Date.now()),
             0,
           )}
           label={label}

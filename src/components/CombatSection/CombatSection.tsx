@@ -10,7 +10,7 @@ import { useFactionColors } from "../../context/factionDataHooks";
 import { useOrderedFactionIds } from "../../context/gameDataHooks";
 import { ModalContext } from "../../context/contexts";
 import { useFactionCombatTimer } from "../../Timer";
-import { Combat } from "../../util/actionLog";
+import { Combat, getCombatDuration } from "../../util/actionLog";
 import { useDataUpdate } from "../../util/api/dataUpdate";
 import { Events } from "../../util/api/events";
 import { Optional } from "../../util/types/types";
@@ -194,10 +194,10 @@ export function CombatDuration({ combat }: { combat: Combat }) {
 
   return (
     <TimerDisplay
-      time={Math.max(Math.floor((now - combat.startMillis) / 1000), 0)}
+      time={getCombatDuration(combat, now)}
       hideHours
-      width={64}
-      style={{ fontSize: rem(18) }}
+      width={96}
+      style={{ fontSize: rem(20), fontFamily: "var(--main-font)" }}
     />
   );
 }
@@ -213,9 +213,10 @@ function FinishedCombat({ combat }: { combat: Combat }) {
       vs
       <FactionIcon factionId={combat.defender} size={18} />
       <TimerDisplay
-        time={Math.max((combat.endSeconds ?? 0) - combat.startSeconds, 0)}
+        time={getCombatDuration(combat, Date.now())}
         hideHours
-        width={56}
+        width={72}
+        style={{ fontSize: rem(14) }}
       />
     </div>
   );
