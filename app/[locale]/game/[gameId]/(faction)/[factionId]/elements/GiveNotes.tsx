@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { FormattedMessage } from "react-intl";
+import ObjectiveSymbol from "../../../../../../../src/components/ObjectiveSymbol/ObjectiveSymbol";
+import PromissoryMenuSVG from "../../../../../../../src/icons/ui/PromissoryMenu";
 import {
   useOptions,
   useViewOnly,
@@ -21,7 +23,8 @@ import {
 type Note = "support" | "alliance";
 
 // On your turn: hand your Support for the Throne and Alliance to another
-// player. Giving Support scores it for them, same as on the main screen.
+// player. The same little promissory card the main screen uses, opening a
+// faction picker. Giving Support scores it for them, as on the main screen.
 export default function GiveNotes({ factionId }: { factionId: FactionId }) {
   const dataUpdate = useDataUpdate();
   const viewOnly = useViewOnly();
@@ -29,6 +32,7 @@ export default function GiveNotes({ factionId }: { factionId: FactionId }) {
   const support = useObjective(SUPPORT);
   const alliances = useAllFactionAlliances();
   const order = useCompleteOrderedFactionIds("SPEAKER");
+  const [shown, setShown] = useState(false);
   const [open, setOpen] = useState<Note>();
   const [picked, setPicked] = useState<FactionId>();
 
@@ -45,7 +49,7 @@ export default function GiveNotes({ factionId }: { factionId: FactionId }) {
 
   const others = order.filter((id) => id !== factionId);
   const receivers =
-    open === "alliance"
+    (open ?? (canGiveSupport ? "support" : "alliance")) === "alliance"
       ? others.filter((id) => id !== "Mahact Gene-Sorcerers")
       : others;
 
@@ -54,9 +58,15 @@ export default function GiveNotes({ factionId }: { factionId: FactionId }) {
     setOpen(open === note ? undefined : note);
   }
 
+  function close() {
+    setOpen(undefined);
+    setPicked(undefined);
+    setShown(false);
+  }
+
   // Both players still hold their Support for the Throne.
-  const canSwap =
-    open === "support" && !!picked && !supportReceiver(support, picked);
+  const canSwapWith = (id: FactionId) =>
+    open === "support" && !supportReceiver(support, id);
 
   // Two gives; each scores for its receiver. Undo takes them back one at a time.
   function swap() {
@@ -65,85 +75,101 @@ export default function GiveNotes({ factionId }: { factionId: FactionId }) {
     }
     setSupportGiven(dataUpdate, support, factionId, picked);
     setSupportGiven(dataUpdate, support, picked, factionId);
-    setOpen(undefined);
-    setPicked(undefined);
+    close();
   }
 
-  function give() {
-    if (!picked || !open) {
-      return;
-    }
+  function give(receiver: FactionId) {
     if (open === "support") {
-      setSupportGiven(dataUpdate, support, factionId, picked);
+      setSupportGiven(dataUpdate, support, factionId, receiver);
     } else {
-      setAllianceGiven(dataUpdate, alliances, factionId, picked);
+      setAllianceGiven(dataUpdate, alliances, factionId, receiver);
     }
-    setOpen(undefined);
-    setPicked(undefined);
+    close();
   }
+
+  // A plain give is one tap. When a swap is possible the pick waits for a choice.
+  function pick(id: FactionId) {
+    if (canSwapWith(id)) {
+      setPicked(picked === id ? undefined : id);
+    } else {
+      give(id);
+    }
+  }
+
+  const note = open ?? (canGiveSupport ? "support" : "alliance");
 
   return (
-    <div className={styles.GiveCard}>
-      <div className={styles.GiveHead}>
-        <h3 className={styles.GiveTitle}>
-          <FormattedMessage
-            id="aNTmiy"
-            description="Title of a section for handing a promissory note to another player."
-            defaultMessage="Give"
-          />
-        </h3>
-      </div>
-      <div className={styles.NoteTabs}>
-        {canGiveSupport ? (
-          <button
-            className={`${styles.NoteTab} ${open === "support" ? styles.open : ""}`}
-            aria-pressed={open === "support"}
-            disabled={viewOnly}
-            onClick={() => toggle("support")}
-          >
-            <FormattedMessage
-              id="Objectives.Support for the Throne.Title"
-              description="Title of Objective: Support for the Throne"
-              defaultMessage="Support for the Throne"
-            />
-          </button>
-        ) : null}
-        {canGiveAlliance ? (
-          <button
-            className={`${styles.NoteTab} ${open === "alliance" ? styles.open : ""}`}
-            aria-pressed={open === "alliance"}
-            disabled={viewOnly}
-            onClick={() => toggle("alliance")}
-          >
-            <FormattedMessage
-              id="Promissories.Alliance.Title"
-              defaultMessage="{count, plural, one {Alliance} other {Alliances}}"
-              description="Title of Promissory: Alliance"
-              values={{ count: 1 }}
-            />
-          </button>
-        ) : null}
-      </div>
-      {open ? (
-        <>
+    <div className={styles.GiveBar}>
+      <button
+        className={`${styles.CardButton} ${shown ? styles.open : ""}`}
+        aria-expanded={shown}
+        disabled={viewOnly}
+        onClick={() => {
+          setShown(!shown);
+          setOpen(shown ? undefined : note);
+          setPicked(undefined);
+        }}
+      >
+        <span className={styles.CardIcon}>
+          <PromissoryMenuSVG color="currentColor" />
+        </span>
+        <FormattedMessage
+          id="aNTmiy"
+          description="Title of a section for handing a promissory note to another player."
+          defaultMessage="Give"
+        />
+      </button>
+      {shown ? (
+        <div className={styles.GivePanel}>
+          <div className={styles.NoteTabs}>
+            {canGiveSupport ? (
+              <button
+                className={`${styles.NoteTab} ${open === "support" ? styles.open : ""}`}
+                aria-pressed={open === "support"}
+                onClick={() => toggle("support")}
+              >
+                <ObjectiveSymbol kind="SUPPORT" size={18} />
+                <FormattedMessage
+                  id="Objectives.Support for the Throne.Title"
+                  description="Title of Objective: Support for the Throne"
+                  defaultMessage="Support for the Throne"
+                />
+              </button>
+            ) : null}
+            {canGiveAlliance ? (
+              <button
+                className={`${styles.NoteTab} ${open === "alliance" ? styles.open : ""}`}
+                aria-pressed={open === "alliance"}
+                onClick={() => toggle("alliance")}
+              >
+                <ObjectiveSymbol kind="ALLIANCE" size={18} />
+                <FormattedMessage
+                  id="Promissories.Alliance.Title"
+                  defaultMessage="{count, plural, one {Alliance} other {Alliances}}"
+                  description="Title of Promissory: Alliance"
+                  values={{ count: 1 }}
+                />
+              </button>
+            ) : null}
+          </div>
           <FactionChoices
             factions={receivers}
             picked={picked}
-            onPick={setPicked}
+            onPick={pick}
           />
-          <div className={styles.ConfirmRow}>
-            <button
-              className={styles.Confirm}
-              disabled={!picked || viewOnly}
-              onClick={give}
-            >
-              <FormattedMessage
-                id="SqrJ9W"
-                description="Label on a button that hands a promissory note to the selected player."
-                defaultMessage="Give"
-              />
-            </button>
-            {canSwap ? (
+          {picked ? (
+            <div className={styles.ConfirmRow}>
+              <button
+                className={styles.Confirm}
+                disabled={viewOnly}
+                onClick={() => give(picked)}
+              >
+                <FormattedMessage
+                  id="SqrJ9W"
+                  description="Label on a button that hands a promissory note to the selected player."
+                  defaultMessage="Give"
+                />
+              </button>
               <button
                 className={styles.Confirm}
                 disabled={viewOnly}
@@ -155,9 +181,9 @@ export default function GiveNotes({ factionId }: { factionId: FactionId }) {
                   description="Label on a button that trades promissory notes with the selected player."
                 />
               </button>
-            ) : null}
-          </div>
-        </>
+            </div>
+          ) : null}
+        </div>
       ) : null}
     </div>
   );

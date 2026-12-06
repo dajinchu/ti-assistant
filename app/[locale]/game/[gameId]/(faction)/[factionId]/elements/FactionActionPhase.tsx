@@ -42,7 +42,6 @@ export default function FactionActionPhase({
     <>
       <TurnBanner factionId={factionId} mine />
       <FactionActionButtons factionId={factionId} />
-      <GiveNotes factionId={factionId} />
       <div
         className="flexColumn"
         style={{ width: "95%", alignItems: "flex-start" }}
@@ -52,6 +51,9 @@ export default function FactionActionPhase({
           style={{ width: "100%", alignItems: "flex-start" }}
           primaryOnly={true}
         />
+      </div>
+      <div style={{ width: "95%" }}>
+        <GiveNotes factionId={factionId} />
       </div>
       {selectedAction ? (
         <div className="flexRow" style={{ width: "100%" }}>
