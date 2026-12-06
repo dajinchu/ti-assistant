@@ -17,6 +17,7 @@ import {
   useStrategyCards,
 } from "../../../../../../../src/context/dataHooks";
 import {
+  useAllFactionAlliances,
   useFaction,
   useFactionColors,
   useFactionDisplayNameObject,
@@ -90,6 +91,8 @@ function LeaderStatus({ factionId }: { factionId: FactionId }) {
   const intl = useIntl();
   const leaders = useLeaders();
   const faction = useFaction(factionId);
+  // Alliance gives the holder these players' commanders, so it sits here.
+  const allianceGivers = useAllFactionAlliances()[factionId] ?? [];
   if (!faction) {
     return null;
   }
@@ -100,7 +103,7 @@ function LeaderStatus({ factionId }: { factionId: FactionId }) {
         ? leader.subFaction === faction.startswith.faction
         : true,
     );
-  if (list.length === 0) {
+  if (list.length === 0 && allianceGivers.length === 0) {
     return null;
   }
   const label = (leader: Leader) => {
@@ -150,6 +153,54 @@ function LeaderStatus({ factionId }: { factionId: FactionId }) {
           </span>
         </div>
       ))}
+      {allianceGivers.map((giver) => (
+        <AllianceLine key={giver} giver={giver} status={label} />
+      ))}
+    </div>
+  );
+}
+
+// "[emblem] Jol-Nar · Alliance [Locked]": this player holds Jol-Nar's
+// Alliance, which is only useful once Jol-Nar's commander is unlocked.
+function AllianceLine({
+  giver,
+  status,
+}: {
+  giver: FactionId;
+  status: (leader: Leader) => string;
+}) {
+  const intl = useIntl();
+  const names = useFactionDisplayNameObject(giver);
+  const leaders = useLeaders();
+  const commander = Object.values(leaders).find(
+    (leader) => leader.faction === giver && leader.type === "COMMANDER",
+  );
+  return (
+    <div className={styles.DetailLine}>
+      <span
+        className={styles.DetailMain}
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "0.375rem",
+        }}
+      >
+        <FactionIcon factionId={giver} size={20} />
+        {names.shortName}
+      </span>
+      <span className={styles.DetailMuted}>
+        {intl.formatMessage(
+          {
+            id: "Promissories.Alliance.Title",
+            defaultMessage: "{count, plural, one {Alliance} other {Alliances}}",
+            description: "Title of Promissory: Alliance",
+          },
+          { count: 1 },
+        )}
+      </span>
+      {commander ? (
+        <span className={styles.Tag}>{status(commander)}</span>
+      ) : null}
     </div>
   );
 }

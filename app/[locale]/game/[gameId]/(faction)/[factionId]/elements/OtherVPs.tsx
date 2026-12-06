@@ -3,14 +3,8 @@ import { useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import ObjectiveSymbol from "../../../../../../../src/components/ObjectiveSymbol/ObjectiveSymbol";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
-import {
-  useOptions,
-  useViewOnly,
-} from "../../../../../../../src/context/dataHooks";
-import {
-  useAllFactionAlliances,
-  useAllFactionColors,
-} from "../../../../../../../src/context/factionDataHooks";
+import { useViewOnly } from "../../../../../../../src/context/dataHooks";
+import { useAllFactionColors } from "../../../../../../../src/context/factionDataHooks";
 import { useCompleteOrderedFactionIds } from "../../../../../../../src/context/gameDataHooks";
 import {
   useObjective,
@@ -21,13 +15,7 @@ import { Events } from "../../../../../../../src/util/api/events";
 import FactionChoices from "./FactionChoices";
 import styles from "./Give.module.scss";
 import tabStyles from "./Tabs.module.scss";
-import {
-  SUPPORT,
-  allianceHolder,
-  setAllianceGiven,
-  setSupportGiven,
-  supportReceiver,
-} from "./notes";
+import { SUPPORT, setSupportGiven, supportReceiver } from "./notes";
 
 function Holder({ factionId }: { factionId: FactionId }) {
   const colors = useAllFactionColors();
@@ -269,21 +257,15 @@ const COVERED = ["Custodians Token", "Imperial Point", SUPPORT];
 // them, and what everyone else holds, read only.
 export default function OtherVPs({ factionId }: { factionId: FactionId }) {
   const dataUpdate = useDataUpdate();
-  const options = useOptions();
   const objectives = useObjectives();
   const support = useObjective(SUPPORT);
-  const alliances = useAllFactionAlliances();
   const order = useCompleteOrderedFactionIds("SPEAKER");
-  const [open, setOpen] = useState<"support" | "alliance">();
+  const [open, setOpen] = useState<"support">();
   const others = order.filter((id) => id !== factionId);
 
   const hasSupport = !!support;
-  const hasAlliance =
-    options.expansions.includes("POK") && factionId !== "Mahact Gene-Sorcerers";
-  const allianceOthers = others.filter((id) => id !== "Mahact Gene-Sorcerers");
 
-  const toggle = (note: "support" | "alliance") =>
-    setOpen(open === note ? undefined : note);
+  const toggle = (note: "support") => setOpen(open === note ? undefined : note);
 
   // Notes between two other players: giver, receiver.
   const supportTheirs: [FactionId, FactionId][] = [];
@@ -293,18 +275,6 @@ export default function OtherVPs({ factionId }: { factionId: FactionId }) {
       supportTheirs.push([giver, receiver]);
     }
   }
-  const allianceTheirs: [FactionId, FactionId][] = [];
-  for (const [holder, givers] of Object.entries(alliances)) {
-    if (holder === factionId || holder === "Mahact Gene-Sorcerers") {
-      continue;
-    }
-    for (const giver of givers ?? []) {
-      if (giver !== factionId) {
-        allianceTheirs.push([giver, holder as FactionId]);
-      }
-    }
-  }
-
   // Anything else that has been scored, such as relic or agenda points.
   const extras = Object.values(objectives).filter(
     (obj) =>
@@ -349,38 +319,6 @@ export default function OtherVPs({ factionId }: { factionId: FactionId }) {
             setSupportGiven(
               dataUpdate,
               support,
-              giver,
-              received ? factionId : undefined,
-            )
-          }
-        />
-      ) : null}
-      {hasAlliance ? (
-        <Note
-          kind="ALLIANCE"
-          title={
-            <FormattedMessage
-              id="Promissories.Alliance.Title"
-              defaultMessage="{count, plural, one {Alliance} other {Alliances}}"
-              description="Title of Promissory: Alliance"
-              values={{ count: 1 }}
-            />
-          }
-          others={allianceOthers}
-          givenTo={allianceHolder(alliances, factionId)}
-          receivedFrom={allianceOthers.filter((id) =>
-            (alliances[factionId] ?? []).includes(id),
-          )}
-          theirs={allianceTheirs}
-          open={open === "alliance"}
-          onToggle={() => toggle("alliance")}
-          onGive={(receiver) =>
-            setAllianceGiven(dataUpdate, alliances, factionId, receiver)
-          }
-          onReceive={(giver, received) =>
-            setAllianceGiven(
-              dataUpdate,
-              alliances,
               giver,
               received ? factionId : undefined,
             )
