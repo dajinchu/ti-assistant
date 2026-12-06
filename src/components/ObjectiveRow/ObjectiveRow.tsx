@@ -162,12 +162,12 @@ export default function ObjectiveRow({
                     <div
                       style={{
                         cursor: "pointer",
-                        width: em(12),
-                        fontSize: em(8),
-                        lineHeight: em(8),
-                        height: em(12),
-                        top: 0,
-                        left: em(20),
+                        width: rem(16),
+                        fontSize: rem(10),
+                        lineHeight: rem(10),
+                        height: rem(16),
+                        top: rem(-4),
+                        left: rem(20),
                         position: "absolute",
                         zIndex: 1,
                         backgroundColor: "var(--light-bg)",
@@ -176,7 +176,7 @@ export default function ObjectiveRow({
                         alignItems: "center",
                         fontWeight: "bold",
                         justifyContent: "center",
-                        borderRadius: em(12),
+                        borderRadius: rem(16),
                         boxShadow: `${"1px"} ${"1px"} ${"4px"} black`,
                       }}
                       onClick={

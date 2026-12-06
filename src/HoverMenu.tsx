@@ -158,17 +158,11 @@ export function HoverMenu({
     setTimeout(() => setClosing(false), 200);
   }
 
-  const hoveredBorder =
-    borderColor === "var(--interactive-bg)"
-      ? important
-        ? "var(--accent-color)"
-        : "var(--interactive-bg)"
-      : borderColor;
   const hoverMenuStyle: CSSProperties & {
-    "--local-background": "var(--background-color)";
+    "--local-background": "var(--panel-2)";
     "--border-color": string;
   } = {
-    "--local-background": "var(--background-color)",
+    "--local-background": "var(--panel-2)",
     "--border-color": "hoveredBorder",
     position: "absolute",
     zIndex: 1000,
@@ -176,11 +170,12 @@ export function HoverMenu({
     justifyContent: side === "left" ? "flex-end" : "flex-start",
     top: direction === "down" ? 0 : "auto",
     bottom: direction === "up" ? 0 : "auto",
-    border: borderless
+    // Open menus are a raised panel, not an outlined box.
+    boxShadow: borderless
       ? undefined
-      : `var(--border-size) solid ${hoveredBorder}`,
-    borderRadius: "0.3125rem",
-    backgroundColor: "var(--local-background)",
+      : "0 0.5rem 1.25rem rgba(0, 0, 0, 0.5), 0 0 0 0.0625rem var(--panel-4)",
+    borderRadius: "0.25rem",
+    backgroundColor: "var(--panel-2)",
     overflow: "visible",
     whiteSpace: "nowrap",
     gap: 0,

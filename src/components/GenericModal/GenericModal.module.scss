@@ -62,6 +62,8 @@
 }
 
 .Modal .Title {
+  background-color: var(--panel-2);
+  border-radius: 0.25rem;
   padding: 0.25rem 2rem;
   text-align: center;
   flex-basis: 100%;
