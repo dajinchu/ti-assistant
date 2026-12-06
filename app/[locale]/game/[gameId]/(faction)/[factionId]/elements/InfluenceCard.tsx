@@ -132,6 +132,71 @@ function useInfluenceLabels() {
   };
 }
 
+// The influence hexagon. When editable, the number inside is a field: tap it
+// and type the total.
+function InfluenceHex({
+  factionId,
+  editable,
+  className,
+  big,
+}: {
+  factionId: FactionId;
+  editable: boolean;
+  className?: string;
+  big?: boolean;
+}) {
+  const intl = useIntl();
+  const dataUpdate = useDataUpdate();
+  const viewOnly = useViewOnly();
+  const { influence } = useInfluence(factionId);
+  const [text, setText] = useState<string>();
+  if (!editable) {
+    return (
+      <span className={className}>
+        <InfluenceSVG influence={influence} />
+      </span>
+    );
+  }
+  function commit() {
+    const typed = parseInt(text ?? "");
+    setText(undefined);
+    if (!isNaN(typed) && typed !== influence) {
+      dataUpdate(Events.ManualVoteUpdateEvent(factionId, typed - influence));
+    }
+  }
+  return (
+    <label
+      className={`${className ?? ""} ${styles.HexEdit} ${big ? styles.big : ""}`}
+    >
+      <InfluenceSVG />
+      <input
+        type="text"
+        inputMode="numeric"
+        pattern="[0-9]*"
+        aria-label={intl.formatMessage({
+          id: "2obI9U",
+          description:
+            "Label for a card showing how much influence the viewing player has to vote with.",
+          defaultMessage: "Your influence",
+        })}
+        disabled={viewOnly}
+        value={text ?? String(influence)}
+        onFocus={(e) => {
+          setText(String(influence));
+          e.currentTarget.select();
+        }}
+        onChange={(e) => setText(e.target.value.replace(/\D/g, "").slice(0, 2))}
+        onBlur={commit}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            e.currentTarget.blur();
+          }
+        }}
+      />
+    </label>
+  );
+}
+
 // The influence hexagon inside the vote card, with the correction tools.
 // `extra` follows the hexagon; `trailing` sits at the end of the row.
 export function InfluenceReadout({
@@ -167,9 +232,11 @@ export function InfluenceReadout({
   return (
     <>
       <div className={vstyles.Available} data-influence="readout">
-        <span className={vstyles.AvailSymbol}>
-          <InfluenceSVG influence={influence} />
-        </span>
+        <InfluenceHex
+          factionId={factionId}
+          editable={showControls}
+          className={vstyles.AvailSymbol}
+        />
         {tracked && adjustment !== 0 ? (
           <span className={vstyles.Adjustment}>
             {adjustment > 0 ? "+" : "−"}
@@ -307,9 +374,12 @@ export default function InfluenceCard({ factionId }: { factionId: FactionId }) {
         ) : null}
       </div>
       <div className={styles.Body}>
-        <div className={styles.Symbol}>
-          <InfluenceSVG influence={influence} />
-        </div>
+        <InfluenceHex
+          factionId={factionId}
+          editable={showControls}
+          className={styles.Symbol}
+          big
+        />
         <span className={styles.Value}>
           {tracked && adjustment !== 0 ? (
             <span className={styles.Adjustment}>

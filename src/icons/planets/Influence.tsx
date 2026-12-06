@@ -3,10 +3,10 @@ export default function InfluenceSVG({
   influence,
 }: {
   color?: string;
-  influence: number;
+  influence?: number;
 }) {
-  const fontSize = influence > 9 ? "8px" : "11px";
-  const fontY = influence > 9 ? "172.5" : "173.33505";
+  const fontSize = (influence ?? 0) > 9 ? "8px" : "11px";
+  const fontY = (influence ?? 0) > 9 ? "172.5" : "173.33505";
 
   return (
     <svg
