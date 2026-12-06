@@ -435,9 +435,21 @@ export default function FactionAgendaPhase({
 }: {
   factionId: FactionId;
 }) {
+  const agendas = useAgendas();
+  const currentTurn = useCurrentTurn();
+  const factions = useFactions();
+  const leaders = useLeaders();
+  const state = useGameState();
+  const faction = factions[factionId];
+  const hasAgenda = !!getActiveAgenda(currentTurn);
+  // Once an agenda is up, influence lives inside the vote card.
+  const standalone =
+    !hasAgenda ||
+    !faction ||
+    !canFactionVote(faction, agendas, state, currentTurn, leaders);
   return (
     <>
-      <InfluenceCard factionId={factionId} />
+      {standalone ? <InfluenceCard factionId={factionId} /> : null}
       <AgendaBody factionId={factionId} />
     </>
   );

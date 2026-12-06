@@ -196,6 +196,7 @@ button.Abstain {
 
 .Available {
   display: flex;
+  flex-wrap: wrap;
   flex-direction: row;
   align-items: center;
   gap: 0.5rem;
@@ -223,7 +224,6 @@ button.Abstain {
 }
 
 button.ExtraToggle {
-  margin-left: auto;
   min-height: 2.5rem;
   padding: 0 0.75rem;
   font-size: 0.9375rem;
@@ -314,6 +314,7 @@ button.CastButton:disabled {
 }
 
 .Stepper button,
+.InfluenceControls button,
 .Other button,
 button.CastButton,
 button.ExtraToggle,
@@ -323,4 +324,53 @@ button.Abstain {
   align-items: center;
   justify-content: center;
   text-align: center;
+}
+
+.Spacer {
+  flex: 1 1 auto;
+}
+
+.Adjustment {
+  font-family: var(--main-font);
+  font-size: 0.9375rem;
+  color: var(--muted-text);
+}
+
+button.SmallBtn {
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+button.IconBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-height: 0;
+  padding: 0.5rem;
+}
+
+.InfluenceControls {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+}
+
+.InfluenceControls button {
+  min-width: 3.25rem;
+  min-height: 3rem;
+  padding: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.InfluenceControls button:disabled {
+  opacity: 0.5;
+  color: var(--foreground-color);
+  background-color: var(--panel-2);
+  border: 1px solid var(--panel-4);
 }
