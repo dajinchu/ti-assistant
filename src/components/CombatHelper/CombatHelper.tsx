@@ -128,6 +128,9 @@ export default function CombatHelper() {
       title={<CombatTypeName type={activeCombat.type} />}
     >
       <div className={styles.CombatHelper}>
+        <div className={styles.Duration}>
+          <CombatDuration combat={activeCombat} />
+        </div>
         <div className={styles.Participants}>
           <div className={styles.Role}>
             <span className={styles.RoleLabel}>
@@ -152,7 +155,6 @@ export default function CombatHelper() {
           </div>
         </div>
         <div className={styles.EndCombat}>
-          <CombatDuration combat={activeCombat} />
           <button
             disabled={viewOnly}
             onClick={() =>
