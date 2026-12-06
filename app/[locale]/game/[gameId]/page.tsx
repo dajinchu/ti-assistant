@@ -1,4 +1,5 @@
 import Link from "next/link";
+import InstallPrompt from "../../../../src/components/InstallPrompt/InstallPrompt";
 import Conditional from "../../../../src/components/Conditional/Conditional";
 import { getIntl } from "../../../../src/util/server";
 import { rem } from "../../../../src/util/util";
@@ -24,6 +25,7 @@ export default async function Page({
           gap: rem(16),
         }}
       >
+        <InstallPrompt />
         <div className="flexColumn" style={{ alignItems: "stretch" }}>
           <Link
             href={`/game/${gameId}/main`}

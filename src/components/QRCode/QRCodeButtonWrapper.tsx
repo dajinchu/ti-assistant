@@ -12,7 +12,7 @@ const BASE_URL = getSiteUrl("https://dev.ti-assistant.com");
 function getQRCode(gameId: string, size: number): Promise<string> {
   return new Promise<string>((resolve) => {
     QRCode.toDataURL(
-      `${BASE_URL}/game/${gameId}`,
+      `${BASE_URL}/game/${gameId}?source=qr`,
       {
         color: {
           dark: "#cecece",

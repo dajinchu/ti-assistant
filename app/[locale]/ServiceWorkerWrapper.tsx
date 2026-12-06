@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+// Imported for its side effect: starts capturing beforeinstallprompt early.
+import "../../src/util/install";
 
 export default function ServiceWorkerWrapper() {
   useEffect(() => {
