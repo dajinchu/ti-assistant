@@ -23,7 +23,10 @@ import {
 } from "../../../../../../../src/context/dataHooks";
 import { useFactions } from "../../../../../../../src/context/factionDataHooks";
 import { useObjectives } from "../../../../../../../src/context/objectiveDataHooks";
-import { useGameState } from "../../../../../../../src/context/stateDataHooks";
+import {
+  useGameState,
+  useSpeaker,
+} from "../../../../../../../src/context/stateDataHooks";
 import { ClientOnlyHoverMenu } from "../../../../../../../src/HoverMenu";
 import InfluenceSVG from "../../../../../../../src/icons/planets/Influence";
 import { SelectableRow } from "../../../../../../../src/SelectableRow";
@@ -40,12 +43,9 @@ import { Optional } from "../../../../../../../src/util/types/types";
 import { rem } from "../../../../../../../src/util/util";
 import { computeVotes } from "../../../main/phase/agenda/AgendaPhase";
 import styles from "../faction-page.module.scss";
+import InfluenceCard from "./InfluenceCard";
 
-export default function FactionAgendaPhase({
-  factionId,
-}: {
-  factionId: FactionId;
-}) {
+function AgendaBody({ factionId }: { factionId: FactionId }) {
   const actionLog = useActionLog();
   const agendas = useAgendas();
   const attachments = useAttachments();
@@ -58,6 +58,7 @@ export default function FactionAgendaPhase({
   const options = useOptions();
   const planets = usePlanets();
   const state = useGameState();
+  const isSpeaker = useSpeaker() === factionId;
   const strategyCards = useStrategyCards();
   const techs = useTechs();
   const viewOnly = useViewOnly();
@@ -103,6 +104,17 @@ export default function FactionAgendaPhase({
       }
       return 1;
     });
+    if (!isSpeaker) {
+      return (
+        <div className="flexRow" style={{ opacity: 0.7 }}>
+          <FormattedMessage
+            id="oGilkZ"
+            description="Shown to a player other than the speaker while the speaker has not revealed an agenda."
+            defaultMessage="Waiting for the speaker"
+          />
+        </div>
+      );
+    }
     return (
       <LabeledDiv
         label={
@@ -265,7 +277,7 @@ export default function FactionAgendaPhase({
               </div>
             </SelectableRow>
           </LabeledDiv>
-        ) : (
+        ) : !isSpeaker ? null : (
           <LabeledDiv
             label={
               <FormattedMessage
@@ -460,7 +472,7 @@ export default function FactionAgendaPhase({
           </React.Fragment>
         )}
         <LabeledLine />
-        {isTie ? (
+        {isTie && (isSpeaker || tieBreak) ? (
           !tieBreak ? (
             <LabeledDiv
               label={
@@ -560,6 +572,19 @@ export default function FactionAgendaPhase({
           </div>
         ) : null}
       </div>
+    </>
+  );
+}
+
+export default function FactionAgendaPhase({
+  factionId,
+}: {
+  factionId: FactionId;
+}) {
+  return (
+    <>
+      <InfluenceCard factionId={factionId} />
+      <AgendaBody factionId={factionId} />
     </>
   );
 }

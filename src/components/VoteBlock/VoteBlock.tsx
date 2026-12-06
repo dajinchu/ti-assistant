@@ -453,6 +453,12 @@ export function computeRemainingVotes(
     if (influenceNeeded > 0) {
       remainingVotes = Math.max(remainingVotes - influenceNeeded, 0);
     }
+    // While planets are tracked, availableVotes is a manual correction on top
+    // of the planets (for a game that stopped tracking planets part way).
+    remainingVotes = Math.max(
+      remainingVotes + (faction.availableVotes ?? 0),
+      0,
+    );
   }
 
   let extraVotes = 0;

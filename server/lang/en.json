@@ -159,6 +159,10 @@
     "defaultMessage": "Expansions:",
     "description": "A label for a selector specifying which expansions should be enabled."
   },
+  "2obI9U": {
+    "defaultMessage": "Your influence",
+    "description": "Label for a card showing how much influence the viewing player has to vote with."
+  },
   "33YjUQ": {
     "defaultMessage": "Allow Voting",
     "description": "Text on a button that will allow a faction to vote."
@@ -190,6 +194,10 @@
   "3xEbCN": {
     "defaultMessage": "Codex IV",
     "description": "Text on a button that will enable/disable Codex IV."
+  },
+  "4/2ahw": {
+    "defaultMessage": "Adjust",
+    "description": "Button that opens controls for correcting a number."
   },
   "43UU69": {
     "defaultMessage": "Component",
@@ -338,6 +346,10 @@
   "8pDaHZ": {
     "defaultMessage": "Got it",
     "description": "Button that closes the install instructions on the last step."
+  },
+  "8v2LV4": {
+    "defaultMessage": "Increase",
+    "description": "Label for a button that raises a number by one."
   },
   "9+UuFt": {
     "defaultMessage": "Ground Combat",
@@ -4603,6 +4615,10 @@
     "defaultMessage": "{count, plural, one {Ability} other {Abilities}}",
     "description": "Header for a section listing out abilities."
   },
+  "I6Ero5": {
+    "defaultMessage": "Enter your influence",
+    "description": "Status strip prompt asking the player to enter their influence."
+  },
   "IG7CG4": {
     "defaultMessage": "{count} {count, plural, one {Space Dock} other {Space Docks}}",
     "description": "A number of Space Dock units."
@@ -5050,6 +5066,10 @@
   "MQuDvz": {
     "defaultMessage": "Splice",
     "description": "Badge on a component action: run a splice next."
+  },
+  "MS3JUZ": {
+    "defaultMessage": "Decrease",
+    "description": "Label for a button that lowers a number by one."
   },
   "MY1df7": {
     "defaultMessage": "Copied",
@@ -5794,6 +5814,10 @@
   "NxpzKH": {
     "defaultMessage": "End Turn",
     "description": "Text on a button that will end the player's turn."
+  },
+  "O2CIDX": {
+    "defaultMessage": "Done",
+    "description": "Button that closes a set of controls."
   },
   "OAXWRP": {
     "defaultMessage": "Map Builder",
@@ -11643,6 +11667,10 @@
     "defaultMessage": "Purge Tech",
     "description": "Label on a hover menu used to purge a tech."
   },
+  "oGilkZ": {
+    "defaultMessage": "Waiting for the speaker",
+    "description": "Shown to a player other than the speaker while the speaker has not revealed an agenda."
+  },
   "opWnkD": {
     "defaultMessage": "Defending against {faction}",
     "description": "Shows the viewing player is the defender in the current combat."
@@ -11678,6 +11706,10 @@
   "qUri/M": {
     "defaultMessage": "Retreat",
     "description": "Name of the Retreat step of a space combat."
+  },
+  "qvYmsr": {
+    "defaultMessage": "Confirm {influence}",
+    "description": "Button confirming the shown influence is correct. Includes the number."
   },
   "r2htpd": {
     "defaultMessage": "Factions",
@@ -11758,6 +11790,10 @@
   "tRSmnH": {
     "defaultMessage": "By tech",
     "description": "Switch that lists every owned tech with the players who own it."
+  },
+  "tcVfBA": {
+    "defaultMessage": "Reset",
+    "description": "Button that clears a manual correction and goes back to the calculated value."
   },
   "tocXJ4": {
     "defaultMessage": "Reset",

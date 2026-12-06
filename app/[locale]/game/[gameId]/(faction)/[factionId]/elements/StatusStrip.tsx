@@ -18,6 +18,7 @@ import {
 } from "../../../../../../../src/context/factionDataHooks";
 import { useActiveFactionId } from "../../../../../../../src/context/gameDataHooks";
 import { usePhase } from "../../../../../../../src/context/stateDataHooks";
+import { useNeedsInfluence } from "./InfluenceCard";
 import styles from "./Strip.module.scss";
 import { isStrategyCardAction } from "./SecondaryPrompt";
 import { useTurnQueue } from "./turnOrder";
@@ -29,6 +30,7 @@ export type StripState =
       opponent: FactionId;
       attacking: boolean;
     }
+  | { kind: "influence" }
   | { kind: "turn" }
   | { kind: "waiting"; queue: FactionId[] }
   | { kind: "passed" };
@@ -39,7 +41,8 @@ export function stripLeadsToTurn(state: StripState | undefined) {
   return (
     state?.kind === "turn" ||
     state?.kind === "secondary" ||
-    state?.kind === "combat"
+    state?.kind === "combat" ||
+    state?.kind === "influence"
   );
 }
 
@@ -50,12 +53,14 @@ export function useStripState(factionId: FactionId): StripState | undefined {
   const combat = useActiveCombat();
   const secondary = useFactionSecondary(factionId);
   const queue = useTurnQueue(factionId);
+  const needsInfluence = useNeedsInfluence(factionId);
 
   const myTurn =
     activeFactionId === factionId &&
     (phase === "STRATEGY" || phase === "ACTION");
   if (phase !== "ACTION" && !myTurn) {
-    return undefined;
+    // Agenda phase: no secondary or combat to outrank it.
+    return needsInfluence ? { kind: "influence" } : undefined;
   }
   if (activeFactionId && activeFactionId !== factionId) {
     if (isStrategyCardAction(action) && secondary === "PENDING") {
@@ -213,6 +218,23 @@ export default function StatusStrip({
                 }}
               />
             )}
+          </span>
+          {chevron}
+        </button>
+      );
+    case "influence":
+      return (
+        <button
+          data-strip={state.kind}
+          className={`${styles.Strip} ${styles.act}`}
+          onClick={goToTurn}
+        >
+          <span className={styles.Text}>
+            <FormattedMessage
+              id="I6Ero5"
+              description="Status strip prompt asking the player to enter their influence."
+              defaultMessage="Enter your influence"
+            />
           </span>
           {chevron}
         </button>
