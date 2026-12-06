@@ -382,10 +382,8 @@ export function FactionVPControl({ factionId }: { factionId: FactionId }) {
   );
 }
 
-// Victory points as a strong Cinzel numeral with the game's target beside it.
+// Victory points as a plain Cinzel numeral.
 export function VPNumeral({ value, size = 36 }: { value: number; size?: number }) {
-  const options = useOptions();
-  const target = options["victory-points"];
   return (
     <span
       className={styles.VPNumeral}
@@ -394,7 +392,6 @@ export function VPNumeral({ value, size = 36 }: { value: number; size?: number }
       aria-label={`${value}`}
     >
       <span className={styles.VPValue}>{value}</span>
-      {target ? <span className={styles.VPTarget}>/{target}</span> : null}
     </span>
   );
 }
