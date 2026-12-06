@@ -1,20 +1,32 @@
-.LeftColumn {
-  padding-top: 5.25rem;
+.LeftColumn.LeftColumn {
+  align-self: flex-start;
+  justify-content: flex-start;
+  flex: none;
+  padding: 1.75rem 0.75rem 1rem;
   width: 20.75rem;
+  position: sticky;
+  top: 3.25rem;
+  background-color: var(--disabled-bg);
+  border-radius: 0.1875rem;
 }
 
-.MiddleColumn {
-  padding-top: 2.5rem;
+.MiddleColumn.MiddleColumn {
+  justify-content: flex-start;
+  padding-top: 0.5rem;
+  flex: 1;
+  min-width: 0;
   align-items: stretch;
   min-height: calc(100dvh - 6.5rem);
 }
 
 @media only screen and (max-width: 37.5rem) {
-  .LeftColumn {
+  .LeftColumn.LeftColumn {
     padding-top: 3.5rem;
+    position: static;
+    width: 100%;
   }
 
-  .MiddleColumn {
+  .MiddleColumn.MiddleColumn {
     padding-top: 0;
     min-height: fit-content;
   }

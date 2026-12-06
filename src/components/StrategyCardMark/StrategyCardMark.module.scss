@@ -99,3 +99,19 @@
   align-items: flex-end;
   padding-bottom: 7%;
 }
+
+.NumberTag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: var(--cc);
+  color: var(--ctx);
+  font-family: var(--main-font);
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1;
+  clip-path: polygon(0 0, calc(100% - 0.4rem) 0, 100% 0.4rem, 100% 100%, 0 100%);
+}

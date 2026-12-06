@@ -23,24 +23,37 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
-  gap: 0.5rem;
+  justify-content: flex-start;
+  gap: 0.625rem;
 
-  min-height: calc(100dvh - 12rem);
-
+  flex: none;
+  width: 16rem;
+  position: sticky;
+  top: 3.25rem;
   margin: 0;
-  white-space: nowrap;
-  padding-left: 1.25rem;
+  white-space: normal;
+  padding: 1rem 0.75rem 1rem 2.25rem;
+  background-color: var(--disabled-bg);
+  border-radius: 0.1875rem;
+  font-weight: 700;
+}
+
+.LeftColumn li::marker {
+  font-family: var(--main-font);
+  font-weight: 800;
+  color: var(--dimmed-text);
 }
 
 .MainColumn {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0.75rem;
 
-  width: 100%;
+  flex: 1;
+  min-width: 0;
+  padding-top: 0.5rem;
   min-height: calc(100dvh - 6.5rem);
 }
 

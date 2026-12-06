@@ -9,6 +9,7 @@ import ExpeditionSelector from "../../../../../../../src/components/Expedition/E
 import ActiveFrame from "../../../../../../../src/components/ActiveFrame/ActiveFrame";
 import {
   StrategyCardMini,
+  StrategyCardNumber,
   strategyCardNumber,
 } from "../../../../../../../src/components/StrategyCardMark/StrategyCardMark";
 import TimerDisplay from "../../../../../../../src/components/TimerDisplay/TimerDisplay";
@@ -228,10 +229,7 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
             disabled={viewOnly}
           >
             <span className={styles.CardChip}>
-              <StrategyCardMini
-                number={strategyCardNumber(card)}
-                height={22}
-              />
+              <StrategyCardNumber number={strategyCardNumber(card)} />
               {card.name}
             </span>
           </Chip>
@@ -1588,7 +1586,7 @@ export function NextPlayerButtons({
 
   return (
     <div className="flexColumn" style={{ alignItems: "flex-start" }}>
-      <div className="flexRow" style={{ gap: rem(12) }}>
+      <div className={`flexRow ${styles.NextRow}`} style={{ gap: rem(12) }}>
         <button
           onClick={() => dataUpdate(Events.EndTurnEvent({}))}
           className={`${styles.EndTurnButton} primary`}
@@ -1710,6 +1708,7 @@ function ActivePlayerColumn({
                 turnTime ? (
                   <TimerDisplay
                     time={turnTime.time}
+                    hideHours
                     style={{
                       fontSize: rem(48),
                       fontWeight: 800,

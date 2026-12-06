@@ -67,6 +67,9 @@ export default function ActiveFrame({
           <div className={styles.Who}>
             <div className={styles.Name} style={{ fontSize: `${nameSize}rem` }}>
               {names.name}
+              <span className={styles.Info}>
+                <FactionPanel factionId={factionId} options={options} />
+              </span>
             </div>
             <div className={styles.Sub}>
               {names.playerName ? <span>{names.playerName}</span> : null}
@@ -79,7 +82,6 @@ export default function ActiveFrame({
                   />
                 </span>
               ) : null}
-              <FactionPanel factionId={factionId} options={options} />
             </div>
           </div>
           <div className={styles.Times}>

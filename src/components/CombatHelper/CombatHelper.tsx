@@ -366,6 +366,7 @@ function CombatHintDetails({ hint }: { hint: CombatHint }) {
           alignItems: "flex-start",
           maxWidth: rem(480),
           gap: rem(8),
+          padding: `${rem(12)} ${rem(16)} ${rem(16)}`,
           textAlign: "left",
         }}
       >

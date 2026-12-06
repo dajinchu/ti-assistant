@@ -37,10 +37,12 @@ export default function SettingsModal() {
       <div className="flexRow centered extraLargeFont">
         <div
           style={{
-            backgroundColor: "var(--background-color)",
-            border: "1px solid var(--hidden-border)",
-            padding: `${rem(4)} ${rem(8)}`,
-            borderRadius: rem(4),
+            backgroundColor: "var(--panel-2, var(--background-color))",
+            borderBottom: "3px solid var(--ivory, var(--hidden-border))",
+            padding: `${rem(4)} ${rem(24)}`,
+            textTransform: "uppercase",
+            letterSpacing: "0.08em",
+            fontWeight: 800,
             width: "min-content",
           }}
         >

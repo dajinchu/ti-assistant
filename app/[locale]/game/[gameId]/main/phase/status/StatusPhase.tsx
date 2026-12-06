@@ -7,6 +7,7 @@ import Reminder, {
 import Conditional from "../../../../../../../src/components/Conditional/Conditional";
 import FactionComponents from "../../../../../../../src/components/FactionComponents/FactionComponents";
 import IconDiv from "../../../../../../../src/components/LabeledDiv/IconDiv";
+import PhaseFrame from "../../../../../../../src/components/PhaseFrame/PhaseFrame";
 import LabeledDiv from "../../../../../../../src/components/LabeledDiv/LabeledDiv";
 import ObjectiveCard from "../../../../../../../src/components/ObjectiveRow/ObjectiveCard";
 import ObjectiveSelectHoverMenu from "../../../../../../../src/components/ObjectiveSelectHoverMenu/ObjectiveSelectHoverMenu";
@@ -329,8 +330,8 @@ function MiddleColumn() {
   let innerContent = (
     <div className="flexColumn" style={{ width: "100%" }}>
       {!revealedObjective && !hideObjectives ? (
-        <LabeledDiv
-          label={
+        <PhaseFrame
+          title={
             <FormattedMessage
               id="WHJC8f"
               description="Text telling the players to score objectives."
@@ -636,7 +637,7 @@ function MiddleColumn() {
               );
             })}
           </div>
-        </LabeledDiv>
+        </PhaseFrame>
       ) : (
         <React.Fragment>
           <ActionCardDraws />

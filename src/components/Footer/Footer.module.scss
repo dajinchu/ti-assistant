@@ -156,3 +156,21 @@ div.UpdateBox {
     -webkit-tap-highlight-color: transparent;
   }
 }
+
+// Codex Night restyle: the Update panel reads as a chamfered panel with
+// bordered icon buttons.
+div.UpdateBox {
+  background-color: var(--panel-2, var(--light-bg));
+  border-color: var(--ivory, var(--border-color));
+  border-width: 2px;
+}
+
+.UpdateBoxElement {
+  padding: 0.15rem 0.2rem;
+}
+
+.ButtonLabel {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

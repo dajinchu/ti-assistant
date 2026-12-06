@@ -9,7 +9,7 @@
 
 .Participants {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
@@ -155,4 +155,80 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
+}
+
+// Codex Night restyle (visuals only).
+.Role {
+  flex: 1 1 0;
+  min-width: 7rem;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--hidden-border);
+  border-left: 4px solid var(--ivory, var(--foreground-color));
+  background-color: var(--panel-2, var(--light-bg));
+}
+
+.RoleLabel {
+  font-family: var(--main-font);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.Steps {
+  gap: 0.35rem;
+}
+
+.Step {
+  grid-template-columns: 2rem 1fr;
+  padding: 0.5rem 0.75rem 0.5rem 0.5rem;
+  border: 1px solid var(--hidden-border);
+  border-left: 3px solid var(--hidden-border);
+  background-color: var(--panel-2, var(--light-bg));
+}
+
+.StepNumber {
+  font-family: var(--font-cinzel), var(--main-font);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--ivory, var(--foreground-color));
+}
+
+.StepName {
+  font-family: var(--main-font);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+
+.RoundLabel {
+  margin-top: 0.4rem;
+  font-family: var(--main-font);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  &::after {
+    content: "";
+    flex: 1;
+    border-top: 1px dashed var(--hidden-border);
+  }
+}
+
+.Hint {
+  border-left: 3px solid var(--ivory, var(--foreground-color));
+  font-weight: 600;
+}
+
+.UnknownBadge {
+  border-style: dashed;
+}
+
+.Footer {
+  padding-block: 0.75rem;
+  background-color: var(--light-bg);
+  border-top: 2px solid var(--ivory, var(--foreground-color));
 }

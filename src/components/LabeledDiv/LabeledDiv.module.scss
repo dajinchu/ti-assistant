@@ -51,7 +51,9 @@
   border-radius: 0.125rem;
   padding: 0 4px;
   color: var(--color);
-  font-weight: 700;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 // Nested frames step up one panel so they stay distinct from their parent.

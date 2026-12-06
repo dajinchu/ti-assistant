@@ -168,3 +168,13 @@ export function StrategyCardBig({
     </div>
   );
 }
+
+// The simplest mark: the card number in a box filled with the card colour.
+// Legible at button size.
+export function StrategyCardNumber({ number }: { number: number }) {
+  return (
+    <span className={styles.NumberTag} style={colorVars(number)}>
+      {number}
+    </span>
+  );
+}
