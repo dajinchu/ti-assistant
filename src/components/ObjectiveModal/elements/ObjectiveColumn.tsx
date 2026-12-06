@@ -7,6 +7,7 @@ import { Events } from "../../../util/api/events";
 import { Optional } from "../../../util/types/types";
 import { rem } from "../../../util/util";
 import FormattedDescription from "../../FormattedDescription/FormattedDescription";
+import styles from "../ObjectivePanel.module.scss";
 import GridHeader from "./GridHeader";
 import ScorableFactionIcon from "./ScorableFactionIcon";
 
@@ -32,9 +33,13 @@ function InfoContent({ objective }: { objective: Objective }) {
 export default function ObjectiveColumn({
   objective,
   orderedFactionIds,
+  color,
+  typeLabel,
 }: {
   objective: Optional<Objective>;
   orderedFactionIds: FactionId[];
+  color?: string;
+  typeLabel?: string;
 }) {
   const dataUpdate = useDataUpdate();
   const viewOnly = useViewOnly();
@@ -58,18 +63,21 @@ export default function ObjectiveColumn({
 
   return (
     <>
-      <GridHeader>
-        <div
-          className="flexColumn"
-          style={{
-            height: "100%",
-            justifyContent: "space-between",
-            gap: rem(2),
-            position: "relative",
-            fontSize: description ? rem(12) : undefined,
-            fontFamily: !description ? "var(--main-font)" : undefined,
-          }}
-        >
+      <GridHeader color={color}>
+        <div className={styles.objectiveText}>
+          {typeLabel ? (
+            <div className={styles.objectiveType} style={{ color }}>
+              {typeLabel}
+            </div>
+          ) : null}
+          <div className={styles.objectiveName}>{objective.name}</div>
+          {description ? (
+            <div className={styles.objectiveDescription}>
+              <FormattedDescription description={objective.description} />
+            </div>
+          ) : null}
+        </div>
+        <div className={styles.objectiveControls}>
           {numScorers === 0 && !viewOnly ? (
             <div
               className="icon clickable negative"
@@ -80,26 +88,13 @@ export default function ObjectiveColumn({
               &#x2715;
             </div>
           ) : null}
-          {description ? (
-            <div
-              style={{
-                display: "flex",
-                height: "100%",
-                flexDirection: "row",
-                alignItems: "center",
-              }}
-            >
-              <FormattedDescription description={objective.description} />
-            </div>
-          ) : (
-            objective.name
-          )}
           {description ? null : (
             <InfoModal title={objective.name}>
               <InfoContent objective={objective} />
             </InfoModal>
           )}
         </div>
+        <div className={styles.objectivePoints}>{objective.points}</div>
       </GridHeader>
       {orderedFactionIds.map((factionId) => {
         return (

@@ -1,9 +1,13 @@
-import { use } from "react";
+import { CSSProperties, use } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { SettingsContext } from "../../../context/contexts";
 import { useOptions, useViewOnly } from "../../../context/dataHooks";
 import { useAllFactionColors } from "../../../context/factionDataHooks";
-import { useOrderedFactionIds } from "../../../context/gameDataHooks";
+import {
+  useManualFactionVPs,
+  useOrderedFactionIds,
+  useScoredFactionVPs,
+} from "../../../context/gameDataHooks";
 import {
   useObjectiveRevealOrder,
   useObjectives,
@@ -12,6 +16,8 @@ import { useDataUpdate } from "../../../util/api/dataUpdate";
 import { Events } from "../../../util/api/events";
 import { objectiveTypeString } from "../../../util/strings";
 import { rem } from "../../../util/util";
+import styles from "../ObjectivePanel.module.scss";
+import { VPHexagon } from "../../../FactionSummary";
 import Chip from "../../Chip/Chip";
 import FactionComponents from "../../FactionComponents/FactionComponents";
 import LabeledDiv from "../../LabeledDiv/LabeledDiv";
@@ -20,6 +26,12 @@ import ObjectiveGridSection from "./ObjectiveGridSection";
 import SecretSection from "./SecretsSection";
 import ChipGroup from "../../Chip/ChipGroup";
 import Card from "../../Card/Card";
+
+function FactionVPHexagon({ factionId }: { factionId: FactionId }) {
+  const manualVPs = useManualFactionVPs(factionId);
+  const scoredVPs = useScoredFactionVPs(factionId);
+  return <VPHexagon value={manualVPs + scoredVPs} size={40} />;
+}
 
 export default function ObjectiveGrid({ asModal }: { asModal?: boolean }) {
   const dataUpdate = useDataUpdate();
@@ -33,7 +45,6 @@ export default function ObjectiveGrid({ asModal }: { asModal?: boolean }) {
 
   const { settings, updateSetting } = use(SettingsContext);
 
-  const numRows = orderedFactionIds.length + 1;
   const description = settings["display-objective-description"];
 
   const objectiveArray = Object.values(objectives);
@@ -121,8 +132,10 @@ export default function ObjectiveGrid({ asModal }: { asModal?: boolean }) {
         alignItems: "flex-start",
         width: "100%",
         minHeight: 0,
-        gridAutoFlow: "column",
-        gridTemplateRows: `repeat(${numRows}, 2fr)`,
+        columnGap: rem(4),
+        paddingTop: rem(28),
+        gridAutoFlow: "row",
+        gridTemplateColumns: `minmax(0, 1.6fr) repeat(${orderedFactionIds.length}, minmax(0, 1fr))`,
       }}
     >
       {/* TODO: Move to options menu */}
@@ -170,37 +183,20 @@ export default function ObjectiveGrid({ asModal }: { asModal?: boolean }) {
         </ChipGroup>
       </div>
       {orderedFactionIds.map((name, index) => {
-        const factionColor = factionColors[name]?.border;
         return (
           <div
             key={name}
-            className="flexRow"
-            style={{
-              justifyContent: "flex-start",
-              padding: `0 ${rem(4)}`,
-              height: "100%",
-              position: "relative",
-              borderRadius: rem(3),
-              border: `${"2px"} solid ${factionColor}`,
-              whiteSpace: "nowrap",
-              gap: "0.125rem",
-              fontFamily: "var(--main-font)",
-              color: factionColors[name]?.color,
-              // overflow: "hidden",
-            }}
+            className={styles.factionHeader}
+            style={
+              {
+                "--fc": factionColors[name]?.color,
+                "--fb": factionColors[name]?.border,
+              } as CSSProperties
+            }
           >
             {(options["game-variant"] ?? "normal").startsWith("alliance") &&
             index % 2 !== 0 ? (
-              <div
-                style={{
-                  position: "absolute",
-                  left: rem(-4),
-                  transform: "rotate(270deg)",
-                  transformOrigin: "left bottom",
-                  backgroundColor: "var(--background-color)",
-                  padding: `0 ${rem(4)}`,
-                }}
-              >
+              <div className={styles.allianceTag}>
                 <FormattedMessage
                   id="Promissories.Alliance.Title"
                   defaultMessage="{count, plural, one {Alliance} other {Alliances}}"
@@ -209,51 +205,13 @@ export default function ObjectiveGrid({ asModal }: { asModal?: boolean }) {
                 />
               </div>
             ) : null}
-            {/* <div
-              style={{
-                width: "100%",
-                height: "100%",
-                position: "absolute",
-                opacity: 0.5,
-                zIndex: -1,
-              }}
-            > */}
-            <FactionComponents.Icon factionId={name} size={16} />
-            {/* </div> */}
-            {<FactionComponents.Name factionId={name} />}
-          </div>
-        );
-      })}
-      <div
-        className="flexColumn"
-        style={{
-          height: "100%",
-          width: "100%",
-          justifyContent: "flex-end",
-          padding: `0 ${rem(4)}`,
-          fontFamily: "var(--main-font)",
-        }}
-      >
-        <FormattedMessage
-          id="PzyYtG"
-          description="Shortened version of Victory Points."
-          defaultMessage="{count, plural, =0 {VPs} one {VP} other {VPs}}"
-          values={{ count: 2 }}
-        />
-      </div>
-      {orderedFactionIds.map((name) => {
-        return (
-          <div
-            key={name}
-            className="flexRow"
-            style={{
-              width: "100%",
-              height: "100%",
-              fontSize: rem(24),
-              fontFamily: "var(--main-font)",
-            }}
-          >
-            {<FactionComponents.VPs factionId={name} />}
+            <div className={styles.factionName}>
+              <FactionComponents.Icon factionId={name} size={20} />
+              <span>
+                <FactionComponents.Name factionId={name} />
+              </span>
+            </div>
+            <FactionVPHexagon factionId={name} />
           </div>
         );
       })}
@@ -263,10 +221,9 @@ export default function ObjectiveGrid({ asModal }: { asModal?: boolean }) {
           gridColumn: "1 / 2",
           gridRow: "1 / 2",
           height: "100%",
-          alignItems: "center",
+          alignItems: "flex-start",
           justifyContent: "flex-end",
           width: "100%",
-          paddingTop: asModal ? undefined : rem(36),
         }}
       >
         {viewOnly ? null : (
@@ -322,18 +279,17 @@ export default function ObjectiveGrid({ asModal }: { asModal?: boolean }) {
       <ObjectiveGridSection
         type="STAGE ONE"
         selectedObjectives={selectedStageOneObjectives}
-        startColumn={3}
+        startColumn={2}
       />
       <ObjectiveGridSection
         type="STAGE TWO"
         selectedObjectives={selectedStageTwoObjectives}
-        startColumn={3 + selectedStageOneObjectives.length}
+        startColumn={2 + selectedStageOneObjectives.length}
       />
       <SecretSection
         orderedFactionIds={orderedFactionIds}
-        numRows={orderedFactionIds.length + 1}
         startingColumn={
-          3 +
+          2 +
           selectedStageOneObjectives.length +
           selectedStageTwoObjectives.length
         }

@@ -1,22 +1,16 @@
-import { PropsWithChildren } from "react";
-import { rem } from "../../../util/util";
+import { CSSProperties, PropsWithChildren } from "react";
+import styles from "../ObjectivePanel.module.scss";
 
-export default function GridHeader({ children }: PropsWithChildren) {
+export default function GridHeader({
+  children,
+  color,
+}: PropsWithChildren<{ color?: string }>) {
   return (
     <div
-      className="flexColumn"
-      style={{
-        height: "100%",
-        justifyContent: "flex-end",
-        fontSize: rem(14),
-        minWidth: rem(62),
-        maxWidth: rem(92),
-        padding: `0 ${rem(2)}`,
-        whiteSpace: "normal",
-        textAlign: "center",
-      }}
+      className={styles.gridHeader}
+      style={{ "--edge": color ?? "var(--panel-4)" } as CSSProperties}
     >
-      <div style={{ maxWidth: rem(84), height: "100%" }}>{children}</div>
+      {children}
     </div>
   );
 }

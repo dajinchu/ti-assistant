@@ -14,17 +14,15 @@ import FactionComponents from "../../FactionComponents/FactionComponents";
 import { ModalContent } from "../../Modal/Modal";
 import ObjectiveRow from "../../ObjectiveRow/ObjectiveRow";
 import ObjectiveSelectHoverMenu from "../../ObjectiveSelectHoverMenu/ObjectiveSelectHoverMenu";
+import styles from "../ObjectivePanel.module.scss";
 import GridHeader from "./GridHeader";
 import ObjectiveCard from "../../ObjectiveRow/ObjectiveCard";
 
 export default function SecretSection({
-  numRows,
   orderedFactionIds,
-  startingColumn,
 }: {
-  numRows: number;
   orderedFactionIds: FactionId[];
-  startingColumn: number;
+  startingColumn?: number;
 }) {
   const secretObjectives = useObjectivesOfType("SECRET");
   const { openModal } = use(ModalContext);
@@ -40,54 +38,18 @@ export default function SecretSection({
 
   return (
     <>
-      <div
-        className="flexRow"
-        style={{
-          position: "absolute",
-          width: "100%",
-          zIndex: -1,
-          opacity: 0.75,
-          bottom: 0,
-          gridColumn: `${startingColumn} / ${startingColumn + 1}`,
-          gridRow: "1 / 2",
-          borderRadius: "100%",
-        }}
-      >
-        <ObjectivesMenuSVG borderColor="red" />
-      </div>
-      <div
-        className="flexRow"
-        style={{
-          position: "absolute",
-          zIndex: -1,
-          width: "100%",
-          height: "100%",
-          gridColumn: `${startingColumn} / ${startingColumn + 1}`,
-          gridRow: `2 / ${numRows + 1}`,
-          borderLeft: `${"1px"} solid red`,
-          borderRight: `${"1px"} solid grey`,
-        }}
-      >
-        <div
-          style={{
-            position: "absolute",
-            left: 0,
-            marginBottom: rem(-72),
-            transform: "rotate(270deg)",
-            transformOrigin: "left center",
-            backgroundColor: "var(--background-color)",
-            padding: `0 ${rem(4)}`,
-            color: "red",
-          }}
-        >
+      <GridHeader color="red">
+        <div className={styles.secretsLabel}>
+          <div className={styles.secretsIcon}>
+            <ObjectivesMenuSVG borderColor="red" />
+          </div>
           <FormattedMessage
             id="QrrIrN"
             description="The title of secret objectives."
             defaultMessage="Secrets"
           />
         </div>
-      </div>
-      <GridHeader></GridHeader>
+      </GridHeader>
       {orderedFactionIds.map((factionId) => {
         const factionSecrets = secretsByFaction[factionId] ?? [];
         let opacity = 1;
@@ -108,15 +70,8 @@ export default function SecretSection({
         return (
           <div
             key={factionId}
-            className="flexRow"
-            style={{
-              cursor: "pointer",
-              position: "relative",
-              width: "100%",
-              height: "100%",
-              padding: `0 ${rem(4)}`,
-              opacity: opacity,
-            }}
+            className={styles.countCell}
+            style={{ opacity: opacity }}
             onClick={() => {
               openModal(
                 <ModalContent
@@ -136,32 +91,7 @@ export default function SecretSection({
               );
             }}
           >
-            <FactionComponents.Icon factionId={factionId} size="80%" />
-            <div
-              className="flexRow"
-              style={{
-                position: "absolute",
-                width: "100%",
-                height: "100%",
-              }}
-            >
-              <div
-                className="flexRow"
-                style={{
-                  position: "absolute",
-                  backgroundColor: "var(--light-bg)",
-                  borderRadius: "100%",
-                  marginLeft: "44%",
-                  marginTop: "44%",
-                  boxShadow: `${"1px"} ${"1px"} ${"4px"} black`,
-                  width: rem(24),
-                  height: rem(24),
-                  zIndex: 2,
-                }}
-              >
-                {factionSecrets.length}
-              </div>
-            </div>
+            {factionSecrets.length}
           </div>
         );
       })}

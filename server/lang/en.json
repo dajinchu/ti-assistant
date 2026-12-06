@@ -5159,10 +5159,6 @@
     "defaultMessage": "No Starting Tech",
     "description": "Message explaining that a faction has no starting tech."
   },
-  "NUNF0C": {
-    "defaultMessage": "Faction Details",
-    "description": "Label for a section of faction details."
-  },
   "NVROOz": {
     "defaultMessage": "Assign Hits",
     "description": "Name of the Assign Hits step of a combat."

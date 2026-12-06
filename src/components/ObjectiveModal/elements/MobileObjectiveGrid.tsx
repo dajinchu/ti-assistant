@@ -22,6 +22,7 @@ import { rem } from "../../../util/util";
 import { CollapsibleSection } from "../../CollapsibleSection";
 import FactionComponents from "../../FactionComponents/FactionComponents";
 import FactionSelectRadialMenu from "../../FactionSelectRadialMenu/FactionSelectRadialMenu";
+import { VPHexagon } from "../../../FactionSummary";
 import LabeledDiv from "../../LabeledDiv/LabeledDiv";
 import { ModalContent } from "../../Modal/Modal";
 import ObjectiveRow from "../../ObjectiveRow/ObjectiveRow";
@@ -257,7 +258,10 @@ export default function MobileObjectiveGrid() {
             color="orange"
             style={{ width: "100%" }}
           >
-            <div className="flexColumn">
+            <div
+              className="flexColumn"
+              style={{ alignItems: "stretch", padding: "0 0.75rem" }}
+            >
               {selectedStageOneObjectives.map((objective) => {
                 if (!objective) {
                   return (
@@ -273,6 +277,7 @@ export default function MobileObjectiveGrid() {
                   <React.Fragment key={objective.id}>
                     <ObjectiveRow
                       objectiveId={objective.id}
+                      showDescription
                       removeObjective={
                         (objective.scorers ?? []).length === 0 && !viewOnly
                           ? () => {
@@ -313,7 +318,10 @@ export default function MobileObjectiveGrid() {
             color="royalblue"
             style={{ width: "100%" }}
           >
-            <div className="flexColumn">
+            <div
+              className="flexColumn"
+              style={{ alignItems: "stretch", padding: "0 0.75rem" }}
+            >
               {selectedStageTwoObjectives.map((objective) => {
                 if (!objective) {
                   return (
@@ -329,6 +337,7 @@ export default function MobileObjectiveGrid() {
                   <React.Fragment key={objective.id}>
                     <ObjectiveRow
                       objectiveId={objective.id}
+                      showDescription
                       removeObjective={
                         (objective.scorers ?? []).length === 0 && !viewOnly
                           ? () => {
@@ -993,34 +1002,15 @@ function FactionNameAndVPs({ factionId }: { factionId: FactionId }) {
   const VPs = manualVPs + scoredVPs;
 
   return (
-    <LabeledDiv
-      label={<FactionComponents.Name factionId={factionId} />}
-      color={colors.color}
-      borderColor={colors.border}
-      opts={{ fixedWidth: true }}
+    <div
+      className={styles.vpCard}
+      style={{ "--fc": colors.color } as CSSProperties}
     >
-      <div
-        className="flexRow"
-        style={{
-          width: "100%",
-          height: "100%",
-          position: "absolute",
-          opacity: 0.75,
-          zIndex: -1,
-          left: 0,
-          top: 0,
-        }}
-      >
-        <FactionComponents.Icon factionId={factionId} size="90%" />
+      <div className={styles.vpCardName}>
+        <FactionComponents.Icon factionId={factionId} size={20} />
+        <FactionComponents.Name factionId={factionId} />
       </div>
-      <div
-        className="flexRow"
-        style={{
-          justifyContent: "center",
-          fontSize: rem(28),
-          width: "100%",
-        }}
-      >
+      <div className={styles.vpCardValue}>
         {!viewOnly && VPs > 0 ? (
           <div
             className="arrowDown"
@@ -1031,9 +1021,7 @@ function FactionNameAndVPs({ factionId }: { factionId: FactionId }) {
         ) : (
           <div style={{ width: rem(12) }}></div>
         )}
-        <div className="flexRow" style={{ width: rem(24) }}>
-          {VPs}
-        </div>
+        <VPHexagon value={VPs} size={44} />
         {!viewOnly ? (
           <div
             className="arrowUp"
@@ -1043,7 +1031,7 @@ function FactionNameAndVPs({ factionId }: { factionId: FactionId }) {
           <div style={{ width: rem(12) }}></div>
         )}
       </div>
-    </LabeledDiv>
+    </div>
   );
 }
 

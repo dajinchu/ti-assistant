@@ -5,6 +5,8 @@
   align-items: center;
 
   margin-top: 3rem;
+  // Radial menus keep hidden options positioned past the viewport edge.
+  overflow-x: clip;
 }
 
 @media only screen and (max-width: 75rem) {

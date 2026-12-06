@@ -1,7 +1,6 @@
 import { useIntl } from "react-intl";
 import { useOrderedFactionIds } from "../../../context/gameDataHooks";
 import { objectiveTypeString } from "../../../util/strings";
-import { rem } from "../../../util/util";
 import ObjectiveColumn from "./ObjectiveColumn";
 
 function getObjectiveColor(type: ObjectiveType) {
@@ -11,62 +10,35 @@ function getObjectiveColor(type: ObjectiveType) {
     case "STAGE TWO":
       return "royalblue";
   }
+  return "var(--foreground-color)";
 }
 
+// Each selected objective is one row of the grid: the objective, then a cell
+// per faction. The stage is shown by the objective's colour and tag.
 export default function ObjectiveGridSection({
   type,
   selectedObjectives,
-  startColumn,
 }: {
   type: ObjectiveType;
   selectedObjectives: Objective[];
-  startColumn: number;
+  startColumn?: number;
 }) {
   const intl = useIntl();
   const orderedFactionIds = useOrderedFactionIds("ALLIANCE");
 
-  const numRows = orderedFactionIds.length + 1;
-
-  const numColumns = selectedObjectives.length;
-
   const color = getObjectiveColor(type);
+  const typeLabel = objectiveTypeString(type, intl);
 
   return (
     <>
-      <div
-        className="flexRow"
-        style={{
-          position: "absolute",
-          zIndex: -1,
-          width: "100%",
-          height: "100%",
-          gridColumn: `${startColumn} / ${numColumns + startColumn}`,
-          gridRow: `2 / ${numRows + 1}`,
-          borderLeft: `${"1px"} solid ${color}`,
-        }}
-      >
-        <div
-          style={{
-            position: "absolute",
-            left: 0,
-            marginBottom: rem(-68),
-            transform: "rotate(270deg)",
-            transformOrigin: "left center",
-            backgroundColor: "var(--background-color)",
-            padding: `0 ${rem(4)}`,
-            color,
-            whiteSpace: "nowrap",
-          }}
-        >
-          {objectiveTypeString(type, intl)}
-        </div>
-      </div>
       {selectedObjectives.map((objective) => {
         return (
           <ObjectiveColumn
             key={objective.id}
             objective={objective}
             orderedFactionIds={orderedFactionIds}
+            color={color}
+            typeLabel={typeLabel}
           />
         );
       })}

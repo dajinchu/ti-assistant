@@ -28,6 +28,29 @@ export default function ScorableFactionIcon({
   }
 
   const scoredObjective = objective.scorers?.includes(factionId);
+  if (inGrid) {
+    return (
+      <div
+        className={`${styles.scoreCell} ${scoredObjective ? styles.scored : ""} ${
+          viewOnly ? styles.viewOnly : ""
+        }`}
+        style={{ "--fc": colors.color } as CSSProperties}
+        title={objective.name}
+        onClick={() => {
+          if (viewOnly) {
+            return;
+          }
+          if (scoredObjective) {
+            dataUpdate(Events.UnscoreObjectiveEvent(factionId, objective.id));
+          } else {
+            dataUpdate(Events.ScoreObjectiveEvent(factionId, objective.id));
+          }
+        }}
+      >
+        {scoredObjective ? "\u2713" : null}
+      </div>
+    );
+  }
   return (
     <div
       className={`flexRow ${styles.selected} ${
