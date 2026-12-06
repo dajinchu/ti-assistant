@@ -5,6 +5,7 @@ import { useFactionSecondary } from "../../../../../../../src/context/factionDat
 import { useActiveFactionId } from "../../../../../../../src/context/gameDataHooks";
 import { useDataUpdate } from "../../../../../../../src/util/api/dataUpdate";
 import { Events } from "../../../../../../../src/util/api/events";
+import GiveNotes from "./GiveNotes";
 import { useCombatHelperAutoOpen } from "../../../../../../../src/components/CombatHelper/useCombatHelperAutoOpen";
 import {
   AdditionalActions,
@@ -60,6 +61,7 @@ export default function FactionActionPhase({
   return (
     <>
       <FactionActionButtons factionId={factionId} />
+      <GiveNotes factionId={factionId} />
       <div
         className="flexColumn"
         style={{ width: "95%", alignItems: "flex-start" }}

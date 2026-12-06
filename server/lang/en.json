@@ -4627,6 +4627,10 @@
     "defaultMessage": "Average Scorers per game: {number} - ({total} in {games} games)",
     "description": "Statistic about the number of scorers of a public objective."
   },
+  "J4KbYG": {
+    "defaultMessage": "Given to",
+    "description": "Caption above the player a promissory note was given to."
+  },
   "JD52wC": {
     "defaultMessage": "Announce Retreats",
     "description": "Name of the Announce Retreats step of a space combat."
@@ -6591,6 +6595,10 @@
     "defaultMessage": "Component",
     "description": "Type label for a component of an unspecified kind."
   },
+  "PIFp4A": {
+    "defaultMessage": "Your Other Points",
+    "description": "The title of a section for a player's own assorted victory points."
+  },
   "PWXbsW": {
     "defaultMessage": "Defense Ranking: {val} of {count}",
     "description": "Statistic ranking how defensive a faction is."
@@ -7898,6 +7906,10 @@
   "SqFE9l": {
     "defaultMessage": "Discard any number of Unit Upgrades",
     "description": "Label for a section used to discard unit upgrades."
+  },
+  "SqrJ9W": {
+    "defaultMessage": "Give",
+    "description": "Label on a button that hands a promissory note to the selected player."
   },
   "Strategy Cards.Aeterna.Primary": {
     "defaultMessage": "Immediately score 1 public objective if you fulfill its requirements; otherwise, draw 1 paradigm.{br}Gain 1 victory point if you control Mecatol Rex; otherwise, draw 1 secret objective.",
@@ -10591,6 +10603,10 @@
     "defaultMessage": "Group by",
     "description": "Label for a group of buttons for selecting which option to group by."
   },
+  "WxUPw+": {
+    "defaultMessage": "Received from",
+    "description": "Caption above the players that gave a promissory note to this player."
+  },
   "X+daca": {
     "defaultMessage": "Twilight's Fall",
     "description": "Text on a button that will enable/disable the Twilight's Fall gamemode."
@@ -11086,6 +11102,10 @@
   "a1rHE+": {
     "defaultMessage": "+1 VP for controlling Mecatol Rex",
     "description": "Message telling a player that they get a victory point."
+  },
+  "aNTmiy": {
+    "defaultMessage": "Give",
+    "description": "Title of a section for handing a promissory note to another player."
   },
   "aO0PYJ": {
     "defaultMessage": "Stats",
@@ -11598,6 +11618,10 @@
   "wv1gA8": {
     "defaultMessage": "Units",
     "description": "Tab showing the units of each player in a combat."
+  },
+  "wvc728": {
+    "defaultMessage": "Swap",
+    "description": "Label on a button that trades promissory notes with the selected player."
   },
   "x+prCn": {
     "defaultMessage": "Command Tokens",

@@ -1,0 +1,166 @@
+// Faction pickers for giving notes, and the "other" victory point controls.
+
+.Choices {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.Choice {
+  --fc: var(--foreground-color);
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.625rem 0.25rem 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  background-color: var(--panel-3);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fc) 45%, transparent);
+}
+
+.Choice.picked,
+.Choice.picked:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--fc) 28%, var(--panel-2));
+  box-shadow: inset 0 0 0 2px var(--fc);
+}
+
+.ChoiceName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 7rem;
+}
+
+.GiveCard {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.625rem 0.625rem 0.75rem 0.875rem;
+  background-color: var(--panel-2);
+  box-shadow: inset 0.25rem 0 0 var(--ivory);
+  border-radius: 0.125rem;
+}
+
+.GiveHead {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.GiveTitle {
+  margin: 0;
+  flex: 1 1 auto;
+  font-family: var(--main-font);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: 0.9375rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.NoteTabs {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.NoteTab {
+  flex: 1 1 8rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.NoteTab.open,
+.NoteTab.open:not(:disabled):hover {
+  background-color: var(--panel-4);
+  box-shadow: inset 0 -0.1875rem 0 var(--foreground-color);
+}
+
+.Confirm {
+  min-height: 3rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.Row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.5rem 0.625rem 0.625rem 0.875rem;
+  background-color: var(--panel-2);
+  box-shadow: inset 0.25rem 0 0 var(--edge, var(--panel-4));
+  border-radius: 0.125rem;
+}
+
+.RowHead {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.RowTitle {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--main-font);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.Caption {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+}
+
+.Counter {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.Counter button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 0;
+}
+
+.CounterValue {
+  min-width: 1.5rem;
+  text-align: center;
+  font-family: var(--numeral-font);
+  font-weight: 700;
+  font-size: 1.375rem;
+}
+
+.Holder {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  color: var(--muted-text);
+}
+
+.ConfirmRow {
+  display: flex;
+  flex-direction: row;
+  gap: 0.375rem;
+}
+
+.ConfirmRow > button {
+  flex: 1 1 0;
+}

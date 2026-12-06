@@ -22,6 +22,7 @@ import {
 import { useDataUpdate } from "../../../../../../../src/util/api/dataUpdate";
 import { Events } from "../../../../../../../src/util/api/events";
 import { objectiveTypeString } from "../../../../../../../src/util/strings";
+import OtherVPs from "./OtherVPs";
 import { SecretTab } from "./SecretTab";
 import styles from "./Tabs.module.scss";
 
@@ -266,6 +267,8 @@ export default function ObjectivesTab({ factionId }: { factionId: FactionId }) {
         </div>
       </div>
       <SecretTab factionId={factionId} />
+
+      <OtherVPs factionId={factionId} />
 
       {others.length > 0 ? (
         <div className={styles.Stack} style={{ gap: "0.25rem" }}>
