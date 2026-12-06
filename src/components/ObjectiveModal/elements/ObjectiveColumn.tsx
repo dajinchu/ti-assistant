@@ -30,6 +30,12 @@ function InfoContent({ objective }: { objective: Objective }) {
   );
 }
 
+const DEFAULT_POINTS: Partial<Record<ObjectiveType, number>> = {
+  "STAGE ONE": 1,
+  "STAGE TWO": 2,
+  SECRET: 1,
+};
+
 export default function ObjectiveColumn({
   objective,
   orderedFactionIds,
@@ -58,8 +64,11 @@ export default function ObjectiveColumn({
     <>
       <GridHeader color={color} column={column}>
         <div className={styles.gHeaderTop}>
+          {/* Stage I is 1 VP and Stage II is 2 VP; only flag the exceptions. */}
           <span className={styles.gPoints} style={{ color }}>
-            {objective.points}
+            {objective.points !== DEFAULT_POINTS[objective.type]
+              ? objective.points
+              : null}
           </span>
           <span className={styles.gHeaderControls}>
             {description ? null : (

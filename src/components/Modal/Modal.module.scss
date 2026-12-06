@@ -42,12 +42,22 @@
 
 .ModalContent .Content {
   position: relative;
-  background-color: var(--light-bg);
+  isolation: isolate;
   --local-background: var(--light-bg);
   max-width: 85%;
   margin-block: auto;
-  // Chamfered top-right and bottom-left corners.
   --chamfer: 1.25rem;
+}
+
+// Chamfered top-right and bottom-left corners, painted behind the content so
+// selectors that open past the modal's edge are not clipped.
+.ModalContent .Content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--light-bg);
   clip-path: polygon(
     0 0,
     calc(100% - var(--chamfer)) 0,
@@ -66,6 +76,13 @@
 
   padding: 0.25rem 2.25rem;
   background-color: var(--dark-hover-bg);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer)) 0,
+    100% var(--chamfer),
+    100% 100%,
+    0 100%
+  );
 }
 
 .ModalContent .CloseButton {
@@ -110,6 +127,10 @@
     margin-block: 0;
     border: none;
     border-radius: 0;
+  }
+
+  .ModalContent.FullScreenOnMobile .Content::before,
+  .ModalContent.FullScreenOnMobile .Header {
     clip-path: none;
   }
 

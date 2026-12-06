@@ -1,4 +1,10 @@
-import React, { CSSProperties, use } from "react";
+import React, {
+  CSSProperties,
+  use,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { SettingsContext } from "../../../context/contexts";
 import { useOptions, useViewOnly } from "../../../context/dataHooks";
@@ -28,6 +34,9 @@ import SecretSection from "./SecretsSection";
 import ChipGroup from "../../Chip/ChipGroup";
 import Card from "../../Card/Card";
 
+// The VP total doubles as the way into manual correction: click it to show the
+// small − / + controls, click anywhere else to put them away. Keeps the column
+// narrow so the grid can fit ten public objectives.
 function FactionVPCell({
   factionId,
   row,
@@ -37,10 +46,55 @@ function FactionVPCell({
 }) {
   const manualVPs = useManualFactionVPs(factionId);
   const scoredVPs = useScoredFactionVPs(factionId);
+  const viewOnly = useViewOnly();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    function close(event: PointerEvent | KeyboardEvent) {
+      if (event instanceof KeyboardEvent) {
+        if (event.key === "Escape") setOpen(false);
+        return;
+      }
+      if (!ref.current?.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, [open]);
+
+  const numeral = <VPNumeral value={manualVPs + scoredVPs} size={28} />;
+
   return (
-    <div className={styles.gVP} style={{ gridColumn: 2, gridRow: row }}>
-      <VPNumeral value={manualVPs + scoredVPs} size={28} />
-      <VPAdjust factionId={factionId} />
+    <div
+      ref={ref}
+      className={styles.gVP}
+      style={{ gridColumn: 2, gridRow: row }}
+    >
+      {viewOnly ? (
+        numeral
+      ) : (
+        <button
+          className={styles.gVPButton}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {numeral}
+        </button>
+      )}
+      {open ? (
+        <div className={styles.gVPPopover}>
+          <VPAdjust factionId={factionId} />
+        </div>
+      ) : null}
     </div>
   );
 }

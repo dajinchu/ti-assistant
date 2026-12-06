@@ -1,10 +1,27 @@
 // Ivory outer frame with chamfered top-left and bottom-right corners, and a
 // faction-coloured band across the top.
+//
+// The chamfered shapes are painted on ::before layers behind the content rather
+// than clipping the elements themselves, so hover menus can open past the edge.
 .Frame {
   --chamfer: 1.5rem;
-  background-color: var(--ivory);
+  position: relative;
+  isolation: isolate;
   padding: 0.25rem;
   width: 100%;
+}
+
+.Frame::before,
+.Inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.Frame::before {
+  background-color: var(--ivory);
   clip-path: polygon(
     var(--chamfer) 0,
     100% 0,
@@ -17,10 +34,15 @@
 
 .Inner {
   --inner-chamfer: calc(var(--chamfer) - 0.125rem);
-  background-color: var(--light-bg);
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   height: 100%;
+}
+
+.Inner::before {
+  background-color: var(--light-bg);
   clip-path: polygon(
     var(--inner-chamfer) 0,
     100% 0,
@@ -31,10 +53,18 @@
   );
 }
 
+// The band follows the top-left chamfer itself now that Inner no longer clips.
 .Band {
-  height: 0.625rem;
+  --band: 0.625rem;
+  height: var(--band);
   background-color: var(--fc);
   flex: none;
+  clip-path: polygon(
+    var(--inner-chamfer) 0,
+    100% 0,
+    100% 100%,
+    calc(var(--inner-chamfer) - var(--band)) 100%
+  );
 }
 
 .Head {

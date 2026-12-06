@@ -1,7 +1,23 @@
+// The chamfered shapes are painted on ::before layers behind the content rather
+// than clipping the elements themselves, so hover menus can open past the edge.
 .Frame {
   --chamfer: 1.5rem;
+  position: relative;
+  isolation: isolate;
   width: 100%;
   padding: 0.25rem;
+}
+
+.Frame::before,
+.Inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.Frame::before {
   background-color: var(--ivory);
   clip-path: polygon(
     var(--chamfer) 0,
@@ -15,8 +31,13 @@
 
 .Inner {
   --inner: calc(var(--chamfer) - 0.125rem);
-  background-color: var(--light-bg);
+  position: relative;
+  isolation: isolate;
   padding: 1rem 1.25rem 1.25rem;
+}
+
+.Inner::before {
+  background-color: var(--light-bg);
   clip-path: polygon(
     var(--inner) 0,
     100% 0,
@@ -42,10 +63,4 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-}
-
-// A hover menu opening inside the frame must not be cut off by the chamfer.
-.Frame:has(:global(.hoverParent.hover)),
-.Frame:has(:global(.hoverParent.hover)) .Inner {
-  clip-path: none;
 }
