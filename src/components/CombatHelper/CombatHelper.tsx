@@ -10,6 +10,7 @@ import {
   useViewOnly,
 } from "../../context/dataHooks";
 import { useFaction } from "../../context/factionDataHooks";
+import { useFactionCombatTimer } from "../../Timer";
 import { useDataUpdate } from "../../util/api/dataUpdate";
 import { Events } from "../../util/api/events";
 import {
@@ -24,6 +25,7 @@ import { rem } from "../../util/util";
 import Chip from "../Chip/Chip";
 import ChipGroup from "../Chip/ChipGroup";
 import {
+  CombatDuration,
   CombatParticipant,
   CombatTypeName,
 } from "../CombatSection/CombatSection";
@@ -79,6 +81,8 @@ export default function CombatHelper() {
   const viewOnly = useViewOnly();
   const [tab, setTab] = useState<Tab>("STEPS");
 
+  useFactionCombatTimer(activeCombat?.attacker, !!activeCombat);
+  useFactionCombatTimer(activeCombat?.defender, !!activeCombat);
   const attacker = useFaction(activeCombat?.attacker ?? "Vuil'raith Cabal");
   const defender = useFaction(activeCombat?.defender ?? "Vuil'raith Cabal");
 
@@ -148,6 +152,7 @@ export default function CombatHelper() {
           </div>
         </div>
         <div className={styles.EndCombat}>
+          <CombatDuration combat={activeCombat} />
           <button
             disabled={viewOnly}
             onClick={() =>
