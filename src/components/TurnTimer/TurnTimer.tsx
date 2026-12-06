@@ -41,7 +41,7 @@ export default function TurnTimer({ gameTime }: { gameTime: number }) {
     ? Math.max(
         gameTime -
           (finalAction.gameSeconds ?? 0) -
-          getCombatSeconds(combats, gameTime),
+          getCombatSeconds(combats, Date.now()),
         0,
       )
     : 0;

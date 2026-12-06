@@ -436,6 +436,7 @@ export interface Combat extends CombatEvent {
   startSeconds: number;
   endSeconds?: number;
   startMillis: number;
+  endMillis?: number;
 }
 
 // Combats in the order they started. Expects the current turn's log entries.
@@ -461,6 +462,7 @@ export function getCombats(currentTurn: ActionLog) {
     const combat = combats[combats.length - 1];
     if (combat && combat.endSeconds === undefined) {
       combat.endSeconds = logEntry.gameSeconds ?? 0;
+      combat.endMillis = logEntry.timestampMillis;
     }
   }
   return combats;
@@ -474,12 +476,19 @@ export function getActiveCombat(currentTurn: ActionLog) {
   return combat;
 }
 
-// Total seconds spent in combat, counting an active combat up to `gameTime`.
-export function getCombatSeconds(combats: Combat[], gameTime: number) {
+// Seconds a combat lasted, counting an active combat up to `nowMillis`. Uses
+// the log's timestamps, since game time is only saved every so often.
+export function getCombatDuration(combat: Combat, nowMillis: number) {
+  return Math.max(
+    Math.floor(((combat.endMillis ?? nowMillis) - combat.startMillis) / 1000),
+    0,
+  );
+}
+
+// Total seconds spent in combat.
+export function getCombatSeconds(combats: Combat[], nowMillis: number) {
   return combats.reduce(
-    (total, combat) =>
-      total +
-      Math.max((combat.endSeconds ?? gameTime) - combat.startSeconds, 0),
+    (total, combat) => total + getCombatDuration(combat, nowMillis),
     0,
   );
 }
