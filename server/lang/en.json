@@ -2555,6 +2555,10 @@
     "defaultMessage": "Promissories",
     "description": "The title of promissory notes."
   },
+  "CKRE5z": {
+    "defaultMessage": "Attacker",
+    "description": "Label for the active player in a combat."
+  },
   "CKpFBk": {
     "defaultMessage": "Draw 2 secret objectives and keep 1",
     "description": "A step in the setup phase: Draw 2 secret objectives and keep 1."
@@ -2682,6 +2686,434 @@
   "CoNZle": {
     "defaultMessage": "Cannot score Public Objectives",
     "description": "Message telling a player that they cannot score public objectives."
+  },
+  "CombatHints.Arborec.Letani Behemoth.Summary": {
+    "defaultMessage": "mech has PLANETARY SHIELD",
+    "description": "Short summary of what Letani Behemoth does in combat."
+  },
+  "CombatHints.Arborec.Letani Warrior II.Summary": {
+    "defaultMessage": "revive on 6+",
+    "description": "Short summary of what Letani Warrior II does in combat."
+  },
+  "CombatHints.Argent Flight.Quetzecoatl.Summary": {
+    "defaultMessage": "blocks their space cannon",
+    "description": "Short summary of what Quetzecoatl does in combat."
+  },
+  "CombatHints.Argent Flight.Raid Formation.Summary": {
+    "defaultMessage": "excess AFB hits damage ships",
+    "description": "Short summary of what Raid Formation does in combat."
+  },
+  "CombatHints.Argent Flight.Trrakan Aun Zulok.Summary": {
+    "defaultMessage": "+1 die on unit ability",
+    "description": "Short summary of what Trrakan Aun Zulok does in combat."
+  },
+  "CombatHints.Barony of Letnev.Dunlain Reaper.Summary": {
+    "defaultMessage": "swap 1 infantry for mech",
+    "description": "Short summary of what Dunlain Reaper does in combat."
+  },
+  "CombatHints.Barony of Letnev.Gravleash Maneuvers.Summary": {
+    "defaultMessage": "+X to 1 ship's rolls",
+    "description": "Short summary of what Gravleash Maneuvers does in combat."
+  },
+  "CombatHints.Barony of Letnev.L4 Disruptors.Summary": {
+    "defaultMessage": "blocks their space cannon",
+    "description": "Short summary of what L4 Disruptors does in combat."
+  },
+  "CombatHints.Barony of Letnev.Munitions Reserve.Summary": {
+    "defaultMessage": "reroll any dice",
+    "description": "Short summary of what Munitions Reserve does in combat."
+  },
+  "CombatHints.Barony of Letnev.Non-Euclidean Shielding.Summary": {
+    "defaultMessage": "sustain cancels 2 hits",
+    "description": "Short summary of what Non-Euclidean Shielding does in combat."
+  },
+  "CombatHints.Barony of Letnev.Rear Admiral Farran.Summary": {
+    "defaultMessage": "gain 1 trade good",
+    "description": "Short summary of what Rear Admiral Farran does in combat."
+  },
+  "CombatHints.Barony of Letnev.Viscount Unlenn.Summary": {
+    "defaultMessage": "+1 die to 1 ship",
+    "description": "Short summary of what Viscount Unlenn does in combat."
+  },
+  "CombatHints.Clan of Saar.Floating Factory I.Summary": {
+    "defaultMessage": "can retreat like a ship",
+    "description": "Short summary of what Floating Factory I does in combat."
+  },
+  "CombatHints.Clan of Saar.Floating Factory II.Summary": {
+    "defaultMessage": "can retreat like a ship",
+    "description": "Short summary of what Floating Factory II does in combat."
+  },
+  "CombatHints.Clan of Saar.Scavenge.Summary": {
+    "defaultMessage": "gain 1 trade good",
+    "description": "Short summary of what Scavenge does in combat."
+  },
+  "CombatHints.Clan of Saar.Scavenger Zeta.Summary": {
+    "defaultMessage": "place 1 mech",
+    "description": "Short summary of what Scavenger Zeta does in combat."
+  },
+  "CombatHints.Council Keleres.Omniopiares.Summary": {
+    "defaultMessage": "they pay 1 influence to commit",
+    "description": "Short summary of what Omniopiares does in combat."
+  },
+  "CombatHints.Crimson Rebellion.Ahk Siever.Summary": {
+    "defaultMessage": "gain or convert 1 commodity",
+    "description": "Short summary of what Ahk Siever does in combat."
+  },
+  "CombatHints.Crimson Rebellion.Exile I.Summary": {
+    "defaultMessage": "place 1 inactive breach",
+    "description": "Short summary of what Exile I does in combat."
+  },
+  "CombatHints.Crimson Rebellion.Homesick Phantom.Summary": {
+    "defaultMessage": "place stored ships",
+    "description": "Short summary of what Homesick Phantom does in combat."
+  },
+  "CombatHints.Crimson Rebellion.Quietus.Summary": {
+    "defaultMessage": "they lose unit abilities",
+    "description": "Short summary of what Quietus does in combat."
+  },
+  "CombatHints.Crimson Rebellion.Revenant.Summary": {
+    "defaultMessage": "commit 1 mech",
+    "description": "Short summary of what Revenant does in combat."
+  },
+  "CombatHints.Crimson Rebellion.Subatomic Splicer.Summary": {
+    "defaultMessage": "rebuild destroyed ship at home",
+    "description": "Short summary of what Subatomic Splicer does in combat."
+  },
+  "CombatHints.Deepwrought Scholarate.Research Team.Summary": {
+    "defaultMessage": "may coexist",
+    "description": "Short summary of what Research Team does in combat."
+  },
+  "CombatHints.Emirates of Hacan.Wrath of Kenara.Summary": {
+    "defaultMessage": "+1 per trade good spent",
+    "description": "Short summary of what Wrath of Kenara does in combat."
+  },
+  "CombatHints.Empyrean.Dynamo.Summary": {
+    "defaultMessage": "spend 2 influence: repair",
+    "description": "Short summary of what Dynamo does in combat."
+  },
+  "CombatHints.Federation of Sol.Claire Gibson.Summary": {
+    "defaultMessage": "place 1 infantry",
+    "description": "Short summary of what Claire Gibson does in combat."
+  },
+  "CombatHints.Federation of Sol.Evelyn Delouis.Summary": {
+    "defaultMessage": "+1 die to 1 unit",
+    "description": "Short summary of what Evelyn Delouis does in combat."
+  },
+  "CombatHints.Federation of Sol.Spec Ops II.Summary": {
+    "defaultMessage": "revive on 5+",
+    "description": "Short summary of what Spec Ops II does in combat."
+  },
+  "CombatHints.Firmament.Heaven's Eye.Summary": {
+    "defaultMessage": "repair each round",
+    "description": "Short summary of what Heaven's Eye does in combat."
+  },
+  "CombatHints.Firmament.Myru Vos.Summary": {
+    "defaultMessage": "blocks space cannon",
+    "description": "Short summary of what Myru Vos does in combat."
+  },
+  "CombatHints.Firmament.Viper EX-23.Summary": {
+    "defaultMessage": "may coexist",
+    "description": "Short summary of what Viper EX-23 does in combat."
+  },
+  "CombatHints.Generic.Antimass Deflectors.Summary": {
+    "defaultMessage": "−1 to their space cannon",
+    "description": "Short summary of what Antimass Deflectors does in combat."
+  },
+  "CombatHints.Generic.Assault Cannon.Summary": {
+    "defaultMessage": "opponent destroys 1 non-fighter ship",
+    "description": "Short summary of what Assault Cannon does in combat."
+  },
+  "CombatHints.Generic.Dark Energy Tap.Summary": {
+    "defaultMessage": "retreat to empty systems",
+    "description": "Short summary of what Dark Energy Tap does in combat."
+  },
+  "CombatHints.Generic.Daxcive Animators.Summary": {
+    "defaultMessage": "place 1 infantry",
+    "description": "Short summary of what Daxcive Animators does in combat."
+  },
+  "CombatHints.Generic.Duranium Armor.Summary": {
+    "defaultMessage": "repair 1 unit",
+    "description": "Short summary of what Duranium Armor does in combat."
+  },
+  "CombatHints.Generic.Graviton Laser System.Summary": {
+    "defaultMessage": "hits go to non-fighter ships",
+    "description": "Short summary of what Graviton Laser System does in combat."
+  },
+  "CombatHints.Generic.Infantry II.Summary": {
+    "defaultMessage": "revive on 6+",
+    "description": "Short summary of what Infantry II does in combat."
+  },
+  "CombatHints.Generic.Magen Defense Grid.CODEX FOUR.Summary": {
+    "defaultMessage": "produce 1 hit",
+    "description": "Short summary of what Magen Defense Grid does in combat."
+  },
+  "CombatHints.Generic.Magen Defense Grid.CODEX ONE.Summary": {
+    "defaultMessage": "produce 1 hit",
+    "description": "Short summary of what Magen Defense Grid does in combat."
+  },
+  "CombatHints.Generic.Magen Defense Grid.Summary": {
+    "defaultMessage": "opponent can't make combat rolls",
+    "description": "Short summary of what Magen Defense Grid does in combat."
+  },
+  "CombatHints.Generic.Plasma Scoring.Summary": {
+    "defaultMessage": "+1 die",
+    "description": "Short summary of what Plasma Scoring does in combat."
+  },
+  "CombatHints.Generic.Self Assembly Routines.Summary": {
+    "defaultMessage": "gain 1 trade good",
+    "description": "Short summary of what Self Assembly Routines does in combat."
+  },
+  "CombatHints.Generic.X-89 Bacterial Weapon.CODEX FOUR.Summary": {
+    "defaultMessage": "double bombardment and ground hits",
+    "description": "Short summary of what X-89 Bacterial Weapon does in combat."
+  },
+  "CombatHints.Generic.X-89 Bacterial Weapon.CODEX ONE.Summary": {
+    "defaultMessage": "destroy all their infantry",
+    "description": "Short summary of what X-89 Bacterial Weapon does in combat."
+  },
+  "CombatHints.Ghosts of Creuss.Dimensional Splicer.Summary": {
+    "defaultMessage": "produce 1 hit",
+    "description": "Short summary of what Dimensional Splicer does in combat."
+  },
+  "CombatHints.L1Z1X Mindnet.2RAM.Summary": {
+    "defaultMessage": "ignore PLANETARY SHIELD",
+    "description": "Short summary of what 2RAM does in combat."
+  },
+  "CombatHints.L1Z1X Mindnet.Assimilate.Summary": {
+    "defaultMessage": "replace their PDS and space docks",
+    "description": "Short summary of what Assimilate does in combat."
+  },
+  "CombatHints.L1Z1X Mindnet.Fealty Uplink.Summary": {
+    "defaultMessage": "place infantry equal to influence",
+    "description": "Short summary of what Fealty Uplink does in combat."
+  },
+  "CombatHints.L1Z1X Mindnet.Harrow.Summary": {
+    "defaultMessage": "bombard after each round",
+    "description": "Short summary of what Harrow does in combat."
+  },
+  "CombatHints.L1Z1X Mindnet.Super-Dreadnought I.Summary": {
+    "defaultMessage": "BOMBARDMENT 5",
+    "description": "Short summary of what Super-Dreadnought I does in combat."
+  },
+  "CombatHints.L1Z1X Mindnet.[0.0.1].Summary": {
+    "defaultMessage": "hits go to non-fighter ships",
+    "description": "Short summary of what [0.0.1] does in combat."
+  },
+  "CombatHints.Last Bastion.Dame Briar.Summary": {
+    "defaultMessage": "galvanize another unit",
+    "description": "Short summary of what Dame Briar does in combat."
+  },
+  "CombatHints.Last Bastion.Galvanize.Summary": {
+    "defaultMessage": "+1 die",
+    "description": "Short summary of what Galvanize does in combat."
+  },
+  "CombatHints.Last Bastion.Pheonix Standard.Summary": {
+    "defaultMessage": "galvanize 1 unit",
+    "description": "Short summary of what Pheonix Standard does in combat."
+  },
+  "CombatHints.Mahact Gene-Sorcerers.Arvicon Rex.Summary": {
+    "defaultMessage": "+2 to combat rolls",
+    "description": "Short summary of what Arvicon Rex does in combat."
+  },
+  "CombatHints.Mahact Gene-Sorcerers.Crimson Legionnaire I.Summary": {
+    "defaultMessage": "gain or convert 1 commodity",
+    "description": "Short summary of what Crimson Legionnaire I does in combat."
+  },
+  "CombatHints.Mahact Gene-Sorcerers.Edict.Summary": {
+    "defaultMessage": "take 1 of their command tokens",
+    "description": "Short summary of what Edict does in combat."
+  },
+  "CombatHints.Mentak Coalition.Fourth Moon.Summary": {
+    "defaultMessage": "they can't SUSTAIN DAMAGE",
+    "description": "Short summary of what Fourth Moon does in combat."
+  },
+  "CombatHints.Mentak Coalition.Moll Terminus.Summary": {
+    "defaultMessage": "they can't SUSTAIN DAMAGE",
+    "description": "Short summary of what Moll Terminus does in combat."
+  },
+  "CombatHints.Mentak Coalition.S'Ula Mentarion.Summary": {
+    "defaultMessage": "take 1 promissory note",
+    "description": "Short summary of what S'Ula Mentarion does in combat."
+  },
+  "CombatHints.Naalu Collective.Iconoclast.CODEX THREE.Summary": {
+    "defaultMessage": "they can't use AFB",
+    "description": "Short summary of what Iconoclast does in combat."
+  },
+  "CombatHints.Naalu Collective.Iconoclast.Summary": {
+    "defaultMessage": "+2 to combat rolls",
+    "description": "Short summary of what Iconoclast does in combat."
+  },
+  "CombatHints.Naalu Collective.Matriarch.Summary": {
+    "defaultMessage": "fighters fight as ground forces",
+    "description": "Short summary of what Matriarch does in combat."
+  },
+  "CombatHints.Naaz-Rokha Alliance.Dart and Tai.Summary": {
+    "defaultMessage": "explore the planet",
+    "description": "Short summary of what Dart and Tai does in combat."
+  },
+  "CombatHints.Naaz-Rokha Alliance.Supercharge.Summary": {
+    "defaultMessage": "+1 to combat rolls",
+    "description": "Short summary of what Supercharge does in combat."
+  },
+  "CombatHints.Naaz-Rokha Alliance.Visz el Vir.Summary": {
+    "defaultMessage": "mechs roll +1 die",
+    "description": "Short summary of what Visz el Vir does in combat."
+  },
+  "CombatHints.Nekro Virus.Mordred.Summary": {
+    "defaultMessage": "+2 to combat rolls",
+    "description": "Short summary of what Mordred does in combat."
+  },
+  "CombatHints.Nekro Virus.Nekro Acidos.Summary": {
+    "defaultMessage": "draw 1 action card",
+    "description": "Short summary of what Nekro Acidos does in combat."
+  },
+  "CombatHints.Nekro Virus.Technological Singularity.Summary": {
+    "defaultMessage": "gain 1 of their techs",
+    "description": "Short summary of what Technological Singularity does in combat."
+  },
+  "CombatHints.Nekro Virus.The Alastor.Summary": {
+    "defaultMessage": "ground forces fight as ships",
+    "description": "Short summary of what The Alastor does in combat."
+  },
+  "CombatHints.Nomad.Quantum Manipulator.Summary": {
+    "defaultMessage": "cancel 1 hit on ships",
+    "description": "Short summary of what Quantum Manipulator does in combat."
+  },
+  "CombatHints.Nomad.The Thundarian.Summary": {
+    "defaultMessage": "redo this round's rolls",
+    "description": "Short summary of what The Thundarian does in combat."
+  },
+  "CombatHints.Obsidian.Aroz Hollow.Summary": {
+    "defaultMessage": "+1 to combat rolls",
+    "description": "Short summary of what Aroz Hollow does in combat."
+  },
+  "CombatHints.Obsidian.The Reaping.Summary": {
+    "defaultMessage": "place 1 trade good here",
+    "description": "Short summary of what The Reaping does in combat."
+  },
+  "CombatHints.Ral Nel Consortium.Alarum.Summary": {
+    "defaultMessage": "move in 2 ground forces",
+    "description": "Short summary of what Alarum does in combat."
+  },
+  "CombatHints.Ral Nel Consortium.Last Dispatch.Summary": {
+    "defaultMessage": "destroy 1 non-sustain ship",
+    "description": "Short summary of what Last Dispatch does in combat."
+  },
+  "CombatHints.Ral Nel Consortium.Watchful Ojz.Summary": {
+    "defaultMessage": "retreat 2 ships immediately",
+    "description": "Short summary of what Watchful Ojz does in combat."
+  },
+  "CombatHints.Sardakk N'orr.C'Morran N'orr.Summary": {
+    "defaultMessage": "+1 to other ships' rolls",
+    "description": "Short summary of what C'Morran N'orr does in combat."
+  },
+  "CombatHints.Sardakk N'orr.Exotrireme I.Summary": {
+    "defaultMessage": "BOMBARDMENT 4 (x2)",
+    "description": "Short summary of what Exotrireme I does in combat."
+  },
+  "CombatHints.Sardakk N'orr.Unrelenting.Summary": {
+    "defaultMessage": "+1 to combat rolls",
+    "description": "Short summary of what Unrelenting does in combat."
+  },
+  "CombatHints.Sardakk N'orr.Valkyrie Exoskeleton.Summary": {
+    "defaultMessage": "produce 1 hit",
+    "description": "Short summary of what Valkyrie Exoskeleton does in combat."
+  },
+  "CombatHints.Sardakk N'orr.Valkyrie Particle Weave.Summary": {
+    "defaultMessage": "+1 hit if they hit",
+    "description": "Short summary of what Valkyrie Particle Weave does in combat."
+  },
+  "CombatHints.Titans of Ul.Slumberstate Computing.Summary": {
+    "defaultMessage": "may coexist",
+    "description": "Short summary of what Slumberstate Computing does in combat."
+  },
+  "CombatHints.Titans of Ul.Tellurian.Summary": {
+    "defaultMessage": "cancel 1 hit",
+    "description": "Short summary of what Tellurian does in combat."
+  },
+  "CombatHints.Titans of Ul.Ul the Progenitor.Summary": {
+    "defaultMessage": "Elysium gets SPACE CANNON 5 (x3)",
+    "description": "Short summary of what Ul the Progenitor does in combat."
+  },
+  "CombatHints.Universities of Jol-Nar.Fragile.Summary": {
+    "defaultMessage": "−1 to combat rolls",
+    "description": "Short summary of what Fragile does in combat."
+  },
+  "CombatHints.Universities of Jol-Nar.J.N.S. Hylarim.Summary": {
+    "defaultMessage": "9–10 produce 2 extra hits",
+    "description": "Short summary of what J.N.S. Hylarim does in combat."
+  },
+  "CombatHints.Universities of Jol-Nar.Shield Paling.Summary": {
+    "defaultMessage": "infantry ignore FRAGILE",
+    "description": "Short summary of what Shield Paling does in combat."
+  },
+  "CombatHints.Universities of Jol-Nar.Ta Zern.Summary": {
+    "defaultMessage": "reroll unit ability dice",
+    "description": "Short summary of what Ta Zern does in combat."
+  },
+  "CombatHints.Universities of Jol-Nar.Ta Zern.THUNDERS EDGE.Summary": {
+    "defaultMessage": "reroll unit ability dice",
+    "description": "Short summary of what Ta Zern does in combat."
+  },
+  "CombatHints.Vuil'raith Cabal.Devour.Summary": {
+    "defaultMessage": "capture destroyed units",
+    "description": "Short summary of what Devour does in combat."
+  },
+  "CombatHints.Vuil'raith Cabal.Reanimator.Summary": {
+    "defaultMessage": "capture your destroyed infantry",
+    "description": "Short summary of what Reanimator does in combat."
+  },
+  "CombatHints.Winnu.Imperator.Summary": {
+    "defaultMessage": "+1 per Support for the Throne",
+    "description": "Short summary of what Imperator does in combat."
+  },
+  "CombatHints.Winnu.Reclaimer.Summary": {
+    "defaultMessage": "place PDS or space dock",
+    "description": "Short summary of what Reclaimer does in combat."
+  },
+  "CombatHints.Winnu.Reclamation.Summary": {
+    "defaultMessage": "place PDS and space dock",
+    "description": "Short summary of what Reclamation does in combat."
+  },
+  "CombatHints.Winnu.Rickar Rickani.Summary": {
+    "defaultMessage": "+2 to combat rolls",
+    "description": "Short summary of what Rickar Rickani does in combat."
+  },
+  "CombatHints.Winnu.Salai Sai Corian.Summary": {
+    "defaultMessage": "dice = their non-fighter ships",
+    "description": "Short summary of what Salai Sai Corian does in combat."
+  },
+  "CombatHints.Yin Brotherhood.Brother Milor.CODEX THREE.Summary": {
+    "defaultMessage": "place 2 fighters or infantry",
+    "description": "Short summary of what Brother Milor does in combat."
+  },
+  "CombatHints.Yin Brotherhood.Brother Milor.Summary": {
+    "defaultMessage": "place up to 2 fighters",
+    "description": "Short summary of what Brother Milor does in combat."
+  },
+  "CombatHints.Yin Brotherhood.Brother Milor.THUNDERS EDGE.Summary": {
+    "defaultMessage": "place 2 fighters or infantry",
+    "description": "Short summary of what Brother Milor does in combat."
+  },
+  "CombatHints.Yin Brotherhood.Devotion.Summary": {
+    "defaultMessage": "trade cruiser/destroyer for 1 hit",
+    "description": "Short summary of what Devotion does in combat."
+  },
+  "CombatHints.Yin Brotherhood.Impulse Core.Summary": {
+    "defaultMessage": "trade cruiser/destroyer for 1 hit",
+    "description": "Short summary of what Impulse Core does in combat."
+  },
+  "CombatHints.Yin Brotherhood.Indoctrination.Summary": {
+    "defaultMessage": "replace 1 of their infantry",
+    "description": "Short summary of what Indoctrination does in combat."
+  },
+  "CombatHints.Yin Brotherhood.Moyin's Ashes.Summary": {
+    "defaultMessage": "place mech instead (+1 influence)",
+    "description": "Short summary of what Moyin's Ashes does in combat."
+  },
+  "CombatHints.Yin Brotherhood.Van Hauge.Summary": {
+    "defaultMessage": "destroy all ships in system",
+    "description": "Short summary of what Van Hauge does in combat."
   },
   "Components.Age of Exploration.Description": {
     "defaultMessage": "ACTION: Exhaust DARK ENERGY TAP and choose a non-home edge system that contains your ships to roll 1 die. On a result of 1-4, draw a random unused red tile; on a result of 5-10, draw a random unused blue tile. Place that tile adjacent to the chosen system so that it is touching at least 2 non-home systems. Place a frontier token in the system if it does not contain any planets.",
@@ -11254,6 +11686,10 @@
   "m6nb4H": {
     "defaultMessage": "The best way to play Twilight Imperium",
     "description": "Tag line on the home page for TI Assistant."
+  },
+  "mMtYWF": {
+    "defaultMessage": "Defender",
+    "description": "Label for the player defending against the active player in a combat."
   },
   "mYdPrP": {
     "defaultMessage": "Researched in {perc}% of games ({count} of {games})",
