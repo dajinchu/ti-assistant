@@ -40,11 +40,21 @@ export const metadata: Metadata = {
     "Help your Twilight Imperium 4 games run more smoothly with TI Assistant, a fully featured assistant application that can be used by any number of players on their phone and on a shared screen.",
   icons: {
     shortcut: "/images/favicon.ico",
+    apple: [{ url: "/images/pwa/apple-touch-icon-180.png", sizes: "180x180" }],
+  },
+  // "black" (opaque status bar, page starts below it) rather than
+  // "black-translucent": the app has many position:fixed bars that would all
+  // need safe-area-inset-top handling to avoid sitting under the notch.
+  appleWebApp: {
+    capable: true,
+    title: "TI Assistant",
+    statusBarStyle: "black",
   },
 };
 
 export const viewport: Viewport = {
   colorScheme: "dark light",
+  themeColor: "#050608",
 };
 
 export async function generateStaticParams() {
