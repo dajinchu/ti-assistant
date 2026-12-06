@@ -21,6 +21,7 @@
 }
 
 .Name {
+  position: relative;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -36,8 +37,17 @@
   font-size: 1.25rem;
   line-height: 1.1;
   text-transform: uppercase;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  // Never cut a name off: it wraps at word breaks if even the short name is
+  // too wide.
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+// Invisible copy of the full name, used to see whether it fits.
+.Sizer {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
   white-space: nowrap;
 }
 

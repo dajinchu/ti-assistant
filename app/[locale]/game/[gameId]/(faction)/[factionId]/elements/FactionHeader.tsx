@@ -1,5 +1,7 @@
+"use client";
+
 import dynamic from "next/dynamic";
-import { CSSProperties } from "react";
+import { CSSProperties, useLayoutEffect, useRef, useState } from "react";
 import {
   FactionCCSummary,
   FactionVPControl,
@@ -37,6 +39,35 @@ export default function FactionHeader({ factionId }: { factionId: FactionId }) {
   const strategyCards = useStrategyCards();
   const cards = getStrategyCardsForFaction(strategyCards, factionId);
 
+  // Use the short name when the full name does not fit on one line, so a name
+  // is never cut off mid-word.
+  const nameRow = useRef<HTMLDivElement>(null);
+  const sizer = useRef<HTMLSpanElement>(null);
+  const [useShort, setUseShort] = useState(false);
+  useLayoutEffect(() => {
+    const row = nameRow.current;
+    const full = sizer.current;
+    if (!row || !full) {
+      return;
+    }
+    function measure() {
+      if (!row || !full) {
+        return;
+      }
+      const panel = row.lastElementChild as HTMLElement | null;
+      const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+      const available = row.clientWidth - (panel ? panel.offsetWidth + gap : 0);
+      setUseShort(full.offsetWidth > available);
+    }
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(row);
+    if (row.lastElementChild) {
+      observer.observe(row.lastElementChild);
+    }
+    return () => observer.disconnect();
+  }, [names.name]);
+
   return (
     <div
       className={styles.Header}
@@ -44,8 +75,13 @@ export default function FactionHeader({ factionId }: { factionId: FactionId }) {
     >
       <FactionVPControl factionId={factionId} />
       <div className={styles.Identity}>
-        <div className={styles.Name}>
-          <span className={styles.NameText}>{names.name}</span>
+        <div className={styles.Name} ref={nameRow}>
+          <span className={styles.NameText}>
+            {useShort ? names.shortName : names.name}
+          </span>
+          <span className={`${styles.NameText} ${styles.Sizer}`} ref={sizer}>
+            {names.name}
+          </span>
           <FactionPanel factionId={factionId} options={options} />
         </div>
         <div className={styles.Player}>
