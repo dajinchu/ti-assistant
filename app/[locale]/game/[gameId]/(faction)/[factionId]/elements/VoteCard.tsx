@@ -1,14 +1,12 @@
-import { CSSProperties, ReactNode, use, useState } from "react";
+import { CSSProperties, ReactNode, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import Card from "../../../../../../../src/components/Card/Card";
 import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
-import { ModalContent } from "../../../../../../../src/components/Modal/Modal";
 import {
   canUseBloodPact,
   hasCouncilPreserve,
 } from "../../../../../../../src/components/VoteBlock/VoteBlock";
-import { ModalContext } from "../../../../../../../src/context/contexts";
 import {
   useCurrentTurn,
   useLeaders,
@@ -47,7 +45,7 @@ export function useUndoLabel() {
   });
 }
 
-// The agenda being voted on: name and a few lines of text. Tap for all of it.
+// The agenda being voted on, in full.
 export function AgendaCard({
   agenda,
   label,
@@ -59,40 +57,28 @@ export function AgendaCard({
 }) {
   const intl = useIntl();
   const viewOnly = useViewOnly();
-  const { openModal } = use(ModalContext);
   const undoLabel = useUndoLabel();
   return (
     <Card label={label} style={{ width: "100%" }}>
       <div className={styles.AgendaBox}>
-        <button
-          className={styles.Agenda}
-          onClick={() =>
-            openModal(
-              <ModalContent title={agenda.name}>
-                <div className={styles.Full}>
-                  {agenda.elect !== "For/Against" ? (
-                    <div className={styles.Elect}>
-                      <FormattedMessage
-                        id="EAsvAe"
-                        defaultMessage="Elect {outcomeType}"
-                        description="Text explaining what players should be voting for."
-                        values={{
-                          outcomeType: outcomeString(agenda.elect, intl),
-                        }}
-                      />
-                    </div>
-                  ) : null}
-                  <FormattedDescription description={agenda.description} />
-                </div>
-              </ModalContent>,
-            )
-          }
-        >
+        <div className={styles.Agenda}>
           <span className={styles.AgendaName}>{agenda.name}</span>
+          {agenda.elect !== "For/Against" ? (
+            <span className={styles.Elect}>
+              <FormattedMessage
+                id="EAsvAe"
+                defaultMessage="Elect {outcomeType}"
+                description="Text explaining what players should be voting for."
+                values={{
+                  outcomeType: outcomeString(agenda.elect, intl),
+                }}
+              />
+            </span>
+          ) : null}
           <span className={styles.AgendaText}>
             <FormattedDescription description={agenda.description} />
           </span>
-        </button>
+        </div>
         {onRemove ? (
           <button
             className={styles.Undo}
