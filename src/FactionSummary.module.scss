@@ -130,3 +130,43 @@
 .VPDots:empty {
   display: none;
 }
+
+// Settings preview: a stand-in for one row of the speaker-order column.
+.PreviewRow {
+  --fc: var(--foreground-color);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 18rem;
+  padding: 0.5rem 0.75rem 0.5rem 1.125rem;
+  background-color: var(--light-bg);
+  box-shadow: inset 0.5rem 0 0 var(--fc);
+  border-radius: 0.125rem;
+}
+
+.PreviewMain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.PreviewHead {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  font-size: 1.0625rem;
+}
+
+.PreviewName {
+  color: var(--fc);
+}
+
+.PreviewRight {
+  margin-left: auto;
+  color: var(--muted-text);
+}

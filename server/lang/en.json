@@ -11399,6 +11399,10 @@
     "defaultMessage": "Reset",
     "description": "Text on a button that will reset selections."
   },
+  "uQ2Hvx": {
+    "defaultMessage": "{planets, plural, one {# planet} other {# planets}}, {cultural} cultural, {hazardous} hazardous, {industrial} industrial, {legendary} legendary, {techSkips, plural, one {# tech skip} other {# tech skips}}, {attachments, plural, one {# attachment} other {# attachments}}",
+    "description": "Tooltip summarizing a player's planets by number and type."
+  },
   "umQLdD": {
     "defaultMessage": "Promissory note that either player might hold",
     "description": "Tooltip explaining that it is unknown which player holds these promissory notes."

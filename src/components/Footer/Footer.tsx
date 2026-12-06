@@ -585,39 +585,30 @@ export default function Footer() {
         ) : null}
       </LabeledDiv>
       <div className={styles.FactionBox}>
-        <LabeledDiv
-          label={orderTitle}
-          innerStyle={{ alignItems: "center", paddingTop: rem(12) }}
+        <div className={styles.FactionBoxTitle}>{orderTitle}</div>
+        <FactionRow onClick={(factionId) => setSelectedFaction(factionId)} />
+        <div
+          className={styles.FactionBoxPanel}
+          style={{
+            ["--fc" as string]: selectedFaction
+              ? factionColors[selectedFaction]?.color
+              : undefined,
+          }}
         >
-          <FactionRow onClick={(factionId) => setSelectedFaction(factionId)} />
-          <LabeledDiv
-            label={
-              selectedFaction ? (
-                <div className="flexRow" style={{ gap: 0 }}>
-                  <FactionComponents.Name factionId={selectedFaction} />
-                  <FactionPanel factionId={selectedFaction} options={options} />
-                </div>
-              ) : (
-                "Loading..."
-              )
-            }
-            color={
-              selectedFaction
-                ? factionColors[selectedFaction]?.color
-                : undefined
-            }
-            borderColor={
-              selectedFaction
-                ? factionColors[selectedFaction]?.border
-                : undefined
-            }
-            style={{ width: "fit-content" }}
-          >
+          <div className={styles.FactionBoxName}>
             {selectedFaction ? (
-              <FactionSummary factionId={selectedFaction} />
-            ) : null}
-          </LabeledDiv>
-        </LabeledDiv>
+              <>
+                <FactionComponents.Name factionId={selectedFaction} />
+                <FactionPanel factionId={selectedFaction} options={options} />
+              </>
+            ) : (
+              "Loading..."
+            )}
+          </div>
+          {selectedFaction ? (
+            <FactionSummary factionId={selectedFaction} />
+          ) : null}
+        </div>
       </div>
     </>
   );

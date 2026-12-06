@@ -1,4 +1,5 @@
 import { CSSProperties } from "react";
+import { useIntl } from "react-intl";
 import { useOptions, useViewOnly } from "../../context/dataHooks";
 import { useOceans } from "../../context/planetDataHooks";
 import { useDataUpdate } from "../../util/api/dataUpdate";
@@ -28,6 +29,7 @@ export default function PlanetSummary({
   compact = false,
 }: PlanetSummaryProps) {
   const dataUpdate = useDataUpdate();
+  const intl = useIntl();
   const oceans = useOceans();
   const options = useOptions();
   const viewOnly = useViewOnly();
@@ -92,15 +94,24 @@ export default function PlanetSummary({
 
   if (compact) {
     // The counts that do not fit on the line stay in the tooltip.
-    const details = [
-      `${numPlanets} planets`,
-      `${cultural} cultural`,
-      `${hazardous} hazardous`,
-      `${industrial} industrial`,
-      `${legendary} legendary`,
-      `${techSkips} tech skips`,
-      `${attachments} attachments`,
-    ].join(", ");
+    const details = intl.formatMessage(
+      {
+        id: "uQ2Hvx",
+        description:
+          "Tooltip summarizing a player's planets by number and type.",
+        defaultMessage:
+          "{planets, plural, one {# planet} other {# planets}}, {cultural} cultural, {hazardous} hazardous, {industrial} industrial, {legendary} legendary, {techSkips, plural, one {# tech skip} other {# tech skips}}, {attachments, plural, one {# attachment} other {# attachments}}",
+      },
+      {
+        planets: numPlanets,
+        cultural,
+        hazardous,
+        industrial,
+        legendary,
+        techSkips,
+        attachments,
+      },
+    );
     return (
       <div className={styles.CompactPlanets} title={details}>
         <div className={styles.CompactShape}>

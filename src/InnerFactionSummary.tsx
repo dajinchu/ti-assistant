@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { CSSProperties, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { getTechs } from "../server/data/techs";
 import PlanetSummary from "./components/PlanetSummary/PlanetSummary";
@@ -6,6 +6,7 @@ import SiteLogo from "./components/SiteLogo/SiteLogo";
 import TechSummary from "./components/TechSummary/TechSummary";
 import TimerDisplay from "./components/TimerDisplay/TimerDisplay";
 import styles from "./FactionSummary.module.scss";
+import { VPNumeral } from "./FactionSummary";
 import { Settings, SummaryLabel, SummarySection } from "./util/settings";
 import { rem } from "./util/util";
 
@@ -70,32 +71,47 @@ export default function DummyFactionSummary({
     },
   ];
 
+  const sections = [
+    settings["fs-left"],
+    settings["fs-center"],
+    settings["fs-right"],
+  ];
+  const showsVPs = sections.includes("OBJECTIVES");
+
+  // Mirrors a row of the speaker-order column.
   return (
-    <div
-      className={styles.FactionSummary}
-      style={{ justifyContent: "space-evenly" }}
-    >
-      <SummaryPart
-        techs={techs}
-        ownedTechs={ownedTechs}
-        planets={planets}
-        section={settings["fs-left"]}
-        settingOverride={settings}
-      />
-      <SummaryPart
-        techs={techs}
-        ownedTechs={ownedTechs}
-        planets={planets}
-        section={settings["fs-center"]}
-        settingOverride={settings}
-      />
-      <SummaryPart
-        techs={techs}
-        ownedTechs={ownedTechs}
-        planets={planets}
-        section={settings["fs-right"]}
-        settingOverride={settings}
-      />
+    <div className={styles.PreviewRow} style={{ "--fc": "#7ad0e8" } as CSSProperties}>
+      <div className={styles.PreviewMain}>
+        <div className={styles.PreviewHead}>
+          <span className={styles.PreviewName}>
+            <DummySummaryLabel
+              factionId="Vuil'raith Cabal"
+              label={settings["fs-left-label"]}
+            />
+          </span>
+          <span className={styles.PreviewRight}>
+            <DummySummaryLabel
+              factionId="Vuil'raith Cabal"
+              label={settings["fs-right-label"]}
+            />
+          </span>
+        </div>
+        <div className={styles.RowBody}>
+          {sections
+            .filter((section) => section !== "OBJECTIVES")
+            .map((section, index) => (
+              <SummaryPart
+                key={index}
+                techs={techs}
+                ownedTechs={ownedTechs}
+                planets={planets}
+                section={section}
+                settingOverride={settings}
+              />
+            ))}
+        </div>
+      </div>
+      {showsVPs ? <VPNumeral value={3} /> : null}
     </div>
   );
 }
@@ -124,6 +140,7 @@ function SummaryPart({
           techs={techs}
           ownedTechs={ownedTechs}
           settingOverride={settingOverride}
+          compact
         />
       );
     case "OBJECTIVES":
@@ -201,10 +218,11 @@ function SummaryPart({
           factionId="Vuil'raith Cabal"
           planets={planets}
           hasXxchaHero={false}
+          compact
         />
       );
     case "TIMER":
-      return <TimerDisplay time={6454} width={84} />;
+      return <TimerDisplay time={6454} style={{ fontSize: "1.0625rem" }} />;
   }
 }
 

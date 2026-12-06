@@ -141,34 +141,31 @@ function SettingsModalContent() {
           <>
             Display Settings
             <div style={{ width: "fit-content", scale: 1 }}>
-              <LabeledDiv
-                label={
-                  <DummySummaryLabel
-                    factionId="Vuil'raith Cabal"
-                    label={localSettings["fs-left-label"]}
-                  />
-                }
-                rightLabel={
-                  <DummySummaryLabel
-                    factionId="Vuil'raith Cabal"
-                    label={localSettings["fs-right-label"]}
-                  />
-                }
-                borderColor="var(--hidden-border)"
-                color="var(--neutral-border)"
-              >
-                <DummyFactionSummary settings={localSettings} />
-              </LabeledDiv>
+              <DummyFactionSummary settings={localSettings} />
             </div>
             <div style={{ width: "fit-content" }}>
-              <LabeledDiv
-                label="Tech Summary"
-                innerStyle={{
-                  flexDirection: "row",
-                  flexWrap: "wrap",
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
                   gap: rem(4),
+                  padding: rem(8),
+                  backgroundColor: "var(--panel-2)",
+                  borderRadius: rem(3),
                 }}
               >
+                <div
+                  style={{
+                    fontFamily: "var(--main-font)",
+                    fontWeight: 800,
+                    fontSize: rem(11),
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                    color: "var(--muted-text)",
+                  }}
+                >
+                  Tech Summary
+                </div>
                 <ChipGroup>
                   <Chip
                     toggleFn={() =>
@@ -268,7 +265,7 @@ function SettingsModalContent() {
                     </div>
                   </Chip>
                 </ChipGroup>
-              </LabeledDiv>
+              </div>
             </div>
             <div className="flexRow">
               <div>
