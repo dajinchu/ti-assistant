@@ -3,7 +3,6 @@ import { FormattedMessage, useIntl } from "react-intl";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
 import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
 import {
-  useOptions,
   useViewOnly,
 } from "../../../../../../../src/context/dataHooks";
 import { useAllFactionColors } from "../../../../../../../src/context/factionDataHooks";
@@ -22,6 +21,7 @@ import {
 import { useDataUpdate } from "../../../../../../../src/util/api/dataUpdate";
 import { Events } from "../../../../../../../src/util/api/events";
 import { objectiveTypeString } from "../../../../../../../src/util/strings";
+import ObjectiveSymbol from "../../../../../../../src/components/ObjectiveSymbol/ObjectiveSymbol";
 import OtherVPs from "./OtherVPs";
 import { SecretTab } from "./SecretTab";
 import styles from "./Tabs.module.scss";
@@ -184,7 +184,6 @@ function VictoryPoints({ order }: { order: FactionId[] }) {
 export default function ObjectivesTab({ factionId }: { factionId: FactionId }) {
   const intl = useIntl();
   const objectives = useObjectives();
-  const options = useOptions();
   const revealOrder = useObjectiveRevealOrder();
   const order = useCompleteOrderedFactionIds("SPEAKER");
 
@@ -213,15 +212,6 @@ export default function ObjectivesTab({ factionId }: { factionId: FactionId }) {
       (obj) => obj.type === "SECRET" && (obj.scorers ?? []).includes(id),
     ).length;
 
-  const others = all.filter(
-    (obj) =>
-      obj.type === "OTHER" &&
-      ((obj.scorers ?? []).length > 0 ||
-        Object.values(obj.keyedScorers ?? {}).some(
-          (s) => (s ?? []).length > 0,
-        )),
-  );
-
   return (
     <div className={styles.Stack}>
       <VictoryPoints order={order} />
@@ -232,7 +222,10 @@ export default function ObjectivesTab({ factionId }: { factionId: FactionId }) {
         list.length === 0 ? null : (
           <div key={type} className={styles.Stack} style={{ gap: "0.375rem" }}>
             <h3 className={styles.GroupTitle}>
-              {objectiveTypeString(type, intl)}
+              <span className={styles.TitleWithSymbol}>
+                <ObjectiveSymbol kind={type} size={22} />
+                {objectiveTypeString(type, intl)}
+              </span>
             </h3>
             {list.map((objective) => (
               <ObjectiveCard
@@ -251,11 +244,14 @@ export default function ObjectivesTab({ factionId }: { factionId: FactionId }) {
         style={{ "--edge": "red" } as CSSProperties}
       >
         <h3 className={styles.StripTitle}>
-          <FormattedMessage
-            id="QrrIrN"
-            description="The title of secret objectives."
-            defaultMessage="Secrets"
-          />
+          <span className={styles.TitleWithSymbol}>
+            <ObjectiveSymbol kind="SECRET" size={22} />
+            <FormattedMessage
+              id="QrrIrN"
+              description="The title of secret objectives."
+              defaultMessage="Secrets"
+            />
+          </span>
         </h3>
         <div className={styles.StripValues}>
           {order.map((id) => (
@@ -270,51 +266,6 @@ export default function ObjectivesTab({ factionId }: { factionId: FactionId }) {
 
       <OtherVPs factionId={factionId} />
 
-      {others.length > 0 ? (
-        <div className={styles.Stack} style={{ gap: "0.25rem" }}>
-          <h3 className={styles.GroupTitle}>
-            <FormattedMessage
-              id="nxPdWZ"
-              description="The title of a section for assorted victory points."
-              defaultMessage="Other Victory Points"
-            />
-          </h3>
-          {others.map((obj) => (
-            <div key={obj.id} className={styles.Strip}>
-              <div className={styles.StripTitle}>
-                {obj.id === "Imperial Point" &&
-                options.expansions.includes("TWILIGHTS FALL")
-                  ? obj.name
-                  : obj.name}
-              </div>
-              <div className={styles.StripValues}>
-                {obj.keyedScorers
-                  ? Object.entries(obj.keyedScorers).flatMap(([key, list]) =>
-                      (list ?? []).map((scorer) => (
-                        <span
-                          key={`${key}-${scorer}`}
-                          className={styles.CountItem}
-                        >
-                          <Emblem factionId={scorer} lit size={22} />
-                          <span aria-hidden>&rsaquo;</span>
-                          <Emblem factionId={key as FactionId} lit size={22} />
-                        </span>
-                      )),
-                    )
-                  : null}
-                {(obj.scorers ?? []).map((scorer, index) => (
-                  <Emblem
-                    key={`${scorer}-${index}`}
-                    factionId={scorer}
-                    lit
-                    size={22}
-                  />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : null}
     </div>
   );
 }

@@ -235,6 +235,10 @@
     "defaultMessage": "Exhausted",
     "description": "Label on a component that has been exhausted."
   },
+  "5kV8GC": {
+    "defaultMessage": "Edit",
+    "description": "Label on a button that opens the controls for changing where a promissory note went."
+  },
   "5pNBPv": {
     "defaultMessage": "Gain relic",
     "description": "Badge on a component action: gain a relic next."
@@ -6598,10 +6602,6 @@
   "PD5UD2": {
     "defaultMessage": "Component",
     "description": "Type label for a component of an unspecified kind."
-  },
-  "PIFp4A": {
-    "defaultMessage": "Your Other Points",
-    "description": "The title of a section for a player's own assorted victory points."
   },
   "PWXbsW": {
     "defaultMessage": "Defense Ranking: {val} of {count}",
