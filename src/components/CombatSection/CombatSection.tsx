@@ -1,14 +1,15 @@
-import { use, useState } from "react";
+import { use, useEffect, useState } from "react";
 import { FormattedMessage } from "react-intl";
 import {
   useActiveCombat,
   useCombats,
+  useTimers,
   useViewOnly,
 } from "../../context/dataHooks";
 import { useFactionColors } from "../../context/factionDataHooks";
 import { useOrderedFactionIds } from "../../context/gameDataHooks";
 import { ModalContext } from "../../context/contexts";
-import { FactionCombatTimer } from "../../Timer";
+import { useFactionCombatTimer } from "../../Timer";
 import { Combat } from "../../util/actionLog";
 import { useDataUpdate } from "../../util/api/dataUpdate";
 import { Events } from "../../util/api/events";
@@ -35,6 +36,9 @@ export default function CombatSection({
   const factionIds = useOrderedFactionIds("MAP");
   const viewOnly = useViewOnly();
   const { openModal } = use(ModalContext);
+  // Combat time counts for both players, but only shows at the end of the game.
+  useFactionCombatTimer(activeCombat?.attacker, !!activeCombat);
+  useFactionCombatTimer(activeCombat?.defender, !!activeCombat);
 
   const lastDefender = combats.at(-1)?.defender;
   const [selectedOpponent, setSelectedOpponent] =
@@ -77,6 +81,7 @@ export default function CombatSection({
               <CombatParticipant factionId={activeCombat.attacker} />
               vs
               <CombatParticipant factionId={activeCombat.defender} />
+              <CombatDuration combat={activeCombat} />
             </div>
             <div className="flexRow" style={{ gap: rem(8) }}>
               <button onClick={() => openModal(<CombatHelper />)}>
@@ -169,15 +174,36 @@ export function CombatTypeName({ type }: { type: CombatType }) {
 }
 
 export function CombatParticipant({ factionId }: { factionId: FactionId }) {
+  return <FactionIcon factionId={factionId} size={28} />;
+}
+
+// How long the current combat has lasted. The game clock only ticks on the
+// main screen, so other devices count locally between timer saves.
+export function CombatDuration({ combat }: { combat: Combat }) {
+  const timers = useTimers();
+  const gameTime = timers.game ?? 0;
+  const paused = !!timers.paused;
+  const [sinceUpdate, setSinceUpdate] = useState(0);
+
+  useEffect(() => {
+    setSinceUpdate(0);
+    if (paused) {
+      return;
+    }
+    const interval = setInterval(
+      () => setSinceUpdate((seconds) => seconds + 1),
+      1000,
+    );
+    return () => clearInterval(interval);
+  }, [gameTime, paused]);
+
   return (
-    <div className="flexRow" style={{ gap: rem(4) }}>
-      <FactionIcon factionId={factionId} size={28} />
-      <FactionCombatTimer
-        factionId={factionId}
-        active
-        style={{ fontSize: rem(18), width: rem(64) }}
-      />
-    </div>
+    <TimerDisplay
+      time={Math.max(gameTime + sinceUpdate - combat.startSeconds, 0)}
+      hideHours
+      width={64}
+      style={{ fontSize: rem(18) }}
+    />
   );
 }
 
