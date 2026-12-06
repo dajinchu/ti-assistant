@@ -34,9 +34,6 @@ export default function FactionActionPhase({
         ) : null}
         <CombatBanner factionId={factionId} />
         <WaitingCard activeFactionId={activeFactionId} />
-        <div style={{ width: "95%" }}>
-          <GiveNotes factionId={factionId} onlyTo={activeFactionId} />
-        </div>
       </>
     );
   }

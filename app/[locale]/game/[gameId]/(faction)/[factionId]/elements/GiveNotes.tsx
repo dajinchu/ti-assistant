@@ -27,16 +27,7 @@ type Note = "support" | "alliance";
 // player. A card like the other turn sections; each note is a button that
 // opens a faction picker. Giving Support scores it for them, as on the main
 // screen.
-//
-// Off turn, `onlyTo` limits the receiver to the active player: a transaction
-// with them is the one trade the rules allow during their turn.
-export default function GiveNotes({
-  factionId,
-  onlyTo,
-}: {
-  factionId: FactionId;
-  onlyTo?: FactionId;
-}) {
+export default function GiveNotes({ factionId }: { factionId: FactionId }) {
   const dataUpdate = useDataUpdate();
   const viewOnly = useViewOnly();
   const options = useOptions();
@@ -51,16 +42,13 @@ export default function GiveNotes({
   const canGiveAlliance =
     options.expansions.includes("POK") &&
     factionId !== "Mahact Gene-Sorcerers" &&
-    onlyTo !== "Mahact Gene-Sorcerers" &&
     !allianceHolder(alliances, factionId);
 
   if (!canGiveSupport && !canGiveAlliance) {
     return null;
   }
 
-  const others = order.filter(
-    (id) => id !== factionId && (!onlyTo || id === onlyTo),
-  );
+  const others = order.filter((id) => id !== factionId);
   const receivers =
     (open ?? (canGiveSupport ? "support" : "alliance")) === "alliance"
       ? others.filter((id) => id !== "Mahact Gene-Sorcerers")
