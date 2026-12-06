@@ -51,8 +51,6 @@ export default function FactionActionPhase({
           style={{ width: "100%", alignItems: "flex-start" }}
           primaryOnly={true}
         />
-      </div>
-      <div style={{ width: "95%" }}>
         <GiveNotes factionId={factionId} />
       </div>
       {selectedAction ? (

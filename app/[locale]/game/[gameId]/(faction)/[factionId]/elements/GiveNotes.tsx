@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { FormattedMessage } from "react-intl";
 import Card from "../../../../../../../src/components/Card/Card";
-import ObjectiveSymbol from "../../../../../../../src/components/ObjectiveSymbol/ObjectiveSymbol";
 import PromissoryMenuSVG from "../../../../../../../src/icons/ui/PromissoryMenu";
 import {
   useOptions,
@@ -121,7 +120,6 @@ export default function GiveNotes({ factionId }: { factionId: FactionId }) {
               disabled={viewOnly}
               onClick={() => toggle("support")}
             >
-              <ObjectiveSymbol kind="SUPPORT" size={18} />
               <FormattedMessage
                 id="Objectives.Support for the Throne.Title"
                 description="Title of Objective: Support for the Throne"
@@ -136,7 +134,6 @@ export default function GiveNotes({ factionId }: { factionId: FactionId }) {
               disabled={viewOnly}
               onClick={() => toggle("alliance")}
             >
-              <ObjectiveSymbol kind="ALLIANCE" size={18} />
               <FormattedMessage
                 id="Promissories.Alliance.Title"
                 defaultMessage="{count, plural, one {Alliance} other {Alliances}}"
