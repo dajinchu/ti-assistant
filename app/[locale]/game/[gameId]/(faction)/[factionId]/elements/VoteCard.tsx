@@ -31,7 +31,7 @@ import { Events } from "../../../../../../../src/util/api/events";
 import { hasTech } from "../../../../../../../src/util/api/techs";
 import { outcomeString } from "../../../../../../../src/util/strings";
 import { Optional } from "../../../../../../../src/util/types/types";
-import { InfluenceNeeded, InfluenceReadout } from "./InfluenceCard";
+import { InfluenceReadout } from "./InfluenceCard";
 import styles from "./Vote.module.scss";
 
 export interface Target {
@@ -424,7 +424,6 @@ export function VoteCard({
   if (settled) {
     return (
       <Card label={label} style={{ width: "100%" }}>
-        <InfluenceNeeded factionId={factionId} />
         <div className={styles.Cast}>
           <span className={styles.CastText}>
             {abstained ? (
@@ -471,7 +470,37 @@ export function VoteCard({
   return (
     <Card label={label} style={{ width: "100%" }}>
       <div className={styles.Vote}>
-        <InfluenceNeeded factionId={factionId} />
+        <InfluenceReadout
+          factionId={factionId}
+          extra={
+            <>
+              {extraVotes ? <span>+ {extraVotes}</span> : null}
+              {hacanCommander ? (
+                <span className={styles.Tg}>
+                  2x
+                  <span className={styles.TgIcon}>
+                    <TradeGoodSVG />
+                  </span>
+                </span>
+              ) : null}
+            </>
+          }
+          trailing={
+            votable ? (
+              <button
+                className={styles.ExtraToggle}
+                aria-expanded={showExtras}
+                onClick={() => setShowExtras(!showExtras)}
+              >
+                <FormattedMessage
+                  id="EYPr+f"
+                  description="Button that opens extra vote sources such as action cards."
+                  defaultMessage="Extra votes"
+                />
+              </button>
+            ) : undefined
+          }
+        />
         <OutcomeOptions
           agenda={agenda}
           options={options}
@@ -523,35 +552,6 @@ export function VoteCard({
                 />
               </button>
             </div>
-            <InfluenceReadout
-              factionId={factionId}
-              extra={
-                <>
-                  {extraVotes ? <span>+ {extraVotes}</span> : null}
-                  {hacanCommander ? (
-                    <span className={styles.Tg}>
-                      2x
-                      <span className={styles.TgIcon}>
-                        <TradeGoodSVG />
-                      </span>
-                    </span>
-                  ) : null}
-                </>
-              }
-              trailing={
-                <button
-                  className={styles.ExtraToggle}
-                  aria-expanded={showExtras}
-                  onClick={() => setShowExtras(!showExtras)}
-                >
-                  <FormattedMessage
-                    id="EYPr+f"
-                    description="Button that opens extra vote sources such as action cards."
-                    defaultMessage="Extra votes"
-                  />
-                </button>
-              }
-            />
             {showExtras ? (
               <ExtraVotes
                 factionId={factionId}

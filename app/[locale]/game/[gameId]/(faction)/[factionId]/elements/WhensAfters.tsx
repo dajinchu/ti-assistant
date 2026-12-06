@@ -1,4 +1,4 @@
-import { ReactNode, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import Card from "../../../../../../../src/components/Card/Card";
 import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
@@ -26,6 +26,7 @@ import { useDataUpdate } from "../../../../../../../src/util/api/dataUpdate";
 import { Events } from "../../../../../../../src/util/api/events";
 import { riderString } from "../../../../../../../src/util/strings";
 import { OutcomeOptions, PlayerOption, Target, useUndoLabel } from "./VoteCard";
+import CheckSVG from "../../../../../../../src/icons/ui/Check";
 import styles from "./Vote.module.scss";
 
 function PlayedRow({
@@ -75,6 +76,15 @@ export default function WhensAfters({
   const state = useGameState();
   const [assassinating, setAssassinating] = useState(false);
   const [choosingRider, setChoosingRider] = useState(false);
+  // Veto hides the agenda, so it takes a second tap.
+  const [vetoArmed, setVetoArmed] = useState(false);
+  useEffect(() => {
+    if (!vetoArmed) {
+      return;
+    }
+    const timer = setTimeout(() => setVetoArmed(false), 4000);
+    return () => clearTimeout(timer);
+  }, [vetoArmed]);
 
   const started = !!state.votingStarted;
   const disabled = viewOnly || started;
@@ -151,7 +161,12 @@ export default function WhensAfters({
     return null;
   }
 
-  const chip = (label: ReactNode, onClick: () => void, on = false) => (
+  const chip = (
+    label: ReactNode,
+    onClick: () => void,
+    on = false,
+    after: ReactNode = null,
+  ) => (
     <button
       className={`${styles.Chip} ${on ? styles.picked : ""}`}
       aria-pressed={on}
@@ -159,6 +174,7 @@ export default function WhensAfters({
       onClick={onClick}
     >
       {label}
+      {after}
     </button>
   );
 
@@ -270,12 +286,14 @@ export default function WhensAfters({
               description="Name of action card: Assassinate Representative"
               defaultMessage="Assassinate Representative"
             />{" "}
-            &rarr;{" "}
-            <FactionLabel
-              factionId={assassinatedTarget}
-              iconSize={20}
-              colored={false}
-            />
+            <span className={styles.NoWrap}>
+              &rarr;{" "}
+              <FactionLabel
+                factionId={assassinatedTarget}
+                iconSize={20}
+                colored={false}
+              />
+            </span>
           </PlayedRow>
         ) : null}
         {showPlays ? (
@@ -308,7 +326,20 @@ export default function WhensAfters({
                   defaultMessage="Veto"
                 />
               ),
-              () => dataUpdate(Events.HideAgendaEvent(agenda.id, true)),
+              () => {
+                if (!vetoArmed) {
+                  setVetoArmed(true);
+                  return;
+                }
+                setVetoArmed(false);
+                dataUpdate(Events.HideAgendaEvent(agenda.id, true));
+              },
+              vetoArmed,
+              vetoArmed ? (
+                <span className={styles.ChipCheck}>
+                  <CheckSVG />
+                </span>
+              ) : null,
             )}
             {canSecret && mayPredict && !secretPlayed
               ? chip(

@@ -38,7 +38,7 @@ import { Events } from "../../../../../../../src/util/api/events";
 import { Optional } from "../../../../../../../src/util/types/types";
 import { rem } from "../../../../../../../src/util/util";
 import { computeVotes } from "../../../main/phase/agenda/AgendaPhase";
-import InfluenceCard from "./InfluenceCard";
+import InfluenceCard, { useNeedsInfluence } from "./InfluenceCard";
 import { AgendaCard, VoteCard } from "./VoteCard";
 import WhensAfters from "./WhensAfters";
 
@@ -448,11 +448,10 @@ export default function FactionAgendaPhase({
   const state = useGameState();
   const faction = factions[factionId];
   const hasAgenda = !!getActiveAgenda(currentTurn);
-  // Once an agenda is up, influence lives inside the vote card.
-  const standalone =
-    !hasAgenda ||
-    !faction ||
-    !canFactionVote(faction, agendas, state, currentTurn, leaders);
+  const needsInfluence = useNeedsInfluence(factionId);
+  // The confirm prompt stays on top until answered, with the agenda below it.
+  // Otherwise, once an agenda is up, influence lives inside the vote card.
+  const standalone = needsInfluence || !hasAgenda;
   return (
     <>
       {standalone ? <InfluenceCard factionId={factionId} /> : null}
