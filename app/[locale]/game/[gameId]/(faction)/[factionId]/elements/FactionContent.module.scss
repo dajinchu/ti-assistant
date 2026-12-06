@@ -82,12 +82,12 @@
 // round menu button held is reachable from these four tabs.
 @media only screen and (max-width: 44rem) {
   .Content {
-    padding-bottom: 5.5rem;
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
   }
 
   // Room for the status strip above the tab bar.
   .Content.HasStrip {
-    padding-bottom: 9rem;
+    padding-bottom: calc(8.5rem + env(safe-area-inset-bottom));
   }
 
   // A native-feeling tab bar: translucent, hairline top edge, plain items
@@ -143,24 +143,5 @@
 
   .NavItem.selected .NavIcon {
     opacity: 1;
-  }
-
-  // In a Safari tab, leave room under the tabs for Safari's collapsed
-  // address pill so it rests inside the bar instead of over the tabs.
-  @media not all and (display-mode: standalone) {
-    .NavItem {
-      padding-bottom: max(
-        3.375rem,
-        calc(env(safe-area-inset-bottom) + 1.875rem)
-      );
-    }
-
-    .Content {
-      padding-bottom: 8rem;
-    }
-
-    .Content.HasStrip {
-      padding-bottom: 11.5rem;
-    }
   }
 }
