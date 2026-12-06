@@ -1,0 +1,326 @@
+// Agenda and vote cards on the phone Turn tab.
+
+.AgendaBox {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+button.Agenda {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.5rem 0.625rem;
+  text-align: left;
+  background: transparent;
+  box-shadow: none;
+  font-weight: 400;
+}
+
+.AgendaName {
+  font-family: var(--main-font);
+  font-weight: 800;
+  font-size: 1.375rem;
+  line-height: 1.1;
+}
+
+.AgendaText {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--muted-text);
+}
+
+.Full {
+  box-sizing: border-box;
+  min-width: 18rem;
+  padding: 0.25rem;
+  white-space: pre-line;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.Elect {
+  margin-bottom: 0.75rem;
+  font-family: var(--main-font);
+  font-weight: 700;
+}
+
+button.Undo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+  padding: 0.375rem;
+}
+
+.Vote {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 0.25rem;
+  box-sizing: border-box;
+}
+
+.Options {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.Options.Two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.Options.Grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.Options.List {
+  grid-template-columns: 1fr;
+}
+
+button.Option {
+  --fc: var(--ivory);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0.375rem 0.75rem;
+  text-align: left;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  background-color: var(--panel-3);
+  box-shadow: inset 0 0 0 1px var(--panel-4);
+}
+
+button.Option.Big {
+  justify-content: center;
+  min-height: 4.5rem;
+  font-size: 1.375rem;
+  font-family: var(--main-font);
+  font-weight: 800;
+}
+
+button.Option.Player {
+  min-height: 3.5rem;
+  padding: 0.25rem 0.5rem;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fc) 45%, transparent);
+}
+
+button.Option.picked,
+button.Option.picked:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--fc) 24%, var(--panel-2));
+  box-shadow: inset 0 0 0 2px var(--fc);
+}
+
+.OptionBody {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.Tally {
+  flex: none;
+  min-width: 1.5rem;
+  padding: 0.0625rem 0.375rem;
+  text-align: center;
+  font-family: var(--numeral-font);
+  font-size: 0.9375rem;
+  border-radius: 0.1875rem;
+  background-color: var(--panel-1);
+  color: var(--muted-text);
+}
+
+button.Abstain {
+  align-self: flex-start;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--muted-text);
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--panel-4);
+}
+
+.Stepper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.Stepper button {
+  min-width: 3.25rem;
+  min-height: 3.25rem;
+  padding: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.Stepper button:disabled {
+  opacity: 0.5;
+}
+
+.Stepper button.Max {
+  min-width: 4rem;
+  margin-left: auto;
+  font-size: 1rem;
+}
+
+.Count {
+  min-width: 3.5rem;
+  text-align: center;
+  font-family: var(--numeral-font);
+  font-weight: 700;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.Count.over {
+  color: #ffb81c;
+}
+
+.Available {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.AvailSymbol {
+  width: 2rem;
+  height: 2.25rem;
+}
+
+.Tg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.TgIcon {
+  display: inline-block;
+  position: relative;
+  width: 0.875rem;
+  height: 1rem;
+}
+
+button.ExtraToggle {
+  margin-left: auto;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.Extras {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.Note {
+  font-size: 0.9375rem;
+  color: var(--muted-text);
+}
+
+button.Chip {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  background-color: var(--panel-3);
+  box-shadow: inset 0 0 0 1px var(--panel-4);
+}
+
+button.Chip.picked,
+button.Chip.picked:not(:disabled):hover {
+  background-color: var(--ivory);
+  color: var(--panel-1);
+  box-shadow: none;
+}
+
+.Other {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 700;
+}
+
+.Other button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  font-size: 1.25rem;
+}
+
+.OtherValue {
+  min-width: 1.5rem;
+  text-align: center;
+  font-family: var(--numeral-font);
+  font-size: 1.25rem;
+}
+
+button.CastButton,
+button.CastButton:not(:disabled):hover {
+  min-height: 3.25rem;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--panel-1);
+  background-color: var(--ivory);
+}
+
+button.CastButton:disabled {
+  opacity: 0.5;
+}
+
+.Cast {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.25rem 0.25rem 0.25rem 0.5rem;
+  box-sizing: border-box;
+}
+
+.CastText {
+  flex: 1 1 auto;
+  font-size: 1.125rem;
+}
+
+.Num {
+  font-family: var(--numeral-font);
+  font-size: 1.375rem;
+}
+
+.Stepper button,
+.Other button,
+button.CastButton,
+button.ExtraToggle,
+button.Chip,
+button.Abstain {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}

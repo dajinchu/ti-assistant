@@ -1,9 +1,6 @@
-import React, { useRef } from "react";
+import React from "react";
 import { FormattedMessage, useIntl } from "react-intl";
-import { AgendaRow } from "../../../../../../../src/AgendaRow";
 import LabeledDiv from "../../../../../../../src/components/LabeledDiv/LabeledDiv";
-import LabeledLine from "../../../../../../../src/components/LabeledLine/LabeledLine";
-import { Selector } from "../../../../../../../src/components/Selector/Selector";
 import {
   canFactionVote,
   computeRemainingVotes,
@@ -28,7 +25,6 @@ import {
   useSpeaker,
 } from "../../../../../../../src/context/stateDataHooks";
 import { ClientOnlyHoverMenu } from "../../../../../../../src/HoverMenu";
-import InfluenceSVG from "../../../../../../../src/icons/planets/Influence";
 import { SelectableRow } from "../../../../../../../src/SelectableRow";
 import {
   getActiveAgenda,
@@ -42,8 +38,8 @@ import { Events } from "../../../../../../../src/util/api/events";
 import { Optional } from "../../../../../../../src/util/types/types";
 import { rem } from "../../../../../../../src/util/util";
 import { computeVotes } from "../../../main/phase/agenda/AgendaPhase";
-import styles from "../faction-page.module.scss";
 import InfluenceCard from "./InfluenceCard";
+import { AgendaCard, VoteCard } from "./VoteCard";
 
 function AgendaBody({ factionId }: { factionId: FactionId }) {
   const actionLog = useActionLog();
@@ -62,25 +58,6 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
   const strategyCards = useStrategyCards();
   const techs = useTechs();
   const viewOnly = useViewOnly();
-  const voteRef = useRef<HTMLDivElement>(null);
-
-  function saveCastVotes(element: HTMLDivElement) {
-    if (element.innerText !== "") {
-      const numerical = parseInt(element.innerText);
-      if (!isNaN(numerical)) {
-        dataUpdate(
-          Events.CastVotesEvent(
-            factionId,
-            numerical,
-            factionVotes?.extraVotes ?? 0,
-            factionVotes?.target,
-          ),
-        );
-        element.innerText = numerical.toString();
-      }
-    }
-    element.innerText = factionVotes?.votes?.toString() ?? "0";
-  }
 
   async function completeAgenda() {
     const tieBreak = getSpeakerTieBreak(currentTurn);
@@ -240,19 +217,20 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
 
   return (
     <>
-      <div className="largeFont" style={{ width: "100%" }}>
-        <LabeledDiv label={label}>
-          <AgendaRow
-            agenda={currentAgenda}
-            removeAgenda={() => {
-              if (!currentAgenda) {
-                return;
+      <AgendaCard
+        agenda={currentAgenda}
+        label={label}
+        onRemove={
+          isSpeaker
+            ? () => {
+                if (!currentAgenda) {
+                  return;
+                }
+                dataUpdate(Events.HideAgendaEvent(currentAgenda.id));
               }
-              dataUpdate(Events.HideAgendaEvent(currentAgenda.id));
-            }}
-          />
-        </LabeledDiv>
-      </div>
+            : undefined
+        }
+      />
       {currentAgenda.id === "Covert Legislation" ? (
         eligibleOutcomes ? (
           <LabeledDiv
@@ -329,7 +307,6 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
         className="flexColumn"
         style={{ alignItems: "stretch", width: "100%" }}
       >
-        <LabeledLine leftLabel={`Vote on ${currentAgenda.name}`} />
         {!canFactionVote(faction, agendas, state, currentTurn, leaders) ? (
           <div className="flexRow">
             <FormattedMessage
@@ -339,139 +316,16 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
             />
           </div>
         ) : (
-          <React.Fragment>
-            <div
-              className="flexColumn"
-              style={{
-                paddingLeft: rem(8),
-                width: "100%",
-                alignItems: "flex-start",
-              }}
-            >
-              <Selector
-                hoverMenuLabel={
-                  <FormattedMessage
-                    id="cHsAYk"
-                    description="Text on hover menu for selecting voting outcome."
-                    defaultMessage="Select Outcome"
-                  />
-                }
-                selectedLabel="Selected Outcome"
-                options={targets}
-                selectedItem={factionVotes?.target}
-                toggleItem={(itemId, add) => {
-                  if (add) {
-                    dataUpdate(
-                      Events.CastVotesEvent(
-                        factionId,
-                        /* votes= */ 0,
-                        /* extraVotes= */ 0,
-                        itemId,
-                      ),
-                    );
-                  } else {
-                    dataUpdate(
-                      Events.CastVotesEvent(
-                        factionId,
-                        /* votes= */ 0,
-                        /* extraVotes= */ 0,
-                        undefined,
-                      ),
-                    );
-                  }
-                }}
-              />
-              <div
-                className="flexRow"
-                style={{
-                  width: "100%",
-                  justifyContent: "flex-start",
-                  alignItems: "center",
-                }}
-              >
-                Available Votes:
-                <div className={styles.VotingBlock}>
-                  <div className={styles.InfluenceSymbol}>
-                    <InfluenceSVG influence={influence} />
-                  </div>
-
-                  <div style={{ fontSize: rem(16) }}>+ {extraVotes}</div>
-                </div>
-              </div>
-              <div
-                className="flexRow"
-                style={{
-                  width: "100%",
-                  justifyContent: "flex-start",
-                  alignItems: "center",
-                }}
-              >
-                Cast Votes:
-                <div
-                  className="flexRow"
-                  style={{
-                    justifyContent: "flex-start",
-                    flexShrink: 0,
-                    gap: rem(12),
-                    fontSize: rem(24),
-                    paddingLeft: rem(12),
-                  }}
-                >
-                  {(factionVotes?.votes ?? 0 > 0) ? (
-                    <div
-                      className="arrowDown"
-                      onClick={() =>
-                        dataUpdate(
-                          Events.CastVotesEvent(
-                            factionId,
-                            (factionVotes?.votes ?? 0) - 1,
-                            factionVotes?.extraVotes ?? 0,
-                            factionVotes?.target,
-                          ),
-                        )
-                      }
-                    ></div>
-                  ) : (
-                    <div style={{ width: rem(12) }}></div>
-                  )}
-                  <div
-                    className="flexRow"
-                    ref={voteRef}
-                    contentEditable={hasVotableTarget}
-                    suppressContentEditableWarning={true}
-                    onClick={(e) => {
-                      if (!hasVotableTarget) {
-                        return;
-                      }
-                      e.currentTarget.innerText = "";
-                    }}
-                    onBlur={(e) => saveCastVotes(e.currentTarget)}
-                    style={{ width: rem(32) }}
-                  >
-                    {factionVotes?.votes ?? 0}
-                  </div>
-                  {factionVotes?.target &&
-                  factionVotes?.target !== "Abstain" ? (
-                    <div
-                      className="arrowUp"
-                      onClick={() =>
-                        dataUpdate(
-                          Events.CastVotesEvent(
-                            factionId,
-                            (factionVotes?.votes ?? 0) + 1,
-                            factionVotes?.extraVotes ?? 0,
-                            factionVotes?.target,
-                          ),
-                        )
-                      }
-                    ></div>
-                  ) : null}
-                </div>
-              </div>
-            </div>
-          </React.Fragment>
+          <VoteCard
+            factionId={factionId}
+            agenda={currentAgenda}
+            targets={targets}
+            tally={totalVotes}
+            influence={influence}
+            extraVotes={extraVotes}
+            factionVotes={factionVotes}
+          />
         )}
-        <LabeledLine />
         {isTie && (isSpeaker || tieBreak) ? (
           !tieBreak ? (
             <LabeledDiv

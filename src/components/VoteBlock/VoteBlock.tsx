@@ -57,7 +57,7 @@ import Toggle from "../Toggle/Toggle";
 import styles from "./VoteBlock.module.scss";
 
 // Checks whether or not a faction can use Blood Pact.
-function canUseBloodPact(currentTurn: ActionLog, factionId: FactionId) {
+export function canUseBloodPact(currentTurn: ActionLog, factionId: FactionId) {
   if (factionId === "Empyrean") {
     return false;
   }
@@ -81,7 +81,7 @@ function canUseBloodPact(currentTurn: ActionLog, factionId: FactionId) {
   return factionVotes.target === empyreanVotes.target;
 }
 
-function hasCouncilPreserve(
+export function hasCouncilPreserve(
   factionId: FactionId,
   planets: Partial<Record<PlanetId, Planet>>,
 ) {
