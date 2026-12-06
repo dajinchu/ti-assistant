@@ -370,36 +370,14 @@ function FactionObjectiveSummary({ factionId }: { factionId: FactionId }) {
   );
 }
 
-// The VP numeral with the manual adjustment arrows.
+// The VP numeral. Manual corrections live on the Objectives page only.
 export function FactionVPControl({ factionId }: { factionId: FactionId }) {
   const manualVPs = useManualFactionVPs(factionId);
   const scoredVPs = useScoredFactionVPs(factionId);
-  const dataUpdate = useDataUpdate();
-  const phase = usePhase();
-  const viewOnly = useViewOnly();
-
-  const VPs = manualVPs + scoredVPs;
-
-  function manualVpAdjust(increase: boolean) {
-    const value = increase ? 1 : -1;
-    dataUpdate(Events.ManualVPUpdateEvent(factionId, value));
-  }
-
-  const editable = phase !== "END" && !viewOnly;
 
   return (
     <div className={styles.VPRow}>
-      {VPs > 0 && editable ? (
-        <div className="arrowDown" onClick={() => manualVpAdjust(false)}></div>
-      ) : (
-        <div style={{ width: rem(12) }}></div>
-      )}
-      <VPNumeral value={VPs} />
-      {editable ? (
-        <div className="arrowUp" onClick={() => manualVpAdjust(true)}></div>
-      ) : (
-        <div style={{ width: rem(12) }}></div>
-      )}
+      <VPNumeral value={manualVPs + scoredVPs} />
     </div>
   );
 }
@@ -552,51 +530,18 @@ export function useShowsObjectiveSummary() {
   );
 }
 
-// The big VP numeral for a speaker-order row. The manual +/- arrows and the
-// objective dots appear on hover or keyboard focus.
+// The big VP numeral for a speaker-order row. The objective dots appear on
+// hover or keyboard focus.
 export function FactionVPCompact({ factionId }: { factionId: FactionId }) {
   const manualVPs = useManualFactionVPs(factionId);
   const scoredVPs = useScoredFactionVPs(factionId);
-  const dataUpdate = useDataUpdate();
-  const phase = usePhase();
-  const viewOnly = useViewOnly();
 
   const VPs = manualVPs + scoredVPs;
-  const editable = phase !== "END" && !viewOnly;
-
-  function manualVpAdjust(increase: boolean) {
-    dataUpdate(Events.ManualVPUpdateEvent(factionId, increase ? 1 : -1));
-  }
-
-  function onKey(event: React.KeyboardEvent, increase: boolean) {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      manualVpAdjust(increase);
-    }
-  }
 
   return (
     <div className={styles.VPCell} tabIndex={0}>
       <VPNumeral value={VPs} size={44} />
       <div className={styles.VPReveal}>
-        {editable ? (
-          <div
-            className={`arrowUp ${styles.VPArrow} ${styles.up}`}
-            role="button"
-            tabIndex={0}
-            onClick={() => manualVpAdjust(true)}
-            onKeyDown={(event) => onKey(event, true)}
-          ></div>
-        ) : null}
-        {editable && VPs > 0 ? (
-          <div
-            className={`arrowDown ${styles.VPArrow} ${styles.down}`}
-            role="button"
-            tabIndex={0}
-            onClick={() => manualVpAdjust(false)}
-            onKeyDown={(event) => onKey(event, false)}
-          ></div>
-        ) : null}
         <div className={styles.VPDots}>
           <ObjectiveDots factionId={factionId} />
         </div>

@@ -4,7 +4,14 @@ import FactionIcon from "../../../../../../../src/components/FactionIcon/Faction
 import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
 import { useOptions, useViewOnly } from "../../../../../../../src/context/dataHooks";
 import { useAllFactionColors } from "../../../../../../../src/context/factionDataHooks";
-import { useCompleteOrderedFactionIds } from "../../../../../../../src/context/gameDataHooks";
+import {
+  useCompleteOrderedFactionIds,
+  useManualFactionVPs,
+  useScoredFactionVPs,
+} from "../../../../../../../src/context/gameDataHooks";
+import { VPNumeral } from "../../../../../../../src/FactionSummary";
+import VPAdjust from "../../../../../../../src/components/VPAdjust/VPAdjust";
+import { useFactionDisplayNameObject } from "../../../../../../../src/context/factionDataHooks";
 import {
   useObjectiveRevealOrder,
   useObjectives,
@@ -109,6 +116,45 @@ function ObjectiveCard({
   );
 }
 
+function VPRow({ factionId }: { factionId: FactionId }) {
+  const colors = useAllFactionColors();
+  const names = useFactionDisplayNameObject(factionId);
+  const manual = useManualFactionVPs(factionId);
+  const scored = useScoredFactionVPs(factionId);
+  return (
+    <div
+      className={styles.VPRow}
+      style={{ "--fc": colors[factionId]?.color } as CSSProperties}
+    >
+      <Emblem factionId={factionId} lit size={24} />
+      <span className={styles.VPName}>
+        {names.playerName ? `${names.playerName} · ` : ""}
+        <span className={styles.FactionWord}>{names.name}</span>
+      </span>
+      <VPNumeral value={manual + scored} size={28} />
+      <VPAdjust factionId={factionId} />
+    </div>
+  );
+}
+
+// Everyone's victory points, with the manual correction control.
+function VictoryPoints({ order }: { order: FactionId[] }) {
+  return (
+    <div className={styles.Stack} style={{ gap: "0.25rem" }}>
+      <h3 className={styles.GroupTitle}>
+        <FormattedMessage
+          id="R06tnh"
+          description="A label for a selector specifying the number of victory points required."
+          defaultMessage="Victory Points"
+        />
+      </h3>
+      {order.map((id) => (
+        <VPRow key={id} factionId={id} />
+      ))}
+    </div>
+  );
+}
+
 // Everyone's objective status. The viewed faction scores from here.
 export default function ObjectivesTab({ factionId }: { factionId: FactionId }) {
   const intl = useIntl();
@@ -148,6 +194,7 @@ export default function ObjectivesTab({ factionId }: { factionId: FactionId }) {
 
   return (
     <div className={styles.Stack}>
+      <VictoryPoints order={order} />
       {[
         { type: "STAGE ONE" as const, list: stageOne },
         { type: "STAGE TWO" as const, list: stageTwo },

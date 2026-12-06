@@ -1,4 +1,4 @@
-import { CSSProperties, useState } from "react";
+import { CSSProperties } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { getTechs } from "../server/data/techs";
 import PlanetSummary from "./components/PlanetSummary/PlanetSummary";
@@ -129,7 +129,7 @@ function SummaryPart({
   section: SummarySection;
   settingOverride?: Settings;
 }) {
-  const [VPs, setVPs] = useState(0);
+  const VPs = 3;
   switch (section) {
     case "NONE":
       return null;
@@ -179,24 +179,12 @@ function SummaryPart({
               justifyContent: "space-between",
             }}
           >
-            {VPs > 0 ? (
-              <div
-                className="arrowDown"
-                onClick={() => setVPs((vps) => vps - 1)}
-              ></div>
-            ) : (
-              <div style={{ width: rem(12) }}></div>
-            )}
             <div
               className="flexRow"
               style={{ width: rem(24), lineHeight: rem(20) }}
             >
               {VPs}
             </div>
-            <div
-              className="arrowUp"
-              onClick={() => setVPs((vps) => vps + 1)}
-            ></div>
           </div>
           <div
             className="centered"

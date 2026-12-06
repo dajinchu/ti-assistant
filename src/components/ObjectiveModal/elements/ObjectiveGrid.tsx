@@ -18,6 +18,7 @@ import { objectiveTypeString } from "../../../util/strings";
 import { rem } from "../../../util/util";
 import styles from "../ObjectivePanel.module.scss";
 import { VPNumeral } from "../../../FactionSummary";
+import VPAdjust from "../../VPAdjust/VPAdjust";
 import Chip from "../../Chip/Chip";
 import FactionComponents from "../../FactionComponents/FactionComponents";
 import LabeledDiv from "../../LabeledDiv/LabeledDiv";
@@ -30,7 +31,12 @@ import Card from "../../Card/Card";
 function FactionVPNumeral({ factionId }: { factionId: FactionId }) {
   const manualVPs = useManualFactionVPs(factionId);
   const scoredVPs = useScoredFactionVPs(factionId);
-  return <VPNumeral value={manualVPs + scoredVPs} size={30} />;
+  return (
+    <div className={styles.factionVP}>
+      <VPNumeral value={manualVPs + scoredVPs} size={30} />
+      <VPAdjust factionId={factionId} />
+    </div>
+  );
 }
 
 export default function ObjectiveGrid({ asModal }: { asModal?: boolean }) {

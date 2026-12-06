@@ -1,0 +1,46 @@
+// A small correction control: deliberately quieter than the scoring buttons.
+.VPAdjust {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+  flex: none;
+}
+
+.Label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+}
+
+button.Step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  min-width: 0;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1;
+  font-weight: 600;
+  border-radius: 0.125rem;
+  background: transparent;
+  color: var(--muted-text);
+  border: 1px dashed var(--panel-4);
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button.Step:hover:not(:disabled),
+button.Step:focus-visible:not(:disabled) {
+  color: var(--foreground-color);
+  border-color: var(--foreground-color);
+}
+
+button.Step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

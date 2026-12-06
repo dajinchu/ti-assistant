@@ -271,6 +271,10 @@
     "defaultMessage": "Choose faction",
     "description": "Badge on a component action: choose a faction next."
   },
+  "6yQxgE": {
+    "defaultMessage": "Remove one victory point",
+    "description": "Button that manually removes one victory point."
+  },
   "73882v": {
     "defaultMessage": "Score Public Objective",
     "description": "Message telling a player to score a public objective."
@@ -11399,6 +11403,10 @@
     "defaultMessage": "Primary",
     "description": "The main ability for a strategy card."
   },
+  "n1UYRK": {
+    "defaultMessage": "Adjust",
+    "description": "Label for the small controls that manually correct a faction's victory points."
+  },
   "n8jSwp": {
     "defaultMessage": "None",
     "description": "Text on a button that will show no overlay."
@@ -11474,6 +11482,10 @@
   "rpByRO": {
     "defaultMessage": "Gain {count} {count, plural, one {Paradigm} other {Paradigms}}",
     "description": "Label for a section used to gain paradigms."
+  },
+  "s4tpz+": {
+    "defaultMessage": "Add one victory point",
+    "description": "Button that manually adds one victory point."
   },
   "sJ5zBj": {
     "defaultMessage": "{count} {count, plural, one {Cruiser} other {Cruisers}}",
