@@ -67,6 +67,14 @@
     "defaultMessage": "Leaders",
     "description": "Agent, commander, and hero cards."
   },
+  "/Re2xx": {
+    "defaultMessage": "Bombardment",
+    "description": "Name of the Bombardment step of an invasion."
+  },
+  "/UW/HL": {
+    "defaultMessage": "Space Cannon Defense",
+    "description": "Name of the Space Cannon Defense step of an invasion."
+  },
   "/lAAq/": {
     "defaultMessage": "Score Crown of Emphidia?",
     "description": "Message asking if a specific player scored the Crown of Emphidia relic."
@@ -90,6 +98,10 @@
   "0NYmNN": {
     "defaultMessage": "Return Strategy Cards",
     "description": "Instruction telling players to return strategy cards."
+  },
+  "0Vjqa7": {
+    "defaultMessage": "Commit Ground Forces",
+    "description": "Name of the Commit Ground Forces step of an invasion."
   },
   "0pQtUL": {
     "defaultMessage": "Polish (pl) Translation: {name}",
@@ -4447,6 +4459,10 @@
     "defaultMessage": "{phase} Phase Complete",
     "description": "Text showing that the current phase is complete"
   },
+  "GwCxnZ": {
+    "defaultMessage": "Steps",
+    "description": "Tab showing the steps of a combat."
+  },
   "GyiC2A": {
     "defaultMessage": "Frontier Exploration",
     "description": "Text on a hover menu for selecting the result of frontier exploration."
@@ -4559,6 +4575,10 @@
     "defaultMessage": "Average Scorers per game: {number} - ({total} in {games} games)",
     "description": "Statistic about the number of scorers of a public objective."
   },
+  "JD52wC": {
+    "defaultMessage": "Announce Retreats",
+    "description": "Name of the Announce Retreats step of a space combat."
+  },
   "JOb6MX": {
     "defaultMessage": "Choose Thunder's Edge Owner",
     "description": "Message for choosing the owner of Thunder's Edge"
@@ -4578,6 +4598,10 @@
   "KeMh1j": {
     "defaultMessage": "Portuguese (pt-BR) Translation: {name}",
     "description": "Credit for the portuguese (pt-BR) translation of TI Assistant."
+  },
+  "KigTRK": {
+    "defaultMessage": "Combat",
+    "description": "Column header for a unit's combat value."
   },
   "KiioBO": {
     "defaultMessage": "Final Score",
@@ -4879,6 +4903,10 @@
     "defaultMessage": "Gain {count} Trade {count, plural, =0 {Goods} one {Good} other {Goods}}",
     "description": "Text telling a player how many Trade Goods to gain."
   },
+  "M4uqrI": {
+    "defaultMessage": "After combat",
+    "description": "Label for combat steps that happen after a combat ends."
+  },
   "M9w8hd": {
     "defaultMessage": "Researched by winner in {perc}% of games ({wins} of {games})",
     "description": "Statistic about how frequently a tech was researched by the winner."
@@ -5119,6 +5147,10 @@
     "defaultMessage": "Moll Terminus",
     "description": "Title of Faction Unit: Moll Terminus"
   },
+  "ND+xJI": {
+    "defaultMessage": "Space Cannon Offense",
+    "description": "Name of the Space Cannon Offense step of a tactical action."
+  },
   "NEiUw9": {
     "defaultMessage": "No Starting Tech",
     "description": "Message explaining that a faction has no starting tech."
@@ -5126,6 +5158,10 @@
   "NUNF0C": {
     "defaultMessage": "Faction Details",
     "description": "Label for a section of faction details."
+  },
+  "NVROOz": {
+    "defaultMessage": "Assign Hits",
+    "description": "Name of the Assign Hits step of a combat."
   },
   "Naalu Collective.Abilities.Foresight.Description": {
     "defaultMessage": "After another player moves ships into a system that contains 1 or more of your ships, you may place 1 token from your strategy pool in an adjacent system that does not contain another player's ships; move your ships from the active system into that system.",
@@ -10195,6 +10231,10 @@
     "defaultMessage": "Unclaimed Planets",
     "description": "Header for a section of planets that no player controls."
   },
+  "VGNeTk": {
+    "defaultMessage": "Roll Dice",
+    "description": "Name of the Roll Dice step of a combat."
+  },
   "VIWZO7": {
     "defaultMessage": "Votes",
     "description": "Header for column listing how many votes players have cast."
@@ -10635,6 +10675,10 @@
     "defaultMessage": "Discard to Swap",
     "description": "Text on a button that will apply a Imperial Arbiter Strategy Card swap."
   },
+  "YLIAUQ": {
+    "defaultMessage": "Each round",
+    "description": "Label for combat steps that repeat every combat round."
+  },
   "YeYE6S": {
     "defaultMessage": "Select Action",
     "description": "Label telling the user to select the action a player took."
@@ -10959,6 +11003,10 @@
     "defaultMessage": "Stats",
     "description": "A button that will open the statistics page."
   },
+  "ajKJpO": {
+    "defaultMessage": "Combat Helper",
+    "description": "Text on a button that opens the combat helper."
+  },
   "as4lhc": {
     "defaultMessage": "Purged {count, plural, one {Tech} other {Techs}}",
     "description": "Label for a section listing purged techs."
@@ -10982,6 +11030,10 @@
   "cKaLW8": {
     "defaultMessage": "Reveal Eligible Outcomes",
     "description": "Text on a hover menu for revealing eligible outcomes."
+  },
+  "cj8wka": {
+    "defaultMessage": "Anti-Fighter Barrage",
+    "description": "Name of the Anti-Fighter Barrage step of a space combat."
   },
   "cqWqzv": {
     "defaultMessage": "Gained Relic",
@@ -11091,6 +11143,10 @@
     "defaultMessage": "Secret",
     "description": "Label for selecting a secret objective."
   },
+  "h5+alf": {
+    "defaultMessage": "End of combat",
+    "description": "Label for abilities used at the end of a combat."
+  },
   "hIFcXI": {
     "defaultMessage": "PLANETARY SHIELD",
     "description": "A unit ability that prevents BOMBARDMENT."
@@ -11150,6 +11206,10 @@
   "jgVoqe": {
     "defaultMessage": "{count} {count, plural, one {Carrier} other {Carriers}}",
     "description": "A number of Carrier units."
+  },
+  "k5sXtA": {
+    "defaultMessage": "Start of combat",
+    "description": "Label for abilities used at the start of a combat."
   },
   "kGGZS+": {
     "defaultMessage": "Cards",
@@ -11246,6 +11306,10 @@
   "pTiYPm": {
     "defaultMessage": "New Speaker",
     "description": "Label for a selector selecting a new speaker."
+  },
+  "qUri/M": {
+    "defaultMessage": "Retreat",
+    "description": "Name of the Retreat step of a space combat."
   },
   "r2htpd": {
     "defaultMessage": "Factions",
@@ -11358,6 +11422,10 @@
   "weIxIg": {
     "defaultMessage": "Homebrew:",
     "description": "A label for a selector specifying expansions that are homemade."
+  },
+  "wv1gA8": {
+    "defaultMessage": "Units",
+    "description": "Tab showing the units of each player in a combat."
   },
   "x+prCn": {
     "defaultMessage": "Command Tokens",

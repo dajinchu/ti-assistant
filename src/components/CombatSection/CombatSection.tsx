@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { use, useState } from "react";
 import { FormattedMessage } from "react-intl";
 import {
   useActiveCombat,
@@ -7,6 +7,7 @@ import {
 } from "../../context/dataHooks";
 import { useFactionColors } from "../../context/factionDataHooks";
 import { useOrderedFactionIds } from "../../context/gameDataHooks";
+import { ModalContext } from "../../context/contexts";
 import { FactionCombatTimer } from "../../Timer";
 import { Combat } from "../../util/actionLog";
 import { useDataUpdate } from "../../util/api/dataUpdate";
@@ -14,6 +15,8 @@ import { Events } from "../../util/api/events";
 import { Optional } from "../../util/types/types";
 import { rem } from "../../util/util";
 import Card from "../Card/Card";
+import CombatHelper from "../CombatHelper/CombatHelper";
+import { markCombatStartedOnThisDevice } from "../CombatHelper/useCombatHelperAutoOpen";
 import FactionIcon from "../FactionIcon/FactionIcon";
 import FactionSelectRadialMenu from "../FactionSelectRadialMenu/FactionSelectRadialMenu";
 import TimerDisplay from "../TimerDisplay/TimerDisplay";
@@ -31,6 +34,7 @@ export default function CombatSection({
   const dataUpdate = useDataUpdate();
   const factionIds = useOrderedFactionIds("MAP");
   const viewOnly = useViewOnly();
+  const { openModal } = use(ModalContext);
 
   const lastDefender = combats.at(-1)?.defender;
   const [selectedOpponent, setSelectedOpponent] =
@@ -48,6 +52,7 @@ export default function CombatSection({
     if (!opponent) {
       return;
     }
+    markCombatStartedOnThisDevice();
     dataUpdate(Events.StartCombatEvent(type, activeFactionId, opponent));
   }
 
@@ -73,24 +78,33 @@ export default function CombatSection({
               vs
               <CombatParticipant factionId={activeCombat.defender} />
             </div>
-            <button
-              disabled={viewOnly}
-              onClick={() =>
-                dataUpdate(
-                  Events.EndCombatEvent(
-                    activeCombat.type,
-                    activeCombat.attacker,
-                    activeCombat.defender,
-                  ),
-                )
-              }
-            >
-              <FormattedMessage
-                id="0uJeam"
-                description="Text on a button that ends the current combat."
-                defaultMessage="End Combat"
-              />
-            </button>
+            <div className="flexRow" style={{ gap: rem(8) }}>
+              <button onClick={() => openModal(<CombatHelper />)}>
+                <FormattedMessage
+                  id="ajKJpO"
+                  description="Text on a button that opens the combat helper."
+                  defaultMessage="Combat Helper"
+                />
+              </button>
+              <button
+                disabled={viewOnly}
+                onClick={() =>
+                  dataUpdate(
+                    Events.EndCombatEvent(
+                      activeCombat.type,
+                      activeCombat.attacker,
+                      activeCombat.defender,
+                    ),
+                  )
+                }
+              >
+                <FormattedMessage
+                  id="0uJeam"
+                  description="Text on a button that ends the current combat."
+                  defaultMessage="End Combat"
+                />
+              </button>
+            </div>
           </div>
         ) : (
           <div className="flexRow" style={{ gap: rem(8), flexWrap: "wrap" }}>
@@ -133,7 +147,7 @@ export default function CombatSection({
   );
 }
 
-function CombatTypeName({ type }: { type: CombatType }) {
+export function CombatTypeName({ type }: { type: CombatType }) {
   switch (type) {
     case "SPACE":
       return (
@@ -154,7 +168,7 @@ function CombatTypeName({ type }: { type: CombatType }) {
   }
 }
 
-function CombatParticipant({ factionId }: { factionId: FactionId }) {
+export function CombatParticipant({ factionId }: { factionId: FactionId }) {
   return (
     <div className="flexRow" style={{ gap: rem(4) }}>
       <FactionIcon factionId={factionId} size={28} />

@@ -1,0 +1,140 @@
+.CombatHelper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: min(48rem, 100%);
+  font-family: var(--main-font);
+}
+
+.Participants {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.Steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.Step {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  column-gap: 0.25rem;
+}
+
+.StepNumber {
+  color: var(--muted-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.StepName {
+  font-family: var(--main-font);
+}
+
+.EmptyStep .StepName {
+  color: var(--muted-text);
+}
+
+.StepHints {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.2rem;
+  font-family: var(--primary-font);
+}
+
+.FactionHints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.RoundLabel {
+  color: var(--muted-text);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.Hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  padding: 0.1rem 0.45rem;
+  white-space: nowrap;
+}
+
+.HintTag {
+  color: var(--muted-text);
+  font-size: 0.75rem;
+}
+
+.SideSwitch,
+.Folded {
+  display: none;
+}
+
+.Units {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.UnitTable {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: var(--primary-font);
+  text-align: left;
+
+  th,
+  td {
+    padding: 0.15rem 0.4rem;
+    border-bottom: 1px solid var(--hidden-border);
+    vertical-align: top;
+  }
+
+  .Combat {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+// On narrow screens show one player's items at a time.
+@media (max-width: 700px) {
+  .SideSwitch {
+    display: flex;
+    justify-content: center;
+  }
+
+  .Folded {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    border-top: 1px dashed var(--hidden-border);
+    padding-top: 0.5rem;
+    text-align: left;
+  }
+
+  .CombatHelper[data-focus="attacker"] .DefenderHints,
+  .CombatHelper[data-focus="defender"] .AttackerHints {
+    display: none;
+  }
+
+  .CombatHelper[data-focus="attacker"] .FoldedAttacker,
+  .CombatHelper[data-focus="defender"] .FoldedDefender {
+    display: none;
+  }
+
+  .FactionLabel {
+    display: none;
+  }
+}

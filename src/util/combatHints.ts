@@ -1,0 +1,285 @@
+import { createIntl, createIntlCache, IntlShape } from "react-intl";
+import {
+  COMBAT_HINTS,
+  CombatHintData,
+  CombatStep,
+  getGenericUnits,
+} from "../../server/data/combat";
+import { getFactions } from "../../server/data/factions";
+import { hasTech } from "./api/techs";
+import { bombardment, planetaryShield, spaceCannon } from "./strings";
+import { Optional } from "./types/types";
+import { objectKeys } from "./util";
+
+export interface CombatHint {
+  key: string;
+  kind: CombatHintData["kind"];
+  name: string;
+  description?: string;
+  leaderType?: LeaderType;
+  techType?: TechType;
+  unit?: Unit;
+}
+
+export type CombatHints = Partial<Record<CombatStep, CombatHint[]>>;
+
+export const SPACE_UNIT_TYPES: UnitType[] = [
+  "Flagship",
+  "War Sun",
+  "Dreadnought",
+  "Carrier",
+  "Cruiser",
+  "Destroyer",
+  "Fighter",
+  "PDS",
+];
+const UNIT_ABILITY_STEPS: CombatStep[] = [
+  "SPACE_CANNON_OFFENSE",
+  "SPACE_CANNON_DEFENSE",
+  "BOMBARDMENT",
+];
+
+export const GROUND_UNIT_TYPES: UnitType[] = ["Mech", "Infantry", "PDS"];
+
+let englishFactions: Optional<Record<FactionId, BaseFaction>>;
+// Faction abilities and units have no ids, so hints name them in English and
+// are matched by their position in the faction's data.
+function getEnglishFaction(factionId: FactionId) {
+  if (!englishFactions) {
+    const intl = createIntl({ locale: "en" }, createIntlCache());
+    englishFactions = getFactions(intl);
+  }
+  return englishFactions[factionId];
+}
+
+function upgradeToUnit(tech: Tech): Optional<Unit> {
+  if (tech.type !== "UPGRADE") {
+    return undefined;
+  }
+  return {
+    abilities: tech.abilities,
+    description: tech.description,
+    expansion: tech.expansion,
+    name: tech.name,
+    stats: tech.stats,
+    type: tech.unitType,
+  };
+}
+
+// The version of each unit type the faction is currently using.
+export function getFactionUnits(
+  faction: Faction,
+  techs: Partial<Record<TechId, Tech>>,
+  intl: IntlShape,
+) {
+  const units: Partial<Record<UnitType, Unit>> = {};
+  const genericUnits = getGenericUnits(intl);
+  for (const type of objectKeys(genericUnits)) {
+    const unit = genericUnits[type];
+    if (!unit) {
+      continue;
+    }
+    const upgrade = unit.upgrade ? techs[unit.upgrade] : undefined;
+    units[type] = (hasTech(faction, upgrade) && upgrade
+      ? upgradeToUnit(upgrade)
+      : undefined) ?? { ...unit, upgrade: undefined };
+  }
+  // War Suns need to be researched.
+  const warSun = techs["War Sun"];
+  if (warSun && hasTech(faction, warSun)) {
+    units["War Sun"] = upgradeToUnit(warSun);
+  }
+  for (const unit of faction.units) {
+    const upgrade = unit.upgrade ? techs[unit.upgrade] : undefined;
+    units[unit.type] =
+      (hasTech(faction, upgrade) && upgrade
+        ? upgradeToUnit(upgrade)
+        : undefined) ?? unit;
+  }
+  return units;
+}
+
+function addHint(hints: CombatHints, step: CombatStep, hint: CombatHint) {
+  const stepHints = hints[step] ?? [];
+  if (!stepHints.some((existing) => existing.key === hint.key)) {
+    stepHints.push(hint);
+  }
+  hints[step] = stepHints;
+}
+
+export function getCombatHints({
+  combatType,
+  faction,
+  intl,
+  isAttacker,
+  leaders,
+  techs,
+}: {
+  combatType: CombatType;
+  faction: Faction;
+  intl: IntlShape;
+  isAttacker: boolean;
+  leaders: Partial<Record<LeaderId, Leader>>;
+  techs: Partial<Record<TechId, Tech>>;
+}) {
+  const hints: CombatHints = {};
+
+  // Unit abilities that happen at a specific step.
+  const units = getFactionUnits(faction, techs, intl);
+  const spaceCannonText = spaceCannon("", intl).trim();
+  const bombardmentText = bombardment("", intl).trim();
+  const planetaryShieldText = planetaryShield(intl);
+  for (const unit of Object.values(units)) {
+    for (const ability of unit.abilities ?? []) {
+      const hint: CombatHint = {
+        key: `unit-${unit.type}-${ability}`,
+        kind: "UNIT",
+        name: `${unit.name} · ${ability}`,
+        description: unit.description,
+        unit,
+      };
+      if (ability.startsWith(spaceCannonText)) {
+        if (combatType === "SPACE") {
+          addHint(hints, "SPACE_CANNON_OFFENSE", hint);
+        } else if (!isAttacker) {
+          addHint(hints, "SPACE_CANNON_DEFENSE", hint);
+        }
+      } else if (ability.startsWith(bombardmentText)) {
+        if (combatType === "GROUND" && isAttacker) {
+          addHint(hints, "BOMBARDMENT", hint);
+        }
+      } else if (ability === planetaryShieldText) {
+        if (combatType === "GROUND" && !isAttacker) {
+          addHint(hints, "BOMBARDMENT", hint);
+        }
+      }
+    }
+  }
+
+  const englishFaction = getEnglishFaction(faction.id);
+  for (const data of COMBAT_HINTS) {
+    if (data.faction && data.faction !== faction.id) {
+      continue;
+    }
+    if (data.role === "ATTACKER" && !isAttacker) {
+      continue;
+    }
+    if (data.role === "DEFENDER" && isAttacker) {
+      continue;
+    }
+    const steps = combatType === "SPACE" ? data.space : data.ground;
+    if (steps.length === 0) {
+      continue;
+    }
+    const hint = getHint(data, faction, englishFaction, leaders, techs);
+    if (!hint) {
+      continue;
+    }
+    for (const step of steps) {
+      // Unit abilities already cover these steps.
+      if (hint.unit && UNIT_ABILITY_STEPS.includes(step)) {
+        continue;
+      }
+      addHint(hints, step, hint);
+    }
+  }
+
+  return hints;
+}
+
+function getHint(
+  data: CombatHintData,
+  faction: Faction,
+  englishFaction: Optional<BaseFaction>,
+  leaders: Partial<Record<LeaderId, Leader>>,
+  techs: Partial<Record<TechId, Tech>>,
+): Optional<CombatHint> {
+  switch (data.kind) {
+    case "TECH": {
+      const tech = techs[data.id as TechId];
+      if (!tech || !hasTech(faction, tech)) {
+        return undefined;
+      }
+      return {
+        key: `tech-${tech.id}`,
+        kind: "TECH",
+        name: tech.name,
+        description: tech.description,
+        techType: tech.type,
+        unit: upgradeToUnit(tech),
+      };
+    }
+    case "LEADER": {
+      const leader = leaders[data.id as LeaderId];
+      if (!leader || leader.faction !== faction.id) {
+        return undefined;
+      }
+      // Agents start readied; commanders and heroes need to be unlocked.
+      const state =
+        leader.state ?? (leader.type === "AGENT" ? "readied" : "locked");
+      if (state !== "readied") {
+        return undefined;
+      }
+      return {
+        key: `leader-${leader.id}`,
+        kind: "LEADER",
+        name: leader.name,
+        description: leader.description,
+        leaderType: leader.type,
+      };
+    }
+    case "ABILITY": {
+      const index = (englishFaction?.abilities ?? []).findIndex(
+        (ability) => ability.name === data.id,
+      );
+      const ability = faction.abilities?.[index];
+      if (!ability) {
+        return undefined;
+      }
+      return {
+        key: `ability-${data.id}`,
+        kind: "ABILITY",
+        name: ability.name,
+        description: ability.description,
+      };
+    }
+    case "UNIT": {
+      const index = (englishFaction?.units ?? []).findIndex(
+        (unit) => unit.name === data.id,
+      );
+      const unit = faction.units[index];
+      if (!unit) {
+        return undefined;
+      }
+      const upgrade = unit.upgrade ? techs[unit.upgrade] : undefined;
+      const current =
+        (hasTech(faction, upgrade) && upgrade
+          ? upgradeToUnit(upgrade)
+          : undefined) ?? unit;
+      return {
+        key: `unit-${data.id}`,
+        kind: "UNIT",
+        name: current.name,
+        description: current.description,
+        unit: current,
+      };
+    }
+    case "BREAKTHROUGH": {
+      const breakthrough = faction.breakthrough;
+      if (
+        !breakthrough ||
+        breakthrough.id !== data.id ||
+        !breakthrough.state ||
+        breakthrough.state === "locked"
+      ) {
+        return undefined;
+      }
+      return {
+        key: `breakthrough-${breakthrough.id}`,
+        kind: "BREAKTHROUGH",
+        name: breakthrough.name,
+        description: breakthrough.description,
+      };
+    }
+  }
+}

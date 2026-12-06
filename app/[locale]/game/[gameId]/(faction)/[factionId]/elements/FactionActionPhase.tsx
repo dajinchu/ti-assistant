@@ -5,6 +5,7 @@ import { useFactionSecondary } from "../../../../../../../src/context/factionDat
 import { useActiveFactionId } from "../../../../../../../src/context/gameDataHooks";
 import { useDataUpdate } from "../../../../../../../src/util/api/dataUpdate";
 import { Events } from "../../../../../../../src/util/api/events";
+import { useCombatHelperAutoOpen } from "../../../../../../../src/components/CombatHelper/useCombatHelperAutoOpen";
 import {
   AdditionalActions,
   FactionActionButtons,
@@ -16,6 +17,7 @@ export default function FactionActionPhase({
 }: {
   factionId: FactionId;
 }) {
+  useCombatHelperAutoOpen(factionId);
   const activeFactionId = useActiveFactionId();
   const selectedAction = useSelectedAction();
 
