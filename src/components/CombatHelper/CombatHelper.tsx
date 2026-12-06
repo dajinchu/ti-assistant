@@ -128,9 +128,6 @@ export default function CombatHelper() {
       title={<CombatTypeName type={activeCombat.type} />}
     >
       <div className={styles.CombatHelper}>
-        <div className={styles.Duration}>
-          <CombatDuration combat={activeCombat} />
-        </div>
         <div className={styles.Participants}>
           <div className={styles.Role}>
             <span className={styles.RoleLabel}>
@@ -153,26 +150,6 @@ export default function CombatHelper() {
             </span>
             <CombatParticipant factionId={activeCombat.defender} />
           </div>
-        </div>
-        <div className={styles.EndCombat}>
-          <button
-            disabled={viewOnly}
-            onClick={() =>
-              dataUpdate(
-                Events.EndCombatEvent(
-                  activeCombat.type,
-                  activeCombat.attacker,
-                  activeCombat.defender,
-                ),
-              )
-            }
-          >
-            <FormattedMessage
-              id="0uJeam"
-              description="Text on a button that ends the current combat."
-              defaultMessage="End Combat"
-            />
-          </button>
         </div>
         <div className="flexRow" style={{ gap: rem(8), flexWrap: "wrap" }}>
           <ChipGroup>
@@ -255,6 +232,27 @@ export default function CombatHelper() {
             ))}
           </div>
         )}
+        <div className={styles.Footer}>
+          <CombatDuration combat={activeCombat} />
+          <button
+            disabled={viewOnly}
+            onClick={() =>
+              dataUpdate(
+                Events.EndCombatEvent(
+                  activeCombat.type,
+                  activeCombat.attacker,
+                  activeCombat.defender,
+                ),
+              )
+            }
+          >
+            <FormattedMessage
+              id="0uJeam"
+              description="Text on a button that ends the current combat."
+              defaultMessage="End Combat"
+            />
+          </button>
+        </div>
       </div>
     </ModalContent>
   );
