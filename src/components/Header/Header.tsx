@@ -216,15 +216,17 @@ function PhaseTitle() {
         />
       </span>
       {showTimer ? (
-        <TimerDisplay
-          time={phaseSeconds}
-          width={92}
-          style={{
-            fontSize: rem(20),
-            fontWeight: 600,
-            color: "var(--muted-text)",
-          }}
-        />
+        <span className={styles.PhaseTimer}>
+          <TimerDisplay
+            time={phaseSeconds}
+            width={92}
+            style={{
+              fontSize: rem(20),
+              fontWeight: 600,
+              color: "var(--muted-text)",
+            }}
+          />
+        </span>
       ) : null}
       {phase !== "SETUP" ? (
         <span className={styles.Round}>

@@ -37,15 +37,8 @@
   padding: 0.3rem 0.625rem;
 }
 
-@media only screen and (max-width: 68.75rem) {
-  .TurnTimer {
-    position: static;
-    width: auto;
-  }
-}
-
 @media only screen and (max-width: 56.25rem) {
-  .GameTimer {
-    flex-direction: row;
+  .ClockLabel {
+    display: none;
   }
 }

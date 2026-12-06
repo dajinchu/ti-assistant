@@ -61,7 +61,7 @@
 }
 @media only screen and (max-width: 68.75rem) {
   .LeftColumn {
-    min-height: calc(100dvh - 12.5rem);
+    min-height: 0;
   }
 
   .EndTurnButton {

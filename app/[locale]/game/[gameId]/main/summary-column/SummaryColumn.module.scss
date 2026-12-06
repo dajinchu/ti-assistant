@@ -128,8 +128,47 @@
   background-color: var(--background-color);
 }
 
+// Tablets: the speaker order drops under the phase content as a full-width
+// block, two rows to a line.
+@media only screen and (max-width: 68.75rem) {
+
+  // Narrow rows keep the whole name and let the speaker tag and timer drop
+  // to a second line.
+  .RowHead {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+
+  .Name {
+    flex: none;
+    max-width: 100%;
+  }
+}
+
 @media only screen and (max-width: 68.75rem) {
   .SummaryColumn {
+    // Sits beside the fixed Update panel, which owns the left strip.
+    position: static;
+    flex: 1 1 calc(100% - 16.75rem);
+    width: auto;
+    margin-left: 16.75rem;
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    align-items: stretch;
+    gap: 0.5rem !important;
+  }
+
+  .Heading,
+  .SummaryColumn > :not(.Row):not(.Heading) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media only screen and (max-width: 44rem) {
+  .SummaryColumn {
+    margin-left: 0;
     display: none;
   }
 }

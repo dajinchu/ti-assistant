@@ -10,7 +10,22 @@
 
 @media only screen and (max-width: 68.75rem) {
   .Main {
-    gap: 1.5rem;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
+    padding-bottom: 11rem;
+  }
+}
+
+// Tablets: the speaker order wraps under the phase content.
+@media only screen and (max-width: 68.75rem) {
+  .Main {
+    flex-wrap: wrap;
+  }
+
+  .Main > :nth-child(2):not(:last-child) {
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
   }
 }
 

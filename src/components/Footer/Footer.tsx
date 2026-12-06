@@ -1,9 +1,7 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { CSSProperties, use, useEffect, useState } from "react";
+import { CSSProperties, use, useState } from "react";
 import { FormattedMessage } from "react-intl";
-import { FactionSummary } from "../../FactionSummary";
 import { ModalContext } from "../../context/contexts";
 import {
   useAllPlanets,
@@ -29,11 +27,8 @@ import { Events } from "../../util/api/events";
 import { getWormholeNexusSystemNumber } from "../../util/map";
 import { getMapString } from "../../util/options";
 import { fracturePlanetsOwned } from "../../util/planets";
-import { Optional } from "../../util/types/types";
 import { rem } from "../../util/util";
 import Conditional from "../Conditional/Conditional";
-import FactionComponents from "../FactionComponents/FactionComponents";
-import FactionRow from "../FactionRow/FactionRow";
 import FactionSelectRadialMenu from "../FactionSelectRadialMenu/FactionSelectRadialMenu";
 import LabeledDiv from "../LabeledDiv/LabeledDiv";
 import GameMap from "../Map/GameMap";
@@ -45,20 +40,6 @@ import TechModalContent from "../TechModal/TechModal";
 import TechSkipIcon from "../TechSkipIcon/TechSkipIcon";
 import { Strings } from "../strings";
 import styles from "./Footer.module.scss";
-
-const FactionPanel = dynamic(() => import("../FactionPanel"), {
-  loading: () => (
-    <div
-      className="popupIcon"
-      style={{
-        fontSize: rem(16),
-      }}
-    >
-      &#x24D8;
-    </div>
-  ),
-  ssr: false,
-});
 
 function shouldBlockSpeakerUpdates(
   phase: Phase,
@@ -128,18 +109,6 @@ export default function Footer() {
 
   const { openModal } = use(ModalContext);
 
-  const [selectedFaction, setSelectedFaction] =
-    useState<Optional<FactionId>>(undefined);
-
-  useEffect(() => {
-    setSelectedFaction((faction) => {
-      if (!faction) {
-        return speaker;
-      }
-      return faction;
-    });
-  }, [speaker]);
-
   function shouldBlockSpeakerUpdates() {
     if (phase === "END") {
       return true;
@@ -155,38 +124,6 @@ export default function Footer() {
     return selectedCards.length !== 0;
   }
 
-  let orderTitle = <></>;
-  switch (phase) {
-    case "SETUP":
-    case "STRATEGY":
-      orderTitle = (
-        <FormattedMessage
-          id="L4UH+0"
-          description="An ordering of factions based on the speaker."
-          defaultMessage="Speaker Order"
-        />
-      );
-      break;
-    case "ACTION":
-    case "STATUS":
-      orderTitle = (
-        <FormattedMessage
-          id="09baik"
-          description="An ordering of factions based on initiative."
-          defaultMessage="Initiative Order"
-        />
-      );
-      break;
-    case "AGENDA":
-      orderTitle = (
-        <FormattedMessage
-          id="rbtRWF"
-          description="An ordering of factions based on voting."
-          defaultMessage="Voting Order"
-        />
-      );
-      break;
-  }
   const twilightsFallGame = options.expansions.includes("TWILIGHTS FALL");
 
   const hideThundersEdgeModalButton =
@@ -584,32 +521,6 @@ export default function Footer() {
           </div>
         ) : null}
       </LabeledDiv>
-      <div className={styles.FactionBox}>
-        <div className={styles.FactionBoxTitle}>{orderTitle}</div>
-        <FactionRow onClick={(factionId) => setSelectedFaction(factionId)} />
-        <div
-          className={styles.FactionBoxPanel}
-          style={{
-            ["--fc" as string]: selectedFaction
-              ? factionColors[selectedFaction]?.color
-              : undefined,
-          }}
-        >
-          <div className={styles.FactionBoxName}>
-            {selectedFaction ? (
-              <>
-                <FactionComponents.Name factionId={selectedFaction} />
-                <FactionPanel factionId={selectedFaction} options={options} />
-              </>
-            ) : (
-              "Loading..."
-            )}
-          </div>
-          {selectedFaction ? (
-            <FactionSummary factionId={selectedFaction} />
-          ) : null}
-        </div>
-      </div>
     </>
   );
 }
