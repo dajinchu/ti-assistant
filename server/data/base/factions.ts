@@ -233,7 +233,7 @@ export default function getBaseFactions(
             description:
               "Description of Faction Breakthrough: Gravleash Maneuvers",
             defaultMessage:
-              "Before you roll dice during space combat, apply +1 to the results of 1 of your ship's rolls, where X is the number of ship types you have in the combat.{br}During movement, your non-fighter ships' move values are equal to the highest move value amongst moving ships in the system they started in.",
+              "Before you roll dice during space combat, apply +X to the results of 1 of your ship's rolls, where X is the number of ship types you have in the combat.{br}During movement, your non-fighter ships' move values are equal to the highest move value amongst moving ships in the system they started in.",
           },
           { br: "\n\n" },
         ),
