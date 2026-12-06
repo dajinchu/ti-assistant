@@ -497,7 +497,7 @@ export function VoteCard({
               <span className={styles.AvailSymbol}>
                 <InfluenceSVG influence={influence} />
               </span>
-              <span>+ {extraVotes}</span>
+              {extraVotes ? <span>+ {extraVotes}</span> : null}
               {hacanCommander ? (
                 <span className={styles.Tg}>
                   2x

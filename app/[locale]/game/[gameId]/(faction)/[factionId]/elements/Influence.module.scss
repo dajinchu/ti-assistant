@@ -57,8 +57,8 @@
 
 .Symbol {
   flex: none;
-  width: 2.5rem;
-  height: 2.8rem;
+  width: 3.5rem;
+  height: 3.9rem;
 }
 
 .Value {
@@ -106,4 +106,14 @@ button.Confirm:not(:disabled):hover {
   font-weight: 800;
   color: #1a1305;
   background-color: #ffb81c;
+}
+
+.Tools button.Icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  min-height: 0;
+  padding: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

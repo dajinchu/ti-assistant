@@ -17,6 +17,8 @@ import {
   useGameState,
   usePhase,
 } from "../../../../../../../src/context/stateDataHooks";
+import CheckSVG from "../../../../../../../src/icons/ui/Check";
+import PencilSVG from "../../../../../../../src/icons/ui/Pencil";
 import InfluenceSVG from "../../../../../../../src/icons/planets/Influence";
 import { getLogEntries } from "../../../../../../../src/util/actionLog";
 import { getCurrentPhasePreviousLogEntries } from "../../../../../../../src/util/api/actionLog";
@@ -104,6 +106,17 @@ export default function InfluenceCard({ factionId }: { factionId: FactionId }) {
     defaultMessage: "Increase",
   });
 
+  const adjustLabel = intl.formatMessage({
+    id: "4/2ahw",
+    description: "Button that opens controls for correcting a number.",
+    defaultMessage: "Adjust",
+  });
+  const doneLabel = intl.formatMessage({
+    id: "O2CIDX",
+    description: "Button that closes a set of controls.",
+    defaultMessage: "Done",
+  });
+
   return (
     <div
       className={`${styles.Card} ${needed ? styles.needed : ""}`}
@@ -133,23 +146,13 @@ export default function InfluenceCard({ factionId }: { factionId: FactionId }) {
               </button>
             ) : null}
             <button
-              className={styles.Small}
+              className={styles.Icon}
               aria-pressed={adjusting}
+              aria-label={adjusting ? doneLabel : adjustLabel}
+              title={adjusting ? doneLabel : adjustLabel}
               onClick={() => setAdjusting(!adjusting)}
             >
-              {adjusting ? (
-                <FormattedMessage
-                  id="O2CIDX"
-                  description="Button that closes a set of controls."
-                  defaultMessage="Done"
-                />
-              ) : (
-                <FormattedMessage
-                  id="4/2ahw"
-                  description="Button that opens controls for correcting a number."
-                  defaultMessage="Adjust"
-                />
-              )}
+              {adjusting ? <CheckSVG /> : <PencilSVG />}
             </button>
           </span>
         ) : null}
@@ -159,7 +162,6 @@ export default function InfluenceCard({ factionId }: { factionId: FactionId }) {
           <InfluenceSVG influence={influence} />
         </div>
         <span className={styles.Value}>
-          {influence}
           {tracked && adjustment !== 0 ? (
             <span className={styles.Adjustment}>
               {adjustment > 0 ? "+" : "−"}
