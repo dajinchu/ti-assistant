@@ -5,6 +5,7 @@ import { ModalContext } from "../../context/contexts";
 import {
   useActiveCombat,
   useLeaders,
+  useOptions,
   useTechs,
   useViewOnly,
 } from "../../context/dataHooks";
@@ -77,6 +78,7 @@ export default function CombatHelper({
   const dataUpdate = useDataUpdate();
   const intl = useIntl();
   const leaders = useLeaders();
+  const options = useOptions();
   const { popModal } = use(ModalContext);
   const techs = useTechs();
   const viewOnly = useViewOnly();
@@ -105,7 +107,13 @@ export default function CombatHelper({
     return null;
   }
 
-  const hintArgs = { combatType: activeCombat.type, intl, leaders, techs };
+  const hintArgs = {
+    combatType: activeCombat.type,
+    expansions: options.expansions,
+    intl,
+    leaders,
+    techs,
+  };
   const attackerHints = getCombatHints({
     ...hintArgs,
     faction: attacker,

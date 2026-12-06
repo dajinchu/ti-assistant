@@ -6,6 +6,9 @@ import {
   getGenericUnits,
 } from "../../server/data/combat";
 import { getFactions } from "../../server/data/factions";
+import { getLeaders } from "../../server/data/leaders";
+import { getTechs } from "../../server/data/techs";
+import { buildMergeFunction } from "./expansions";
 import { hasTech } from "./api/techs";
 import { bombardment, planetaryShield, spaceCannon } from "./strings";
 import { Optional } from "./types/types";
@@ -41,15 +44,64 @@ const UNIT_ABILITY_STEPS: CombatStep[] = [
 
 export const GROUND_UNIT_TYPES: UnitType[] = ["Mech", "Infantry", "PDS"];
 
-let englishFactions: Optional<Record<FactionId, BaseFaction>>;
-// Faction abilities and units have no ids, so hints name them in English and
-// are matched by their position in the faction's data.
-function getEnglishFaction(factionId: FactionId) {
-  if (!englishFactions) {
+let englishData: Optional<{
+  factions: Record<FactionId, BaseFaction>;
+  leaders: Record<LeaderId, BaseLeader>;
+  techs: Record<TechId, BaseTech>;
+}>;
+// Hints name faction abilities and units in English, since they have no ids,
+// and match them by their position in the faction's data. The English data
+// also lists every version of each card.
+function getEnglishData() {
+  if (!englishData) {
     const intl = createIntl({ locale: "en" }, createIntlCache());
-    englishFactions = getFactions(intl);
+    englishData = {
+      factions: getFactions(intl),
+      leaders: getLeaders(intl),
+      techs: getTechs(intl),
+    };
   }
-  return englishFactions[factionId];
+  return englishData;
+}
+
+// The expansion whose version of a card's text is in use, matching how game
+// data applies each enabled expansion's version in order. Versions that only
+// rename a card keep the earlier text, so they don't count.
+function getActiveVersion(
+  item: Optional<{ omegas?: { expansion: Expansion }[] }>,
+  expansions: Expansion[],
+) {
+  let version: Optional<Expansion>;
+  for (const omega of item?.omegas ?? []) {
+    const changesCard = Object.keys(omega).some(
+      (key) => key !== "expansion" && key !== "name",
+    );
+    if (changesCard && expansions.includes(omega.expansion)) {
+      version = omega.expansion;
+    }
+  }
+  return version;
+}
+
+function getBaseItem(
+  data: CombatHintData,
+  englishFaction: Optional<BaseFaction>,
+): Optional<{ omegas?: { expansion: Expansion }[] }> {
+  const english = getEnglishData();
+  switch (data.kind) {
+    case "TECH":
+      return english.techs[data.id as TechId];
+    case "LEADER":
+      return english.leaders[data.id as LeaderId];
+    case "ABILITY":
+      return englishFaction?.abilities?.find(
+        (ability) => ability.name === data.id,
+      );
+    case "UNIT":
+      return englishFaction?.units.find((unit) => unit.name === data.id);
+    case "BREAKTHROUGH":
+      return undefined;
+  }
 }
 
 function upgradeToUnit(tech: Tech): Optional<Unit> {
@@ -109,6 +161,7 @@ function addHint(hints: CombatHints, step: CombatStep, hint: CombatHint) {
 
 export function getCombatHints({
   combatType,
+  expansions,
   faction,
   intl,
   isAttacker,
@@ -116,6 +169,7 @@ export function getCombatHints({
   techs,
 }: {
   combatType: CombatType;
+  expansions: Expansion[];
   faction: Faction;
   intl: IntlShape;
   isAttacker: boolean;
@@ -156,15 +210,24 @@ export function getCombatHints({
     }
   }
 
-  const englishFaction = getEnglishFaction(faction.id);
+  const baseFaction = getEnglishData().factions[faction.id];
+  const englishFaction = baseFaction
+    ? buildMergeFunction(expansions)(baseFaction)
+    : undefined;
   for (const data of COMBAT_HINTS) {
-    if (data.faction && data.faction !== faction.id) {
+    // Techs only need to be owned: Nekro can gain other factions' techs.
+    if (data.kind !== "TECH" && data.faction && data.faction !== faction.id) {
       continue;
     }
     if (data.role === "ATTACKER" && !isAttacker) {
       continue;
     }
     if (data.role === "DEFENDER" && isAttacker) {
+      continue;
+    }
+    // Each entry describes one version of the card.
+    const baseItem = getBaseItem(data, englishFaction);
+    if (getActiveVersion(baseItem, expansions) !== data.expansion) {
       continue;
     }
     const steps = combatType === "SPACE" ? data.space : data.ground;
