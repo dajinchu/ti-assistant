@@ -392,3 +392,27 @@ button.IconBtn {
 .ChipCheck path {
   stroke: currentColor;
 }
+
+.Timing {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.TimingLabel {
+  flex: none;
+  width: 3.25rem;
+  padding-top: 0.75rem;
+  font-family: var(--main-font);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+}
+
+.Timing .Extras {
+  flex: 1 1 auto;
+  min-width: 0;
+}

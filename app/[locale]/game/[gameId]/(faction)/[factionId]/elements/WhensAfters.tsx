@@ -297,94 +297,116 @@ export default function WhensAfters({
           </PlayedRow>
         ) : null}
         {showPlays ? (
-          <div className={styles.Extras}>
-            {canRider
-              ? chip(
-                  <FormattedMessage
-                    id="jGX605"
-                    description="Text on hover menu for selecting a rider to play."
-                    defaultMessage="Play Rider"
-                  />,
-                  () => {
-                    setChoosingRider(!choosingRider);
-                    setAssassinating(false);
-                  },
-                  choosingRider,
-                )
-              : null}
-            {chip(
-              xxcha ? (
+          <>
+            <div className={styles.Timing}>
+              <span className={styles.TimingLabel}>
                 <FormattedMessage
-                  id="KzTGw5"
-                  description="Text on a button for replacing the current agenda."
-                  defaultMessage="Veto or Quash or Political Favor"
+                  id="px7N99"
+                  description="Label for the agenda-phase cards played when an agenda is revealed."
+                  defaultMessage="When"
                 />
-              ) : (
-                <FormattedMessage
-                  id="Action Cards.Veto.Name"
-                  description="Name of action card: Veto"
-                  defaultMessage="Veto"
-                />
-              ),
-              () => {
-                if (!vetoArmed) {
-                  setVetoArmed(true);
-                  return;
-                }
-                setVetoArmed(false);
-                dataUpdate(Events.HideAgendaEvent(agenda.id, true));
-              },
-              vetoArmed,
-              vetoArmed ? (
-                <span className={styles.ChipCheck}>
-                  <CheckSVG />
-                </span>
-              ) : null,
-            )}
-            {canSecret && mayPredict && !secretPlayed
-              ? chip(
-                  <FormattedMessage
-                    id="Promissories.Political Secret.Title"
-                    description="Title of Promissory: Political Secret"
-                    defaultMessage="Political Secret"
-                  />,
-                  () =>
-                    dataUpdate(
-                      Events.PlayPromissoryNoteEvent(
-                        "Political Secret",
-                        factionId,
-                      ),
-                    ),
-                )
-              : null}
-            {!hackPlayed
-              ? chip(
-                  <FormattedMessage
-                    id="Action Cards.Hack Election.Name"
-                    description="Name of action card: Hack Election"
-                    defaultMessage="Hack Election"
-                  />,
-                  () =>
-                    dataUpdate(
-                      Events.PlayActionCardEvent("Hack Election", "None"),
-                    ),
-                )
-              : null}
-            {!assassinatedTarget
-              ? chip(
-                  <FormattedMessage
-                    id="Action Cards.Assassinate Representative.Name"
-                    description="Name of action card: Assassinate Representative"
-                    defaultMessage="Assassinate Representative"
-                  />,
+              </span>
+              <div className={styles.Extras}>
+                {chip(
+                  xxcha ? (
+                    <FormattedMessage
+                      id="KzTGw5"
+                      description="Text on a button for replacing the current agenda."
+                      defaultMessage="Veto or Quash or Political Favor"
+                    />
+                  ) : (
+                    <FormattedMessage
+                      id="Action Cards.Veto.Name"
+                      description="Name of action card: Veto"
+                      defaultMessage="Veto"
+                    />
+                  ),
                   () => {
-                    setAssassinating(!assassinating);
-                    setChoosingRider(false);
+                    if (!vetoArmed) {
+                      setVetoArmed(true);
+                      return;
+                    }
+                    setVetoArmed(false);
+                    dataUpdate(Events.HideAgendaEvent(agenda.id, true));
                   },
-                  assassinating,
-                )
-              : null}
-          </div>
+                  vetoArmed,
+                  vetoArmed ? (
+                    <span className={styles.ChipCheck}>
+                      <CheckSVG />
+                    </span>
+                  ) : null,
+                )}
+                {canSecret && mayPredict && !secretPlayed
+                  ? chip(
+                      <FormattedMessage
+                        id="Promissories.Political Secret.Title"
+                        description="Title of Promissory: Political Secret"
+                        defaultMessage="Political Secret"
+                      />,
+                      () =>
+                        dataUpdate(
+                          Events.PlayPromissoryNoteEvent(
+                            "Political Secret",
+                            factionId,
+                          ),
+                        ),
+                    )
+                  : null}
+              </div>
+            </div>
+            <div className={styles.Timing}>
+              <span className={styles.TimingLabel}>
+                <FormattedMessage
+                  id="9u538d"
+                  description="Label for the agenda-phase cards played after an agenda is revealed."
+                  defaultMessage="After"
+                />
+              </span>
+              <div className={styles.Extras}>
+                {canRider
+                  ? chip(
+                      <FormattedMessage
+                        id="jGX605"
+                        description="Text on hover menu for selecting a rider to play."
+                        defaultMessage="Play Rider"
+                      />,
+                      () => {
+                        setChoosingRider(!choosingRider);
+                        setAssassinating(false);
+                      },
+                      choosingRider,
+                    )
+                  : null}
+                {!hackPlayed
+                  ? chip(
+                      <FormattedMessage
+                        id="Action Cards.Hack Election.Name"
+                        description="Name of action card: Hack Election"
+                        defaultMessage="Hack Election"
+                      />,
+                      () =>
+                        dataUpdate(
+                          Events.PlayActionCardEvent("Hack Election", "None"),
+                        ),
+                    )
+                  : null}
+                {!assassinatedTarget
+                  ? chip(
+                      <FormattedMessage
+                        id="Action Cards.Assassinate Representative.Name"
+                        description="Name of action card: Assassinate Representative"
+                        defaultMessage="Assassinate Representative"
+                      />,
+                      () => {
+                        setAssassinating(!assassinating);
+                        setChoosingRider(false);
+                      },
+                      assassinating,
+                    )
+                  : null}
+              </div>
+            </div>
+          </>
         ) : null}
         {showPlays && canRider && choosingRider ? (
           <div className={styles.Extras}>

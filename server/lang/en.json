@@ -383,6 +383,10 @@
     "defaultMessage": "{count} {count, plural, one {Law} other {Laws}} in Effect",
     "description": "Text on a hover menu that will display the current laws that have been passed."
   },
+  "9u538d": {
+    "defaultMessage": "After",
+    "description": "Label for the agenda-phase cards played after an agenda is revealed."
+  },
   "A Sickening Lurch.Name": {
     "defaultMessage": "A Sickening Lurch",
     "description": "Name of Faction: A Sickening Lurch"
@@ -11734,6 +11738,10 @@
   "pvqbdM": {
     "defaultMessage": "Not Done Yet",
     "description": "Text on a button that undoes completing or skipping a strategy card secondary."
+  },
+  "px7N99": {
+    "defaultMessage": "When",
+    "description": "Label for the agenda-phase cards played when an agenda is revealed."
   },
   "qUri/M": {
     "defaultMessage": "Retreat",
