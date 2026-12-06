@@ -5,7 +5,6 @@ import { useOptions, useViewOnly } from "../../../context/dataHooks";
 import {
   useAllFactionColors,
   useFactionColors,
-  useFactionDisplayNameObject,
 } from "../../../context/factionDataHooks";
 import {
   useManualFactionVPs,
@@ -21,6 +20,7 @@ import { Events } from "../../../util/api/events";
 import { objectiveTypeString } from "../../../util/strings";
 import { rem } from "../../../util/util";
 import { CollapsibleSection } from "../../CollapsibleSection";
+import FactionLabel from "../../FactionLabel/FactionLabel";
 import FactionComponents from "../../FactionComponents/FactionComponents";
 import FactionSelectRadialMenu from "../../FactionSelectRadialMenu/FactionSelectRadialMenu";
 import { VPNumeral } from "../../../FactionSummary";
@@ -1016,9 +1016,6 @@ function FactionNameAndVPs({ factionId }: { factionId: FactionId }) {
   const manualVPs = useManualFactionVPs(factionId);
   const scoredVPs = useScoredFactionVPs(factionId);
   const colors = useFactionColors(factionId);
-  const names = useFactionDisplayNameObject(factionId);
-  // Long names ("Universities of Jol-Nar") crowd the numeral on tablets.
-  const name = names.name.length > 14 ? names.shortName : names.name;
 
   const VPs = manualVPs + scoredVPs;
 
@@ -1029,7 +1026,7 @@ function FactionNameAndVPs({ factionId }: { factionId: FactionId }) {
     >
       <div className={styles.vpCardName}>
         <FactionComponents.Icon factionId={factionId} size={20} />
-        <span>{name}</span>
+        <FactionLabel factionId={factionId} colored={false} />
       </div>
       <div className={styles.vpCardValue}>
         <VPNumeral value={VPs} size={44} />

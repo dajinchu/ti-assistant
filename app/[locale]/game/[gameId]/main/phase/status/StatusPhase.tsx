@@ -77,6 +77,7 @@ import {
   rem,
 } from "../../../../../../../src/util/util";
 import styles from "./StatusPhase.module.scss";
+import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 
 function CommandTokenGains({ large = false }: { large?: boolean }) {
   const factionsWithHyper = useFactionsWithTech("Hyper Metabolism");
@@ -318,7 +319,6 @@ function FactionRow({
 }) {
   const colors = useAllFactionColors();
   const names = useFactionDisplayNameObject(factionId);
-  const name = names.name.length > 14 ? names.shortName : names.name;
   return (
     <div
       className={`${styles.FactionRow} ${current ? styles.rowCurrent : ""} ${
@@ -331,7 +331,7 @@ function FactionRow({
         <span className={styles.RowIcon}>
           <FactionComponents.Icon factionId={factionId} size="100%" />
         </span>
-        <span className={styles.RowName}>{name}</span>
+        <FactionLabel factionId={factionId} className={styles.RowName} />
         {done ? (
           <span className={styles.RowCheck} aria-hidden>
             &#x2713;

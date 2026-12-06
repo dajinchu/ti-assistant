@@ -21,7 +21,6 @@ import {
 import {
   useFinalPhase,
   usePhase,
-  useSpeaker,
 } from "../../../../../../src/context/stateDataHooks";
 import Conditional from "../../../../../../src/components/Conditional/Conditional";
 import {
@@ -103,7 +102,6 @@ function FactionDiv({ factionId }: { factionId: FactionId }) {
   const isPassed = useIsFactionPassed(factionId);
   const options = useOptions();
   const phase = usePhase();
-  const speaker = useSpeaker();
   const activeFactionId = useActiveFactionId();
   const { settings } = use(SettingsContext);
   const showsObjectives = useShowsObjectiveSummary();
@@ -126,15 +124,7 @@ function FactionDiv({ factionId }: { factionId: FactionId }) {
             options={options}
             label={settings["fs-left-label"]}
           />
-          {speaker === factionId && phase !== "END" ? (
-            <span className={styles.Tag}>
-              <FormattedMessage
-                id="knjCH0"
-                description="The title of the player that has the Speaker token."
-                defaultMessage="Speaker"
-              />
-            </span>
-          ) : null}
+          {/* The list is in speaker order, so the first row is the speaker. */}
           <span className={styles.RowRight}>
             <FactionSummaryLabel
               factionId={factionId}

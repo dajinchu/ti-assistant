@@ -13,7 +13,7 @@ import {
 } from "../../../../../../../src/context/gameDataHooks";
 import { VPNumeral } from "../../../../../../../src/FactionSummary";
 import VPAdjust from "../../../../../../../src/components/VPAdjust/VPAdjust";
-import { useFactionDisplayNameObject } from "../../../../../../../src/context/factionDataHooks";
+import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import {
   useObjectiveRevealOrder,
   useObjectives,
@@ -143,7 +143,6 @@ function ObjectiveCard({
 
 function VPRow({ factionId }: { factionId: FactionId }) {
   const colors = useAllFactionColors();
-  const names = useFactionDisplayNameObject(factionId);
   const manual = useManualFactionVPs(factionId);
   const scored = useScoredFactionVPs(factionId);
   return (
@@ -152,10 +151,7 @@ function VPRow({ factionId }: { factionId: FactionId }) {
       style={{ "--fc": colors[factionId]?.color } as CSSProperties}
     >
       <Emblem factionId={factionId} lit size={24} />
-      <span className={styles.VPName}>
-        {names.playerName ? `${names.playerName} · ` : ""}
-        <span className={styles.FactionWord}>{names.name}</span>
-      </span>
+      <FactionLabel factionId={factionId} className={styles.VPName} />
       <VPNumeral value={manual + scored} size={28} />
       <VPAdjust factionId={factionId} />
     </div>

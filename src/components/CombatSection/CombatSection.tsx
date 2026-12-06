@@ -23,6 +23,7 @@ import Card from "../Card/Card";
 import CombatHelper from "../CombatHelper/CombatHelper";
 import { markCombatStartedOnThisDevice } from "../CombatHelper/useCombatHelperAutoOpen";
 import FactionIcon from "../FactionIcon/FactionIcon";
+import FactionLabel from "../FactionLabel/FactionLabel";
 import TimerDisplay from "../TimerDisplay/TimerDisplay";
 import styles from "./CombatSection.module.scss";
 
@@ -193,12 +194,12 @@ export function CombatParticipant({
   factionId: FactionId;
   size?: number;
 }) {
-  const names = useFactionDisplayNameObject(factionId);
   return (
-    <span className={styles.Participant}>
-      <FactionIcon factionId={factionId} size={size} />
-      {names.shortName}
-    </span>
+    <FactionLabel
+      factionId={factionId}
+      iconSize={size}
+      className={styles.Participant}
+    />
   );
 }
 
