@@ -11391,6 +11391,10 @@
     "defaultMessage": "Reset",
     "description": "Text on a button that will reset selections."
   },
+  "umQLdD": {
+    "defaultMessage": "Promissory note that either player might hold",
+    "description": "Tooltip explaining that it is unknown which player holds these promissory notes."
+  },
   "urcttb": {
     "defaultMessage": "Ready {num, select, 3 {3} other {all}} planets, then",
     "description": "Text explaining how many planets to ready."
