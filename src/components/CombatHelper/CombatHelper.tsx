@@ -129,7 +129,10 @@ export default function CombatHelper({
   let stepNumber = 0;
 
   return (
-    <ModalContent title={<CombatTypeName type={activeCombat.type} />}>
+    <ModalContent
+      fullScreenOnMobile
+      title={<CombatTypeName type={activeCombat.type} />}
+    >
       <div className={styles.CombatHelper} data-focus={focus}>
         <div className={styles.Participants}>
           <div className={styles.Role}>

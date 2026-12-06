@@ -89,10 +89,13 @@ export default function Modal({
 
 export function ModalContent({
   children,
+  fullScreenOnMobile,
   title,
-}: PropsWithChildren<{ title: ReactNode }>) {
+}: PropsWithChildren<{ fullScreenOnMobile?: boolean; title: ReactNode }>) {
   return (
-    <div className={styles.ModalContent}>
+    <div
+      className={`${styles.ModalContent} ${fullScreenOnMobile ? styles.FullScreenOnMobile : ""}`}
+    >
       <div className={styles.Content}>
         <div className={styles.Header}>
           <div className={styles.Title}>{title}</div>
