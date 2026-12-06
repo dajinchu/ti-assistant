@@ -8,7 +8,7 @@ const LAUNCH_KEY = "tia.launched";
 export const RESUME_WINDOW_MS = 6 * 60 * 60 * 1000;
 
 // Routes under /game/[gameId]/ that are not faction pages.
-const NON_FACTION_SEGMENTS = new Set(["main", "objectives", "demo"]);
+export const NON_FACTION_SEGMENTS = new Set(["main", "objectives", "demo"]);
 
 export interface LastGame {
   gameId: string;

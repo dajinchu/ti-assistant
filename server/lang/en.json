@@ -7,10 +7,6 @@
     "defaultMessage": "Continue Game",
     "description": "A button that will rejoin the previous game."
   },
-  "+59pI2": {
-    "defaultMessage": "Dismiss",
-    "description": "Button label that hides the install card."
-  },
   "+8kwFc": {
     "defaultMessage": "Take Control of Planet",
     "description": "Text on a hover menu allowing a player to take control of planets."
@@ -118,6 +114,10 @@
   "0uJeam": {
     "defaultMessage": "End Combat",
     "description": "Text on a button that ends the current combat."
+  },
+  "1DmarD": {
+    "defaultMessage": "Next",
+    "description": "Button that shows the next install step."
   },
   "1FJW5b": {
     "defaultMessage": "Passed",
@@ -299,6 +299,10 @@
     "defaultMessage": "Score Public Objective",
     "description": "Message telling a player to score a public objective."
   },
+  "7DHgvH": {
+    "defaultMessage": "Install app",
+    "description": "Button in the top bar that shows how to install the app on the phone."
+  },
   "7ECd6J": {
     "defaultMessage": "Pass",
     "description": "Text on a button that will pass."
@@ -330,6 +334,10 @@
   "8ntyP0": {
     "defaultMessage": "Win Rate",
     "description": "Label for a section describing the win rate."
+  },
+  "8pDaHZ": {
+    "defaultMessage": "Got it",
+    "description": "Button that closes the install instructions on the last step."
   },
   "9+UuFt": {
     "defaultMessage": "Ground Combat",
@@ -5043,6 +5051,10 @@
     "defaultMessage": "Splice",
     "description": "Badge on a component action: run a splice next."
   },
+  "MY1df7": {
+    "defaultMessage": "Copied",
+    "description": "Confirmation shown after the page address was copied."
+  },
   "Mahact Gene-Sorcerers.Abilities.Edict.Description": {
     "defaultMessage": "When you win a combat, place 1 command token from your opponent's reinforcements in your fleet pool if it does not already contain 1 of that player's tokens; other player's tokens in your fleet pool increase your fleet limit but cannot be redistributed.",
     "description": "Description for Faction Ability: Edict"
@@ -5794,6 +5806,10 @@
   "OBWEr2": {
     "defaultMessage": "Begin Combat",
     "description": "Text on a button that opens a list of opponents to start a combat with."
+  },
+  "OOsf97": {
+    "defaultMessage": "Copy link",
+    "description": "Button that copies the page address to the clipboard."
   },
   "OVn1wE": {
     "defaultMessage": "Ready Cards",
@@ -10423,6 +10439,10 @@
     "defaultMessage": "Unclaimed Planets",
     "description": "Header for a section of planets that no player controls."
   },
+  "VBzPuv": {
+    "defaultMessage": "Full screen, and opens straight to your game.",
+    "description": "One-line benefit of installing the app, on the install screen."
+  },
   "VGNeTk": {
     "defaultMessage": "Roll Dice",
     "description": "Name of the Roll Dice step of a combat."
@@ -10558,6 +10578,10 @@
   "Vuil'raith Cabal.Units.The Terror Between.Title": {
     "defaultMessage": "The Terror Between",
     "description": "Title of Faction Unit: The Terror Between"
+  },
+  "VyghAo": {
+    "defaultMessage": "Add",
+    "description": "Name of the Add button in the iPhone Add to Home Screen dialog."
   },
   "W9OGxl": {
     "defaultMessage": "Cybernetic",
@@ -10738,6 +10762,10 @@
   "XIEHjL": {
     "defaultMessage": "Discard {count} {count, plural, one {Genome} other {Genomes}}",
     "description": "Label for a section used to discard genomes."
+  },
+  "XdgdKS": {
+    "defaultMessage": "Share",
+    "description": "Name of the Share action in the iPhone browser menu."
   },
   "Xf1B6k": {
     "defaultMessage": "Aeterna Points",
@@ -11355,6 +11383,10 @@
     "defaultMessage": "Inaugural Splice",
     "description": "A step in the setup phase: The inaugural splice."
   },
+  "fNTzDH": {
+    "defaultMessage": "Open this page in Safari to install",
+    "description": "Shown on iPhone browsers other than Safari, which cannot install the app."
+  },
   "fVAave": {
     "defaultMessage": "Details",
     "description": "Label for a section containing additional details."
@@ -11758,6 +11790,10 @@
   "vsuOf1": {
     "defaultMessage": "End Game",
     "description": "Text shown on a button that will end the game."
+  },
+  "w1ETdx": {
+    "defaultMessage": "Not now",
+    "description": "Quiet button that closes the install screen without installing."
   },
   "wDLqxZ": {
     "defaultMessage": "Types",

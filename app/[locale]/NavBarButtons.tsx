@@ -1,3 +1,4 @@
+import InstallNavButton from "../../src/components/InstallPrompt/InstallNavButton";
 import { MapButton } from "../../src/components/QRCode/QRCodeButton";
 import QRCodeButtonWrapper, {
   UndoButtonWrapper,
@@ -13,6 +14,7 @@ export default function NavBarButtons() {
       <UndoButtonWrapper />
       <MapButton />
       <QRCodeButtonWrapper />
+      <InstallNavButton />
       <ThemeToggleWrapper />
       <SettingsButton />
     </div>

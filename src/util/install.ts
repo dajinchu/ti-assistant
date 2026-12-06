@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { isStandalone } from "./lastGame";
+import { NON_FACTION_SEGMENTS, isStandalone } from "./lastGame";
 
 // Install prompt state. beforeinstallprompt can fire before any component is
 // mounted (and only once per page load), so the listeners live at module level
@@ -9,11 +9,8 @@ import { isStandalone } from "./lastGame";
 // Modelled on the approach in @khmyznikov/pwa-install (MIT): capture the event,
 // preventDefault, call prompt() from our own button.
 
-const DISMISSED_KEY = "tia.installDismissed";
-// The card is only offered to people who arrived by scanning the TV's QR code
-// (?source=qr). /game/<id> can redirect and drop the query string, so the flag
-// is recorded at module load, as early as possible, and kept for the session.
-const FROM_QR_KEY = "tia.fromQr";
+const SEEN_KEY = "tia.installSeen";
+const MAX_SEEN = 20;
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -22,28 +19,19 @@ interface BeforeInstallPromptEvent extends Event {
 
 let deferred: BeforeInstallPromptEvent | undefined;
 let installed = false;
-let dismissed = false;
-let fromQr = false;
+let sheetOpen = false;
 const listeners = new Set<() => void>();
 
 function emit() {
   listeners.forEach((l) => l());
 }
 
+function subscribe(cb: () => void) {
+  listeners.add(cb);
+  return () => listeners.delete(cb);
+}
+
 if (typeof window !== "undefined") {
-  try {
-    dismissed = localStorage.getItem(DISMISSED_KEY) === "1";
-  } catch {
-    // ignore
-  }
-  try {
-    if (new URLSearchParams(location.search).get("source") === "qr") {
-      sessionStorage.setItem(FROM_QR_KEY, "1");
-    }
-    fromQr = sessionStorage.getItem(FROM_QR_KEY) === "1";
-  } catch {
-    // ignore
-  }
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferred = e as BeforeInstallPromptEvent;
@@ -52,22 +40,27 @@ if (typeof window !== "undefined") {
   window.addEventListener("appinstalled", () => {
     installed = true;
     deferred = undefined;
+    sheetOpen = false;
     emit();
   });
 }
 
-export type InstallKind = "native" | "ios" | undefined;
+// "native": Chromium with a captured beforeinstallprompt.
+// "ios": real Safari, where the user adds it by hand.
+// "ios-other": Chrome/Firefox/in-app browsers on iOS, which cannot add to the
+// home screen; the user has to switch to Safari.
+export type InstallKind = "native" | "ios" | "ios-other" | undefined;
 
-// Real Safari on iOS/iPadOS only: not Chrome/Firefox/Edge/Opera on iOS, and
-// not in-app browsers (which omit the "Safari/" token).
+function isIos() {
+  const ua = navigator.userAgent;
+  return (
+    /iPhone|iPad|iPod/.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+  );
+}
+
 function isIosSafari() {
   const ua = navigator.userAgent;
-  const ios =
-    /iPhone|iPad|iPod/.test(ua) ||
-    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  if (!ios) {
-    return false;
-  }
   if (
     /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|FBAN|FBAV|Instagram/.test(
       ua,
@@ -79,39 +72,83 @@ function isIosSafari() {
 }
 
 export function getInstallKind(): InstallKind {
-  if (typeof window === "undefined" || installed || dismissed || !fromQr) {
+  if (typeof window === "undefined" || installed || isStandalone()) {
     return undefined;
   }
-  if (isStandalone()) {
-    return undefined;
+  if (isIos()) {
+    return isIosSafari() ? "ios" : "ios-other";
   }
-  if (deferred) {
+  // Desktop Chrome also fires beforeinstallprompt; only offer it on phones.
+  if (deferred && /Android|Mobi/i.test(navigator.userAgent)) {
     return "native";
   }
-  return isIosSafari() ? "ios" : undefined;
+  return undefined;
 }
 
 export function useInstallKind(): InstallKind {
   // Server snapshot is "nothing", so hydration matches; the client snapshot
   // takes over right after.
+  return useSyncExternalStore(subscribe, getInstallKind, () => undefined);
+}
+
+const PHONE_QUERY = "(max-width: 600px)";
+
+export function usePhoneWidth(): boolean {
   return useSyncExternalStore(
     (cb) => {
-      listeners.add(cb);
-      return () => listeners.delete(cb);
+      const mq = window.matchMedia(PHONE_QUERY);
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
     },
-    getInstallKind,
-    () => undefined,
+    () => window.matchMedia(PHONE_QUERY).matches,
+    () => false,
   );
 }
 
-export function dismissInstall() {
-  dismissed = true;
+// Phone game pages: the faction picker (/game/<id>) and a faction page
+// (/game/<id>/<faction>). Not the TV main screen, objectives or demo.
+export function isPhoneGamePath(pathname: string) {
+  const match = pathname.match(/\/game\/[^/]+(?:\/([^/?#]+))?\/?$/);
+  if (!match) {
+    return false;
+  }
+  return !match[1] || !NON_FACTION_SEGMENTS.has(match[1]);
+}
+
+function readSeen(): string[] {
   try {
-    localStorage.setItem(DISMISSED_KEY, "1");
+    const parsed = JSON.parse(localStorage.getItem(SEEN_KEY) ?? "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function hasSeenInstall(gameId: string) {
+  return readSeen().includes(gameId);
+}
+
+export function markInstallSeen(gameId: string) {
+  try {
+    const seen = readSeen().filter((id) => id !== gameId);
+    seen.push(gameId);
+    localStorage.setItem(SEEN_KEY, JSON.stringify(seen.slice(-MAX_SEEN)));
   } catch {
     // ignore
   }
+}
+
+export function setInstallSheetOpen(open: boolean) {
+  sheetOpen = open;
   emit();
+}
+
+export function useInstallSheetOpen(): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => sheetOpen,
+    () => false,
+  );
 }
 
 export async function promptInstall() {
@@ -120,13 +157,10 @@ export async function promptInstall() {
     return;
   }
   deferred = undefined;
+  setInstallSheetOpen(false);
   try {
     await event.prompt();
-    const choice = await event.userChoice;
-    if (choice?.outcome === "dismissed") {
-      dismissInstall();
-      return;
-    }
+    await event.userChoice;
   } catch {
     // ignore
   }

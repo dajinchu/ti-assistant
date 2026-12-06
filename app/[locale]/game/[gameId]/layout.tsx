@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import InstallTakeover from "../../../../src/components/InstallPrompt/InstallTakeover";
 import "server-only";
 import {
   getGameData,
@@ -57,6 +58,7 @@ export default async function Layout({
       <DataInitializer gameId={gameId} data={fetchGameData(gameId, sessionId)}>
         <DynamicSidebars />
         <RememberGame />
+        <InstallTakeover />
         {children}
       </DataInitializer>
     </Suspense>

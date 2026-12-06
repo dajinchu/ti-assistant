@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import { useGameId } from "../../../../../../src/context/dataHooks";
 import { useFaction } from "../../../../../../src/context/factionDataHooks";
-import InstallPrompt from "../../../../../../src/components/InstallPrompt/InstallPrompt";
 import { setGameId } from "../../../../../../src/util/api/util";
 import FactionContent from "./elements/FactionContent";
 import styles from "./faction-page.module.scss";
@@ -22,7 +21,6 @@ export default function FactionPage({ factionId }: { factionId: FactionId }) {
 
   return (
     <div className={styles.Page}>
-      <InstallPrompt />
       <FactionContent factionId={factionId} />
     </div>
   );
