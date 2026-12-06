@@ -35,6 +35,14 @@ export type StripState =
 
 // What the status strip says, most urgent first. The first two and "your turn"
 // are things to do now; the rest is turn-order information.
+export function stripLeadsToTurn(state: StripState | undefined) {
+  return (
+    state?.kind === "turn" ||
+    state?.kind === "secondary" ||
+    state?.kind === "combat"
+  );
+}
+
 export function useStripState(factionId: FactionId): StripState | undefined {
   const phase = usePhase();
   const activeFactionId = useActiveFactionId();
@@ -132,16 +140,23 @@ export default function StatusStrip({
   factionId,
   state,
   goToTurn,
+  onTurnTab,
 }: {
   factionId: FactionId;
   state: StripState | undefined;
   goToTurn: () => void;
+  onTurnTab: boolean;
 }) {
   const colors = useFactionColors(factionId);
   const strategyCards = useStrategyCards();
   useVibrateOnTurn(state?.kind === "turn");
 
   if (!state) {
+    return null;
+  }
+  // These states point you to the Turn tab; once there, the tab itself
+  // shows what to do.
+  if (onTurnTab && stripLeadsToTurn(state)) {
     return null;
   }
 

@@ -13,7 +13,7 @@ import { getRememberedTab, setRememberedTab } from "./tabState";
 import PhaseSection from "./PhaseSection";
 import PlanetsTab from "./PlanetsTab";
 import TechsTab from "./TechsTab";
-import StatusStrip, { useStripState } from "./StatusStrip";
+import StatusStrip, { stripLeadsToTurn, useStripState } from "./StatusStrip";
 import { useWakeLock } from "../../../../../../../src/util/useWakeLock";
 
 function NavItem({
@@ -95,7 +95,11 @@ export default function FactionContent({
 
   return (
     <div
-      className={`${styles.Content} ${stripState ? styles.HasStrip : ""}`}
+      className={`${styles.Content} ${
+        stripState && !(tabShown === "turn" && stripLeadsToTurn(stripState))
+          ? styles.HasStrip
+          : ""
+      }`}
       style={
         navHeight ? ({ "--nav-h": `${navHeight}px` } as CSSProperties) : {}
       }
@@ -199,6 +203,7 @@ export default function FactionContent({
         factionId={factionId}
         state={stripState}
         goToTurn={() => setTabShown("turn")}
+        onTurnTab={tabShown === "turn"}
       />
     </div>
   );
