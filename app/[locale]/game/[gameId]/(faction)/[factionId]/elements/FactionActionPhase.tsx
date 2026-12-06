@@ -6,11 +6,13 @@ import { useActiveFactionId } from "../../../../../../../src/context/gameDataHoo
 import { useDataUpdate } from "../../../../../../../src/util/api/dataUpdate";
 import { Events } from "../../../../../../../src/util/api/events";
 import GiveNotes from "./GiveNotes";
+import TurnBanner from "./TurnBanner";
 import { useCombatHelperAutoOpen } from "../../../../../../../src/components/CombatHelper/useCombatHelperAutoOpen";
 import {
   AdditionalActions,
   FactionActionButtons,
   NextPlayerButtons,
+  StrategyCardColumn,
 } from "../../../main/phase/action/ActionPhase";
 
 export default function FactionActionPhase({
@@ -27,39 +29,18 @@ export default function FactionActionPhase({
   }
 
   if (factionId !== activeFactionId) {
-    switch (selectedAction) {
-      case "Leadership":
-      case "Diplomacy":
-      case "Politics":
-      case "Construction":
-      case "Trade":
-      case "Warfare":
-      case "Technology":
-      case "Imperial":
-      case "Lux":
-      case "Noctis":
-      case "Aeterna":
-      case "Amicus":
-      case "Calamitas":
-      case "Civitas":
-      case "Magus":
-      case "Tyrannus":
-        return (
-          <>
-            <SecondaryCheck factionId={factionId} />
-            <AdditionalActions
-              factionId={factionId}
-              style={{ width: "100%" }}
-              secondaryOnly={true}
-            />
-          </>
-        );
-    }
-    return null;
+    const secondary = secondaryControls(factionId, selectedAction);
+    return (
+      <>
+        <StrategyCardColumn activeFactionId={activeFactionId} inline />
+        {secondary}
+      </>
+    );
   }
 
   return (
     <>
+      <TurnBanner factionId={factionId} mine />
       <FactionActionButtons factionId={factionId} />
       <GiveNotes factionId={factionId} />
       <div
@@ -79,6 +60,42 @@ export default function FactionActionPhase({
       ) : null}
     </>
   );
+}
+
+// Off-turn controls: secondaries, while a strategy card is being resolved.
+function secondaryControls(
+  factionId: FactionId,
+  selectedAction: ReturnType<typeof useSelectedAction>,
+) {
+  switch (selectedAction) {
+    case "Leadership":
+    case "Diplomacy":
+    case "Politics":
+    case "Construction":
+    case "Trade":
+    case "Warfare":
+    case "Technology":
+    case "Imperial":
+    case "Lux":
+    case "Noctis":
+    case "Aeterna":
+    case "Amicus":
+    case "Calamitas":
+    case "Civitas":
+    case "Magus":
+    case "Tyrannus":
+      return (
+        <>
+          <SecondaryCheck factionId={factionId} />
+          <AdditionalActions
+            factionId={factionId}
+            style={{ width: "100%" }}
+            secondaryOnly={true}
+          />
+        </>
+      );
+  }
+  return null;
 }
 
 function SecondaryCheck({ factionId }: { factionId: FactionId }) {

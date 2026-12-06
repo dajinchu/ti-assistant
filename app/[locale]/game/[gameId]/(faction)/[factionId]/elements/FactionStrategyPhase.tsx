@@ -6,6 +6,7 @@ import {
 import { useActiveFactionId } from "../../../../../../../src/context/gameDataHooks";
 import { useUndo } from "../../../../../../../src/util/api/undo";
 import { rem } from "../../../../../../../src/util/util";
+import TurnBanner from "./TurnBanner";
 import { StrategyCardSelectList } from "../../../main/phase/strategy/StrategyPhase";
 
 export default function FactionStrategyPhase({
@@ -30,7 +31,8 @@ export default function FactionStrategyPhase({
 
   if (factionId === activeFactionId) {
     return (
-      <div className="flexColumn" style={{ width: "100%" }}>
+      <div className="flexColumn" style={{ width: "100%", gap: rem(8) }}>
+        <TurnBanner factionId={factionId} mine />
         <div
           className="flexColumn "
           style={{ alignItems: "stretch", width: "100%", gap: rem(4) }}
@@ -41,17 +43,24 @@ export default function FactionStrategyPhase({
     );
   }
 
+  const banner = activeFactionId ? (
+    <TurnBanner factionId={activeFactionId} mine={false} />
+  ) : null;
+
   if (canUndo()) {
     return (
-      <button
-        onClick={() => {
-          undo(gameId);
-        }}
-        disabled={viewOnly}
-      >
-        Undo SC Pick
-      </button>
+      <>
+        {banner}
+        <button
+          onClick={() => {
+            undo(gameId);
+          }}
+          disabled={viewOnly}
+        >
+          Undo SC Pick
+        </button>
+      </>
     );
   }
-  return null;
+  return banner;
 }

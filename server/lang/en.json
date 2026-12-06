@@ -4527,6 +4527,10 @@
     "defaultMessage": "Faction Gaining Control of Planet",
     "description": "Label saying which faction is gaining control of a planet."
   },
+  "HPbyPj": {
+    "defaultMessage": "Your turn",
+    "description": "Label showing it is the viewing player's turn."
+  },
   "HQ3wv9": {
     "defaultMessage": "No unscored Public Objectives",
     "description": "Message telling a player that they have scored all objectives."

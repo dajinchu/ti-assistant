@@ -1,4 +1,8 @@
+import { FormattedMessage } from "react-intl";
+import { FactionCCSummary } from "../../../../../../../src/FactionSummary";
+import Conditional from "../../../../../../../src/components/Conditional/Conditional";
 import { usePhase } from "../../../../../../../src/context/stateDataHooks";
+import styles from "./Turn.module.scss";
 import FactionActionPhase from "./FactionActionPhase";
 import FactionAgendaPhase from "./FactionAgendaPhase";
 import FactionSetupPhase from "./FactionSetupPhase";
@@ -26,11 +30,20 @@ export default function PhaseSection({ factionId }: { factionId: FactionId }) {
       phaseContent = <FactionAgendaPhase factionId={factionId} />;
       break;
   }
-  if (!phaseContent) {
-    return null;
-  }
 
-  return <div className="flexColumn largeFont" style={{ gap: "0.75rem" }}>
+  return (
+    <div className="flexColumn largeFont" style={{ gap: "0.75rem" }}>
       {phaseContent}
-    </div>;
+      <Conditional appSection="COMMAND_COUNTERS">
+        <div className={styles.Tokens}>
+          <FormattedMessage
+            id="x+prCn"
+            description="Tokens used to perform tactical and strategic actions."
+            defaultMessage="Command Tokens"
+          />
+          <FactionCCSummary factionId={factionId} />
+        </div>
+      </Conditional>
+    </div>
+  );
 }

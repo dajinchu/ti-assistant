@@ -1803,10 +1803,13 @@ type CardWithFaction = StrategyCard & { faction: FactionId };
 // Initiative order: one block per player, in turn order. Turn order follows a
 // player's lowest card, which sortStrategyCards already puts first. In 3-4
 // player games the block holds both of that player's cards.
-function StrategyCardColumn({
+export function StrategyCardColumn({
   activeFactionId,
+  inline = false,
 }: {
   activeFactionId: Optional<FactionId>;
+  // Show at any width, in the flow of the page (the phone faction page).
+  inline?: boolean;
 }) {
   const strategyCards = useStrategyCards();
   const numFactions = useNumFactions();
@@ -1826,7 +1829,7 @@ function StrategyCardColumn({
   });
 
   return (
-    <div className={styles.LeftColumn}>
+    <div className={`${styles.LeftColumn} ${inline ? styles.Inline : ""}`}>
       <h3 className={styles.ColumnHeading}>
         <FormattedMessage
           id="09baik"

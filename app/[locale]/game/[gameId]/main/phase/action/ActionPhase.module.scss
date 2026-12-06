@@ -269,3 +269,13 @@
     min-width: 0;
   }
 }
+
+// The rail used inside the phone faction page: always shown, in the page flow.
+.LeftColumn.Inline {
+  display: flex;
+  position: static;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 0.75rem 0.75rem 0.5rem;
+  overflow-x: clip;
+}
