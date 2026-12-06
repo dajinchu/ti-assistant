@@ -31,10 +31,15 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 0.75rem;
-  font-family: var(--numeral-font);
-  font-weight: 700;
-  font-size: 1.125rem;
+  gap: 0.25rem;
+  flex: none;
+}
+
+// The game's resource and influence symbols, with the totals inside.
+.TotalSymbol {
+  display: inline-flex;
+  width: 2rem;
+  height: 2.125rem;
 }
 
 .Resources {

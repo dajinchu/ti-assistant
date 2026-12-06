@@ -14,6 +14,7 @@ import {
   filterToClaimedPlanets,
 } from "../../../../../../../src/util/planets";
 import lists from "./Lists.module.scss";
+import PlanetTotals from "./PlanetTotals";
 import styles from "./Tabs.module.scss";
 
 export function useFactionPlanets(factionId: FactionId) {
@@ -79,14 +80,16 @@ export function FactionPlanetsBlock({
           &#x25B8;
         </span>
         <FactionIcon factionId={factionId} size={26} />
-        <span className={styles.BlockTitle}>
-          {names.playerName ? `${names.playerName} · ` : ""}
-          <span className={styles.FactionWord}>{names.name}</span>
+        {/* Faction over player, so long faction names don't wrap mid-line. */}
+        <span className={`${styles.BlockTitle} ${styles.stacked}`}>
+          <span className={styles.FactionWord}>
+            {names.name.length > 14 ? names.shortName : names.name}
+          </span>
+          {names.playerName ? (
+            <span className={styles.BlockPlayer}>{names.playerName}</span>
+          ) : null}
         </span>
-        <span className={lists.Totals}>
-          <span className={lists.Resources}>{resources}</span>
-          <span className={lists.Influence}>{influence}</span>
-        </span>
+        <PlanetTotals resources={resources} influence={influence} />
       </button>
       {open && planets.length > 0 ? (
         <div style={{ paddingTop: "0.5rem" }}>

@@ -17,6 +17,7 @@ import {
   filterToClaimedPlanets,
 } from "../../../../../../../src/util/planets";
 import styles from "./Lists.module.scss";
+import PlanetTotals from "./PlanetTotals";
 
 // The faction's whole planet list, collapsible so that it can stay out of the
 // way of the turn controls above it.
@@ -68,10 +69,10 @@ export default function PlanetTab({
               />
             )}
           </h3>
-          <span className={styles.Totals}>
-            <span className={styles.Resources}>{totalResources}</span>
-            <span className={styles.Influence}>{totalInfluence}</span>
-          </span>
+          <PlanetTotals
+            resources={totalResources}
+            influence={totalInfluence}
+          />
         </button>
         <button
           className={styles.HeadAction}
