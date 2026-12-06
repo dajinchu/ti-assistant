@@ -34,12 +34,12 @@ export default function ObjectiveColumn({
   objective,
   orderedFactionIds,
   color,
-  typeLabel,
+  column,
 }: {
   objective: Optional<Objective>;
   orderedFactionIds: FactionId[];
   color?: string;
-  typeLabel?: string;
+  column: number;
 }) {
   const dataUpdate = useDataUpdate();
   const viewOnly = useViewOnly();
@@ -47,14 +47,7 @@ export default function ObjectiveColumn({
   const { settings } = use(SettingsContext);
 
   if (!objective) {
-    return (
-      <>
-        <GridHeader>???</GridHeader>
-        {orderedFactionIds.map((name) => {
-          return <div key={name}></div>;
-        })}
-      </>
-    );
+    return null;
   }
 
   const description = settings["display-objective-description"];
@@ -63,46 +56,45 @@ export default function ObjectiveColumn({
 
   return (
     <>
-      <GridHeader color={color}>
-        <div className={styles.objectiveText}>
-          {typeLabel ? (
-            <div className={styles.objectiveType} style={{ color }}>
-              {typeLabel}
-            </div>
-          ) : null}
-          <div className={styles.objectiveName}>{objective.name}</div>
-          {description ? (
-            <div className={styles.objectiveDescription}>
-              <FormattedDescription description={objective.description} />
-            </div>
-          ) : null}
+      <GridHeader color={color} column={column}>
+        <div className={styles.gHeaderTop}>
+          <span className={styles.gPoints} style={{ color }}>
+            {objective.points}
+          </span>
+          <span className={styles.gHeaderControls}>
+            {description ? null : (
+              <InfoModal title={objective.name}>
+                <InfoContent objective={objective} />
+              </InfoModal>
+            )}
+            {numScorers === 0 && !viewOnly ? (
+              <div
+                className="icon clickable negative"
+                onClick={() => {
+                  dataUpdate(Events.HideObjectiveEvent(objective.id));
+                }}
+              >
+                &#x2715;
+              </div>
+            ) : null}
+          </span>
         </div>
-        <div className={styles.objectiveControls}>
-          {numScorers === 0 && !viewOnly ? (
-            <div
-              className="icon clickable negative"
-              onClick={() => {
-                dataUpdate(Events.HideObjectiveEvent(objective.id));
-              }}
-            >
-              &#x2715;
-            </div>
-          ) : null}
-          {description ? null : (
-            <InfoModal title={objective.name}>
-              <InfoContent objective={objective} />
-            </InfoModal>
-          )}
-        </div>
-        <div className={styles.objectivePoints}>{objective.points}</div>
+        <div className={styles.gName}>{objective.name}</div>
+        {description ? (
+          <div className={styles.gDescription}>
+            <FormattedDescription description={objective.description} />
+          </div>
+        ) : null}
       </GridHeader>
-      {orderedFactionIds.map((factionId) => {
+      {orderedFactionIds.map((factionId, index) => {
         return (
           <ScorableFactionIcon
             key={factionId}
             factionId={factionId}
             inGrid
             objective={objective}
+            column={column}
+            row={3 + index}
           />
         );
       })}

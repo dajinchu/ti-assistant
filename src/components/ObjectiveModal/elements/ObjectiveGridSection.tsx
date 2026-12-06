@@ -1,44 +1,62 @@
+import { CSSProperties } from "react";
 import { useIntl } from "react-intl";
 import { useOrderedFactionIds } from "../../../context/gameDataHooks";
 import { objectiveTypeString } from "../../../util/strings";
+import ObjectiveSymbol, {
+  STAGE_COLORS,
+} from "../../ObjectiveSymbol/ObjectiveSymbol";
+import styles from "../ObjectivePanel.module.scss";
 import ObjectiveColumn from "./ObjectiveColumn";
 
-function getObjectiveColor(type: ObjectiveType) {
-  switch (type) {
-    case "STAGE ONE":
-      return "orange";
-    case "STAGE TWO":
-      return "royalblue";
-  }
-  return "var(--foreground-color)";
-}
-
-// Each selected objective is one row of the grid: the objective, then a cell
-// per faction. The stage is shown by the objective's colour and tag.
+// One stage of the grid: a labelled stretch of columns behind a divider line,
+// one column per revealed objective.
 export default function ObjectiveGridSection({
   type,
   selectedObjectives,
+  startColumn,
 }: {
-  type: ObjectiveType;
+  type: "STAGE ONE" | "STAGE TWO";
   selectedObjectives: Objective[];
-  startColumn?: number;
+  startColumn: number;
 }) {
   const intl = useIntl();
   const orderedFactionIds = useOrderedFactionIds("ALLIANCE");
 
-  const color = getObjectiveColor(type);
-  const typeLabel = objectiveTypeString(type, intl);
+  const color = STAGE_COLORS[type];
+  const numColumns = selectedObjectives.length;
+
+  if (numColumns === 0) {
+    return null;
+  }
 
   return (
     <>
-      {selectedObjectives.map((objective) => {
+      <div
+        className={styles.gDivider}
+        style={
+          { gridColumn: startColumn, "--edge": color } as CSSProperties
+        }
+      />
+      <div
+        className={styles.gSection}
+        style={
+          {
+            gridColumn: `${startColumn} / span ${numColumns}`,
+            "--edge": color,
+          } as CSSProperties
+        }
+      >
+        <ObjectiveSymbol kind={type} size={22} />
+        {objectiveTypeString(type, intl)}
+      </div>
+      {selectedObjectives.map((objective, index) => {
         return (
           <ObjectiveColumn
             key={objective.id}
             objective={objective}
             orderedFactionIds={orderedFactionIds}
+            column={startColumn + index}
             color={color}
-            typeLabel={typeLabel}
           />
         );
       })}

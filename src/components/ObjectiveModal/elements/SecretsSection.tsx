@@ -1,4 +1,4 @@
-import { use } from "react";
+import { CSSProperties, use } from "react";
 import { FormattedMessage } from "react-intl";
 import { ModalContext } from "../../../context/contexts";
 import { useViewOnly } from "../../../context/dataHooks";
@@ -6,7 +6,8 @@ import {
   useObjectives,
   useObjectivesOfType,
 } from "../../../context/objectiveDataHooks";
-import ObjectivesMenuSVG from "../../../icons/ui/ObjectivesMenu";
+import ObjectiveSymbol from "../../ObjectiveSymbol/ObjectiveSymbol";
+import { useAllFactionColors } from "../../../context/factionDataHooks";
 import { useDataUpdate } from "../../../util/api/dataUpdate";
 import { Events } from "../../../util/api/events";
 import { rem } from "../../../util/util";
@@ -20,12 +21,14 @@ import ObjectiveCard from "../../ObjectiveRow/ObjectiveCard";
 
 export default function SecretSection({
   orderedFactionIds,
+  startColumn,
 }: {
   orderedFactionIds: FactionId[];
-  startingColumn?: number;
+  startColumn: number;
 }) {
   const secretObjectives = useObjectivesOfType("SECRET");
   const { openModal } = use(ModalContext);
+  const factionColors = useAllFactionColors();
 
   const secretsByFaction: Partial<Record<FactionId, Objective[]>> = {};
   for (const secret of Object.values(secretObjectives)) {
@@ -38,40 +41,44 @@ export default function SecretSection({
 
   return (
     <>
-      <GridHeader color="red">
-        <div className={styles.secretsLabel}>
-          <div className={styles.secretsIcon}>
-            <ObjectivesMenuSVG borderColor="red" />
-          </div>
-          <FormattedMessage
-            id="QrrIrN"
-            description="The title of secret objectives."
-            defaultMessage="Secrets"
-          />
+      <div
+        className={styles.gDivider}
+        style={{ gridColumn: startColumn, "--edge": "red" } as CSSProperties}
+      />
+      <div
+        className={styles.gSection}
+        style={
+          { gridColumn: startColumn, "--edge": "red" } as CSSProperties
+        }
+      >
+        <ObjectiveSymbol kind="SECRET" size={22} />
+        <FormattedMessage
+          id="QrrIrN"
+          description="The title of secret objectives."
+          defaultMessage="Secrets"
+        />
+      </div>
+      <GridHeader color="red" column={startColumn}>
+        <div className={styles.gSecretsIcon}>
+          <ObjectiveSymbol kind="SECRET" size={40} />
         </div>
       </GridHeader>
-      {orderedFactionIds.map((factionId) => {
+      {orderedFactionIds.map((factionId, index) => {
         const factionSecrets = secretsByFaction[factionId] ?? [];
-        let opacity = 1;
-        switch (factionSecrets.length) {
-          case 0:
-            opacity = 0.2;
-            break;
-          case 1:
-            opacity = 0.7;
-            break;
-          case 2:
-            opacity = 0.85;
-            break;
-          case 3:
-            opacity = 1;
-            break;
-        }
+        const lit = factionSecrets.length > 0;
         return (
           <div
             key={factionId}
-            className={styles.countCell}
-            style={{ opacity: opacity }}
+            className={`${styles.scoreCell} ${lit ? styles.scored : ""}`}
+            style={
+              {
+                "--fc": factionColors[factionId]?.color,
+                "--fb": factionColors[factionId]?.border,
+                gridColumn: startColumn,
+                gridRow: 3 + index,
+                cursor: "pointer",
+              } as CSSProperties
+            }
             onClick={() => {
               openModal(
                 <ModalContent
@@ -91,7 +98,8 @@ export default function SecretSection({
               );
             }}
           >
-            {factionSecrets.length}
+            <FactionComponents.Icon factionId={factionId} size="72%" />
+            <span className={styles.gCount}>{factionSecrets.length}</span>
           </div>
         );
       })}

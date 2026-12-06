@@ -207,123 +207,204 @@
   }
 }
 
-// Codex Night objective grid: one row per objective, one column per faction.
-.factionHeader {
-  --fc: var(--foreground-color);
+// Codex Night objective grid: a row per faction, a column per objective,
+// reading left to right: Stage I | Stage II | Secrets.
+.gGrid {
+  position: relative;
+  display: grid;
+  column-gap: 0.25rem;
+  row-gap: 0.25rem;
+  width: 100%;
+  min-width: 0;
+  flex: none;
+  align-items: stretch;
+}
+
+.gCorner {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  justify-content: flex-end;
+  align-items: stretch;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.gReveal {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.gView {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--muted-text);
+}
+
+.gSection {
+  --edge: var(--panel-4);
+  grid-row: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+  padding: 0 0.25rem 0.25rem;
+  color: var(--edge);
+  font-family: var(--main-font);
+  font-weight: 800;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--edge);
+  align-self: end;
+}
+
+// A vertical rule between sections, in the gap before the section's first column.
+.gDivider {
+  --edge: var(--panel-4);
+  grid-row: 1 / -1;
+  justify-self: start;
+  width: 0;
+  margin-left: -0.1875rem;
+  border-left: 2px solid var(--edge);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.gHeader {
+  --edge: var(--panel-4);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.125rem;
+  min-width: 0;
+  padding: 0.25rem 0.375rem 0.375rem;
+  background-color: var(--panel-2);
+  box-shadow: inset 0 0.1875rem 0 var(--edge);
+  border-radius: 0.125rem;
+  text-align: center;
+  font-size: 0.9375rem;
+}
+
+.gHeaderTop {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
   justify-content: space-between;
   gap: 0.25rem;
-  position: relative;
+  min-height: 1.25rem;
+}
+
+.gHeaderControls {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.gPoints {
+  font-family: var(--numeral-font);
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.gName {
+  font-family: var(--main-font);
+  font-weight: 800;
+  font-size: 0.875rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.gDescription {
+  font-size: 0.75rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.gSecretsIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.gFaction {
+  --fc: var(--foreground-color);
+  --fb: var(--panel-4);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
   min-width: 0;
-  padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+  padding: 0.25rem 0.5rem 0.25rem 0.75rem;
   background-color: var(--panel-2);
-  box-shadow: inset 0 0.25rem 0 var(--fc);
+  box-shadow: inset 0.25rem 0 0 var(--fb);
   border-radius: 0.125rem;
 }
 
-.factionName {
+.gFaction > :first-child {
+  flex: none;
+}
+
+.gFactionName {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.125rem;
   min-width: 0;
   color: var(--fc);
   font-family: var(--main-font);
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 0.9375rem;
   line-height: 1.1;
   overflow-wrap: anywhere;
 }
 
 .allianceTag {
-  position: absolute;
-  top: 0.35rem;
-  right: 0.5rem;
   font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
   color: var(--passed-text);
 }
 
-.gridHeader {
-  --edge: var(--panel-4);
-  position: relative;
+.gVP {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 0.5rem;
-  min-width: 0;
-  min-height: 3.25rem;
-  padding: 0.375rem 0.625rem 0.375rem 1rem;
+  justify-content: flex-end;
+  gap: 0.375rem;
+  padding: 0 0.375rem;
   background-color: var(--panel-2);
-  box-shadow: inset 0.375rem 0 0 var(--edge);
   border-radius: 0.125rem;
-  text-align: left;
-  font-size: 1rem;
-}
-
-.objectiveText {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-  flex: 1 1 auto;
-  min-width: 0;
-  align-items: flex-start;
-}
-
-.objectiveType {
-  font-size: 0.6875rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.objectiveName {
-  font-family: var(--main-font);
-  font-weight: 800;
-  font-size: 1.0625rem;
-  line-height: 1.15;
-}
-
-.objectiveDescription {
-  font-size: 0.8125rem;
-  line-height: 1.25;
-  text-align: left;
-}
-
-.objectiveControls {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
-  flex: none;
-}
-
-.objectivePoints {
-  flex: none;
-  font-family: var(--numeral-font);
-  font-weight: 700;
-  font-size: 1.25rem;
-  min-width: 1rem;
-  text-align: right;
 }
 
 .scoreCell {
   --fc: var(--foreground-color);
+  --fb: var(--panel-4);
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.25rem;
+  min-width: 0;
   box-sizing: border-box;
   background-color: var(--panel-1);
   border: 1px solid var(--panel-4);
   border-radius: 0.125rem;
-  color: var(--background-color);
-  font-size: 1.5rem;
-  font-weight: 800;
   user-select: none;
+}
+
+.scoreCell > :first-child {
+  opacity: 0.16;
+  filter: grayscale(0.4);
+  transition: opacity 80ms;
 }
 
 .scoreCell:not(.viewOnly) {
@@ -332,42 +413,41 @@
 
 @media (hover: hover) and (pointer: fine) {
   .scoreCell:not(.viewOnly):not(.scored):hover {
-    border-color: var(--fc);
+    border-color: var(--fb);
     background-color: var(--panel-3);
+  }
+
+  .scoreCell:not(.viewOnly):not(.scored):hover > :first-child {
+    opacity: 0.55;
   }
 }
 
 .scoreCell.scored {
-  background-color: var(--fc);
-  border-color: var(--fc);
+  background-color: color-mix(in srgb, var(--fc) 20%, var(--panel-1));
+  border-color: var(--fb);
+  box-shadow: inset 0 0 0 1px var(--fb);
 }
 
-.countCell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3.25rem;
-  background-color: var(--panel-2);
-  border-radius: 0.125rem;
+.scoreCell.scored > :first-child {
+  opacity: 1;
+  filter: none;
+}
+
+.gCount {
+  position: absolute;
+  right: 0.1875rem;
+  bottom: 0.125rem;
+  min-width: 1.125rem;
+  padding: 0 0.25rem;
+  box-sizing: border-box;
+  border-radius: 0.5625rem;
+  background-color: var(--panel-4);
+  color: var(--foreground-color);
   font-family: var(--numeral-font);
   font-weight: 700;
-  font-size: 1.5rem;
-  cursor: pointer;
-}
-
-.secretsLabel {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--main-font);
-  font-weight: 800;
-  font-size: 1.0625rem;
-}
-
-.secretsIcon {
-  width: 2rem;
-  height: 2rem;
-  flex: none;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  text-align: center;
 }
 
 .vpCard {
@@ -401,14 +481,4 @@
   align-items: center;
   gap: 0.625rem;
   flex: none;
-}
-
-.factionVP {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.5rem;
-  width: 100%;
 }

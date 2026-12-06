@@ -1,0 +1,22 @@
+.Symbol {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.Numeral {
+  position: absolute;
+  right: -0.125rem;
+  bottom: -0.125rem;
+  min-width: 1.125em;
+  padding: 0 0.15em;
+  box-sizing: border-box;
+  border-radius: 0.5em;
+  color: #111;
+  font-family: var(--numeral-font);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+}

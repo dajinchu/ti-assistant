@@ -14,10 +14,14 @@ export default function ScorableFactionIcon({
   factionId,
   inGrid,
   objective,
+  column,
+  row,
 }: {
   factionId: FactionId;
   inGrid?: boolean;
   objective: Objective;
+  column?: number;
+  row?: number;
 }) {
   const dataUpdate = useDataUpdate();
   const colors = useFactionColors(factionId);
@@ -34,7 +38,14 @@ export default function ScorableFactionIcon({
         className={`${styles.scoreCell} ${scoredObjective ? styles.scored : ""} ${
           viewOnly ? styles.viewOnly : ""
         }`}
-        style={{ "--fc": colors.color } as CSSProperties}
+        style={
+          {
+            "--fc": colors.color,
+            "--fb": colors.border,
+            gridColumn: column,
+            gridRow: row,
+          } as CSSProperties
+        }
         title={objective.name}
         onClick={() => {
           if (viewOnly) {
@@ -47,7 +58,7 @@ export default function ScorableFactionIcon({
           }
         }}
       >
-        {scoredObjective ? "\u2713" : null}
+        <FactionComponents.Icon factionId={factionId} size="72%" />
       </div>
     );
   }
