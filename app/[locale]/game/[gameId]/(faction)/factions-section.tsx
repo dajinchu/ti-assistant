@@ -194,46 +194,19 @@ function NextPhaseButtons({}) {
   return null;
 }
 
-export default function FactionsSection({}) {
+// Ordering used by the nav bar's faction switcher.
+export function useFactionSwitcherOrder() {
   const phase = usePhase();
   const finalPhase = useFinalPhase();
 
-  let ordering: FactionOrdering;
+  let ordering: FactionOrdering = "SPEAKER";
   let tieBreak: Optional<FactionOrdering>;
-  let orderTitle = <></>;
   switch (phase) {
-    case "SETUP":
-    case "STRATEGY":
-    case "EDICT":
-    case "UNKNOWN":
-      orderTitle = (
-        <FormattedMessage
-          id="L4UH+0"
-          description="An ordering of factions based on the speaker."
-          defaultMessage="Speaker Order"
-        />
-      );
-      ordering = "SPEAKER";
-      break;
     case "ACTION":
     case "STATUS":
-      orderTitle = (
-        <FormattedMessage
-          id="09baik"
-          description="An ordering of factions based on initiative."
-          defaultMessage="Initiative Order"
-        />
-      );
       ordering = "INITIATIVE";
       break;
     case "AGENDA":
-      orderTitle = (
-        <FormattedMessage
-          id="rbtRWF"
-          description="An ordering of factions based on voting."
-          defaultMessage="Voting Order"
-        />
-      );
       ordering = "VOTING";
       break;
     case "END":
@@ -250,68 +223,14 @@ export default function FactionsSection({}) {
       break;
   }
 
-  const orderedFactionIds = useCompleteOrderedFactionIds(ordering, tieBreak);
+  return useCompleteOrderedFactionIds(ordering, tieBreak);
+}
 
+// Phase-advance controls (with their lock), shown in the Turn tab.
+export default function PhaseAdvanceSection() {
   return (
     <div className={styles.Section}>
       <NextPhaseButtons />
-      <div className={styles.Order}>
-        <div className={styles.OrderTitle}>{orderTitle}</div>
-        <div className={styles.Circles}>
-          {orderedFactionIds.map((factionId) => {
-            return <LocalFactionCircle key={factionId} factionId={factionId} />;
-          })}
-        </div>
-      </div>
     </div>
-  );
-}
-
-function LocalFactionCircle({ factionId }: { factionId: FactionId }) {
-  const activeFactionId = useActiveFactionId();
-
-  const faction = useFaction(factionId);
-  const gameId = useGameId();
-
-  const router = useRouter();
-  const phase = usePhase();
-  const strategyCards = useStrategyCards();
-
-  if (!faction) {
-    return null;
-  }
-
-  const isActive =
-    (phase === "ACTION" || phase === "STRATEGY") &&
-    activeFactionId === factionId;
-  const borderColor = faction.passed
-    ? "var(--passed-text)"
-    : getFactionBorder(faction);
-  const cards = getStrategyCardsForFaction(strategyCards, factionId);
-  return (
-    <FactionCircle
-      key={faction.id}
-      borderColor={borderColor}
-      factionId={faction.id}
-      onClick={() => router.push(`/game/${gameId}/${factionId}`)}
-      style={{
-        backgroundColor: isActive ? "#333" : undefined,
-        boxShadow: isActive ? "var(--border-color) 0 0 8px 4px" : undefined,
-      }}
-      tag={
-        cards.length > 0 ? (
-          <div
-            style={{
-              fontSize: rem(18),
-              color: cards[0]?.used ? "var(--passed-text)" : cards[0]?.color,
-            }}
-          >
-            {cards[0]?.order}
-          </div>
-        ) : undefined
-      }
-      size={40}
-      tagBorderColor={cards[0]?.used ? "var(--passed-text)" : cards[0]?.color}
-    />
   );
 }

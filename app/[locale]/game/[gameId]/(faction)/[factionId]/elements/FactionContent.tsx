@@ -8,6 +8,7 @@ import { useSelectedAction } from "../../../../../../../src/context/actionLogDat
 import { useOptions } from "../../../../../../../src/context/dataHooks";
 import { useActiveFactionId } from "../../../../../../../src/context/gameDataHooks";
 import { usePhase } from "../../../../../../../src/context/stateDataHooks";
+import PhaseAdvanceSection from "../../factions-section";
 import styles from "./FactionContent.module.scss";
 import ObjectivesTab from "./ObjectivesTab";
 import PlayersTab from "./PlayersTab";
@@ -163,6 +164,7 @@ export default function FactionContent({
         style={{ display: tabShown === "turn" ? "flex" : "none" }}
       >
         <PhaseSection factionId={factionId} />
+        <PhaseAdvanceSection />
         {options.hide?.includes("PLANETS") ? null : (
           <div className={styles.Lists}>
             <PlanetTab factionId={factionId} defaultOpen={turnIsEmpty} />

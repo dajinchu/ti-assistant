@@ -1,7 +1,6 @@
 import React from "react";
 import Footer from "../../../../../src/components/Footer/Footer";
 import { rem } from "../../../../../src/util/util";
-import FactionsSection from "./factions-section";
 import styles from "./layout.module.scss";
 
 export default async function Layout({
@@ -23,7 +22,6 @@ export default async function Layout({
             maxWidth: rem(600),
           }}
         >
-          <FactionsSection />
           {children}
         </div>
       </div>
