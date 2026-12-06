@@ -1,15 +1,45 @@
 import { Metadata, Viewport } from "next";
-import { CSSProperties, Suspense } from "react";
+import { Suspense } from "react";
 import "../../public/site.css";
 import { getMessages } from "../../src/util/server";
-import { Optional } from "../../src/util/types/types";
 import { InnerLayout, LoadingLayout } from "./inner-layout";
 import { getTheme } from "../../src/util/theme";
 import { Finlandica } from "next/font/google";
+import localFont from "next/font/local";
 
 const finlandica = Finlandica({
   subsets: ["latin", "cyrillic"],
-  variable: "--primary-font",
+  variable: "--font-finlandica",
+});
+
+// Codex Night type system. Saira for headings and numerals, Archivo for body
+// text, Cinzel for VP and roman numerals. The Latin subsets are bundled;
+// Finlandica and Russo One cover Cyrillic and Latin Extended as fallbacks.
+const saira = localFont({
+  src: "../../src/fonts/saira-var-latin.woff2",
+  weight: "500 800",
+  style: "normal",
+  display: "swap",
+  variable: "--font-saira",
+  fallback: ["Arial Narrow", "Arial", "sans-serif"],
+});
+
+const archivo = localFont({
+  src: "../../src/fonts/archivo-var-latin.woff2",
+  weight: "400 800",
+  style: "normal",
+  display: "swap",
+  variable: "--font-archivo",
+  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
+});
+
+const cinzel = localFont({
+  src: "../../src/fonts/cinzel-700-latin.woff2",
+  weight: "700",
+  style: "normal",
+  display: "swap",
+  variable: "--font-cinzel",
+  fallback: ["Trajan Pro", "Georgia", "serif"],
 });
 
 export const metadata: Metadata = {
@@ -24,10 +54,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "dark light",
 };
-
-interface FontStyle extends CSSProperties {
-  "--main-font": string;
-}
 
 export async function generateStaticParams() {
   return [
@@ -47,22 +73,12 @@ export default async function RootLayout({
   const { locale } = await params;
   const messagePromise = getMessages(locale);
 
-  let fontSwitchStyle: Optional<FontStyle>;
-  switch (locale) {
-    case "pl":
-    case "ru":
-      fontSwitchStyle = {
-        "--main-font": "Russo One",
-      };
-      break;
-  }
-
   return (
-    <html lang={locale} className={finlandica.variable}>
+    <html lang={locale} className={`${finlandica.variable} ${saira.variable} ${archivo.variable} ${cinzel.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: getTheme }} />
       </head>
-      <body style={fontSwitchStyle}>
+      <body>
         <Suspense fallback={<LoadingLayout />}>
           <InnerLayout locale={locale} messagePromise={messagePromise}>
             {children}

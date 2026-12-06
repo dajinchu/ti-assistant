@@ -38,51 +38,58 @@ export default function GameTimer({ frozen = false }) {
   }
 
   return (
-    <div
-      className={styles.GameTimer}
-      style={{ width: "100%", whiteSpace: "nowrap" }}
-    >
-      <div
-        className="flexColumn"
-        style={{
-          alignItems: "center",
-          justifyContent: "center",
-          gap: rem(4),
-        }}
-      >
+    <div className={styles.GameTimer}>
+      <div className={styles.ClockRow}>
+        <span className={styles.ClockLabel}>
+          <FormattedMessage
+            id="+XKsgE"
+            description="Text used to identify the current game."
+            defaultMessage="Game"
+          />
+        </span>
         <TimerDisplay
           time={!timers ? 0 : gameTimer}
+          width={132}
           style={{
             fontSize: rem(28),
-            fontFamily: "var(--main-font)",
+            fontFamily: "var(--primary-font)",
+            fontWeight: 800,
+            letterSpacing: "-0.01em",
           }}
         />
-      </div>
-      {frozen ? null : (
-        <div className="flexRow">
-          {viewOnly ? null : (
-            <button
-              className={`${styles.PauseButton} outline`}
-              onClick={togglePause}
-            >
+        {frozen || viewOnly ? null : (
+          <button className={styles.PauseButton} onClick={togglePause}>
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
               {paused ? (
-                <FormattedMessage
-                  id="dNmJ1r"
-                  description="Text shown on a button that will unpause the game."
-                  defaultMessage="Unpause"
-                />
+                <path d="M2 1 L11 6 L2 11 Z" fill="currentColor" />
               ) : (
-                <FormattedMessage
-                  id="COzTbT"
-                  description="Text shown on a button that will pause the game."
-                  defaultMessage="Pause"
+                <path
+                  d="M2 1 H5 V11 H2 Z M7 1 H10 V11 H7 Z"
+                  fill="currentColor"
                 />
               )}
-            </button>
-          )}
+            </svg>
+            {paused ? (
+              <FormattedMessage
+                id="dNmJ1r"
+                description="Text shown on a button that will unpause the game."
+                defaultMessage="Unpause"
+              />
+            ) : (
+              <FormattedMessage
+                id="COzTbT"
+                description="Text shown on a button that will pause the game."
+                defaultMessage="Pause"
+              />
+            )}
+          </button>
+        )}
+      </div>
+      {!frozen ? (
+        <div className={styles.TurnTimer}>
+          <TurnTimer gameTime={gameTimer} />
         </div>
-      )}
-      {!frozen ? <TurnTimer gameTime={gameTimer} /> : null}
+      ) : null}
     </div>
   );
 }

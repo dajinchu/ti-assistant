@@ -1,13 +1,47 @@
 .GameTimer {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   gap: 0.25rem;
+  white-space: nowrap;
+}
+
+// The turn timer hangs under the clock so the top bar stays one row tall.
+.TurnTimer {
+  position: absolute;
+  top: calc(100% + 0.65rem);
+  left: 4rem;
+  width: 8rem;
+}
+
+.ClockRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ClockLabel {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--dimmed-text);
 }
 
 .PauseButton {
-  font-size: 0.75rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.9375rem;
+  padding: 0.3rem 0.625rem;
+}
+
+@media only screen and (max-width: 68.75rem) {
+  .TurnTimer {
+    position: static;
+    width: auto;
+  }
 }
 
 @media only screen and (max-width: 56.25rem) {

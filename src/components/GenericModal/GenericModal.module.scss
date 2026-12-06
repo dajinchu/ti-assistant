@@ -11,6 +11,7 @@
   align-items: center;
   color: var(--foreground-color);
   backdrop-filter: blur(0.5rem);
+  background-color: rgba(2, 3, 4, 0.55);
 }
 
 .Modal .Content {
@@ -33,7 +34,8 @@
   top: 0.5rem;
   left: 1rem;
   background-color: var(--interactive-bg);
-  border: var(--border-size) solid var(--background-color);
+  border: none;
+  box-shadow: 0 0.125rem 0 var(--ledge-color);
   border-radius: 100%;
   aspect-ratio: 1;
   width: 2.25rem;
@@ -45,7 +47,6 @@
 
 .Modal .Button:hover {
   background-color: var(--hovered-bg);
-  border: var(--border-size) solid var(--neutral-border);
 }
 
 .Modal .Button div {
@@ -65,6 +66,9 @@
   text-align: center;
   flex-basis: 100%;
   font-size: 2.5rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  text-transform: uppercase;
 }
 
 .Modal .Body {

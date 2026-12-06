@@ -7,20 +7,25 @@ import { FormattedMessage, useIntl } from "react-intl";
 import { AgendaRow } from "../../AgendaRow";
 import { ClientOnlyHoverMenu } from "../../HoverMenu";
 import {
+  useActionLog,
   useAgendas,
   useGameId,
   useOptions,
+  useTimers,
   useViewOnly,
 } from "../../context/dataHooks";
 import { useFactions } from "../../context/factionDataHooks";
 import { useObjectives } from "../../context/objectiveDataHooks";
-import { useGameState } from "../../context/stateDataHooks";
+import { useGameState, usePhase, useRound } from "../../context/stateDataHooks";
 import { useDataUpdate } from "../../util/api/dataUpdate";
+import { getNthMostRecentAction } from "../../util/api/actionLog";
 import { useEnterPassword } from "../../util/api/enterPassword";
 import { Events } from "../../util/api/events";
 import { computeVPs } from "../../util/factions";
+import { phaseString } from "../../util/strings";
 import { rem } from "../../util/util";
 import GameTimer from "../GameTimer/GameTimer";
+import TimerDisplay from "../TimerDisplay/TimerDisplay";
 import styles from "./Header.module.scss";
 
 const BASE_URL = getSiteUrl(
@@ -114,11 +119,14 @@ export default function Header({ archive }: { archive?: boolean }) {
 
   return (
     <React.Fragment>
-      {state.phase !== "SETUP" ? (
-        <div className={styles.GameTimer}>
-          <GameTimer frozen={state.phase === "END"} />
-        </div>
-      ) : null}
+      <div className={styles.TopBar}>
+        {state.phase !== "SETUP" ? (
+          <div className={styles.GameTimer}>
+            <GameTimer frozen={state.phase === "END"} />
+          </div>
+        ) : null}
+        <PhaseTitle />
+      </div>
       {viewOnly ? (
         <div className={styles.ControlButtons}>
           {archive ? null : (
@@ -226,6 +234,58 @@ function PassedLaws({ viewOnly }: { viewOnly?: boolean }) {
           ))}
         </div>
       </ClientOnlyHoverMenu>
+    </div>
+  );
+}
+
+// Centre of the header: "ACTION PHASE 0:34:12 · Round 3". The phase timer is
+// derived from the action log, the same way as the agenda timers.
+function PhaseTitle() {
+  const actionLog = useActionLog();
+  const intl = useIntl();
+  const phase = usePhase();
+  const round = useRound();
+  const timers = useTimers();
+
+  const showTimer = phase !== "SETUP" && phase !== "END";
+  const phaseStart = getNthMostRecentAction(actionLog, "ADVANCE_PHASE", 1);
+  const phaseSeconds = Math.max(
+    (timers.game ?? 0) - (phaseStart?.gameSeconds ?? 0),
+    0,
+  );
+
+  return (
+    <div className={styles.PhaseTitle} data-phase-bar>
+      <span className={styles.PhaseName}>
+        <FormattedMessage
+          id="Irm2+w"
+          defaultMessage="{phase} Phase"
+          description="Text shown on side of screen during a specific phase"
+          values={{ phase: phaseString(phase, intl) }}
+        />
+      </span>
+      {showTimer ? (
+        <TimerDisplay
+          time={phaseSeconds}
+          width={92}
+          style={{
+            fontSize: rem(20),
+            fontWeight: 600,
+            color: "var(--muted-text)",
+          }}
+        />
+      ) : null}
+      {phase !== "SETUP" ? (
+        <span className={styles.Round}>
+          <span className={styles.RoundDot}>·</span>
+          <FormattedMessage
+            id="hhm3kX"
+            description="The current round of the game."
+            defaultMessage="Round {value}"
+            values={{ value: round }}
+          />
+        </span>
+      ) : null}
     </div>
   );
 }

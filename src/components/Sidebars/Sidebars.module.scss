@@ -35,6 +35,11 @@
   transform-origin: 100% 0px;
 }
 
+// The main screen's header already shows the phase and round.
+:global(body:has([data-phase-bar])) .Sidebar {
+  display: none;
+}
+
 @media only screen and (max-width: 68.75rem) {
   .Sidebar {
     display: none;

@@ -3,8 +3,10 @@
 
   position: relative;
   gap: 0.5rem;
+  background-color: var(--light-bg);
+  --local-background: var(--light-bg);
   border: var(--border-size) solid var(--border-color);
-  border-radius: 0.3125rem;
+  border-radius: 0.1875rem;
   width: 100%;
   box-sizing: border-box;
   margin-top: 0.25rem;
@@ -46,9 +48,21 @@
   top: 0;
   transform: translateY(calc(-50% - 2px));
   background-color: var(--local-background);
-  border-radius: 0.3125rem;
+  border-radius: 0.125rem;
   padding: 0 4px;
   color: var(--color);
+  font-weight: 700;
+}
+
+// Nested frames step up one panel so they stay distinct from their parent.
+.LabeledDiv .LabeledDiv {
+  background-color: var(--dark-hover-bg);
+  --local-background: var(--dark-hover-bg);
+}
+
+.LabeledDiv .LabeledDiv .LabeledDiv {
+  background-color: var(--light-bg);
+  --local-background: var(--light-bg);
 }
 
 .label.left {

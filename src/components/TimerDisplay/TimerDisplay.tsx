@@ -42,6 +42,7 @@ export default function TimerDisplay({
     gap: 0,
     // Should not require other fonts.
     fontFamily: "var(--primary-font)",
+    fontVariantNumeric: "tabular-nums lining-nums",
     justifyContent: "center",
     display: "grid",
     gridTemplateColumns: template,

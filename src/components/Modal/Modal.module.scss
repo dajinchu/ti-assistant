@@ -16,6 +16,7 @@
   color: var(--foreground-color);
 
   backdrop-filter: blur(0.5rem);
+  background-color: rgba(2, 3, 4, 0.55);
 }
 
 .Overlay {
@@ -41,11 +42,20 @@
 
 .ModalContent .Content {
   position: relative;
-  background-color: var(--background-color);
-  border: 1px solid var(--hidden-border);
+  background-color: var(--light-bg);
+  --local-background: var(--light-bg);
   max-width: 85%;
-  border-radius: 0.625rem;
   margin-block: auto;
+  // Chamfered top-right and bottom-left corners.
+  --chamfer: 1.25rem;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer)) 0,
+    100% var(--chamfer),
+    100% 100%,
+    var(--chamfer) 100%,
+    0 calc(100% - var(--chamfer))
+  );
 }
 
 .ModalContent .Header {
@@ -55,11 +65,11 @@
   align-items: center;
 
   padding: 0.25rem 2.25rem;
-  border-bottom: var(--border-size) solid var(--hidden-border);
+  background-color: var(--dark-hover-bg);
 }
 
 .ModalContent .CloseButton {
-  color: grey;
+  color: var(--dimmed-text);
   cursor: pointer;
   font-size: 1.25rem;
   margin-left: 0.375rem;
@@ -72,6 +82,10 @@
   @include main-font;
   text-align: center;
   font-size: 2.5rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 .ModalContent .Body {
@@ -96,6 +110,7 @@
     margin-block: 0;
     border: none;
     border-radius: 0;
+    clip-path: none;
   }
 
   .ModalContent.FullScreenOnMobile .Title {

@@ -8,7 +8,7 @@
   align-items: center;
 
   background-color: var(--light-bg);
-  border-radius: 1.25rem;
+  border-radius: 0.25rem;
   // border: var(--border-size) solid var(--border-color);
   gap: 0;
   white-space: nowrap;
@@ -52,13 +52,14 @@
 .ToggleContainer > input[type="checkbox"]:not(:checked)::before {
   content: "";
   border-radius: 100%;
-  background-color: var(--background-color);
+  background-color: var(--passed-text);
 }
 
 .ToggleContainer > input[type="checkbox"]:checked::before {
   content: "✓";
   font-size: 0.7rem;
-  background-color: var(--background-color);
+  background-color: var(--on-bg);
+  color: var(--on-fg);
   // color: var(--background-color);
 }
 
