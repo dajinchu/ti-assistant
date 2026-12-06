@@ -15,11 +15,23 @@
   font-weight: 800;
 }
 
-// Phone: pinned just above the tab bar, edge to edge.
+// Phone in a Safari tab: sticks just under the top tabs.
 @media only screen and (max-width: 44rem) {
+  .Strip {
+    position: sticky;
+    z-index: 29;
+    top: calc(var(--header-h, 3.25rem) + var(--nav-h, 3.75rem));
+    order: -1;
+    border-radius: 0;
+  }
+}
+
+// Installed: pinned just above the bottom tab bar, edge to edge.
+@media only screen and (max-width: 44rem) and (display-mode: standalone) {
   .Strip {
     position: fixed;
     z-index: 35;
+    top: auto;
     left: 0;
     right: 0;
     bottom: var(
@@ -27,7 +39,6 @@
       calc(4.25rem + max(0.375rem, env(safe-area-inset-bottom)))
     );
     width: auto;
-    border-radius: 0;
   }
 }
 
