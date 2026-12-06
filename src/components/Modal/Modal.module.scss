@@ -83,6 +83,26 @@
   padding: 0 0.25rem 0.25rem 0.25rem;
 }
 
+// Uses the whole screen on phones, for modals with a lot of content.
+@media (max-width: 700px) {
+  .ModalContent.FullScreenOnMobile {
+    padding: 0;
+  }
+
+  .ModalContent.FullScreenOnMobile .Content {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100%;
+    margin-block: 0;
+    border: none;
+    border-radius: 0;
+  }
+
+  .ModalContent.FullScreenOnMobile .Title {
+    font-size: 1.75rem;
+  }
+}
+
 :global(.hoverInfo):has(.Modal.shown) {
   clip-path: polygon(-1000% -1000%, -1000% 1000%, 1000% 1000%, 1000% -1000%);
 }
