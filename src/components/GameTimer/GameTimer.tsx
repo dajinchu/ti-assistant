@@ -85,11 +85,8 @@ export default function GameTimer({ frozen = false }) {
           </button>
         )}
       </div>
-      {!frozen ? (
-        <div className={styles.TurnTimer}>
-          <TurnTimer gameTime={gameTimer} />
-        </div>
-      ) : null}
+      {/* Mounted for the turn alerts; the time is shown in each phase body. */}
+      {!frozen ? <TurnTimer gameTime={gameTimer} hidden /> : null}
     </div>
   );
 }

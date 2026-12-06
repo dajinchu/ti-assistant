@@ -745,6 +745,11 @@ input[type="textbox"]:invalid {
   
 }
 
+/* The main screen's header carries the phase, so the side gutters can go. */
+body:has([data-phase-bar]) {
+  margin-inline: 1rem;
+}
+
 @media only screen and (max-width: 68.75rem) {
   body {
     margin: 0 0.5rem;

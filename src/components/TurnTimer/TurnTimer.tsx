@@ -4,6 +4,7 @@ import {
   useActionLog,
   useCombats,
   usePrimaryCompleted,
+  useTimers,
 } from "../../context/dataHooks";
 import { useAllSecondariesCompleted } from "../../context/factionDataHooks";
 import { useGameState } from "../../context/stateDataHooks";
@@ -26,19 +27,13 @@ const ALERT_COLORS: Record<TurnAlertState, string | undefined> = {
   TIME_UP: "#ff5c5c",
 };
 
-export default function TurnTimer({ gameTime }: { gameTime: number }) {
+// Seconds of the current player's turn, not counting combat time.
+function useTurnSeconds(gameTime: number) {
   const actionLog = useActionLog();
-  const state = useGameState();
   const finalAction = getFinalActionOfPreviousTurn(actionLog);
   const combats = useCombats();
   const now = useNow(combats.some((combat) => combat.endMillis === undefined));
 
-  const { settings } = useContext(SettingsContext);
-  const primaryCompleted = usePrimaryCompleted();
-  const allSecondariesCompleted = useAllSecondariesCompleted();
-
-  // Combat time is tracked separately, so it does not count toward the turn.
-  // This also keeps alerts quiet during combat.
   const turnTime = finalAction
     ? Math.max(
         gameTime -
@@ -47,6 +42,42 @@ export default function TurnTimer({ gameTime }: { gameTime: number }) {
         0,
       )
     : 0;
+  return { turnTime, hasTurn: !!finalAction };
+}
+
+// The turn time for display in a phase body, coloured by alert state. Returns
+// undefined when the player has turned the turn timer off or there is no turn
+// yet.
+export function useDisplayedTurnTime() {
+  const timers = useTimers();
+  const { settings } = useContext(SettingsContext);
+  const { turnTime, hasTurn } = useTurnSeconds(timers.game ?? 0);
+  if (!settings["show-turn-timer"] || !hasTurn) {
+    return undefined;
+  }
+  return {
+    time: turnTime,
+    color: ALERT_COLORS[getTurnAlertState(turnTime, settings)],
+  };
+}
+
+// Drives turn alerts. The time itself is shown in each phase's body, so the
+// header mounts this with `hidden`.
+export default function TurnTimer({
+  gameTime,
+  hidden = false,
+}: {
+  gameTime: number;
+  hidden?: boolean;
+}) {
+  const state = useGameState();
+  const { turnTime, hasTurn } = useTurnSeconds(gameTime);
+  const finalAction = hasTurn ? true : undefined;
+
+  const { settings } = useContext(SettingsContext);
+  const primaryCompleted = usePrimaryCompleted();
+  const allSecondariesCompleted = useAllSecondariesCompleted();
+
   // Alerts only apply to individual player turns, not whole phases.
   const isPlayerTurn = state.phase === "STRATEGY" || state.phase === "ACTION";
   // Secondaries are usually quick, so stay quiet while they are resolved.
@@ -55,6 +86,10 @@ export default function TurnTimer({ gameTime }: { gameTime: number }) {
     turnTime,
     !!finalAction && isPlayerTurn && !resolvingSecondaries,
   );
+
+  if (hidden) {
+    return null;
+  }
 
   if (!settings["show-turn-timer"]) {
     return null;

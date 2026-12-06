@@ -185,56 +185,7 @@ export default function Header({ archive }: { archive?: boolean }) {
           ) : null}
         </div>
       )}
-      <PassedLaws viewOnly={viewOnly} />
     </React.Fragment>
-  );
-}
-
-function PassedLaws({ viewOnly }: { viewOnly?: boolean }) {
-  const agendas = useAgendas();
-  const dataUpdate = useDataUpdate();
-
-  const passedLaws = Object.values(agendas).filter((agenda) => {
-    return agenda.passed && agenda.type === "LAW";
-  });
-  async function removeAgenda(agendaId: AgendaId) {
-    const target = agendas[agendaId]?.target;
-    if (!target) {
-      return;
-    }
-    dataUpdate(Events.RepealAgendaEvent(agendaId, target));
-  }
-
-  if (passedLaws.length === 0) {
-    return null;
-  }
-
-  return (
-    <div className={styles.PassedLaws}>
-      <ClientOnlyHoverMenu
-        label={
-          <FormattedMessage
-            id="9qHL4G"
-            description="Text on a hover menu that will display the current laws that have been passed."
-            defaultMessage="{count} {count, plural, one {Law} other {Laws}} in Effect"
-            values={{ count: passedLaws.length }}
-          />
-        }
-      >
-        <div
-          className="flexColumn"
-          style={{ alignItems: "flex-start", padding: rem(8) }}
-        >
-          {passedLaws.map((agenda) => (
-            <AgendaRow
-              key={agenda.id}
-              agenda={agenda}
-              removeAgenda={viewOnly ? undefined : removeAgenda}
-            />
-          ))}
-        </div>
-      </ClientOnlyHoverMenu>
-    </div>
   );
 }
 

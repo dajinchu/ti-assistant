@@ -1,4 +1,13 @@
 import React, { PropsWithChildren, useState } from "react";
+import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
+import ActiveFrame from "../../../../../../../src/components/ActiveFrame/ActiveFrame";
+import {
+  StrategyCardBig,
+  strategyCardNumber,
+} from "../../../../../../../src/components/StrategyCardMark/StrategyCardMark";
+import TimerDisplay from "../../../../../../../src/components/TimerDisplay/TimerDisplay";
+import { useDisplayedTurnTime } from "../../../../../../../src/components/TurnTimer/TurnTimer";
+import TradeGoodSVG from "../../../../../../../src/icons/ui/TradeGood";
 import { FormattedMessage, useIntl } from "react-intl";
 import FancyFactionDiv from "../../../../../../../src/components/FactionCard/FactionCard";
 import FactionComponents from "../../../../../../../src/components/FactionComponents/FactionComponents";
@@ -16,6 +25,7 @@ import {
 import {
   useAllFactionColors,
   useFactionColors,
+  useFactionDisplayNameObject,
   useFactionHasTech,
 } from "../../../../../../../src/context/factionDataHooks";
 import {
@@ -434,6 +444,131 @@ function InfoContent({ children }: PropsWithChildren) {
 }
 
 export function StrategyCardSelectList({ mobile }: { mobile: boolean }) {
+  if (!mobile) {
+    return <StrategyCardPicker />;
+  }
+  return <CompactStrategyCardSelectList mobile={mobile} />;
+}
+
+function HolderTag({ factionId }: { factionId: FactionId }) {
+  const colors = useFactionColors(factionId);
+  const names = useFactionDisplayNameObject(factionId);
+  return (
+    <div
+      className={styles.Holder}
+      style={{ "--fb": colors.color } as React.CSSProperties}
+    >
+      <span className={styles.HolderIcon}>
+        <FactionIcon factionId={factionId} size={22} />
+      </span>
+      <div className={styles.HolderText}>
+        <div className={styles.HolderFaction} style={{ color: colors.color }}>
+          {names.playerName ? names.shortName : names.name}
+        </div>
+        {names.playerName ? (
+          <div className={styles.HolderPlayer}>{names.playerName}</div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+// The eight strategy cards, as the printed cards: trade goods on the ones
+// still available, the holder on the ones taken.
+function StrategyCardPicker() {
+  const dataUpdate = useDataUpdate();
+  const checksAndBalancesAgenda = useAgenda("Checks and Balances");
+  const activeFactionId = useActiveFactionId();
+  const strategyCards = useStrategyCards();
+  const viewOnly = useViewOnly();
+
+  const orderedStrategyCards = sortStrategyCards(
+    Object.values(strategyCards),
+    /* ignoreZero */ true,
+  );
+
+  const checksAndBalances =
+    !!checksAndBalancesAgenda && !!checksAndBalancesAgenda.passed;
+
+  return (
+    <div className={styles.CardGrid}>
+      {orderedStrategyCards.map((card) => {
+        const taken = !!card.faction || !!card.invalid;
+        const canPick =
+          !checksAndBalances &&
+          !card.faction &&
+          !!activeFactionId &&
+          !card.invalid &&
+          !viewOnly;
+        const tradeGoods = card.tradeGoods ?? 0;
+        return (
+          <StrategyCardBig
+            key={card.id}
+            number={strategyCardNumber(card)}
+            name={card.name}
+            faded={taken}
+            onClick={
+              canPick && activeFactionId
+                ? () =>
+                    dataUpdate(
+                      Events.AssignStrategyCardEvent(
+                        activeFactionId,
+                        card.id,
+                        activeFactionId,
+                      ),
+                    )
+                : undefined
+            }
+            upper={
+              !card.faction && tradeGoods > 0 ? (
+                <div className={styles.TradeGoods}>
+                  {tradeGoods <= 4 ? (
+                    Array.from({ length: tradeGoods }).map((_, i) => (
+                      <div key={i} className={styles.TradeGood}>
+                        <TradeGoodSVG />
+                      </div>
+                    ))
+                  ) : (
+                    <>
+                      <span>{tradeGoods}</span>
+                      <div className={styles.TradeGood}>
+                        <TradeGoodSVG />
+                      </div>
+                    </>
+                  )}
+                </div>
+              ) : null
+            }
+            lower={
+              card.faction ? (
+                <HolderTag factionId={card.faction} />
+              ) : (
+                <ChecksAndBalancesMenu
+                  factionId={activeFactionId}
+                  strategyCards={orderedStrategyCards}
+                  onSelect={(factionId) => {
+                    if (!activeFactionId) {
+                      return;
+                    }
+                    dataUpdate(
+                      Events.AssignStrategyCardEvent(
+                        factionId,
+                        card.id,
+                        activeFactionId,
+                      ),
+                    );
+                  }}
+                />
+              )
+            }
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+function CompactStrategyCardSelectList({ mobile }: { mobile: boolean }) {
   const dataUpdate = useDataUpdate();
   const checksAndBalancesAgenda = useAgenda("Checks and Balances");
   const activeFactionId = useActiveFactionId();
@@ -502,6 +637,89 @@ export function StrategyCardSelectList({ mobile }: { mobile: boolean }) {
           </StrategyCardElement>
         );
       })}
+    </div>
+  );
+}
+
+// The player who is picking: faction frame with their picking time, plus who
+// is next.
+function PickerFrame({
+  activeFactionId,
+  onDeckFactionId,
+}: {
+  activeFactionId: Optional<FactionId>;
+  onDeckFactionId: Optional<FactionId>;
+}) {
+  const intl = useIntl();
+  const turnTime = useDisplayedTurnTime();
+  const onDeckColors = useFactionColors(onDeckFactionId ?? "Vuil'raith Cabal");
+
+  if (!activeFactionId) {
+    return (
+      <div className={styles.PhaseComplete}>
+        <FormattedMessage
+          id="Gns4AS"
+          description="Text showing that the current phase is complete"
+          defaultMessage="{phase} Phase Complete"
+          values={{ phase: phaseString("STRATEGY", intl) }}
+        />
+      </div>
+    );
+  }
+
+  const factionTimer = (
+    <FactionTimer
+      active
+      factionId={activeFactionId}
+      style={
+        turnTime
+          ? { fontSize: rem(15), fontWeight: 700 }
+          : { fontSize: rem(36), fontWeight: 800 }
+      }
+    />
+  );
+
+  return (
+    <div className={styles.Picker}>
+      <ActiveFrame
+        factionId={activeFactionId}
+        compact
+        time={
+          turnTime ? (
+            <TimerDisplay
+              time={turnTime.time}
+              style={{
+                fontSize: rem(36),
+                fontWeight: 800,
+                color: turnTime.color,
+                transition: "color 300ms",
+              }}
+            />
+          ) : (
+            factionTimer
+          )
+        }
+        subTime={turnTime ? factionTimer : undefined}
+      />
+      {onDeckFactionId ? (
+        <div className={styles.OnDeck}>
+          <FormattedMessage
+            id="S0vXJt"
+            description="Label showing that the specific player is up next."
+            defaultMessage="On Deck"
+          />
+          <FactionIcon factionId={onDeckFactionId} size={20} />
+          <span
+            style={{
+              color: onDeckColors.color,
+              fontFamily: "var(--main-font)",
+              fontWeight: 800,
+            }}
+          >
+            <FactionComponents.Name factionId={onDeckFactionId} />
+          </span>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -687,6 +905,10 @@ export default function StrategyPhase() {
   return (
     <React.Fragment>
       <div className={styles.LeftColumn}>
+        <PickerFrame
+          activeFactionId={activeFactionId}
+          onDeckFactionId={onDeckFactionId}
+        />
         {hasStartOfStrategyPhaseAbilities() ? (
           <div className="flexColumn">
             <FormattedMessage
@@ -812,122 +1034,7 @@ export default function StrategyPhase() {
         ) : null}
       </div>
       <div className={styles.MainColumn}>
-        <div
-          className="flexRow"
-          style={{
-            position: "relative",
-            alignItems: "center",
-            maxWidth: rem(420),
-          }}
-        >
-          {activeFactionId ? (
-            <div className="flexColumn" style={{ alignItems: "center" }}>
-              <FormattedMessage
-                id="vTtJ6S"
-                description="Label showing that the specific player is the current player."
-                defaultMessage="Active Player"
-              />
-              <FancyFactionDiv
-                factionId={activeFactionId}
-                style={{ height: rem(80) }}
-                opts={{
-                  fontSize: rem(24),
-                }}
-              >
-                <div
-                  className="flexColumn"
-                  style={{
-                    paddingBottom: rem(4),
-                    height: "100%",
-                  }}
-                >
-                  <FactionTimer
-                    active
-                    factionId={activeFactionId}
-                    style={{
-                      fontSize: rem(28),
-                      fontFamily: "var(--main-font)",
-                    }}
-                  />
-                </div>
-              </FancyFactionDiv>
-            </div>
-          ) : (
-            <div
-              style={{
-                fontSize: rem(28),
-              }}
-            >
-              <FormattedMessage
-                id="Gns4AS"
-                description="Text showing that the current phase is complete"
-                defaultMessage="{phase} Phase Complete"
-                values={{ phase: phaseString("STRATEGY", intl) }}
-              />
-            </div>
-          )}
-          {onDeckFactionId ? (
-            <div className="flexColumn" style={{ alignItems: "center" }}>
-              <LabeledDiv
-                label={
-                  <FormattedMessage
-                    id="S0vXJt"
-                    description="Label showing that the specific player is up next."
-                    defaultMessage="On Deck"
-                  />
-                }
-                rightLabel={
-                  <StaticFactionTimer
-                    active={false}
-                    factionId={onDeckFactionId}
-                    style={{
-                      fontSize: rem(16),
-                    }}
-                    width={72}
-                  />
-                }
-                color={onDeckColors?.color}
-                borderColor={onDeckColors?.border}
-                style={{
-                  width: "fit-content",
-                  minWidth: rem(200),
-                }}
-              >
-                <div
-                  className="flexRow"
-                  style={{
-                    width: "100%",
-                    height: rem(44),
-                    whiteSpace: "nowrap",
-                    gap: rem(4),
-                    fontSize: rem(24),
-                    fontFamily: "var(--main-font)",
-                  }}
-                >
-                  <FactionComponents.Icon
-                    factionId={onDeckFactionId}
-                    size={16}
-                  />
-                  {<FactionComponents.Name factionId={onDeckFactionId} />}
-                  <FactionComponents.Icon
-                    factionId={onDeckFactionId}
-                    size={16}
-                  />
-                </div>
-              </LabeledDiv>
-            </div>
-          ) : null}
-        </div>
-        <div
-          className="flexColumn"
-          style={{
-            gap: rem(4),
-            alignItems: "stretch",
-            marginTop: rem(8),
-          }}
-        >
-          <StrategyCardSelectList mobile={false} />
-        </div>
+        <StrategyCardSelectList mobile={false} />
         {activeFactionId ? null : (
           <button
             className="primary"

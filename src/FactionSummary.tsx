@@ -375,14 +375,7 @@ function FactionObjectiveSummary({ factionId }: { factionId: FactionId }) {
 
   return (
     <div className={styles.VPGrid}>
-      <div
-        className="flexRow"
-        style={{
-          gap: rem(4),
-          height: "100%",
-          justifyContent: "space-between",
-        }}
-      >
+      <div className={styles.VPRow}>
         {VPs > 0 && editable ? (
           <div
             className="arrowDown"
@@ -391,31 +384,48 @@ function FactionObjectiveSummary({ factionId }: { factionId: FactionId }) {
         ) : (
           <div style={{ width: rem(12) }}></div>
         )}
-        <div
-          className="flexRow"
-          style={{ width: rem(24), lineHeight: rem(20) }}
-        >
-          {VPs}
-        </div>
+        <VPHexagon value={VPs} />
         {editable ? (
           <div className="arrowUp" onClick={() => manualVpAdjust(true)}></div>
         ) : (
           <div style={{ width: rem(12) }}></div>
         )}
       </div>
-      <div
-        className="centered"
-        style={{ fontSize: rem(20), lineHeight: rem(20) }}
-      >
-        <FormattedMessage
-          id="PzyYtG"
-          description="Shortened version of Victory Points."
-          defaultMessage="{count, plural, =0 {VPs} one {VP} other {VPs}}"
-          values={{ count: VPs }}
-        />
-      </div>
       <ObjectiveDots factionId={factionId} />
     </div>
+  );
+}
+
+// Victory points in a Cinzel numeral inside a hexagon.
+export function VPHexagon({ value, size = 36 }: { value: number; size?: number }) {
+  return (
+    <svg
+      className={styles.VPHexagon}
+      width={rem(size)}
+      height={rem(size)}
+      viewBox="0 0 32 32"
+      role="img"
+      aria-label={`${value}`}
+    >
+      <polygon
+        points="16,1.6 29.2,9.2 29.2,22.8 16,30.4 2.8,22.8 2.8,9.2"
+        fill="none"
+        stroke="var(--foreground-color)"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <text
+        x="16"
+        y="17.2"
+        textAnchor="middle"
+        dominantBaseline="middle"
+        fontWeight="700"
+        fontSize={value >= 10 ? 14 : 17}
+        className={styles.VPNumber}
+      >
+        {value}
+      </text>
+    </svg>
   );
 }
 

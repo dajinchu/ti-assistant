@@ -24,3 +24,21 @@
 .VPGrid :last-child {
   grid-column: 1 / 4;
 }
+
+.VPRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+}
+
+.VPHexagon {
+  display: block;
+  flex: none;
+}
+
+.VPNumber {
+  font-family: var(--numeral-font);
+  fill: var(--foreground-color);
+}

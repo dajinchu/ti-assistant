@@ -10683,10 +10683,6 @@
     "defaultMessage": "Each round",
     "description": "Label for combat steps that repeat every combat round."
   },
-  "YeYE6S": {
-    "defaultMessage": "Select Action",
-    "description": "Label telling the user to select the action a player took."
-  },
   "Yin Brotherhood.Abilities.Devotion.Description": {
     "defaultMessage": "After each space battle round, you may destroy 1 of your cruisers or destroyers in the active system to produce 1 hit and assign it to 1 of your opponent's ships in that system.",
     "description": "Description for Faction Ability: Devotion"
@@ -11406,10 +11402,6 @@
   "vHExhS": {
     "defaultMessage": "Tyrant",
     "description": "The title of the player that has the Benediction token."
-  },
-  "vTtJ6S": {
-    "defaultMessage": "Active Player",
-    "description": "Label showing that the specific player is the current player."
   },
   "vi7bc7": {
     "defaultMessage": "{count, plural, one {Genome} other {Genomes}}",

@@ -1,0 +1,22 @@
+.PassedLaws {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-top: 0.75rem;
+}
+
+.Heading {
+  margin: 0 0 0.125rem 0.125rem;
+  font-family: var(--main-font);
+  font-weight: 700;
+  font-stretch: 112%;
+  font-size: 1.1875rem;
+  line-height: 1;
+}
+
+.Law {
+  background-color: var(--light-bg);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.125rem;
+  font-weight: 700;
+}

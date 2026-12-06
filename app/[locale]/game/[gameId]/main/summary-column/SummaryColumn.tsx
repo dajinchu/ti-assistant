@@ -1,10 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { use } from "react";
+import { CSSProperties, use } from "react";
 import { FormattedMessage } from "react-intl";
 import FactionComponents from "../../../../../../src/components/FactionComponents/FactionComponents";
-import LabeledDiv from "../../../../../../src/components/LabeledDiv/LabeledDiv";
+import PassedLaws from "../../../../../../src/components/PassedLaws/PassedLaws";
 import { SettingsContext } from "../../../../../../src/context/contexts";
 import { useOptions } from "../../../../../../src/context/dataHooks";
 import {
@@ -20,6 +20,7 @@ import {
 import {
   useFinalPhase,
   usePhase,
+  useSpeaker,
 } from "../../../../../../src/context/stateDataHooks";
 import { FactionSummary } from "../../../../../../src/FactionSummary";
 import { StaticFactionTimer } from "../../../../../../src/Timer";
@@ -76,15 +77,16 @@ export default function SummaryColumn() {
     <div
       className={styles.SummaryColumn}
       style={{
-        gap: numFactions < 8 ? rem(12) : 0,
+        gap: numFactions < 8 ? rem(8) : rem(4),
         paddingTop: undefined, // numFactions === 8 ? rem(48) : undefined,
       }}
     >
-      {numFactions < 8 ? <div className="flexRow">{title}</div> : null}
+      {numFactions < 8 ? <h3 className={styles.Heading}>{title}</h3> : null}
 
       {orderedFactionIds.map((factionId) => {
         return <FactionDiv key={factionId} factionId={factionId} />;
       })}
+      <PassedLaws />
     </div>
   );
 }
@@ -94,34 +96,51 @@ function FactionDiv({ factionId }: { factionId: FactionId }) {
   const isPassed = useIsFactionPassed(factionId);
   const options = useOptions();
   const phase = usePhase();
+  const speaker = useSpeaker();
+  const activeFactionId = useActiveFactionId();
   const { settings } = use(SettingsContext);
 
   const fadeFaction = phase !== "END" && isPassed;
+  const isActive = phase !== "END" && activeFactionId === factionId;
 
   return (
-    <LabeledDiv
-      label={
+    <div
+      className={`${styles.Row} ${isActive ? styles.active : ""}`}
+      style={{ "--fc": colors.color } as CSSProperties}
+    >
+      <div
+        className={styles.RowHead}
+        style={{ opacity: fadeFaction ? 0.55 : undefined }}
+      >
         <FactionSummaryLabel
           factionId={factionId}
           options={options}
           label={settings["fs-left-label"]}
         />
-      }
-      rightLabel={
-        <FactionSummaryLabel
-          factionId={factionId}
-          options={options}
-          label={settings["fs-right-label"]}
-        />
-      }
-      borderColor={fadeFaction ? "var(--hidden-border)" : colors.border}
-      color={fadeFaction ? "var(--interactive-bg)" : colors.color}
-      innerStyle={{
-        filter: fadeFaction ? "brightness(0.6)" : "unset",
-      }}
-    >
-      <FactionSummary factionId={factionId} />
-    </LabeledDiv>
+        {speaker === factionId && phase !== "END" ? (
+          <span className={styles.Tag}>
+            <FormattedMessage
+              id="knjCH0"
+              description="The title of the player that has the Speaker token."
+              defaultMessage="Speaker"
+            />
+          </span>
+        ) : null}
+        <span className={styles.RowRight}>
+          <FactionSummaryLabel
+            factionId={factionId}
+            options={options}
+            label={settings["fs-right-label"]}
+          />
+        </span>
+      </div>
+      <div
+        className={styles.RowBody}
+        style={{ filter: fadeFaction ? "brightness(0.6)" : undefined }}
+      >
+        <FactionSummary factionId={factionId} />
+      </div>
+    </div>
   );
 }
 

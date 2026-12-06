@@ -1,8 +1,15 @@
 .TacticalAction {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  align-items: stretch;
+  gap: 0.5rem;
 
-  width: clamp(120px, 25rem, 100%);
+  width: 100%;
+}
+
+// Combat takes the full width; planets, objectives and the rest share rows.
+.TacticalAction > :first-child {
+  grid-column: 1 / -1;
 }
 
 .OtherFactionsLabel:only-child {

@@ -6,7 +6,13 @@ import Chip from "../../../../../../../src/components/Chip/Chip";
 import ChipGroup from "../../../../../../../src/components/Chip/ChipGroup";
 import Conditional from "../../../../../../../src/components/Conditional/Conditional";
 import ExpeditionSelector from "../../../../../../../src/components/Expedition/ExpeditionSelector";
-import FancyFactionDiv from "../../../../../../../src/components/FactionCard/FactionCard";
+import ActiveFrame from "../../../../../../../src/components/ActiveFrame/ActiveFrame";
+import {
+  StrategyCardMini,
+  strategyCardNumber,
+} from "../../../../../../../src/components/StrategyCardMark/StrategyCardMark";
+import TimerDisplay from "../../../../../../../src/components/TimerDisplay/TimerDisplay";
+import { useDisplayedTurnTime } from "../../../../../../../src/components/TurnTimer/TurnTimer";
 import FactionCircle from "../../../../../../../src/components/FactionCircle/FactionCircle";
 import FactionComponents from "../../../../../../../src/components/FactionComponents/FactionComponents";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
@@ -52,7 +58,6 @@ import { useGameState } from "../../../../../../../src/context/stateDataHooks";
 import { SymbolX } from "../../../../../../../src/icons/svgs";
 import { InfoRow } from "../../../../../../../src/InfoRow";
 import { LockedButtons } from "../../../../../../../src/LockedButton";
-import { SmallStrategyCard } from "../../../../../../../src/StrategyCard";
 import {
   FactionSecondaryTimer,
   FactionTimer,
@@ -222,7 +227,13 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
             toggleFn={() => toggleAction(card.id)}
             disabled={viewOnly}
           >
-            {card.name}
+            <span className={styles.CardChip}>
+              <StrategyCardMini
+                number={strategyCardNumber(card)}
+                height={22}
+              />
+              {card.name}
+            </span>
           </Chip>
         );
       })}
@@ -271,13 +282,6 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
 export function FactionActions({ factionId }: { factionId: FactionId }) {
   return (
     <div className="flexColumn" style={{ gap: rem(4), width: "100%" }}>
-      <div style={{ fontSize: rem(20) }}>
-        <FormattedMessage
-          id="YeYE6S"
-          description="Label telling the user to select the action a player took."
-          defaultMessage="Select Action"
-        />
-      </div>
       <FactionActionButtons factionId={factionId} />
     </div>
   );
@@ -1555,6 +1559,7 @@ export function NextPlayerButtons({
   const newSpeaker = useNewSpeaker();
   const selectedAction = useSelectedAction();
   const viewOnly = useViewOnly();
+  const colors = useFactionColors(activeFactionId);
 
   if (!selectedAction) {
     return (
@@ -1582,12 +1587,13 @@ export function NextPlayerButtons({
   }
 
   return (
-    <div className="flexColumn">
-      <div className="flexRow" style={{ gap: rem(8) }}>
+    <div className="flexColumn" style={{ alignItems: "flex-start" }}>
+      <div className="flexRow" style={{ gap: rem(12) }}>
         <button
           onClick={() => dataUpdate(Events.EndTurnEvent({}))}
           className={`${styles.EndTurnButton} primary`}
           disabled={viewOnly}
+          style={{ "--edge-color": colors.color } as CSSProperties}
         >
           <FormattedMessage
             id="NxpzKH"
@@ -1596,29 +1602,19 @@ export function NextPlayerButtons({
           />
         </button>
         {selectedAction !== "Pass" ? (
-          <React.Fragment>
-            <div style={{ fontSize: rem(16) }}>
-              <FormattedMessage
-                id="PnNSxg"
-                description="Text between two fields linking them together."
-                defaultMessage="OR"
-              />
-            </div>
-            <button
-              onClick={() =>
-                dataUpdate(Events.EndTurnEvent({ samePlayer: true }))
-              }
-              className={`${styles.EndTurnButton} outline`}
-              style={{ fontSize: rem(16) }}
-              disabled={viewOnly}
-            >
-              <FormattedMessage
-                id="5ChhqO"
-                description="Text on a button that will let the player take another action."
-                defaultMessage="Take Another Action"
-              />
-            </button>
-          </React.Fragment>
+          <button
+            onClick={() =>
+              dataUpdate(Events.EndTurnEvent({ samePlayer: true }))
+            }
+            disabled={viewOnly}
+            style={{ fontSize: rem(18), padding: `${rem(8)} ${rem(14)}` }}
+          >
+            <FormattedMessage
+              id="5ChhqO"
+              description="Text on a button that will let the player take another action."
+              defaultMessage="Take Another Action"
+            />
+          </button>
         ) : null}
       </div>
       <PuppetsOnAString activeFactionId={activeFactionId} />
@@ -1682,19 +1678,24 @@ function ActivePlayerColumn({
   const intl = useIntl();
   const primaryCompleted = usePrimaryCompleted();
   const viewOnly = useViewOnly();
+  const turnTime = useDisplayedTurnTime();
 
   const primaryRef = useRef<HTMLDivElement>(null);
-  const secondaryRef = useRef<HTMLDivElement>(null);
 
-  const onDeckColors = useFactionColors(onDeckFactionId ?? "Vuil'raith Cabal");
+  const factionTimer = (
+    <FactionTimer
+      active={(!primaryCompleted || allSecondariesCompleted) && !activeCombat}
+      factionId={activeFactionId}
+      style={
+        turnTime
+          ? { fontSize: rem(15), fontWeight: 700 }
+          : { fontSize: rem(48), fontWeight: 800 }
+      }
+    />
+  );
 
   return (
     <div className={styles.ActivePlayerColumn}>
-      <FormattedMessage
-        id="vTtJ6S"
-        description="Label showing that the specific player is the current player."
-        defaultMessage="Active Player"
-      />
       <SwitchTransition>
         <CSSTransition
           key={activeFactionId}
@@ -1702,104 +1703,44 @@ function ActivePlayerColumn({
           classNames="fade"
           nodeRef={primaryRef}
         >
-          <FancyFactionDiv
-            factionId={activeFactionId}
-            rightLabel={
-              <FactionTimer
-                active={
-                  (!primaryCompleted || allSecondariesCompleted) &&
-                  !activeCombat
-                }
-                factionId={activeFactionId}
-                style={{
-                  fontSize: rem(24),
-                  width: rem(116),
-                  fontFamily: "var(--main-font)",
-                }}
-              />
-            }
-            opts={{
-              fontSize: rem(24),
-            }}
-          >
-            <div ref={primaryRef} className={styles.ActivePlayerSection}>
+          <div ref={primaryRef} className={styles.FrameWrapper}>
+            <ActiveFrame
+              factionId={activeFactionId}
+              time={
+                turnTime ? (
+                  <TimerDisplay
+                    time={turnTime.time}
+                    style={{
+                      fontSize: rem(48),
+                      fontWeight: 800,
+                      color: turnTime.color,
+                      transition: "color 300ms",
+                    }}
+                  />
+                ) : (
+                  factionTimer
+                )
+              }
+              subTime={turnTime ? factionTimer : undefined}
+            >
               <div className={styles.PromissoryMenu}>
                 <PromissoryMenu factionId={activeFactionId} />
               </div>
               <FactionActions factionId={activeFactionId} />
-              <AdditionalActions
-                factionId={activeFactionId}
-                style={{ minWidth: rem(350) }}
-              />
-              <Card
-                label="End of Turn"
-                style={{ minWidth: rem(350), width: "fit-content" }}
-              >
+              <AdditionalActions factionId={activeFactionId} />
+              <Card label="End of Turn" style={{ width: "100%" }}>
                 <ExpeditionSelector factionId={activeFactionId} />
               </Card>
-            </div>
-          </FancyFactionDiv>
+              <div className={styles.TurnRow}>
+                <NextPlayerButtons activeFactionId={activeFactionId} />
+                {onDeckFactionId ? (
+                  <OnDeck factionId={onDeckFactionId} />
+                ) : null}
+              </div>
+            </ActiveFrame>
+          </div>
         </CSSTransition>
       </SwitchTransition>
-      <NextPlayerButtons activeFactionId={activeFactionId} />
-      {onDeckFactionId ? (
-        <div
-          className="flexRow"
-          style={{ width: "100%", justifyContent: "center" }}
-        >
-          <SwitchTransition>
-            <CSSTransition
-              key={onDeckFactionId}
-              timeout={120}
-              classNames="fade"
-              nodeRef={secondaryRef}
-            >
-              <LabeledDiv
-                label={
-                  <FormattedMessage
-                    id="S0vXJt"
-                    description="Label showing that the specific player is up next."
-                    defaultMessage="On Deck"
-                  />
-                }
-                rightLabel={
-                  <StaticFactionTimer
-                    active={false}
-                    factionId={onDeckFactionId}
-                    style={{
-                      fontSize: rem(16),
-                    }}
-                    width={72}
-                  />
-                }
-                color={onDeckColors.color}
-                borderColor={onDeckColors.border}
-                style={{
-                  width: "fit-content",
-                  minWidth: rem(200),
-                }}
-              >
-                <div
-                  ref={secondaryRef}
-                  className="flexRow"
-                  style={{
-                    width: "100%",
-                    height: rem(44),
-                    whiteSpace: "nowrap",
-                    gap: rem(4),
-                    fontSize: rem(24),
-                    fontFamily: "var(--main-font)",
-                  }}
-                >
-                  <FactionIcon factionId={onDeckFactionId} size={16} />
-                  {<FactionComponents.Name factionId={onDeckFactionId} />}
-                  <FactionIcon factionId={onDeckFactionId} size={16} />
-                </div>
-              </LabeledDiv>
-            </CSSTransition>
-          </SwitchTransition>
-        </div>
-      ) : null}
       <LockedButtons
         unlocked={!activeFactionId}
         style={{ marginTop: rem(12) }}
@@ -1827,8 +1768,34 @@ function ActivePlayerColumn({
   );
 }
 
+// "Next" in the turn row: whose turn it is after this one.
+function OnDeck({ factionId }: { factionId: FactionId }) {
+  const colors = useFactionColors(factionId);
+  return (
+    <div className={styles.OnDeck}>
+      <FormattedMessage
+        id="S0vXJt"
+        description="Label showing that the specific player is up next."
+        defaultMessage="On Deck"
+      />
+      <FactionIcon factionId={factionId} size={22} />
+      <span
+        style={{
+          color: colors.color,
+          fontFamily: "var(--main-font)",
+          fontWeight: 800,
+          fontSize: rem(22),
+        }}
+      >
+        <FactionComponents.Name factionId={factionId} />
+      </span>
+    </div>
+  );
+}
+
 type CardWithFaction = StrategyCard & { faction: FactionId };
 
+// Initiative order: one row per picked strategy card.
 function StrategyCardColumn({
   activeFactionId,
 }: {
@@ -1838,41 +1805,63 @@ function StrategyCardColumn({
 
   const orderedStrategyCards = sortStrategyCards(Object.values(strategyCards));
 
-  const cardsByFaction: Partial<Record<FactionId, CardWithFaction[]>> = {};
+  const cards: CardWithFaction[] = [];
   orderedStrategyCards.forEach((card) => {
-    const faction = card.faction;
-    if (!faction) {
-      return;
+    if (card.faction) {
+      cards.push({ ...card, faction: card.faction });
     }
-    if (!cardsByFaction[faction]) {
-      cardsByFaction[faction] = [];
-    }
-    cardsByFaction[faction]?.push({ ...card, faction });
   });
 
   return (
     <div className={styles.LeftColumn}>
-      {Object.values(cardsByFaction).map((cards) => {
-        const primaryCard = cards[0];
-        if (!primaryCard) {
-          return null;
-        }
-        const isActivePlayer = primaryCard.faction === activeFactionId;
-        const paddingInlineStart = isActivePlayer ? rem(40) : 0;
-        const paddingInlineEnd = isActivePlayer ? 0 : rem(40);
-        return (
-          <div
-            key={primaryCard.id}
-            style={{
-              transition: "padding 120ms",
-              paddingInlineStart,
-              paddingInlineEnd,
-            }}
-          >
-            <SmallStrategyCard cards={cards} isActivePlayer={isActivePlayer} />
-          </div>
-        );
-      })}
+      <h3 className={styles.ColumnHeading}>
+        <FormattedMessage
+          id="09baik"
+          description="An ordering of factions based on initiative."
+          defaultMessage="Initiative Order"
+        />
+      </h3>
+      {cards.map((card) => (
+        <InitiativeRow
+          key={card.id}
+          card={card}
+          isActive={card.faction === activeFactionId}
+        />
+      ))}
+    </div>
+  );
+}
+
+function InitiativeRow({
+  card,
+  isActive,
+}: {
+  card: CardWithFaction;
+  isActive: boolean;
+}) {
+  const colors = useFactionColors(card.faction);
+  const used = !!card.used;
+  return (
+    <div
+      className={`${styles.InitiativeRow} ${used ? styles.used : ""} ${
+        isActive ? styles.active : ""
+      }`}
+    >
+      <StrategyCardMini
+        number={strategyCardNumber(card)}
+        height={46}
+        faded={used}
+      />
+      <div className={styles.InitiativeText}>
+        <div className={styles.CardName}>
+          {card.name}
+          {used ? <span className={styles.Check}>&#x2713;</span> : null}
+        </div>
+        <div className={styles.Holder} style={{ color: colors.color }}>
+          <FactionIcon factionId={card.faction} size={20} />
+          <FactionComponents.Name factionId={card.faction} />
+        </div>
+      </div>
     </div>
   );
 }
