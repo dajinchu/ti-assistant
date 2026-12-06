@@ -221,6 +221,7 @@ export function ClaimedPlanetRow({
             prevOwner={event.prevOwner}
             opts={{
               hideAttachButton: true,
+              compact: true,
             }}
           />
         </div>
@@ -307,7 +308,7 @@ function AddAttachment({ event }: { event: ClaimPlanetEvent }) {
     <div className="flexRow" style={{ justifyContent: "center" }}>
       <AttachmentSelectRadialMenu
         attachments={availableAttachments}
-        size={32}
+        size={24}
         hasSkip={planetHasSkip}
         onSelect={(attachmentId, prevAttachment) => {
           if (prevAttachment) {

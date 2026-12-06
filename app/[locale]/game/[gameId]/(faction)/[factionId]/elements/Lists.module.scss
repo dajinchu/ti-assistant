@@ -106,3 +106,35 @@
   text-transform: uppercase;
   color: var(--foreground-color);
 }
+
+// Collapsible section header: a button that holds the title and totals.
+.Disclosure {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.25rem 0.25rem 0.25rem 0;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  color: inherit;
+}
+
+.Disclosure:not(:disabled):hover {
+  background: transparent;
+}
+
+.Chevron {
+  display: inline-block;
+  width: 1rem;
+  font-size: 1rem;
+  transition: transform 150ms;
+}
+
+.Chevron.open {
+  transform: rotate(90deg);
+}
+
+.Cards[hidden] {
+  display: none;
+}

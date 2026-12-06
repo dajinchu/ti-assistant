@@ -33,6 +33,7 @@ interface PlanetRowOpts {
   hideAttachButton?: boolean;
   showAttachButton?: boolean;
   showSelfOwned?: boolean;
+  compact?: boolean;
 }
 
 interface PlanetRowProps {
@@ -160,7 +161,7 @@ export default function PlanetRow({
           width: "100%",
           alignItems: "center",
           justifyContent: "space-between",
-          paddingTop: rem(4),
+          paddingTop: opts.compact ? 0 : rem(4),
           boxSizing: "border-box",
           // opacity: isDragging ? 0.25 : undefined,
         }}
@@ -267,7 +268,7 @@ export default function PlanetRow({
           <ResourcesIcon
             resources={planet.resources}
             influence={planet.influence}
-            height={36}
+            height={opts.compact ? 28 : 36}
           />
         </div>
         <div

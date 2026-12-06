@@ -22,7 +22,7 @@ import { rem } from "../../../util/util";
 import { CollapsibleSection } from "../../CollapsibleSection";
 import FactionComponents from "../../FactionComponents/FactionComponents";
 import FactionSelectRadialMenu from "../../FactionSelectRadialMenu/FactionSelectRadialMenu";
-import { VPHexagon } from "../../../FactionSummary";
+import { VPNumeral } from "../../../FactionSummary";
 import LabeledDiv from "../../LabeledDiv/LabeledDiv";
 import { ModalContent } from "../../Modal/Modal";
 import ObjectiveRow from "../../ObjectiveRow/ObjectiveRow";
@@ -1021,7 +1021,7 @@ function FactionNameAndVPs({ factionId }: { factionId: FactionId }) {
         ) : (
           <div style={{ width: rem(12) }}></div>
         )}
-        <VPHexagon value={VPs} size={44} />
+        <VPNumeral value={VPs} size={44} />
         {!viewOnly ? (
           <div
             className="arrowUp"

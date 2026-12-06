@@ -1,0 +1,334 @@
+// The techs, objectives and players tabs of the faction page.
+
+.Stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.GroupTitle {
+  margin: 0.25rem 0 0;
+  font-family: var(--main-font);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: 0.9375rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.FactionWord {
+  font-weight: 800;
+  color: var(--fc);
+}
+
+.YouMark {
+  flex: none;
+  margin-left: 0.5rem;
+  padding: 0 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fc);
+  border: 1px solid var(--fc);
+  border-radius: 0.125rem;
+}
+
+// ---- Techs ----
+
+.Block {
+  --fc: var(--foreground-color);
+  padding: 0.5rem 0.625rem 0.625rem;
+  background-color: var(--panel-2);
+  border-radius: 0.125rem;
+  min-width: 0;
+}
+
+.Block.you {
+  box-shadow: inset 0.25rem 0 0 var(--fc);
+  padding-left: 0.875rem;
+}
+
+.BlockHead {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.625rem;
+  padding-bottom: 0.375rem;
+  border-bottom: 1px solid var(--panel-4);
+}
+
+.BlockTitle {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+
+.Counts {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--numeral-font);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--muted-text);
+}
+
+.Counts > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.Counts .zero {
+  opacity: 0.45;
+}
+
+.BlockAction {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.375rem;
+}
+
+.TechGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  column-gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+.TechCell {
+  --edge: var(--panel-4);
+  min-width: 0;
+  padding-left: 0.375rem;
+  border-left: 0.1875rem solid var(--edge);
+  margin: 0.1875rem 0;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+
+// ---- Objectives ----
+
+.ObjCard {
+  --edge: var(--panel-4);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 0.75rem;
+  align-items: start;
+  padding: 0.625rem 0.625rem 0.625rem 0.875rem;
+  background-color: var(--panel-2);
+  box-shadow: inset 0.25rem 0 0 var(--edge);
+  border-radius: 0.125rem;
+}
+
+.ObjName {
+  font-family: var(--main-font);
+  font-weight: 800;
+  font-size: 1.125rem;
+  line-height: 1.15;
+}
+
+.ObjDesc {
+  margin-top: 0.1875rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  color: var(--muted-text);
+}
+
+.ObjSide {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.375rem;
+  width: 8.5rem;
+}
+
+.ScoreButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 3rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.ScoreButton.scored,
+.ScoreButton.scored:not(:disabled):hover {
+  background-color: var(--ivory);
+  color: var(--background-color);
+}
+
+.EmblemRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.Emblem {
+  display: inline-flex;
+  flex: none;
+  padding: 0.125rem;
+  border-radius: 0.1875rem;
+  background-color: var(--panel-1);
+  opacity: 0.32;
+  filter: grayscale(0.7);
+}
+
+.Emblem.lit {
+  opacity: 1;
+  filter: none;
+  box-shadow: inset 0 0 0 1px var(--fc);
+}
+
+.Strip {
+  --edge: var(--panel-4);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  padding: 0.375rem 0.625rem 0.375rem 0.875rem;
+  background-color: var(--panel-2);
+  box-shadow: inset 0.25rem 0 0 var(--edge);
+  border-radius: 0.125rem;
+}
+
+.StripTitle {
+  margin: 0;
+  font-family: var(--main-font);
+  font-weight: 800;
+  font-size: 0.9375rem;
+  flex: 1 1 8rem;
+}
+
+.StripValues {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+}
+
+.CountItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--numeral-font);
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+
+// ---- Players ----
+
+.PlayerRow {
+  --fc: var(--foreground-color);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.875rem;
+  background-color: var(--panel-2);
+  box-shadow: inset 0.25rem 0 0 var(--fc);
+  border-radius: 0.125rem;
+  cursor: pointer;
+}
+
+.PlayerRow:hover {
+  background-color: var(--panel-3);
+}
+
+.PlayerRow.passed .PlayerBody {
+  opacity: 0.7;
+}
+
+.PlayerVP {
+  flex: none;
+  min-width: 3.25rem;
+  text-align: center;
+}
+
+.PlayerBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.PlayerName {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.PlayerNameText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.Info {
+  display: inline-flex;
+  flex: none;
+}
+
+.PlayerMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
+.Tag {
+  padding: 0.0625rem 0.4375rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background-color: var(--panel-4);
+  border-radius: 0.125rem;
+}
+
+.Totals {
+  display: inline-flex;
+  gap: 0.625rem;
+  margin-left: auto;
+  font-family: var(--numeral-font);
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+
+.Res {
+  color: #fad54d;
+}
+
+.Inf {
+  color: #72d4f7;
+}
+
+:global(:root[data-theme="light"]) .Res {
+  color: #8a6a00;
+}
+
+:global(:root[data-theme="light"]) .Inf {
+  color: #006a94;
+}
+
+.Chevron {
+  flex: none;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--muted-text);
+}

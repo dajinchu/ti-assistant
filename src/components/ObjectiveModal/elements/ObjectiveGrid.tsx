@@ -17,7 +17,7 @@ import { Events } from "../../../util/api/events";
 import { objectiveTypeString } from "../../../util/strings";
 import { rem } from "../../../util/util";
 import styles from "../ObjectivePanel.module.scss";
-import { VPHexagon } from "../../../FactionSummary";
+import { VPNumeral } from "../../../FactionSummary";
 import Chip from "../../Chip/Chip";
 import FactionComponents from "../../FactionComponents/FactionComponents";
 import LabeledDiv from "../../LabeledDiv/LabeledDiv";
@@ -27,10 +27,10 @@ import SecretSection from "./SecretsSection";
 import ChipGroup from "../../Chip/ChipGroup";
 import Card from "../../Card/Card";
 
-function FactionVPHexagon({ factionId }: { factionId: FactionId }) {
+function FactionVPNumeral({ factionId }: { factionId: FactionId }) {
   const manualVPs = useManualFactionVPs(factionId);
   const scoredVPs = useScoredFactionVPs(factionId);
-  return <VPHexagon value={manualVPs + scoredVPs} size={40} />;
+  return <VPNumeral value={manualVPs + scoredVPs} size={30} />;
 }
 
 export default function ObjectiveGrid({ asModal }: { asModal?: boolean }) {
@@ -211,7 +211,7 @@ export default function ObjectiveGrid({ asModal }: { asModal?: boolean }) {
                 <FactionComponents.Name factionId={name} />
               </span>
             </div>
-            <FactionVPHexagon factionId={name} />
+            <FactionVPNumeral factionId={name} />
           </div>
         );
       })}

@@ -4,17 +4,17 @@ import Conditional from "../../../../../../../src/components/Conditional/Conditi
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
 import TechSkipIcon from "../../../../../../../src/components/TechSkipIcon/TechSkipIcon";
 import ObjectivesMenuSVG from "../../../../../../../src/icons/ui/ObjectivesMenu";
-import PlanetMenuSVG from "../../../../../../../src/icons/ui/PlanetMenu";
-import { TabBody } from "../../../../../../../src/Tab";
 import { useSelectedAction } from "../../../../../../../src/context/actionLogDataHooks";
 import { useOptions } from "../../../../../../../src/context/dataHooks";
 import { useActiveFactionId } from "../../../../../../../src/context/gameDataHooks";
 import { usePhase } from "../../../../../../../src/context/stateDataHooks";
 import styles from "./FactionContent.module.scss";
-import ObjectiveTab from "./ObjectiveTab";
+import ObjectivesTab from "./ObjectivesTab";
+import PlayersTab from "./PlayersTab";
+import { getRememberedTab, setRememberedTab } from "./tabState";
 import PhaseSection from "./PhaseSection";
 import PlanetTab from "./PlanetTab";
-import TechTab from "./TechTab";
+import TechsTab from "./TechsTab";
 
 // Actions that give the other factions a secondary to resolve.
 const STRATEGIC_ACTIONS = new Set([
@@ -62,6 +62,17 @@ function NavItem({
   );
 }
 
+function PlayersIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <circle cx="12" cy="8" r="3.4" />
+      <path d="M5.5 20c0-3.6 2.9-6 6.5-6s6.500 2.400 6.500 6z" />
+      <circle cx="4.800" cy="9.500" r="2.300" opacity=".7" />
+      <circle cx="19.200" cy="9.500" r="2.300" opacity=".7" />
+    </svg>
+  );
+}
+
 export default function FactionContent({
   factionId,
 }: {
@@ -72,10 +83,16 @@ export default function FactionContent({
   const selectedAction = useSelectedAction();
   const options = useOptions();
 
-  // "" is the turn view: just the phase controls. Until the user picks a tab,
-  // fall back to planets when the turn view has nothing to offer: during the
-  // action phase, for a faction that is not up and has no secondary pending.
-  const [chosenTab, setChosenTab] = useState<string | undefined>(undefined);
+  // Turn is the default; after that the user's choice sticks.
+  const [tabShown, setTabState] = useState<string>(
+    () => getRememberedTab() ?? "turn",
+  );
+  function setTabShown(tab: string) {
+    setRememberedTab(tab);
+    setTabState(tab);
+  }
+
+  // The planet list stays out of the way when there are turn controls to use.
   const turnIsEmpty =
     phase === "EDICT" ||
     phase === "END" ||
@@ -83,28 +100,12 @@ export default function FactionContent({
     (phase === "ACTION" &&
       activeFactionId !== factionId &&
       !STRATEGIC_ACTIONS.has(selectedAction ?? ""));
-  const defaultTab =
-    turnIsEmpty && !options.hide?.includes("PLANETS") ? "planets" : "";
-  const tabShown = chosenTab ?? defaultTab;
-  const setTabShown = setChosenTab;
-
-  function toggleTabShown(tab: string) {
-    if (tabShown === tab) {
-      setTabShown("");
-    } else {
-      setTabShown(tab);
-    }
-  }
 
   return (
     <div className={styles.Content}>
-      {/* Hidden rather than unmounted: its hooks keep running. */}
-      <div style={{ display: tabShown === "" ? "block" : "none" }}>
-        <PhaseSection factionId={factionId} />
-      </div>
       <nav className={styles.Nav}>
         <NavItem
-          id=""
+          id="turn"
           selectedId={tabShown}
           select={setTabShown}
           icon={<FactionIcon factionId={factionId} size={22} />}
@@ -115,25 +116,11 @@ export default function FactionContent({
             defaultMessage="Turn"
           />
         </NavItem>
-        <Conditional appSection="PLANETS">
-          <NavItem
-            id="planets"
-            selectedId={tabShown}
-            select={toggleTabShown}
-            icon={<PlanetMenuSVG />}
-          >
-            <FormattedMessage
-              id="1fNqTf"
-              description="Planets."
-              defaultMessage="Planets"
-            />
-          </NavItem>
-        </Conditional>
         <Conditional appSection="TECHS">
           <NavItem
             id="techs"
             selectedId={tabShown}
-            select={toggleTabShown}
+            select={setTabShown}
             icon={<TechSkipIcon size={22} outline />}
           >
             <FormattedMessage
@@ -147,7 +134,7 @@ export default function FactionContent({
           <NavItem
             id="objectives"
             selectedId={tabShown}
-            select={toggleTabShown}
+            select={setTabShown}
             icon={<ObjectivesMenuSVG />}
           >
             <FormattedMessage
@@ -157,24 +144,46 @@ export default function FactionContent({
             />
           </NavItem>
         </Conditional>
+        <NavItem
+          id="players"
+          selectedId={tabShown}
+          select={setTabShown}
+          icon={<PlayersIcon />}
+        >
+          <FormattedMessage
+            id="NcQEV0"
+            description="Label for a list of the players in the game."
+            defaultMessage="Players"
+          />
+        </NavItem>
       </nav>
-      <div className={styles.Lists}>
-        <Conditional appSection="PLANETS">
-          <TabBody id="planets" selectedId={tabShown}>
-            <PlanetTab factionId={factionId} />
-          </TabBody>
-        </Conditional>
-        <Conditional appSection="TECHS">
-          <TabBody id="techs" selectedId={tabShown}>
-            <TechTab factionId={factionId} />
-          </TabBody>
-        </Conditional>
-        <Conditional appSection="OBJECTIVES">
-          <TabBody id="objectives" selectedId={tabShown}>
-            <ObjectiveTab factionId={factionId} />
-          </TabBody>
-        </Conditional>
+      {/* Hidden rather than unmounted: its hooks keep running. */}
+      <div
+        className={styles.Panel}
+        style={{ display: tabShown === "turn" ? "flex" : "none" }}
+      >
+        <PhaseSection factionId={factionId} />
+        {options.hide?.includes("PLANETS") ? null : (
+          <div className={styles.Lists}>
+            <PlanetTab factionId={factionId} defaultOpen={turnIsEmpty} />
+          </div>
+        )}
       </div>
+      {tabShown === "techs" ? (
+        <div className={styles.Panel}>
+          <TechsTab factionId={factionId} />
+        </div>
+      ) : null}
+      {tabShown === "objectives" ? (
+        <div className={styles.Panel}>
+          <ObjectivesTab factionId={factionId} />
+        </div>
+      ) : null}
+      {tabShown === "players" ? (
+        <div className={styles.Panel}>
+          <PlayersTab factionId={factionId} />
+        </div>
+      ) : null}
     </div>
   );
 }

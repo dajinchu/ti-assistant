@@ -36,14 +36,24 @@
   gap: 0.25rem;
 }
 
-.VPHexagon {
-  display: block;
+.VPNumeral {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.125rem;
   flex: none;
+  line-height: 1;
+  font-family: var(--numeral-font);
 }
 
-.VPNumber {
-  font-family: var(--numeral-font);
-  fill: var(--foreground-color);
+.VPValue {
+  font-weight: 700;
+  color: var(--foreground-color);
+}
+
+.VPTarget {
+  font-size: 0.4em;
+  font-weight: 600;
+  color: var(--muted-text);
 }
 
 // Speaker-order row, second line.

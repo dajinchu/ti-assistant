@@ -255,6 +255,10 @@
     "defaultMessage": "At the end of the edict phase, if your flagship is on the game board, draw and resolve 1 edict.",
     "description": "Instructions for Radiant Aur Edict Phase"
   },
+  "6k8RrD": {
+    "defaultMessage": "Your planets",
+    "description": "Heading of a collapsible list of the planets controlled by the faction being viewed."
+  },
   "73882v": {
     "defaultMessage": "Score Public Objective",
     "description": "Message telling a player to score a public objective."
@@ -5426,6 +5430,10 @@
   "Naaz-Rokha Alliance.Units.Z-Grav Eidolon.Title": {
     "defaultMessage": "Z-Grav Eidolon",
     "description": "Title of Faction Unit: Z-Grav Eidolon"
+  },
+  "NcQEV0": {
+    "defaultMessage": "Players",
+    "description": "Label for a list of the players in the game."
   },
   "Nekro Virus.Abilities.Galactic Threat.Description": {
     "defaultMessage": "You cannot vote on agendas. Once per agenda phase, after an agenda is revealed, you may predict aloud the outcome of that agenda. If your prediction is correct, gain 1 technology that is owned by a player who voted how you predicted.",
@@ -11099,6 +11107,10 @@
     "defaultMessage": "Custodians Token taken in {perc}% of games ({count} of {games})",
     "description": "Text for a stat about the number of times a faction claimed the custodians token."
   },
+  "eyZlfZ": {
+    "defaultMessage": "Score",
+    "description": "Label on a button that scores an objective."
+  },
   "fCdj3q": {
     "defaultMessage": "Score Action Phase Objective",
     "description": "Text on a hover menu allowing a player to score an action phase objective."
@@ -11130,6 +11142,10 @@
   "fxKsk7": {
     "defaultMessage": "Commander",
     "description": "The title of a commander: a leader that provides a passive ability."
+  },
+  "g2JV2t": {
+    "defaultMessage": "Scored",
+    "description": "Label on a button that scores an objective, once the objective is scored."
   },
   "gQ0twG": {
     "defaultMessage": "Start Voting",
@@ -11502,5 +11518,9 @@
   "zlpl9F": {
     "defaultMessage": "Score Secret Objective",
     "description": "Message telling a player to score a secret objective."
+  },
+  "zyqCgd": {
+    "defaultMessage": "You",
+    "description": "Marker for the player whose page is being viewed."
   }
 }

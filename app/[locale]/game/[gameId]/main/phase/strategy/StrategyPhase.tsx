@@ -1,5 +1,5 @@
 import React, { PropsWithChildren, useState } from "react";
-import { VPHexagon } from "../../../../../../../src/FactionSummary";
+import { VPNumeral } from "../../../../../../../src/FactionSummary";
 import {
   useManualFactionVPs,
   useScoredFactionVPs,
@@ -521,7 +521,7 @@ function PickOrderRow({ factionId }: { factionId: FactionId }) {
           </span>
         </div>
       </div>
-      <VPHexagon value={manualVPs + scoredVPs} size={34} />
+      <VPNumeral value={manualVPs + scoredVPs} size={34} />
     </div>
   );
 }

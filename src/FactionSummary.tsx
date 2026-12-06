@@ -370,7 +370,7 @@ function FactionObjectiveSummary({ factionId }: { factionId: FactionId }) {
   );
 }
 
-// The VP hexagon with the manual adjustment arrows.
+// The VP numeral with the manual adjustment arrows.
 export function FactionVPControl({ factionId }: { factionId: FactionId }) {
   const manualVPs = useManualFactionVPs(factionId);
   const scoredVPs = useScoredFactionVPs(factionId);
@@ -394,7 +394,7 @@ export function FactionVPControl({ factionId }: { factionId: FactionId }) {
       ) : (
         <div style={{ width: rem(12) }}></div>
       )}
-      <VPHexagon value={VPs} />
+      <VPNumeral value={VPs} />
       {editable ? (
         <div className="arrowUp" onClick={() => manualVpAdjust(true)}></div>
       ) : (
@@ -404,36 +404,20 @@ export function FactionVPControl({ factionId }: { factionId: FactionId }) {
   );
 }
 
-// Victory points in a Cinzel numeral inside a hexagon.
-export function VPHexagon({ value, size = 36 }: { value: number; size?: number }) {
+// Victory points as a strong Cinzel numeral with the game's target beside it.
+export function VPNumeral({ value, size = 36 }: { value: number; size?: number }) {
+  const options = useOptions();
+  const target = options["victory-points"];
   return (
-    <svg
-      className={styles.VPHexagon}
-      width={rem(size)}
-      height={rem(size)}
-      viewBox="0 0 32 32"
+    <span
+      className={styles.VPNumeral}
+      style={{ fontSize: rem(size) }}
       role="img"
       aria-label={`${value}`}
     >
-      <polygon
-        points="16,1.6 29.2,9.2 29.2,22.8 16,30.4 2.8,22.8 2.8,9.2"
-        fill="none"
-        stroke="var(--foreground-color)"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <text
-        x="16"
-        y="17.2"
-        textAnchor="middle"
-        dominantBaseline="middle"
-        fontWeight="700"
-        fontSize={value >= 10 ? 14 : 17}
-        className={styles.VPNumber}
-      >
-        {value}
-      </text>
-    </svg>
+      <span className={styles.VPValue}>{value}</span>
+      {target ? <span className={styles.VPTarget}>/{target}</span> : null}
+    </span>
   );
 }
 
@@ -519,7 +503,7 @@ export function FactionCCSummary({ factionId }: { factionId: FactionId }) {
 }
 
 // The sections of a speaker-order row, in the order the user chose. The
-// objectives section is the VP hexagon beside the row, so it is not part of
+// objectives section is the VP numeral beside the row, so it is not part of
 // this line.
 export function FactionSummaryBody({ factionId }: { factionId: FactionId }) {
   const { settings } = use(SettingsContext);
@@ -568,7 +552,7 @@ export function useShowsObjectiveSummary() {
   );
 }
 
-// The big VP hexagon for a speaker-order row. The manual +/- arrows and the
+// The big VP numeral for a speaker-order row. The manual +/- arrows and the
 // objective dots appear on hover or keyboard focus.
 export function FactionVPCompact({ factionId }: { factionId: FactionId }) {
   const manualVPs = useManualFactionVPs(factionId);
@@ -593,7 +577,7 @@ export function FactionVPCompact({ factionId }: { factionId: FactionId }) {
 
   return (
     <div className={styles.VPCell} tabIndex={0}>
-      <VPHexagon value={VPs} size={48} />
+      <VPNumeral value={VPs} size={44} />
       <div className={styles.VPReveal}>
         {editable ? (
           <div

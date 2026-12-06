@@ -1,4 +1,4 @@
-import { use } from "react";
+import { use, useState } from "react";
 import { FormattedMessage } from "react-intl";
 import { AddPlanetList } from "../../../../../../../src/AddPlanetList";
 import { ModalContent } from "../../../../../../../src/components/Modal/Modal";
@@ -18,7 +18,17 @@ import {
 } from "../../../../../../../src/util/planets";
 import styles from "./Lists.module.scss";
 
-export default function PlanetTab({ factionId }: { factionId: FactionId }) {
+// The faction's whole planet list, collapsible so that it can stay out of the
+// way of the turn controls above it.
+export default function PlanetTab({
+  factionId,
+  defaultOpen,
+}: {
+  factionId: FactionId;
+  defaultOpen: boolean;
+}) {
+  const [chosen, setChosen] = useState<boolean | undefined>(undefined);
+  const open = chosen ?? defaultOpen;
   const attachments = useAttachments();
   const dataUpdate = useDataUpdate();
   const gameId = useGameId();
@@ -39,17 +49,26 @@ export default function PlanetTab({ factionId }: { factionId: FactionId }) {
   return (
     <div className={styles.Section}>
       <div className={styles.SectionHead}>
-        <h3 className={styles.SectionTitle}>
-          <FormattedMessage
-            id="1fNqTf"
-            description="Planets."
-            defaultMessage="Planets"
-          />
-        </h3>
-        <div className={styles.Totals}>
-          <span className={styles.Resources}>{totalResources}</span>
-          <span className={styles.Influence}>{totalInfluence}</span>
-        </div>
+        <button
+          className={styles.Disclosure}
+          aria-expanded={open}
+          onClick={() => setChosen(!open)}
+        >
+          <span className={`${styles.Chevron} ${open ? styles.open : ""}`}>
+            &#x25B8;
+          </span>
+          <h3 className={styles.SectionTitle}>
+            <FormattedMessage
+              id="6k8RrD"
+              description="Heading of a collapsible list of the planets controlled by the faction being viewed."
+              defaultMessage="Your planets"
+            />
+          </h3>
+          <span className={styles.Totals}>
+            <span className={styles.Resources}>{totalResources}</span>
+            <span className={styles.Influence}>{totalInfluence}</span>
+          </span>
+        </button>
         <button
           className={styles.HeadAction}
           onClick={() =>
@@ -82,7 +101,7 @@ export default function PlanetTab({ factionId }: { factionId: FactionId }) {
           />
         </button>
       </div>
-      <div className={styles.Cards}>
+      <div className={styles.Cards} hidden={!open}>
         {updatedPlanets.map((planet) => {
           return (
             <div key={planet.id} className={styles.Card}>
