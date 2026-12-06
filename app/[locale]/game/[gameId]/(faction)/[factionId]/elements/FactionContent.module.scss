@@ -72,25 +72,30 @@
   align-items: stretch;
 }
 
-// Phone: native-feeling tabs. In a Safari tab they stick under the site
-// header, since Safari's own floating controls own the bottom edge. Installed
-// to the home screen there are no browser controls, so they become a bottom
-// tab bar.
+// Phone: the nav is a bar along the bottom of the screen. Everything the old
+// round menu button held is reachable from these four tabs.
 @media only screen and (max-width: 44rem) {
   .Content {
-    padding-bottom: 1.5rem;
+    padding-bottom: 5.5rem;
   }
 
-  // Translucent, hairline edge, plain items tinted when selected.
+  // Room for the status strip above the tab bar.
+  .Content.HasStrip {
+    padding-bottom: 9rem;
+  }
+
+  // A native-feeling tab bar: translucent, hairline top edge, plain items
+  // tinted when selected, room for the home indicator.
   .Nav {
-    position: sticky;
+    position: fixed;
     z-index: 30;
-    top: var(--header-h, 3.25rem);
-    order: -2;
+    left: 0;
+    right: 0;
+    bottom: 0;
     gap: 0;
-    padding: 0.125rem 0.25rem 0.25rem;
+    padding: 0.25rem 0.25rem max(0.375rem, env(safe-area-inset-bottom));
     border-radius: 0;
-    border-width: 0 0 0.5px;
+    border-width: 0.5px 0 0;
     border-color: var(--panel-4);
     background-color: color-mix(in srgb, var(--panel-1) 82%, transparent);
     -webkit-backdrop-filter: blur(1rem) saturate(1.4);
@@ -128,27 +133,5 @@
 
   .NavItem.selected .NavIcon {
     opacity: 1;
-  }
-}
-
-// Installed: bottom tab bar with room for the home indicator.
-@media only screen and (max-width: 44rem) and (display-mode: standalone) {
-  .Content {
-    padding-bottom: 5.5rem;
-  }
-
-  // Room for the status strip above the tab bar.
-  .Content.HasStrip {
-    padding-bottom: 9rem;
-  }
-
-  .Nav {
-    position: fixed;
-    top: auto;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 0.25rem 0.25rem max(0.375rem, env(safe-area-inset-bottom));
-    border-width: 0.5px 0 0;
   }
 }

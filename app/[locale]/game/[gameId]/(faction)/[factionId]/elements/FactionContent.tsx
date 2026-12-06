@@ -67,25 +67,15 @@ export default function FactionContent({
   // the two meet exactly, whatever the safe area or font size.
   const navRef = useRef<HTMLElement>(null);
   const [navHeight, setNavHeight] = useState<number>();
-  // In a Safari tab the tabs stick under the site header instead.
-  const [headerHeight, setHeaderHeight] = useState<number>();
   useEffect(() => {
     const nav = navRef.current;
-    const header = document.querySelector("[data-site-nav]");
-    const observer = new ResizeObserver(() => {
-      if (nav) {
-        setNavHeight(nav.getBoundingClientRect().height);
-      }
-      if (header) {
-        setHeaderHeight(header.getBoundingClientRect().height);
-      }
-    });
-    if (nav) {
-      observer.observe(nav);
+    if (!nav) {
+      return;
     }
-    if (header) {
-      observer.observe(header);
-    }
+    const observer = new ResizeObserver(() =>
+      setNavHeight(nav.getBoundingClientRect().height),
+    );
+    observer.observe(nav);
     return () => observer.disconnect();
   }, []);
 
@@ -107,10 +97,7 @@ export default function FactionContent({
     <div
       className={`${styles.Content} ${stripState ? styles.HasStrip : ""}`}
       style={
-        {
-          ...(navHeight ? { "--nav-h": `${navHeight}px` } : {}),
-          ...(headerHeight ? { "--header-h": `${headerHeight}px` } : {}),
-        } as CSSProperties
+        navHeight ? ({ "--nav-h": `${navHeight}px` } as CSSProperties) : {}
       }
     >
       <nav className={styles.Nav} ref={navRef}>
