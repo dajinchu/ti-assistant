@@ -5727,6 +5727,10 @@
     "defaultMessage": "Map Builder",
     "description": "A button that will open the map builder."
   },
+  "OBWEr2": {
+    "defaultMessage": "Begin Combat",
+    "description": "Text on a button that opens a list of opponents to start a combat with."
+  },
   "OVn1wE": {
     "defaultMessage": "Ready Cards",
     "description": "Instruction telling players to ready cards."
@@ -7790,10 +7794,6 @@
   "RnB2IL": {
     "defaultMessage": "{cardName} Secondary",
     "description": "The secondary ability for a strategy card, including the card name."
-  },
-  "Ro+y1E": {
-    "defaultMessage": "Start Ground Combat",
-    "description": "Text on a button that starts a ground combat."
   },
   "S0vXJt": {
     "defaultMessage": "On Deck",
@@ -11075,10 +11075,6 @@
     "defaultMessage": "Reveal and Read one Agenda",
     "description": "Instruction telling the speaker to reveal an agenda."
   },
-  "ZHlItC": {
-    "defaultMessage": "Start Space Combat",
-    "description": "Text on a button that starts a space combat."
-  },
   "ZZ/Lhe": {
     "defaultMessage": "Map Type",
     "description": "A label for a selector for selecting which map style to use."
@@ -11398,6 +11394,10 @@
   "l6pQCt": {
     "defaultMessage": "Swap {firstCard} for {secondCard}",
     "description": "Text describing which strategy card a player is swapping for a different card."
+  },
+  "lA3tSl": {
+    "defaultMessage": "Begin Ground Combat",
+    "description": "Text on a button that opens a list of opponents to start a ground combat with."
   },
   "lDBTCO": {
     "defaultMessage": "Reveal {count, number} {type} {count, plural, one {objective} other {objectives}}",

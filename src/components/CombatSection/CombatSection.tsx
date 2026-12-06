@@ -1,4 +1,4 @@
-import { CSSProperties, use, useState } from "react";
+import { CSSProperties, use } from "react";
 import { FormattedMessage } from "react-intl";
 import {
   useActiveCombat,
@@ -6,14 +6,17 @@ import {
   useTimers,
   useViewOnly,
 } from "../../context/dataHooks";
-import { useAllFactionColors } from "../../context/factionDataHooks";
+import {
+  useFactionColors,
+  useFactionDisplayNameObject,
+} from "../../context/factionDataHooks";
+import { ClientOnlyHoverMenu } from "../../HoverMenu";
 import { useOrderedFactionIds } from "../../context/gameDataHooks";
 import { ModalContext } from "../../context/contexts";
 import { useFactionCombatTimer } from "../../Timer";
 import { Combat, getCombatDuration } from "../../util/actionLog";
 import { useDataUpdate } from "../../util/api/dataUpdate";
 import { Events } from "../../util/api/events";
-import { Optional } from "../../util/types/types";
 import { useNow } from "../../util/useNow";
 import { rem } from "../../util/util";
 import Card from "../Card/Card";
@@ -42,21 +45,18 @@ export default function CombatSection({
   useFactionCombatTimer(activeCombat?.defender, !!activeCombat);
 
   const lastDefender = combats.at(-1)?.defender;
-  const [selectedOpponent, setSelectedOpponent] =
-    useState<Optional<FactionId>>();
-  // Ground combat is usually against the space combat opponent.
-  const opponent = selectedOpponent ?? lastDefender;
-  const factionColors = useAllFactionColors();
+  // Ground combat is usually against the space combat opponent, so they go
+  // first in the list.
+  const opponents = factionIds
+    .filter((factionId) => factionId !== activeFactionId)
+    .sort((a, b) => (a === lastDefender ? -1 : b === lastDefender ? 1 : 0));
 
   const hadSpaceCombat = combats.some((combat) => combat.type === "SPACE");
   const finishedCombats = combats.filter(
     (combat) => combat.endSeconds !== undefined,
   );
 
-  function startCombat(type: CombatType) {
-    if (!opponent) {
-      return;
-    }
+  function startCombat(type: CombatType, opponent: FactionId) {
     markCombatStartedOnThisDevice();
     dataUpdate(Events.StartCombatEvent(type, activeFactionId, opponent));
   }
@@ -124,64 +124,40 @@ export default function CombatSection({
               </button>
             </div>
           </div>
-        ) : (
-          <div
-            className="flexRow"
-            style={{
-              gap: rem(8),
-              flexWrap: "wrap",
-              justifyContent: "flex-start",
-            }}
-          >
-            {/* Opponents as a row of emblems: tap one, then start. Clearer
-                than a radial picker hidden behind an empty circle. */}
-            <div className={styles.Opponents} role="radiogroup">
-              {factionIds
-                .filter((factionId) => factionId !== activeFactionId)
-                .map((factionId) => (
-                  <button
-                    key={factionId}
-                    role="radio"
-                    aria-checked={opponent === factionId}
-                    aria-label={factionId}
-                    disabled={viewOnly}
-                    className={`${styles.Opponent} ${
-                      opponent === factionId ? styles.selected : ""
-                    }`}
-                    style={
-                      {
-                        "--fc": factionColors[factionId]?.border,
-                      } as CSSProperties
-                    }
-                    onClick={() => setSelectedOpponent(factionId)}
-                  >
-                    <FactionIcon factionId={factionId} size={30} />
-                  </button>
-                ))}
-            </div>
-            {!hadSpaceCombat ? (
-              <button
-                disabled={viewOnly || !opponent}
-                onClick={() => startCombat("SPACE")}
-              >
+        ) : viewOnly ? null : (
+          <ClientOnlyHoverMenu
+            label={
+              hadSpaceCombat ? (
                 <FormattedMessage
-                  id="ZHlItC"
-                  description="Text on a button that starts a space combat."
-                  defaultMessage="Start Space Combat"
+                  id="lA3tSl"
+                  description="Text on a button that opens a list of opponents to start a ground combat with."
+                  defaultMessage="Begin Ground Combat"
                 />
-              </button>
-            ) : null}
-            <button
-              disabled={viewOnly || !opponent}
-              onClick={() => startCombat("GROUND")}
-            >
-              <FormattedMessage
-                id="Ro+y1E"
-                description="Text on a button that starts a ground combat."
-                defaultMessage="Start Ground Combat"
-              />
-            </button>
-          </div>
+              ) : (
+                <FormattedMessage
+                  id="OBWEr2"
+                  description="Text on a button that opens a list of opponents to start a combat with."
+                  defaultMessage="Begin Combat"
+                />
+              )
+            }
+            renderProps={(closeFn) => (
+              <div className={styles.OpponentList}>
+                {opponents.map((factionId) => (
+                  <OpponentRow
+                    key={factionId}
+                    factionId={factionId}
+                    onSelect={() => {
+                      closeFn();
+                      // Space combat comes first; with no ships to fight, end
+                      // it straight away and begin the ground combat.
+                      startCombat(hadSpaceCombat ? "GROUND" : "SPACE", factionId);
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+          />
         )}
       </div>
     </Card>
@@ -209,8 +185,48 @@ export function CombatTypeName({ type }: { type: CombatType }) {
   }
 }
 
-export function CombatParticipant({ factionId }: { factionId: FactionId }) {
-  return <FactionIcon factionId={factionId} size={28} />;
+// Emblem plus name: many players don't know every faction's symbol.
+export function CombatParticipant({
+  factionId,
+  size = 28,
+}: {
+  factionId: FactionId;
+  size?: number;
+}) {
+  const names = useFactionDisplayNameObject(factionId);
+  return (
+    <span className={styles.Participant}>
+      <FactionIcon factionId={factionId} size={size} />
+      {names.shortName}
+    </span>
+  );
+}
+
+// One opponent in the Begin Combat list: emblem, faction, and player name.
+function OpponentRow({
+  factionId,
+  onSelect,
+}: {
+  factionId: FactionId;
+  onSelect: () => void;
+}) {
+  const names = useFactionDisplayNameObject(factionId);
+  const colors = useFactionColors(factionId);
+  return (
+    <button
+      className={styles.OpponentRow}
+      style={{ "--fc": colors.color } as CSSProperties}
+      onClick={onSelect}
+    >
+      <FactionIcon factionId={factionId} size={32} />
+      <span className={styles.OpponentNames}>
+        <span className={styles.OpponentFaction}>{names.name}</span>
+        {names.playerName ? (
+          <span className={styles.OpponentPlayer}>{names.playerName}</span>
+        ) : null}
+      </span>
+    </button>
+  );
 }
 
 // How long the current combat has lasted. Counted from when it started, since
@@ -236,9 +252,9 @@ function FinishedCombat({ combat }: { combat: Combat }) {
       style={{ gap: rem(6), fontSize: rem(14), justifyContent: "flex-start" }}
     >
       <CombatTypeName type={combat.type} />
-      <FactionIcon factionId={combat.attacker} size={18} />
+      <CombatParticipant factionId={combat.attacker} size={18} />
       vs
-      <FactionIcon factionId={combat.defender} size={18} />
+      <CombatParticipant factionId={combat.defender} size={18} />
       <TimerDisplay
         time={getCombatDuration(combat, combat.endMillis ?? combat.startMillis)}
         hideHours
