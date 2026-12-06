@@ -1101,8 +1101,8 @@ export interface CombatPromissoryData {
   faction: FactionId;
   // The English name of the original version of the note.
   id: string;
-  space: boolean;
-  ground: boolean;
+  space: SpaceCombatStep[];
+  ground: GroundCombatStep[];
   // Only matters when the note's owner is in the combat.
   ownerInCombat?: boolean;
   expansion?: Expansion;
@@ -1114,54 +1114,59 @@ export const COMBAT_PROMISSORIES: CombatPromissoryData[] = [
   {
     faction: "Argent Flight",
     id: "Strike Wing Ambuscade",
-    space: true,
-    ground: true,
+    space: ["SPACE_CANNON_OFFENSE", "ANTI_FIGHTER_BARRAGE"],
+    ground: ["BOMBARDMENT", "SPACE_CANNON_DEFENSE"],
   },
   {
     faction: "Barony of Letnev",
     id: "War Funding",
-    space: true,
-    ground: false,
+    space: ["ROLL_DICE"],
+    ground: [],
   },
   {
     faction: "Barony of Letnev",
     id: "War Funding",
-    space: true,
-    ground: false,
+    space: ["ROLL_DICE"],
+    ground: [],
     expansion: "CODEX ONE",
   },
   {
     faction: "Clan of Saar",
     id: "Ragh's Call",
-    space: false,
-    ground: true,
+    space: [],
+    ground: ["COMMIT_GROUND_FORCES"],
     ownerInCombat: true,
   },
   {
     faction: "Last Bastion",
     id: "Raise the Standard",
-    space: true,
-    ground: true,
+    space: ["END_OF_COMBAT"],
+    ground: ["END_OF_COMBAT"],
   },
   {
     faction: "Nekro Virus",
     id: "Antivirus",
-    space: true,
-    ground: true,
+    space: ["START_OF_COMBAT"],
+    ground: ["START_OF_COMBAT"],
     ownerInCombat: true,
   },
-  { faction: "Nomad", id: "The Cavalry", space: true, ground: false },
+  {
+    faction: "Nomad",
+    id: "The Cavalry",
+    space: ["START_OF_COMBAT"],
+    ground: [],
+  },
   {
     faction: "Sardakk N'orr",
     id: "Tekklar Legion",
-    space: false,
-    ground: true,
+    space: [],
+    ground: ["START_OF_COMBAT"],
   },
   {
     faction: "Yin Brotherhood",
     id: "Greyfire Mutagen",
-    space: false,
-    ground: true,
+    space: [],
+    ground: ["START_OF_COMBAT"],
     expansion: "CODEX ONE",
   },
 ];

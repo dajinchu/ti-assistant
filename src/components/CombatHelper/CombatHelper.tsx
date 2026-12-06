@@ -36,6 +36,7 @@ import { ModalContent } from "../Modal/Modal";
 import TechIcon from "../TechIcon/TechIcon";
 import UnitIcon from "../Units/Icons";
 import UnitStats from "../UnitStats/UnitStats";
+import PromissoryMenuSVG from "../../icons/ui/PromissoryMenu";
 import styles from "./CombatHelper.module.scss";
 
 type Tab = "STEPS" | "UNITS";
@@ -199,8 +200,11 @@ export default function CombatHelper() {
                     stepNumber++;
                     const forAttacker = attackerHints[step] ?? [];
                     const forDefender = defenderHints[step] ?? [];
+                    const notes = promissories[step] ?? [];
                     const empty =
-                      forAttacker.length === 0 && forDefender.length === 0;
+                      forAttacker.length === 0 &&
+                      forDefender.length === 0 &&
+                      notes.length === 0;
                     return (
                       <div key={step} className={styles.Step}>
                         <span className={styles.StepNumber}>{stepNumber}</span>
@@ -217,6 +221,7 @@ export default function CombatHelper() {
                               factionId={activeCombat.defender}
                               hints={forDefender}
                             />
+                            <PromissoryHints hints={notes} />
                           </div>
                         ) : null}
                       </div>
@@ -225,23 +230,6 @@ export default function CombatHelper() {
                 </Fragment>
               ))}
             </div>
-            {promissories.length > 0 ? (
-              <details className={styles.Promissories}>
-                <summary>
-                  <FormattedMessage
-                    id="EFuc7K"
-                    description="Toggle listing promissory notes in the game that could affect the current combat."
-                    defaultMessage="Promissory notes that may apply ({count})"
-                    values={{ count: promissories.length }}
-                  />
-                </summary>
-                <div className={styles.HintList}>
-                  {promissories.map((hint) => (
-                    <HintButton key={hint.key} hint={hint} />
-                  ))}
-                </div>
-              </details>
-            ) : null}
           </>
         ) : (
           <div className={styles.Units}>
@@ -301,6 +289,27 @@ function FactionHints({
     <div className={styles.FactionHints}>
       <span className={styles.FactionLabel}>
         <FactionIcon factionId={factionId} size={18} />
+      </span>
+      <div className={styles.HintList}>
+        {hints.map((hint) => (
+          <HintButton key={hint.key} hint={hint} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Promissory notes either player might hold.
+function PromissoryHints({ hints }: { hints: CombatHint[] }) {
+  if (hints.length === 0) {
+    return null;
+  }
+  return (
+    <div className={styles.FactionHints}>
+      <span className={styles.FactionLabel}>
+        <div style={{ width: rem(18), height: rem(18) }}>
+          <PromissoryMenuSVG color="var(--muted-text)" />
+        </div>
       </span>
       <div className={styles.HintList}>
         {hints.map((hint) => (
