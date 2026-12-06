@@ -39,6 +39,9 @@ export interface CombatHintData {
   ground: GroundCombatStep[];
   // Set when the owner must be the attacker or defender for it to apply.
   role?: "ATTACKER" | "DEFENDER";
+  // The card version this entry describes, when an expansion or codex changes
+  // the card. Unset for the original version.
+  expansion?: Expansion;
 }
 
 // Which combat steps each technology, faction ability, leader and faction unit
@@ -98,6 +101,22 @@ export const COMBAT_HINTS: CombatHintData[] = [
   },
   {
     kind: "TECH",
+    id: "Magen Defense Grid",
+    space: [],
+    ground: ["START_OF_COMBAT"],
+    role: "DEFENDER",
+    expansion: "CODEX FOUR",
+  },
+  {
+    kind: "TECH",
+    id: "Magen Defense Grid",
+    space: [],
+    ground: ["START_OF_COMBAT"],
+    role: "DEFENDER",
+    expansion: "CODEX ONE",
+  },
+  {
+    kind: "TECH",
     id: "PDS II",
     space: ["SPACE_CANNON_OFFENSE"],
     ground: ["BOMBARDMENT", "SPACE_CANNON_DEFENSE"],
@@ -126,6 +145,16 @@ export const COMBAT_HINTS: CombatHintData[] = [
     id: "X-89 Bacterial Weapon",
     space: [],
     ground: ["BOMBARDMENT", "ROLL_DICE"],
+    role: "ATTACKER",
+    expansion: "CODEX FOUR",
+  },
+  {
+    kind: "TECH",
+    id: "X-89 Bacterial Weapon",
+    space: [],
+    ground: ["BOMBARDMENT"],
+    role: "ATTACKER",
+    expansion: "CODEX ONE",
   },
   {
     faction: "Arborec",
@@ -616,9 +645,10 @@ export const COMBAT_HINTS: CombatHintData[] = [
   {
     faction: "Naalu Collective",
     kind: "UNIT",
-    id: "Iconoclast \u03a9",
+    id: "Iconoclast",
     space: ["ANTI_FIGHTER_BARRAGE"],
     ground: [],
+    expansion: "CODEX THREE",
   },
   {
     faction: "Naalu Collective",
@@ -909,6 +939,14 @@ export const COMBAT_HINTS: CombatHintData[] = [
     ground: ["BOMBARDMENT", "SPACE_CANNON_DEFENSE"],
   },
   {
+    faction: "Universities of Jol-Nar",
+    kind: "LEADER",
+    id: "Ta Zern",
+    space: ["SPACE_CANNON_OFFENSE", "ANTI_FIGHTER_BARRAGE"],
+    ground: ["BOMBARDMENT", "SPACE_CANNON_DEFENSE"],
+    expansion: "THUNDERS EDGE",
+  },
+  {
     faction: "Vuil'raith Cabal",
     kind: "ABILITY",
     id: "Devour",
@@ -1020,15 +1058,41 @@ export const COMBAT_HINTS: CombatHintData[] = [
     kind: "LEADER",
     id: "Brother Milor",
     space: ["ASSIGN_HITS"],
+    ground: [],
+  },
+  {
+    faction: "Yin Brotherhood",
+    kind: "LEADER",
+    id: "Brother Milor",
+    space: ["ASSIGN_HITS"],
     ground: ["ASSIGN_HITS"],
+    expansion: "CODEX THREE",
+  },
+  {
+    faction: "Yin Brotherhood",
+    kind: "LEADER",
+    id: "Brother Milor",
+    space: ["ASSIGN_HITS"],
+    ground: ["ASSIGN_HITS"],
+    expansion: "THUNDERS EDGE",
   },
   {
     faction: "Yin Brotherhood",
     kind: "LEADER",
     id: "Dannel of the Tenth",
     space: [],
-    ground: ["COMMIT_GROUND_FORCES"],
+    ground: ["COMMIT_GROUND_FORCES", "SPACE_CANNON_DEFENSE"],
     role: "ATTACKER",
+    expansion: "CODEX THREE",
+  },
+  {
+    faction: "Yin Brotherhood",
+    kind: "LEADER",
+    id: "Dannel of the Tenth",
+    space: [],
+    ground: ["COMMIT_GROUND_FORCES", "SPACE_CANNON_DEFENSE"],
+    role: "ATTACKER",
+    expansion: "THUNDERS EDGE",
   },
 ];
 
