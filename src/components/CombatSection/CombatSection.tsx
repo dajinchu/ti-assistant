@@ -1,4 +1,4 @@
-import { use, useEffect, useState } from "react";
+import { use, useState } from "react";
 import { FormattedMessage } from "react-intl";
 import {
   useActiveCombat,
@@ -14,6 +14,7 @@ import { Combat, getCombatDuration } from "../../util/actionLog";
 import { useDataUpdate } from "../../util/api/dataUpdate";
 import { Events } from "../../util/api/events";
 import { Optional } from "../../util/types/types";
+import { useNow } from "../../util/useNow";
 import { rem } from "../../util/util";
 import Card from "../Card/Card";
 import CombatHelper from "../CombatHelper/CombatHelper";
@@ -181,21 +182,13 @@ export function CombatParticipant({ factionId }: { factionId: FactionId }) {
 // the game clock only ticks on the main screen; it stops while paused.
 export function CombatDuration({ combat }: { combat: Combat }) {
   const paused = !!useTimers().paused;
-  const [now, setNow] = useState(Date.now());
-
-  useEffect(() => {
-    if (paused) {
-      return;
-    }
-    setNow(Date.now());
-    const interval = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(interval);
-  }, [paused]);
+  const now = useNow(!paused);
 
   return (
     <TimerDisplay
-      time={getCombatDuration(combat, now)}
-      width={120}
+      time={now ? getCombatDuration(combat, now) : 0}
+      hideHours
+      width={150}
       style={{ fontSize: rem(20), fontFamily: "var(--main-font)" }}
     />
   );
@@ -212,8 +205,9 @@ function FinishedCombat({ combat }: { combat: Combat }) {
       vs
       <FactionIcon factionId={combat.defender} size={18} />
       <TimerDisplay
-        time={getCombatDuration(combat, Date.now())}
-        width={84}
+        time={getCombatDuration(combat, combat.endMillis ?? combat.startMillis)}
+        hideHours
+        width={105}
         style={{ fontSize: rem(14), fontFamily: "var(--main-font)" }}
       />
     </div>

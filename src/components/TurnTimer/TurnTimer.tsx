@@ -8,6 +8,7 @@ import {
 import { useAllSecondariesCompleted } from "../../context/factionDataHooks";
 import { useGameState } from "../../context/stateDataHooks";
 import { getCombatSeconds } from "../../util/actionLog";
+import { useNow } from "../../util/useNow";
 import { getFinalActionOfPreviousTurn } from "../../util/api/actionLog";
 import { rem } from "../../util/util";
 import TimerDisplay from "../TimerDisplay/TimerDisplay";
@@ -30,6 +31,7 @@ export default function TurnTimer({ gameTime }: { gameTime: number }) {
   const state = useGameState();
   const finalAction = getFinalActionOfPreviousTurn(actionLog);
   const combats = useCombats();
+  const now = useNow(combats.some((combat) => combat.endMillis === undefined));
 
   const { settings } = useContext(SettingsContext);
   const primaryCompleted = usePrimaryCompleted();
@@ -41,7 +43,7 @@ export default function TurnTimer({ gameTime }: { gameTime: number }) {
     ? Math.max(
         gameTime -
           (finalAction.gameSeconds ?? 0) -
-          getCombatSeconds(combats, Date.now()),
+          getCombatSeconds(combats, now ?? 0),
         0,
       )
     : 0;
