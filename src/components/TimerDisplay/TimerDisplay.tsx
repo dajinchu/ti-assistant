@@ -9,7 +9,7 @@ interface TimerDisplayProps {
   style?: CSSProperties;
 }
 
-// Always Archivo with tabular numerals so digits do not jump around as the
+// Always the body font with tabular numerals so digits do not jump around as the
 // time changes.
 export default function TimerDisplay({
   time,

@@ -215,8 +215,8 @@ body {
   /* Saira: headings and numerals. Russo One only supplies glyphs Saira lacks
      (Cyrillic, Latin Extended). */
   --main-font: var(--font-saira), "Russo One", "Arial Narrow", Arial, sans-serif;
-  /* Archivo: body text. Finlandica supplies Cyrillic. */
-  --primary-font: var(--font-archivo), var(--font-finlandica), "Helvetica Neue", Arial, sans-serif;
+  /* Finlandica: body text and timers (Latin, Latin Extended, Cyrillic). */
+  --primary-font: var(--font-finlandica), "Helvetica Neue", Arial, sans-serif;
   /* Cinzel: VP numerals and roman numerals. */
   --numeral-font: var(--font-cinzel), "Trajan Pro", Georgia, serif;
   font-family: var(--primary-font);
