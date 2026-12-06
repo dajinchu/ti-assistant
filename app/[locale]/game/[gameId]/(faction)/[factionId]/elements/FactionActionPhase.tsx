@@ -39,13 +39,6 @@ export default function FactionActionPhase({
         <div style={{ width: "95%" }}>
           <GiveNotes factionId={factionId} onlyTo={activeFactionId} />
         </div>
-        {secondary && selectedAction !== "Technology" ? (
-          <AdditionalActions
-            factionId={factionId}
-            style={{ width: "100%" }}
-            secondaryOnly={true}
-          />
-        ) : null}
         <div className={styles.Rail}>
           <StrategyCardColumn activeFactionId={activeFactionId} inline small />
         </div>

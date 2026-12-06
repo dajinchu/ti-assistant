@@ -12,12 +12,39 @@ import { Optional } from "../../../../../../../src/util/types/types";
 import { useDataUpdate } from "../../../../../../../src/util/api/dataUpdate";
 import { Events } from "../../../../../../../src/util/api/events";
 import { AdditionalActions } from "../../../main/phase/action/ActionPhase";
+import StrategicActions from "../../../main/phase/action/StrategicActions/StrategicActions";
 import styles from "./OffTurn.module.scss";
 
 // Whether the selected action is a strategy card, whose secondary the other
 // players may use.
 export function isStrategyCardAction(action: Optional<Action>) {
   return !!action && !["Tactical", "Component", "Pass"].includes(action);
+}
+
+// The card's own secondary controls for one faction, where it has any.
+function CardSecondary({
+  factionId,
+  action,
+}: {
+  factionId: FactionId;
+  action: Action;
+}) {
+  switch (action) {
+    case "Leadership":
+    case "Lux":
+      return <StrategicActions.Leadership.Secondary factionId={factionId} />;
+    case "Diplomacy":
+      return <StrategicActions.Diplomacy.Secondary factionId={factionId} />;
+    case "Noctis":
+      return <StrategicActions.Noctis.Secondary factionId={factionId} />;
+    case "Calamitas":
+      return <StrategicActions.Calamitas.Secondary factionId={factionId} />;
+    case "Magus":
+      return <StrategicActions.Magus.Secondary factionId={factionId} />;
+    case "Aeterna":
+      return <StrategicActions.Aeterna.Secondary factionId={factionId} />;
+  }
+  return null;
 }
 
 // The viewer's turn to use (or skip) the active player's secondary. Same
@@ -71,6 +98,7 @@ export default function SecondaryPrompt({
           secondaryOnly={true}
         />
       ) : null}
+      <CardSecondary factionId={factionId} action={action} />
       <div className={styles.PromptButtons}>
         {pending ? (
           <>
