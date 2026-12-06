@@ -144,4 +144,27 @@
   .NavItem.selected .NavIcon {
     opacity: 1;
   }
+
+  // In a Safari tab, use a solid colour: Safari tints the area around its
+  // floating toolbar from fixed bars at the bottom edge, and translucent
+  // blurred ones don't give it a clean colour. Paint the same colour below
+  // the bar too, so it flows under Safari's controls.
+  @media not all and (display-mode: standalone) {
+    .Nav {
+      background-color: var(--panel-1);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .Nav::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 8rem;
+      background-color: var(--panel-1);
+      pointer-events: none;
+    }
+  }
 }
