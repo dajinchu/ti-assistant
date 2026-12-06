@@ -22,7 +22,10 @@
     z-index: 35;
     left: 0;
     right: 0;
-    bottom: calc(4.25rem + max(0.375rem, env(safe-area-inset-bottom)));
+    bottom: var(
+      --nav-h,
+      calc(4.25rem + max(0.375rem, env(safe-area-inset-bottom)))
+    );
     width: auto;
     border-radius: 0;
   }

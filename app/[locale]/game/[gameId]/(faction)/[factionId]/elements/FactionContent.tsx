@@ -1,4 +1,4 @@
-import { ReactNode, useState } from "react";
+import { CSSProperties, ReactNode, useEffect, useRef, useState } from "react";
 import { FormattedMessage } from "react-intl";
 import Conditional from "../../../../../../../src/components/Conditional/Conditional";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
@@ -63,6 +63,22 @@ export default function FactionContent({
   // Phones sit on the table between turns; don't let them lock.
   useWakeLock();
 
+  // The status strip pins to the top of the phone tab bar. Measure the bar so
+  // the two meet exactly, whatever the safe area or font size.
+  const navRef = useRef<HTMLElement>(null);
+  const [navHeight, setNavHeight] = useState<number>();
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) {
+      return;
+    }
+    const observer = new ResizeObserver(() =>
+      setNavHeight(nav.getBoundingClientRect().height),
+    );
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, []);
+
   // Turn is the default; after that the user's choice sticks.
   const [chosenTab, setTabState] = useState<string>(
     () => getRememberedTab() ?? "turn",
@@ -78,8 +94,13 @@ export default function FactionContent({
   }
 
   return (
-    <div className={`${styles.Content} ${stripState ? styles.HasStrip : ""}`}>
-      <nav className={styles.Nav}>
+    <div
+      className={`${styles.Content} ${stripState ? styles.HasStrip : ""}`}
+      style={
+        navHeight ? ({ "--nav-h": `${navHeight}px` } as CSSProperties) : {}
+      }
+    >
+      <nav className={styles.Nav} ref={navRef}>
         <NavItem
           id="turn"
           selectedId={tabShown}
