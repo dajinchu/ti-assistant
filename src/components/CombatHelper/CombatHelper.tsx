@@ -308,7 +308,7 @@ function PromissoryHints({ hints }: { hints: CombatHint[] }) {
   return (
     <div className={styles.FactionHints}>
       <span
-        className={`${styles.FactionLabel} ${styles.UnknownHolder}`}
+        className={styles.FactionLabel}
         title={intl.formatMessage({
           id: "umQLdD",
           description:
@@ -316,9 +316,6 @@ function PromissoryHints({ hints }: { hints: CombatHint[] }) {
           defaultMessage: "Promissory note that either player might hold",
         })}
       >
-        <div style={{ width: rem(18), height: rem(18) }}>
-          <PromissoryMenuSVG color="var(--muted-text)" />
-        </div>
         <span className={styles.UnknownBadge}>?</span>
       </span>
       <div className={styles.HintList}>
@@ -342,6 +339,11 @@ function HintButton({ hint }: { hint: CombatHint }) {
         <TechIcon type={hint.techType} size={14} />
       ) : null}
       {hint.unit ? <UnitIcon type={hint.unit.type} size={14} /> : null}
+      {hint.kind === "PROMISSORY" ? (
+        <div style={{ width: rem(14), height: rem(14) }}>
+          <PromissoryMenuSVG />
+        </div>
+      ) : null}
       {hint.name}
       {hint.leaderType ? (
         <span className={styles.HintTag}>

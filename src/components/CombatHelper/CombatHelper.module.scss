@@ -86,19 +86,19 @@
   padding-top: 0.15rem;
 }
 
-.UnknownHolder {
-  position: relative;
-}
-
+// Shown where a faction icon would be, since nobody knows who holds the note.
 .UnknownBadge {
-  position: absolute;
-  right: -0.35rem;
-  bottom: -0.2rem;
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1px solid var(--muted-text);
+  border-radius: 50%;
   font-family: var(--main-font);
   font-size: 0.75rem;
   font-weight: bold;
   line-height: 1;
-  color: var(--foreground-color);
+  color: var(--muted-text);
 }
 
 .HintList {
