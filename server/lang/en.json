@@ -5567,10 +5567,6 @@
     "defaultMessage": "Z-Grav Eidolon",
     "description": "Title of Faction Unit: Z-Grav Eidolon"
   },
-  "NcQEV0": {
-    "defaultMessage": "Players",
-    "description": "Label for a list of the players in the game."
-  },
   "Nekro Virus.Abilities.Galactic Threat.Description": {
     "defaultMessage": "You cannot vote on agendas. Once per agenda phase, after an agenda is revealed, you may predict aloud the outcome of that agenda. If your prediction is correct, gain 1 technology that is owned by a player who voted how you predicted.",
     "description": "Description for Faction Ability: Galactic Threat"
@@ -11314,6 +11310,10 @@
   "d0uSBF": {
     "defaultMessage": "Options",
     "description": "Label on a menu for changing game options"
+  },
+  "d3OfLj": {
+    "defaultMessage": "Factions",
+    "description": "Label for the tab that shows each faction in the game."
   },
   "dENKlQ": {
     "defaultMessage": "Supporters",

@@ -162,9 +162,9 @@ export default function FactionContent({
           icon={<PlayersIcon />}
         >
           <FormattedMessage
-            id="NcQEV0"
-            description="Label for a list of the players in the game."
-            defaultMessage="Players"
+            id="d3OfLj"
+            description="Label for the tab that shows each faction in the game."
+            defaultMessage="Factions"
           />
         </NavItem>
       </nav>

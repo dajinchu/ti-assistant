@@ -42,6 +42,7 @@ import { getFactionUnits } from "../../../../../../../src/util/combatHints";
 import { getStrategyCardsForFaction } from "../../../../../../../src/util/helpers";
 import { leaderTypeString } from "../../../../../../../src/util/strings";
 import { useFactionPlanets } from "./FactionPlanets";
+import PlanetTotals from "./PlanetTotals";
 import styles from "./Tabs.module.scss";
 
 // The last player looked at, so the choice survives tab switches.
@@ -879,10 +880,7 @@ function PlayerDetail({
           </span>
         ) : null}
         {options.hide?.includes("PLANETS") ? null : (
-          <span className={styles.Totals}>
-            <span className={styles.Res}>{resources}</span>
-            <span className={styles.Inf}>{influence}</span>
-          </span>
+          <PlanetTotals resources={resources} influence={influence} />
         )}
       </div>
       {viewer !== factionId ? (
