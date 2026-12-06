@@ -1,4 +1,4 @@
-import { use, useState } from "react";
+import { CSSProperties, use, useState } from "react";
 import { FormattedMessage } from "react-intl";
 import {
   useActiveCombat,
@@ -6,7 +6,7 @@ import {
   useTimers,
   useViewOnly,
 } from "../../context/dataHooks";
-import { useFactionColors } from "../../context/factionDataHooks";
+import { useAllFactionColors } from "../../context/factionDataHooks";
 import { useOrderedFactionIds } from "../../context/gameDataHooks";
 import { ModalContext } from "../../context/contexts";
 import { useFactionCombatTimer } from "../../Timer";
@@ -20,8 +20,8 @@ import Card from "../Card/Card";
 import CombatHelper from "../CombatHelper/CombatHelper";
 import { markCombatStartedOnThisDevice } from "../CombatHelper/useCombatHelperAutoOpen";
 import FactionIcon from "../FactionIcon/FactionIcon";
-import FactionSelectRadialMenu from "../FactionSelectRadialMenu/FactionSelectRadialMenu";
 import TimerDisplay from "../TimerDisplay/TimerDisplay";
+import styles from "./CombatSection.module.scss";
 
 // Lets the active player mark when they are in a space or ground combat during
 // a tactical action. Time spent in combat is tracked separately for both
@@ -46,7 +46,7 @@ export default function CombatSection({
     useState<Optional<FactionId>>();
   // Ground combat is usually against the space combat opponent.
   const opponent = selectedOpponent ?? lastDefender;
-  const opponentColors = useFactionColors(opponent ?? activeFactionId);
+  const factionColors = useAllFactionColors();
 
   const hadSpaceCombat = combats.some((combat) => combat.type === "SPACE");
   const finishedCombats = combats.filter(
@@ -133,16 +133,32 @@ export default function CombatSection({
               justifyContent: "flex-start",
             }}
           >
-            <FactionSelectRadialMenu
-              factions={factionIds.filter(
-                (factionId) => factionId !== activeFactionId,
-              )}
-              selectedFaction={opponent}
-              onSelect={(factionId) => setSelectedOpponent(factionId)}
-              borderColor={opponent ? opponentColors.border : undefined}
-              viewOnly={viewOnly}
-              size={40}
-            />
+            {/* Opponents as a row of emblems: tap one, then start. Clearer
+                than a radial picker hidden behind an empty circle. */}
+            <div className={styles.Opponents} role="radiogroup">
+              {factionIds
+                .filter((factionId) => factionId !== activeFactionId)
+                .map((factionId) => (
+                  <button
+                    key={factionId}
+                    role="radio"
+                    aria-checked={opponent === factionId}
+                    aria-label={factionId}
+                    disabled={viewOnly}
+                    className={`${styles.Opponent} ${
+                      opponent === factionId ? styles.selected : ""
+                    }`}
+                    style={
+                      {
+                        "--fc": factionColors[factionId]?.border,
+                      } as CSSProperties
+                    }
+                    onClick={() => setSelectedOpponent(factionId)}
+                  >
+                    <FactionIcon factionId={factionId} size={30} />
+                  </button>
+                ))}
+            </div>
             {!hadSpaceCombat ? (
               <button
                 disabled={viewOnly || !opponent}

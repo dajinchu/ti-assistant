@@ -5,6 +5,7 @@ import { useOptions, useViewOnly } from "../../../context/dataHooks";
 import {
   useAllFactionColors,
   useFactionColors,
+  useFactionDisplayNameObject,
 } from "../../../context/factionDataHooks";
 import {
   useManualFactionVPs,
@@ -208,7 +209,8 @@ export default function MobileObjectiveGrid({
               style={{
                 display: "flex",
                 margin: `0 ${rem(8)}`,
-                width: "min-content",
+                // max-content so labels like "Secret (as Public)" stay on one line.
+                width: "max-content",
                 flexDirection: "column",
                 alignItems: "stretch",
                 overflow: "visible",
@@ -1014,6 +1016,9 @@ function FactionNameAndVPs({ factionId }: { factionId: FactionId }) {
   const manualVPs = useManualFactionVPs(factionId);
   const scoredVPs = useScoredFactionVPs(factionId);
   const colors = useFactionColors(factionId);
+  const names = useFactionDisplayNameObject(factionId);
+  // Long names ("Universities of Jol-Nar") crowd the numeral on tablets.
+  const name = names.name.length > 14 ? names.shortName : names.name;
 
   const VPs = manualVPs + scoredVPs;
 
@@ -1024,7 +1029,7 @@ function FactionNameAndVPs({ factionId }: { factionId: FactionId }) {
     >
       <div className={styles.vpCardName}>
         <FactionComponents.Icon factionId={factionId} size={20} />
-        <FactionComponents.Name factionId={factionId} />
+        <span>{name}</span>
       </div>
       <div className={styles.vpCardValue}>
         <VPNumeral value={VPs} size={44} />

@@ -160,6 +160,14 @@
   padding: 0;
 }
 
+// At zero the minus still reads as a button, just an unavailable one.
+.Counter button:disabled {
+  opacity: 0.5;
+  color: var(--foreground-color);
+  background-color: var(--panel-2);
+  border: 1px solid var(--panel-4);
+}
+
 .CounterValue {
   min-width: 1.5rem;
   text-align: center;
