@@ -233,15 +233,18 @@
   white-space: nowrap;
 }
 
-// End Turn first, then Take Another Action, each on one line.
+// End Turn and Take Another Action side by side when they fit, otherwise
+// stacked full width.
 @media only screen and (max-width: 44rem) {
   .NextRow.NextRow {
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
     align-items: stretch;
     width: 100%;
   }
 
   .NextRow.NextRow > button {
+    flex: 1 1 auto;
     white-space: nowrap;
     text-align: center;
   }
