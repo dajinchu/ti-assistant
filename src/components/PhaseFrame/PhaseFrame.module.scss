@@ -43,3 +43,9 @@
   flex-direction: column;
   align-items: stretch;
 }
+
+// A hover menu opening inside the frame must not be cut off by the chamfer.
+.Frame:has(:global(.hoverParent.hover)),
+.Frame:has(:global(.hoverParent.hover)) .Inner {
+  clip-path: none;
+}
