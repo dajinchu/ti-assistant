@@ -254,3 +254,18 @@
     margin-inline: auto;
   }
 }
+
+// Narrow screens: the action options form an even two-column grid.
+@media only screen and (max-width: 60rem) {
+  .ActionPicker.ActionPicker {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.125rem;
+    width: 100%;
+  }
+
+  .ActionPicker > * {
+    justify-content: center;
+    min-width: 0;
+  }
+}

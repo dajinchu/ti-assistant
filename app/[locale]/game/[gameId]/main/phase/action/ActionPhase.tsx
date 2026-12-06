@@ -217,7 +217,10 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
 
   return (
     // Wrap rather than make narrow screens scroll sideways.
-    <ChipGroup style={{ maxWidth: "100%", flexWrap: "wrap" }}>
+    <ChipGroup
+      className={styles.ActionPicker}
+      style={{ maxWidth: "100%", flexWrap: "wrap" }}
+    >
       {getStrategyCardsForFaction(strategyCards, factionId).map((card) => {
         if (card.used) {
           return null;

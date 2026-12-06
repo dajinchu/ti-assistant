@@ -5,19 +5,27 @@ export default function ChipGroup({
   children,
   label,
   style = {},
-}: PropsWithChildren<{ label?: ReactNode; style?: CSSProperties }>) {
+  className,
+}: PropsWithChildren<{
+  label?: ReactNode;
+  style?: CSSProperties;
+  className?: string;
+}>) {
   if (label) {
     return (
       <div className={styles.ChipGroupOuter}>
         {label}
-        <div className={styles.ChipGroup} style={style}>
+        <div
+          className={`${styles.ChipGroup} ${className ?? ""}`}
+          style={style}
+        >
           {children}
         </div>
       </div>
     );
   }
   return (
-    <div className={styles.ChipGroup} style={style}>
+    <div className={`${styles.ChipGroup} ${className ?? ""}`} style={style}>
       {children}
     </div>
   );
