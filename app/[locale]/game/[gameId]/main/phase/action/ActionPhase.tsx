@@ -22,6 +22,7 @@ import {
   useNewSpeaker,
   useSelectedAction,
 } from "../../../../../../../src/context/actionLogDataHooks";
+import { useCombatHelperAutoOpen } from "../../../../../../../src/components/CombatHelper/useCombatHelperAutoOpen";
 import {
   useActionCard,
   useActiveCombat,
@@ -1876,6 +1877,7 @@ function StrategyCardColumn({
 }
 
 export default function ActionPhase() {
+  useCombatHelperAutoOpen();
   const dataUpdate = useDataUpdate();
   const intl = useIntl();
   const viewOnly = useViewOnly();
