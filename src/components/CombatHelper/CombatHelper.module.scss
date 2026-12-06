@@ -86,6 +86,21 @@
   padding-top: 0.15rem;
 }
 
+.UnknownHolder {
+  position: relative;
+}
+
+.UnknownBadge {
+  position: absolute;
+  right: -0.35rem;
+  bottom: -0.2rem;
+  font-family: var(--main-font);
+  font-size: 0.75rem;
+  font-weight: bold;
+  line-height: 1;
+  color: var(--foreground-color);
+}
+
 .HintList {
   display: flex;
   flex-wrap: wrap;

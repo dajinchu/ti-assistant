@@ -301,15 +301,25 @@ function FactionHints({
 
 // Promissory notes either player might hold.
 function PromissoryHints({ hints }: { hints: CombatHint[] }) {
+  const intl = useIntl();
   if (hints.length === 0) {
     return null;
   }
   return (
     <div className={styles.FactionHints}>
-      <span className={styles.FactionLabel}>
+      <span
+        className={`${styles.FactionLabel} ${styles.UnknownHolder}`}
+        title={intl.formatMessage({
+          id: "umQLdD",
+          description:
+            "Tooltip explaining that it is unknown which player holds these promissory notes.",
+          defaultMessage: "Promissory note that either player might hold",
+        })}
+      >
         <div style={{ width: rem(18), height: rem(18) }}>
           <PromissoryMenuSVG color="var(--muted-text)" />
         </div>
+        <span className={styles.UnknownBadge}>?</span>
       </span>
       <div className={styles.HintList}>
         {hints.map((hint) => (
