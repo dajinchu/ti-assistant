@@ -5,10 +5,8 @@ import { FormattedMessage, useIntl } from "react-intl";
 import GainRelic from "../../../../../../../src/components/Actions/GainRelic";
 import GainTFCard from "../../../../../../../src/components/Actions/GainSplicedCard";
 import Conditional from "../../../../../../../src/components/Conditional/Conditional";
-import FactionComponents from "../../../../../../../src/components/FactionComponents/FactionComponents";
 import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
 import FrontierExploration from "../../../../../../../src/components/FrontierExploration/FrontierExploration";
-import LabeledDiv from "../../../../../../../src/components/LabeledDiv/LabeledDiv";
 import LabeledLine from "../../../../../../../src/components/LabeledLine/LabeledLine";
 import { Selector } from "../../../../../../../src/components/Selector/Selector";
 import TechResearchSection from "../../../../../../../src/components/TechResearchSection/TechResearchSection";
@@ -18,17 +16,12 @@ import {
   useComponents,
   useCurrentTurn,
   useLeaders,
-  useOptions,
   usePlanets,
   useRelics,
   useTechs,
   useViewOnly,
 } from "../../../../../../../src/context/dataHooks";
 import { useFactions } from "../../../../../../../src/context/factionDataHooks";
-import { ClientOnlyHoverMenu } from "../../../../../../../src/HoverMenu";
-import RelicMenuSVG from "../../../../../../../src/icons/ui/RelicMenu";
-import { InfoRow } from "../../../../../../../src/InfoRow";
-import { SelectableRow } from "../../../../../../../src/SelectableRow";
 import {
   getClaimedPlanets,
   getSelectedSubComponent,
@@ -42,516 +35,35 @@ import {
 } from "../../../../../../../src/util/api/playComponent";
 import { hasTech } from "../../../../../../../src/util/api/techs";
 import { Optional } from "../../../../../../../src/util/types/types";
-import { objectEntries, rem } from "../../../../../../../src/util/util";
+import { rem } from "../../../../../../../src/util/util";
 import ComponentActions from "./ComponentActions/ComponentActions";
+import {
+  ComponentIcon,
+  ComponentPicker,
+  useComponentKind,
+} from "./ComponentPicker";
+import pickerStyles from "./ComponentPicker.module.scss";
 import StrategicActions from "./StrategicActions/StrategicActions";
 import { Strings } from "../../../../../../../src/components/strings";
-import {
-  leaderTypeString,
-  unitTypeString,
-} from "../../../../../../../src/util/strings";
 import DiscardTFCard from "../../../../../../../src/components/Actions/DiscardSplicedCard";
 import Splice from "../edict/Splice";
-import Card from "../../../../../../../src/components/Card/Card";
-import ActionCardsSVG from "../../../../../../../src/icons/expedition/ActionCards";
 import PurgeRelic from "../../../../../../../src/components/Actions/PurgeRelic";
 
 function capitalizeFirstLetter(string: string) {
   return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
 }
 
-function InfoContent({
-  component,
-}: {
-  component: ActionCard | Component | Relic;
-}) {
-  return (
-    <div
-      style={{
-        boxSizing: "border-box",
-        width: "100%",
-        minWidth: rem(20),
-        padding: rem(4),
-        whiteSpace: "pre-line",
-        textAlign: "center",
-        fontSize: rem(32),
-      }}
-    >
-      <div className="flexColumn" style={{ gap: rem(32) }}>
-        <FormattedDescription description={component.description} />
-      </div>
-    </div>
-  );
-}
-
-function ComponentSelect({
-  components,
-  selectComponent,
-  factionId,
-}: {
-  components: Component[];
-  selectComponent: (componentName: string) => void;
-  factionId: FactionId;
-}) {
-  const allActionCards = useActionCards();
-  const factions = useFactions();
-  const intl = useIntl();
-  const options = useOptions();
-  const leaders = useLeaders();
-  const relics = useRelics();
-  const techs = useTechs();
-  const viewOnly = useViewOnly();
-
-  const faction = factions[factionId];
-
-  const nonTechComponents: (BaseComponent & GameComponent)[] =
-    components.filter(
-      (component) => component.type !== "TECH",
-    ) as (BaseComponent & GameComponent)[];
-  const actionCards = Object.values(allActionCards)
-    .filter((actionCard) => actionCard.timing === "COMPONENT_ACTION")
-    .sort((a, b) => (a.name > b.name ? 1 : -1));
-  const techComponents = components.filter(
-    (component) => component.type === "TECH",
-  );
-  const leaderComponents = nonTechComponents
-    .filter((component) => component.type === "LEADER")
-    .filter((component) => {
-      const leader = leaders[component.id as LeaderId];
-      if (!leader) {
-        return false;
-      }
-      return leader.state !== "purged";
-    })
-    .sort((a, b) => {
-      if (a.leader === "AGENT") {
-        return -1;
-      }
-      if (a.leader === "HERO") {
-        return 1;
-      }
-      return 0;
-    });
-  const exploration = [
-    ...nonTechComponents.filter(
-      (component) => component.type === "EXPLORATION",
-    ),
-    ...Object.values(relics).filter((relic) => {
-      return (
-        relic.timing === "COMPONENT_ACTION" &&
-        relic.owner === factionId &&
-        relic.state !== "purged"
-      );
-    }),
-  ].sort((a, b) => (a.name > b.name ? 1 : -1));
-  const events = nonTechComponents
-    .filter((component) => component.type === "EVENT")
-    .filter((event) => {
-      if (event.requiresTech) {
-        if (!faction) {
-          return false;
-        }
-        const tech = techs[event.requiresTech];
-        return hasTech(faction, tech);
-      }
-      return true;
-    });
-  const promissory = nonTechComponents.filter(
-    (component) => component.type === "PROMISSORY",
-  );
-  const promissoryByFaction: Partial<Record<FactionId, Component[]>> = {};
-  promissory.forEach((component) => {
-    if (!component.faction) {
-      return;
-    }
-    const factionComponents = promissoryByFaction[component.faction] ?? [];
-    factionComponents.push(component);
-    promissoryByFaction[component.faction] = factionComponents;
-  });
-  const others = nonTechComponents
-    .filter(
-      (component) =>
-        component.type !== "LEADER" &&
-        component.type !== "CARD" &&
-        component.type !== "RELIC" &&
-        component.type !== "PROMISSORY" &&
-        component.type !== "EXPLORATION" &&
-        component.type !== "EVENT",
-    )
-    .filter(
-      (component) =>
-        component.type !== "BREAKTHROUGH" ||
-        (faction?.breakthrough?.state &&
-          faction.breakthrough.state !== "locked"),
-    )
-    .filter(
-      (component) =>
-        component.type !== "ABILITY" ||
-        component.owner === factionId ||
-        component.faction === factionId,
-    )
-    .sort((a, b) => (a.name > b.name ? 1 : -1));
-
-  const numRows = options.expansions.includes("THUNDERS EDGE") ? 12 : 10;
-  const innerStyle: CSSProperties = {
-    padding: rem(8),
-    display: "grid",
-    gridAutoFlow: "column",
-    gridTemplateRows: `repeat(${numRows}, auto)`,
-    gap: rem(4),
-    maxWidth: "85vw",
-    overflowX: "auto",
-    justifyContent: "flex-start",
-  };
-
-  const className = window.innerWidth < 900 ? "flexColumn" : "flexRow";
-
-  return (
-    <div
-      className={className}
-      style={{
-        padding: rem(8),
-        alignItems: "stretch",
-        gap: rem(4),
-        justifyContent: "flex-start",
-        maxWidth: "85vw",
-      }}
-    >
-      <ClientOnlyHoverMenu
-        label={
-          <FormattedMessage
-            id="HW1UF8"
-            description="Cards that are used to make actions."
-            defaultMessage="Action Cards"
-          />
-        }
-      >
-        <div
-          className="flexRow"
-          style={{
-            ...innerStyle,
-            fontSize: options.expansions.includes("DISCORDANT STARS")
-              ? rem(12)
-              : undefined,
-          }}
-        >
-          {actionCards.map((actionCard) => {
-            return (
-              <button
-                key={actionCard.id}
-                style={{
-                  writingMode: "horizontal-tb",
-                  fontSize: options.expansions.includes("DISCORDANT STARS")
-                    ? rem(14)
-                    : undefined,
-                }}
-                className={actionCard.state === "discarded" ? "faded" : ""}
-                onClick={() => selectComponent(actionCard.id)}
-                disabled={viewOnly}
-              >
-                {actionCard.name}
-              </button>
-            );
-          })}
-        </div>
-      </ClientOnlyHoverMenu>
-      {techComponents.length > 0 ? (
-        <ClientOnlyHoverMenu
-          label={
-            <FormattedMessage
-              id="ys7uwX"
-              description="Shortened version of technologies."
-              defaultMessage="Techs"
-            />
-          }
-        >
-          <div
-            className="flexRow"
-            style={{
-              ...innerStyle,
-              gridTemplateRows: `repeat(${Math.min(
-                techComponents.length,
-                10,
-              )}, auto)`,
-            }}
-          >
-            {techComponents.map((component) => {
-              if (!faction) {
-                return null;
-              }
-              const gameTech = faction.techs[component.id as TechId];
-              return (
-                <button
-                  key={component.id}
-                  style={{ writingMode: "horizontal-tb" }}
-                  className={gameTech?.state === "exhausted" ? "faded" : ""}
-                  onClick={() => selectComponent(component.id)}
-                  disabled={viewOnly}
-                >
-                  {component.name}
-                </button>
-              );
-            })}
-          </div>
-        </ClientOnlyHoverMenu>
-      ) : null}
-      {leaderComponents.length > 0 ? (
-        <ClientOnlyHoverMenu
-          label={
-            <FormattedMessage
-              id="/MkeMw"
-              description="Agent, commander, and hero cards."
-              defaultMessage="Leaders"
-            />
-          }
-        >
-          <div
-            className="flexColumn"
-            style={{ alignItems: "stretch", padding: rem(8) }}
-          >
-            {leaderComponents.map((component) => {
-              const leader = leaders[component.id as LeaderId];
-              if (!leader || leader.state === "purged" || !component.leader) {
-                return null;
-              }
-              return (
-                <div className="flexColumn" key={component.id}>
-                  <LabeledLine
-                    leftLabel={leaderTypeString(component.leader, intl)}
-                  />
-                  <button
-                    className={leader.state === "exhausted" ? "faded" : ""}
-                    onClick={() => selectComponent(component.id)}
-                    disabled={viewOnly}
-                  >
-                    {component.name}
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        </ClientOnlyHoverMenu>
-      ) : null}
-      {exploration.length > 0 ? (
-        <ClientOnlyHoverMenu
-          label={
-            <FormattedMessage
-              id="t0EFbu"
-              description="Abilities related to exploration and relics."
-              defaultMessage="Exploration/Relic"
-            />
-          }
-        >
-          <div
-            className="flexColumn"
-            style={{
-              gap: rem(4),
-              alignItems: "stretch",
-              padding: rem(8),
-            }}
-          >
-            {exploration.map((component) => {
-              const isRelic = !component.hasOwnProperty("type");
-              const faded =
-                component.state === "exhausted" || component.state === "used";
-              return (
-                <button
-                  key={component.id}
-                  className={`flexRow ${faded ? "faded" : ""}`}
-                  onClick={() => selectComponent(component.id)}
-                  disabled={viewOnly}
-                  style={{ position: "relative", justifyContent: "flex-start" }}
-                >
-                  {component.name}
-                  {isRelic ? (
-                    <>
-                      <div style={{ width: rem(4) }}></div>
-                      <div
-                        style={{
-                          position: "absolute",
-                          bottom: rem(4),
-                          right: rem(4),
-                          width: rem(10),
-                        }}
-                      >
-                        <RelicMenuSVG
-                          color={faded ? "var(--passed-text)" : undefined}
-                        />
-                      </div>
-                    </>
-                  ) : null}
-                </button>
-              );
-            })}
-          </div>
-        </ClientOnlyHoverMenu>
-      ) : null}
-      {events.length > 0 ? (
-        <ClientOnlyHoverMenu
-          label={
-            <FormattedMessage
-              id="WVs5Hr"
-              description="Event actions."
-              defaultMessage="Events"
-            />
-          }
-        >
-          <div
-            className="flexColumn"
-            style={{ alignItems: "stretch", padding: rem(8), width: "100%" }}
-          >
-            {events.map((component) => {
-              return (
-                <button
-                  key={component.id}
-                  onClick={() => selectComponent(component.id)}
-                  disabled={viewOnly}
-                >
-                  {component.name}
-                </button>
-              );
-            })}
-          </div>
-        </ClientOnlyHoverMenu>
-      ) : null}
-      {promissory.length > 0 ? (
-        <ClientOnlyHoverMenu
-          label={
-            <FormattedMessage
-              id="+IA3Oz"
-              description="Promissory note actions."
-              defaultMessage="Promissory"
-            />
-          }
-        >
-          <div
-            className="flexColumn"
-            style={{ alignItems: "stretch", padding: rem(8), width: "100%" }}
-          >
-            {objectEntries(promissoryByFaction).map(([id, components]) => {
-              return (
-                <div
-                  className="flexColumn"
-                  key={id}
-                  style={{ width: "100%", alignItems: "flex-start" }}
-                >
-                  <LabeledLine
-                    leftLabel={<FactionComponents.Name factionId={id} />}
-                    style={{ width: "100%" }}
-                  />
-                  {components.map((component) => {
-                    return (
-                      <button
-                        key={component.id}
-                        className={
-                          component.state === "exhausted" ||
-                          component.state === "used"
-                            ? "faded"
-                            : ""
-                        }
-                        onClick={() => selectComponent(component.id)}
-                        disabled={viewOnly}
-                      >
-                        {component.name}
-                      </button>
-                    );
-                  })}
-                </div>
-              );
-            })}
-          </div>
-        </ClientOnlyHoverMenu>
-      ) : null}
-      {others.length > 0 ? (
-        <ClientOnlyHoverMenu
-          label={
-            <FormattedMessage
-              id="sgqLYB"
-              description="Text on a button used to select a non-listed value"
-              defaultMessage="Other"
-            />
-          }
-        >
-          <div
-            className="flexColumn"
-            style={{ alignItems: "stretch", padding: rem(8), gap: rem(4) }}
-          >
-            {others.map((component) => {
-              if (component.type === "FLAGSHIP") {
-                return (
-                  <div className="flexColumn" key={component.id}>
-                    <LabeledLine leftLabel={unitTypeString("Flagship", intl)} />
-                    <button
-                      className={
-                        component.state === "exhausted" ||
-                        component.state === "used"
-                          ? "faded"
-                          : ""
-                      }
-                      onClick={() => selectComponent(component.id)}
-                      disabled={viewOnly}
-                    >
-                      {component.name}
-                    </button>
-                  </div>
-                );
-              }
-              if (component.type === "BREAKTHROUGH") {
-                const state = faction?.breakthrough?.state;
-                return (
-                  <div
-                    className="flexColumn"
-                    key={component.id}
-                    style={{ minWidth: rem(150), alignItems: "flex-start" }}
-                  >
-                    <LabeledLine
-                      leftLabel={
-                        <FormattedMessage
-                          id="eQmF5i"
-                          defaultMessage="Breakthrough"
-                          description="Faction ability introduced in Thunder's Edge that usually includes a tech synergy."
-                        />
-                      }
-                    />
-                    <button
-                      className={
-                        state === "exhausted" || state === "used" ? "faded" : ""
-                      }
-                      onClick={() => selectComponent(component.id)}
-                      disabled={viewOnly}
-                    >
-                      {component.name}
-                    </button>
-                  </div>
-                );
-              }
-              return (
-                <button
-                  key={component.id}
-                  onClick={() => selectComponent(component.id)}
-                  disabled={viewOnly}
-                >
-                  {component.name}
-                </button>
-              );
-            })}
-          </div>
-        </ClientOnlyHoverMenu>
-      ) : null}
-    </div>
-  );
-}
-
 function ComponentDetails({ factionId }: { factionId: FactionId }) {
   const currentTurn = useCurrentTurn();
 
-  let leftLabel: Optional<ReactNode> = (
+  const defaultLabel = (
     <FormattedMessage
       id="fVAave"
       description="Label for a section containing additional details."
       defaultMessage="Details"
     />
   );
+  let leftLabel: Optional<ReactNode> = defaultLabel;
   let label: Optional<ReactNode>;
   let rightLabel: Optional<ReactNode>;
   let lineColor: Optional<string>;
@@ -1002,7 +514,10 @@ function ComponentDetails({ factionId }: { factionId: FactionId }) {
   if (conditional) {
     return (
       <Conditional appSection={conditional}>
-        <div className="flexColumn" style={{ width: "100%", gap: rem(4) }}>
+        <div
+          className={`flexColumn ${pickerStyles.Followup}`}
+          style={{ gap: rem(4) }}
+        >
           {/* <LabeledLine
             leftLabel={leftLabel}
             label={label}
@@ -1019,19 +534,63 @@ function ComponentDetails({ factionId }: { factionId: FactionId }) {
       </Conditional>
     );
   }
+  // The generic "Details" heading says nothing; keep the specific ones.
+  const showLine = leftLabel !== defaultLabel || !!label || !!rightLabel;
   return (
-    <div className="flexColumn" style={{ width: "100%", gap: rem(4) }}>
-      <LabeledLine
-        leftLabel={leftLabel}
-        label={label}
-        rightLabel={rightLabel}
-        color={lineColor}
-      />
+    <div
+      className={`flexColumn ${pickerStyles.Followup}`}
+      style={{ gap: rem(4) }}
+    >
+      {showLine ? (
+        <LabeledLine
+          leftLabel={leftLabel}
+          label={label}
+          rightLabel={rightLabel}
+          color={lineColor}
+        />
+      ) : null}
       <div
         className="flexColumn"
         style={{ alignItems: "flex-start", width: "100%" }}
       >
         {innerContent}
+      </div>
+    </div>
+  );
+}
+
+function ChosenCard({
+  component,
+  change,
+  viewOnly,
+}: {
+  component: ActionCard | Component | Relic;
+  change: () => void;
+  viewOnly: boolean;
+}) {
+  const kind = useComponentKind(component);
+  return (
+    <div className={pickerStyles.Chosen}>
+      <div className={pickerStyles.ChosenHead}>
+        <div className={pickerStyles.ChosenIcon}>
+          <ComponentIcon component={component} />
+        </div>
+        <div className={pickerStyles.ChosenTitle}>
+          <div className={pickerStyles.ChosenName}>{component.name}</div>
+          <div className={pickerStyles.ChosenKind}>{kind.label}</div>
+        </div>
+        {!viewOnly ? (
+          <button type="button" onClick={change}>
+            <FormattedMessage
+              id="zeiETa"
+              description="Text on a button that unselects the chosen component action so another can be chosen."
+              defaultMessage="Change"
+            />
+          </button>
+        ) : null}
+      </div>
+      <div className={pickerStyles.ChosenText}>
+        <FormattedDescription description={component.description} />
       </div>
     </div>
   );
@@ -1212,80 +771,30 @@ export function ComponentAction({
     });
 
     return (
-      <Card
-        label="Component Details"
-        style={{ ...style, width: "fit-content" }}
-      >
-        <ClientOnlyHoverMenu
-          label={
-            <FormattedMessage
-              id="mkUb00"
-              description="Text on a hover menu for selecting a component action."
-              defaultMessage="Select Component"
-            />
-          }
-        >
-          <ComponentSelect
-            components={filteredComponents}
-            selectComponent={selectComponent}
-            factionId={factionId}
-          />
-        </ClientOnlyHoverMenu>
-      </Card>
+      <div style={{ ...style, width: "100%" }}>
+        <ComponentPicker
+          components={filteredComponents}
+          selectComponent={selectComponent}
+          factionId={factionId}
+        />
+      </div>
     );
   }
 
   return (
-    <Card label="Component Details" style={{ ...style, width: "fit-content" }}>
+    <div
+      className="flexColumn"
+      style={{ ...style, width: "100%", alignItems: "stretch", gap: rem(8) }}
+    >
+      <ChosenCard
+        component={component}
+        change={() => unselectComponent(component.id)}
+        viewOnly={viewOnly}
+      />
       <div
-        className="flexColumn largeFont"
-        style={{ width: "100%", alignItems: "flex-start" }}
+        className="flexColumn"
+        style={{ width: "100%", alignItems: "flex-start", gap: rem(8) }}
       >
-        {/* <LabeledDiv
-          blur
-          label={
-            <FormattedMessage
-              id="43UU69"
-              description="Text on a button that will select a component action."
-              defaultMessage="Component"
-            />
-          }
-          style={{ width: "90%" }}
-        > */}
-        <SelectableRow
-          itemId={component.id}
-          removeItem={() => unselectComponent(component.id)}
-          viewOnly={viewOnly}
-        >
-          <InfoRow
-            infoTitle={
-              <div className="flexColumn" style={{ fontSize: rem(40) }}>
-                {component.name}
-              </div>
-            }
-            infoContent={<InfoContent component={component} />}
-          >
-            <div style={{ fontSize: "1em", width: rem(350) }}>
-              {component.name}
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "0.5em",
-                  fontSize: "0.75em",
-                  color: "var(--muted-text)",
-                  lineHeight: "1.25em",
-                  whiteSpace: "normal",
-                  textAlign: "left",
-                  fontFamily: "var(--primary-font)",
-                  textWrap: "balance",
-                }}
-              >
-                <FormattedDescription description={component.description} />
-              </div>
-            </div>
-          </InfoRow>
-        </SelectableRow>
         {component.id === "Ssruu" ? (
           <div className="flexRow" style={{ paddingLeft: rem(16) }}>
             Using the ability of
@@ -1307,10 +816,7 @@ export function ComponentAction({
           </div>
         ) : null}
         <ComponentDetails factionId={factionId} />
-        {/* </LabeledDiv> */}
       </div>
-    </Card>
+    </div>
   );
-
-  return null;
 }

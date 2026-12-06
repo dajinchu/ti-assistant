@@ -19,10 +19,6 @@
     "defaultMessage": "New Game",
     "description": "A button that will start a new game."
   },
-  "+IA3Oz": {
-    "defaultMessage": "Promissory",
-    "description": "Promissory note actions."
-  },
   "+L4gCQ": {
     "defaultMessage": "{num, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
     "description": "Table header showing the order of a given player."
@@ -131,6 +127,10 @@
     "defaultMessage": "Home",
     "description": "Home system planets."
   },
+  "2CLe3m": {
+    "defaultMessage": "Relic",
+    "description": "Type label for a relic component."
+  },
   "2I5JBO": {
     "defaultMessage": "Biotic",
     "description": "Title of green techs."
@@ -231,6 +231,14 @@
     "defaultMessage": "Start Next Round",
     "description": "Text on a button that will start the next round."
   },
+  "5j0hPQ": {
+    "defaultMessage": "Exhausted",
+    "description": "Label on a component that has been exhausted."
+  },
+  "5pNBPv": {
+    "defaultMessage": "Gain relic",
+    "description": "Badge on a component action: gain a relic next."
+  },
   "5rR4S2": {
     "defaultMessage": "View Details",
     "description": "Label for a section that includes map details."
@@ -258,6 +266,10 @@
   "6k8RrD": {
     "defaultMessage": "Your planets",
     "description": "Heading of a collapsible list of the planets controlled by the faction being viewed."
+  },
+  "6l64bZ": {
+    "defaultMessage": "Choose faction",
+    "description": "Badge on a component action: choose a faction next."
   },
   "73882v": {
     "defaultMessage": "Score Public Objective",
@@ -1587,6 +1599,10 @@
     "defaultMessage": "Waylay",
     "description": "Name of action card: Waylay"
   },
+  "Ag+rF6": {
+    "defaultMessage": "Used",
+    "description": "Label on a component that has already been used."
+  },
   "Agendas.Anti-Intellectual Revolution.Description": {
     "defaultMessage": "For: After a player researches a technology, they must destroy 1 of their non-fighter ships.{br}Against: At the start of the next strategy phase, each player chooses and exhausts 1 planet for each technology they own.",
     "description": "Description for Agenda Card: Anti-Intellectual Revolution"
@@ -2571,9 +2587,17 @@
     "defaultMessage": "Pause",
     "description": "Text shown on a button that will pause the game."
   },
+  "CUGpBB": {
+    "defaultMessage": "Action Card",
+    "description": "Type label for an action card component."
+  },
   "CaHUOS": {
     "defaultMessage": "Imperial Points per game: {perc}% ({count} of {games})",
     "description": "Text for a stat about the average number of imperial points per game."
+  },
+  "ChGB5W": {
+    "defaultMessage": "Explore",
+    "description": "Badge on a component action: explore next."
   },
   "ChW/ih": {
     "defaultMessage": "Draw 5 stage II objectives",
@@ -3547,6 +3571,10 @@
     "defaultMessage": "Eanautic",
     "description": "Title of Faction Unit: Eanautic"
   },
+  "Dg3QhI": {
+    "defaultMessage": "Gain tech",
+    "description": "Badge on a component action: gain a technology next."
+  },
   "Dw1fzR": {
     "defaultMessage": "Update Planets",
     "description": "Text shown on a button that opens the update planets panel."
@@ -3558,6 +3586,10 @@
   "EAsvAe": {
     "defaultMessage": "Elect {outcomeType}",
     "description": "Text explaining what players should be voting for."
+  },
+  "EcnFw7": {
+    "defaultMessage": "Attach",
+    "description": "Badge on a component action: attach a token to a planet next."
   },
   "Ecx237": {
     "defaultMessage": "Skinny",
@@ -4114,6 +4146,10 @@
   "FHUFoZ": {
     "defaultMessage": "Game ID",
     "description": "Label for the ID used to identify a specific game."
+  },
+  "FN1OZr": {
+    "defaultMessage": "Discarded",
+    "description": "Label on an action card that has been discarded."
   },
   "Federation of Sol.Abilities.Orbital Drop.Description": {
     "defaultMessage": "ACTION: Spend 1 token from your strategy pool to place 2 infantry from your reinforcements on 1 planet you control.",
@@ -4918,6 +4954,10 @@
   "M9w8hd": {
     "defaultMessage": "Researched by winner in {perc}% of games ({wins} of {games})",
     "description": "Statistic about how frequently a tech was researched by the winner."
+  },
+  "MQuDvz": {
+    "defaultMessage": "Splice",
+    "description": "Badge on a component action: run a splice next."
   },
   "Mahact Gene-Sorcerers.Abilities.Edict.Description": {
     "defaultMessage": "When you win a combat, place 1 command token from your opponent's reinforcements in your fleet pool if it does not already contain 1 of that player's tokens; other player's tokens in your fleet pool increase your fleet limit but cannot be redistributed.",
@@ -6531,9 +6571,17 @@
     "defaultMessage": "Gain Faction Tech",
     "description": "Message shown when a faction can gain a faction tech."
   },
+  "P9svkV": {
+    "defaultMessage": "Swap tech",
+    "description": "Badge on a component action: return a technology and research another."
+  },
   "PBW6vs": {
     "defaultMessage": "Secondary",
     "description": "The alternate ability for a strategy card."
+  },
+  "PD5UD2": {
+    "defaultMessage": "Component",
+    "description": "Type label for a component of an unspecified kind."
   },
   "PWXbsW": {
     "defaultMessage": "Defense Ranking: {val} of {count}",
@@ -6546,6 +6594,10 @@
   "PXvHO0": {
     "defaultMessage": "Gain {count} {count, plural, one {Unit Upgrade} other {Unit Upgrades}}",
     "description": "Label for a section used to gain unit upgrades."
+  },
+  "PfSmxM": {
+    "defaultMessage": "Pick agent",
+    "description": "Badge on a component action: pick an agent next."
   },
   "Phase.Action": {
     "defaultMessage": "Action",
@@ -10527,6 +10579,10 @@
     "defaultMessage": "Twilight's Fall",
     "description": "Text on a button that will enable/disable the Twilight's Fall gamemode."
   },
+  "X/b3v+": {
+    "defaultMessage": "Tech",
+    "description": "Type label for a technology component."
+  },
   "X3Nzbr": {
     "defaultMessage": "Patrons",
     "description": "Label for section listing out people that regularly donate to TI Assistant."
@@ -10674,6 +10730,10 @@
   "Xxcha Kingdom.Units.Loncara Ssodu.Title": {
     "defaultMessage": "Loncara Ssodu",
     "description": "Title of Faction Unit: Loncara Ssodu"
+  },
+  "Y0tEHP": {
+    "defaultMessage": "Pick card",
+    "description": "Badge on a component action: pick a spliced card next."
   },
   "YKYdmA": {
     "defaultMessage": "{count} {count, plural, one {Infantry} other {Infantry}}",
@@ -10991,6 +11051,14 @@
     "defaultMessage": "Filters",
     "description": "Label for a section containing filters that filter out specific games."
   },
+  "Zl2gkK": {
+    "defaultMessage": "Choose planet",
+    "description": "Badge on a component action: choose a planet next."
+  },
+  "Zl3hXL": {
+    "defaultMessage": "Planet",
+    "description": "Type label for a planet component."
+  },
   "ZlvDZB": {
     "defaultMessage": "Discordant Stars",
     "description": "Text on a button that will enable/disable the Discordant Stars expansion."
@@ -11019,6 +11087,10 @@
     "defaultMessage": "Purge Planet",
     "description": "Label for a selector for choosing a planet to purge."
   },
+  "c0MuGt": {
+    "defaultMessage": "Add system",
+    "description": "Badge on a component action: add a system to the map next."
+  },
   "c4LYqr": {
     "defaultMessage": "Cannot Vote",
     "description": "Text informing a player that they cannot vote."
@@ -11031,9 +11103,21 @@
     "defaultMessage": "Select Outcome",
     "description": "Text on hover menu for selecting voting outcome."
   },
+  "cIGbGV": {
+    "defaultMessage": "Promissory Note",
+    "description": "Type label for a promissory note component."
+  },
   "cKaLW8": {
     "defaultMessage": "Reveal Eligible Outcomes",
     "description": "Text on a hover menu for revealing eligible outcomes."
+  },
+  "cQ+Pn8": {
+    "defaultMessage": "Purge tech",
+    "description": "Badge on a component action: purge a technology next."
+  },
+  "cWIy2G": {
+    "defaultMessage": "Purge planet",
+    "description": "Badge on a component action: purge a planet next."
   },
   "cj8wka": {
     "defaultMessage": "Anti-Fighter Barrage",
@@ -11042,6 +11126,10 @@
   "cqWqzv": {
     "defaultMessage": "Gained Relic",
     "description": "Label for section listing the relic gained."
+  },
+  "crfcCR": {
+    "defaultMessage": "Ability",
+    "description": "Type label for a faction ability component."
   },
   "cxkvcc": {
     "defaultMessage": "Reveal Genome",
@@ -11127,6 +11215,10 @@
     "defaultMessage": "Average scored secrets: {number}",
     "description": "Statistic for the average number of scored secrets."
   },
+  "fYkNeh": {
+    "defaultMessage": "Yours",
+    "description": "Heading for the component actions that belong to the active faction."
+  },
   "fpD/Z6": {
     "defaultMessage": "Choose Planet",
     "description": "Text on a menu allowing a player to select a planet."
@@ -11147,6 +11239,10 @@
     "defaultMessage": "Scored",
     "description": "Label on a button that scores an objective, once the objective is scored."
   },
+  "gJ0zvC": {
+    "defaultMessage": "Promissory Notes",
+    "description": "Heading for promissory notes that can be played as a component action."
+  },
   "gQ0twG": {
     "defaultMessage": "Start Voting",
     "description": "Text on a button that will start the voting part of Agenda Phase."
@@ -11166,6 +11262,14 @@
   "hMWeZX": {
     "defaultMessage": "Laws",
     "description": "Agendas that apply a continuing effect to the game."
+  },
+  "hY972o": {
+    "defaultMessage": "Search component actions",
+    "description": "Placeholder text in a field used to search component actions."
+  },
+  "hd/TFs": {
+    "defaultMessage": "New speaker",
+    "description": "Badge on a component action: choose a new speaker next."
   },
   "hhm3kX": {
     "defaultMessage": "Round {value}",
@@ -11202,6 +11306,10 @@
   "ifN0t/": {
     "defaultMessage": "Outcome",
     "description": "Header for column listing what voting outcome players have selected."
+  },
+  "ifozvJ": {
+    "defaultMessage": "Choose",
+    "description": "Badge on a component action: make a choice next."
   },
   "j3n7Nr": {
     "defaultMessage": "Tech Skips",
@@ -11263,9 +11371,17 @@
     "defaultMessage": "Purged {count, plural, one {Relic} other {Relics}}",
     "description": "Relics which have been purged."
   },
+  "m5JrqU": {
+    "defaultMessage": "Research",
+    "description": "Badge on a component action: research a technology next."
+  },
   "m6nb4H": {
     "defaultMessage": "The best way to play Twilight Imperium",
     "description": "Tag line on the home page for TI Assistant."
+  },
+  "mBtxx5": {
+    "defaultMessage": "Purge relic",
+    "description": "Badge on a component action: purge a relic next."
   },
   "mMtYWF": {
     "defaultMessage": "Defender",
@@ -11282,10 +11398,6 @@
   "mhqGMn": {
     "defaultMessage": "Primary",
     "description": "The main ability for a strategy card."
-  },
-  "mkUb00": {
-    "defaultMessage": "Select Component",
-    "description": "Text on a hover menu for selecting a component action."
   },
   "n8jSwp": {
     "defaultMessage": "None",
@@ -11322,6 +11434,14 @@
   "pTiYPm": {
     "defaultMessage": "New Speaker",
     "description": "Label for a selector selecting a new speaker."
+  },
+  "pUn+He": {
+    "defaultMessage": "Event",
+    "description": "Type label for an event component."
+  },
+  "pc+Kw3": {
+    "defaultMessage": "No matches",
+    "description": "Shown when a search for component actions finds nothing."
   },
   "qUri/M": {
     "defaultMessage": "Retreat",
@@ -11383,6 +11503,10 @@
     "defaultMessage": "Exploration/Relic",
     "description": "Abilities related to exploration and relics."
   },
+  "t3A+3x": {
+    "defaultMessage": "Full text",
+    "description": "Label for a button that shows the full text of a component."
+  },
   "t5fXQR": {
     "defaultMessage": "Gain {count} command {count, plural, one {token} other {tokens}}",
     "description": "Text telling a player how many command tokens to gain."
@@ -11430,6 +11554,10 @@
   "wHhicR": {
     "defaultMessage": "Researched {count, plural, one {Tech} other {Techs}}",
     "description": "Label for a section listing researched techs."
+  },
+  "wLqIX/": {
+    "defaultMessage": "Exploration",
+    "description": "Type label for an exploration component."
   },
   "wOb6Wx": {
     "defaultMessage": "Become a Patron",
@@ -11510,6 +11638,10 @@
   "zXrdrP": {
     "defaultMessage": "Codex III",
     "description": "Text on a button that will enable/disable Codex III."
+  },
+  "zeiETa": {
+    "defaultMessage": "Change",
+    "description": "Text on a button that unselects the chosen component action so another can be chosen."
   },
   "zjv9Gr": {
     "defaultMessage": "(filters out non-claimable planets)",
