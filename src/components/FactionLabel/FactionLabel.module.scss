@@ -48,5 +48,6 @@
 }
 
 .Dot {
-  color: var(--muted-text);
+  color: currentColor;
+  opacity: 0.55;
 }

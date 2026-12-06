@@ -26,7 +26,7 @@ import OtherVPs from "./OtherVPs";
 import { SecretTab } from "./SecretTab";
 import styles from "./Tabs.module.scss";
 
-function Emblem({
+export function Emblem({
   factionId,
   lit,
   size = 26,

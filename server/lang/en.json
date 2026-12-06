@@ -4703,6 +4703,10 @@
     "defaultMessage": "Final Score",
     "description": "An ordering of factions based on end game scoring."
   },
+  "KqLMjk": {
+    "defaultMessage": "Unit Upgrades",
+    "description": "Heading for unit upgrade technologies."
+  },
   "Kqms7v": {
     "defaultMessage": "Attach",
     "description": "Text on a button that displays the attachment menu for a planet."
@@ -7839,6 +7843,10 @@
     "defaultMessage": "On Deck",
     "description": "Label showing that the specific player is up next."
   },
+  "SBMJ7p": {
+    "defaultMessage": "Biotic",
+    "description": "Heading for green (biotic) technologies."
+  },
   "SOC2Bh": {
     "defaultMessage": "Against",
     "description": "Outcome choosing to vote down a law."
@@ -10179,6 +10187,10 @@
     "defaultMessage": "Map String",
     "description": "Label for a textbox used to specify the map string."
   },
+  "UQxooV": {
+    "defaultMessage": "By player",
+    "description": "Switch that lists everything grouped by player."
+  },
   "USnh0f": {
     "defaultMessage": "Update Techs",
     "description": "Text shown on a button that opens the update techs panel."
@@ -11163,6 +11175,10 @@
     "defaultMessage": "Purged {count, plural, one {Tech} other {Techs}}",
     "description": "Label for a section listing purged techs."
   },
+  "bB51ok": {
+    "defaultMessage": "Warfare",
+    "description": "Heading for red (warfare) technologies."
+  },
   "bPVF6s": {
     "defaultMessage": "Purge Planet",
     "description": "Label for a selector for choosing a planet to purge."
@@ -11299,6 +11315,10 @@
     "defaultMessage": "Yours",
     "description": "Heading for the component actions that belong to the active faction."
   },
+  "fftyBH": {
+    "defaultMessage": "Propulsion",
+    "description": "Heading for blue (propulsion) technologies."
+  },
   "fpD/Z6": {
     "defaultMessage": "Choose Planet",
     "description": "Text on a menu allowing a player to select a planet."
@@ -11335,6 +11355,10 @@
     "defaultMessage": "Secret",
     "description": "Label for selecting a secret objective."
   },
+  "guDxd4": {
+    "defaultMessage": "Faction Techs",
+    "description": "Heading for technologies that belong to a specific faction."
+  },
   "h5+alf": {
     "defaultMessage": "End of combat",
     "description": "Label for abilities used at the end of a combat."
@@ -11370,6 +11394,10 @@
   "hwMqQe": {
     "defaultMessage": "{count, plural, one {# turn away} other {# turns away}}",
     "description": "Shows how many turns before the viewing player's turn, counting only players who have not passed."
+  },
+  "hxMKZ3": {
+    "defaultMessage": "Cybernetic",
+    "description": "Heading for yellow (cybernetic) technologies."
   },
   "i3D47t": {
     "defaultMessage": "Faction Games",
@@ -11634,6 +11662,10 @@
   "t6v2oN": {
     "defaultMessage": "{count, plural, one {Directive} other {Directives}}",
     "description": "Agenda cards that do not have an ongoing effect."
+  },
+  "tRSmnH": {
+    "defaultMessage": "By tech",
+    "description": "Switch that lists every owned tech with the players who own it."
   },
   "tocXJ4": {
     "defaultMessage": "Reset",

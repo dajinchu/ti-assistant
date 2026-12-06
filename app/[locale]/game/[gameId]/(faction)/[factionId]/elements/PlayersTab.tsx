@@ -15,12 +15,14 @@ import {
   useOptions,
   usePlanets,
   useStrategyCards,
+  useTechs,
 } from "../../../../../../../src/context/dataHooks";
 import {
   useAllFactionAlliances,
   useFaction,
   useFactionColors,
   useFactionDisplayNameObject,
+  useFactions,
 } from "../../../../../../../src/context/factionDataHooks";
 import {
   useCompleteOrderedFactionIds,
@@ -36,7 +38,12 @@ import {
   filterToClaimedPlanets,
 } from "../../../../../../../src/util/planets";
 import { leaderTypeString } from "../../../../../../../src/util/strings";
+import { getTechColor } from "../../../../../../../src/util/techs";
+import { objectEntries } from "../../../../../../../src/util/util";
+import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
+import { TechRow } from "../../../../../../../src/TechRow";
 import { ReadOnlyPlanetCards, useFactionPlanets } from "./FactionPlanets";
+import { Emblem } from "./ObjectivesTab";
 import { FactionTechBlock } from "./TechsTab";
 import styles from "./Tabs.module.scss";
 
@@ -48,29 +55,87 @@ const FactionPanel = dynamic(
   },
 );
 
-// Every faction in speaker order. Tapping a row opens a read-only look at that
+type PlayersView = "player" | "tech";
+const VIEW_KEY = "tia.playersView";
+
+function getPlayersView(): PlayersView {
+  if (typeof window === "undefined") {
+    return "player";
+  }
+  return window.localStorage.getItem(VIEW_KEY) === "tech" ? "tech" : "player";
+}
+
+function setPlayersView(view: PlayersView) {
+  try {
+    window.localStorage.setItem(VIEW_KEY, view);
+  } catch {
+    // Private mode: the choice just won't stick.
+  }
+}
+
+// You first, then everyone else in speaker order. Tapping a row opens a read-only look at that
 // player without leaving the tab. Acting as another player is Play As.
 export default function PlayersTab({ factionId }: { factionId: FactionId }) {
   const order = useCompleteOrderedFactionIds("SPEAKER");
+  const ordered = [factionId, ...order.filter((id) => id !== factionId)];
   const openMap = useOpenMap();
   const [viewing, setViewing] = useState<FactionId | undefined>(undefined);
+  const [view, setView] = useState<PlayersView>(getPlayersView);
 
   if (viewing) {
     return (
-      <PlayerDetail factionId={viewing} back={() => setViewing(undefined)} />
+      <PlayerDetail
+        factionId={viewing}
+        isYou={viewing === factionId}
+        back={() => setViewing(undefined)}
+      />
     );
+  }
+
+  function choose(next: PlayersView) {
+    setView(next);
+    setPlayersView(next);
   }
 
   return (
     <div className={styles.Stack} style={{ gap: "0.375rem" }}>
-      {order.map((id) => (
-        <PlayerRow
-          key={id}
-          factionId={id}
-          isYou={id === factionId}
-          open={() => setViewing(id)}
-        />
-      ))}
+      <div className={styles.ViewSwitch} role="tablist">
+        <button
+          role="tab"
+          aria-selected={view === "player"}
+          className={view === "player" ? styles.on : ""}
+          onClick={() => choose("player")}
+        >
+          <FormattedMessage
+            id="UQxooV"
+            description="Switch that lists everything grouped by player."
+            defaultMessage="By player"
+          />
+        </button>
+        <button
+          role="tab"
+          aria-selected={view === "tech"}
+          className={view === "tech" ? styles.on : ""}
+          onClick={() => choose("tech")}
+        >
+          <FormattedMessage
+            id="tRSmnH"
+            description="Switch that lists every owned tech with the players who own it."
+            defaultMessage="By tech"
+          />
+        </button>
+      </div>
+      {view === "tech" ? <TechsByTech order={ordered} /> : null}
+      {view === "player"
+        ? ordered.map((id) => (
+            <PlayerRow
+              key={id}
+              factionId={id}
+              isYou={id === factionId}
+              open={() => setViewing(id)}
+            />
+          ))
+        : null}
       {openMap ? (
         <button className={styles.MapButton} onClick={openMap}>
           <span className={styles.MapIcon}>
@@ -276,16 +341,18 @@ function DetailSection({
   );
 }
 
-// Read-only: one player's sheet, planets, techs, objectives and leaders.
+// One player's sheet, planets, techs, objectives and leaders. Read-only,
+// except that your own techs keep Research and remove.
 function PlayerDetail({
   factionId,
+  isYou,
   back,
 }: {
   factionId: FactionId;
+  isYou: boolean;
   back: () => void;
 }) {
   const colors = useFactionColors(factionId);
-  const names = useFactionDisplayNameObject(factionId);
   const options = useOptions();
   const speaker = useSpeaker();
   const manual = useManualFactionVPs(factionId);
@@ -308,10 +375,10 @@ function PlayerDetail({
         </button>
         <div className={styles.EditTitle}>
           <FactionIcon factionId={factionId} size={28} />
-          <span className={styles.PlayerNameText}>
-            {names.playerName ? `${names.playerName} · ` : ""}
-            <span className={styles.FactionWord}>{names.name}</span>
-          </span>
+          <FactionLabel
+            factionId={factionId}
+            className={styles.PlayerNameText}
+          />
           <span className={styles.Info}>
             <FactionPanel factionId={factionId} options={options} readOnly />
           </span>
@@ -349,7 +416,7 @@ function PlayerDetail({
           />
         }
       >
-        <FactionTechBlock factionId={factionId} isYou={false} />
+        <FactionTechBlock factionId={factionId} isYou={isYou} />
       </DetailSection>
       <DetailSection
         title={
@@ -387,7 +454,6 @@ function PlayerRow({
   open: () => void;
 }) {
   const colors = useFactionColors(factionId);
-  const names = useFactionDisplayNameObject(factionId);
   const faction = useFaction(factionId);
   const options = useOptions();
   const speaker = useSpeaker();
@@ -435,10 +501,10 @@ function PlayerRow({
       <div className={styles.PlayerBody}>
         <div className={styles.PlayerName}>
           <FactionIcon factionId={factionId} size={24} />
-          <span className={styles.PlayerNameText}>
-            {names.playerName ? `${names.playerName} · ` : ""}
-            <span className={styles.FactionWord}>{names.name}</span>
-          </span>
+          <FactionLabel
+            factionId={factionId}
+            className={styles.PlayerNameText}
+          />
           <span
             className={styles.Info}
             onClick={(event) => event.stopPropagation()}
@@ -491,4 +557,144 @@ function PlayerRow({
       </span>
     </div>
   );
+}
+
+const TECH_GROUPS = ["BLUE", "GREEN", "YELLOW", "RED", "UPGRADE"] as const;
+
+// Every tech anyone owns, grouped by colour, with an emblem per player lit for
+// the owners. Handy for Nekro, and for "who has Gravity Drive?".
+function TechsByTech({ order }: { order: FactionId[] }) {
+  const factions = useFactions();
+  const techs = useTechs();
+
+  const owners: Partial<Record<TechId, FactionId[]>> = {};
+  for (const id of order) {
+    for (const [techId, tech] of objectEntries(factions[id]?.techs ?? {})) {
+      if (tech.state === "purged") {
+        continue;
+      }
+      (owners[techId] ??= []).push(id);
+    }
+  }
+  const owned = objectEntries(owners)
+    .map(([techId]) => techs[techId])
+    .filter((tech): tech is Tech => !!tech)
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  const groups: { key: string; title: React.ReactNode; list: Tech[] }[] = [
+    ...TECH_GROUPS.map((type) => ({
+      key: type,
+      title: <TechGroupTitle type={type} />,
+      list: owned.filter((tech) => tech.type === type && !tech.faction),
+    })),
+    {
+      key: "FACTION",
+      title: (
+        <FormattedMessage
+          id="guDxd4"
+          description="Heading for technologies that belong to a specific faction."
+          defaultMessage="Faction Techs"
+        />
+      ),
+      list: owned.filter((tech) => !!tech.faction),
+    },
+  ];
+
+  return (
+    <div className={styles.Stack}>
+      <div className={styles.Legend}>
+        {order.map((id) => (
+          <FactionLabel key={id} factionId={id} iconSize={20} />
+        ))}
+      </div>
+      {groups
+        .filter((group) => group.list.length > 0)
+        .map((group) => (
+          <DetailSection key={group.key} title={group.title}>
+            <div className={styles.DetailList}>
+              {group.list.map((tech) => (
+                <div
+                  key={tech.id}
+                  className={styles.TechOwnerRow}
+                  style={{ "--edge": getTechColor(tech) } as CSSProperties}
+                >
+                  <div className={styles.TechOwnerName}>
+                    <TechRow
+                      techId={tech.id}
+                      opts={{ hideSymbols: true, hideIcon: true }}
+                    />
+                  </div>
+                  <div className={styles.EmblemRow}>
+                    {order.map((id) => (
+                      <Emblem
+                        key={id}
+                        factionId={id}
+                        lit={(owners[tech.id] ?? []).includes(id)}
+                        size={22}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </DetailSection>
+        ))}
+    </div>
+  );
+}
+
+function TechGroupTitle({ type }: { type: (typeof TECH_GROUPS)[number] }) {
+  const intl = useIntl();
+  switch (type) {
+    case "BLUE":
+      return (
+        <>
+          {intl.formatMessage({
+            id: "fftyBH",
+            description: "Heading for blue (propulsion) technologies.",
+            defaultMessage: "Propulsion",
+          })}
+        </>
+      );
+    case "GREEN":
+      return (
+        <>
+          {intl.formatMessage({
+            id: "SBMJ7p",
+            description: "Heading for green (biotic) technologies.",
+            defaultMessage: "Biotic",
+          })}
+        </>
+      );
+    case "YELLOW":
+      return (
+        <>
+          {intl.formatMessage({
+            id: "hxMKZ3",
+            description: "Heading for yellow (cybernetic) technologies.",
+            defaultMessage: "Cybernetic",
+          })}
+        </>
+      );
+    case "RED":
+      return (
+        <>
+          {intl.formatMessage({
+            id: "bB51ok",
+            description: "Heading for red (warfare) technologies.",
+            defaultMessage: "Warfare",
+          })}
+        </>
+      );
+    case "UPGRADE":
+      return (
+        <>
+          {intl.formatMessage({
+            id: "KqLMjk",
+            description: "Heading for unit upgrade technologies.",
+            defaultMessage: "Unit Upgrades",
+          })}
+        </>
+      );
+  }
 }
