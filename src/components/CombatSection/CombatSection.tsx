@@ -195,8 +195,7 @@ export function CombatDuration({ combat }: { combat: Combat }) {
   return (
     <TimerDisplay
       time={getCombatDuration(combat, now)}
-      hideHours
-      width={96}
+      width={120}
       style={{ fontSize: rem(20), fontFamily: "var(--main-font)" }}
     />
   );
@@ -214,9 +213,8 @@ function FinishedCombat({ combat }: { combat: Combat }) {
       <FactionIcon factionId={combat.defender} size={18} />
       <TimerDisplay
         time={getCombatDuration(combat, Date.now())}
-        hideHours
-        width={72}
-        style={{ fontSize: rem(14) }}
+        width={84}
+        style={{ fontSize: rem(14), fontFamily: "var(--main-font)" }}
       />
     </div>
   );
