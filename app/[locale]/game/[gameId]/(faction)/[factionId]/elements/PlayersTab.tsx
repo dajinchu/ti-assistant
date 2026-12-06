@@ -1,7 +1,6 @@
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
-import { CSSProperties, KeyboardEvent } from "react";
-import { FormattedMessage } from "react-intl";
+import { CSSProperties, KeyboardEvent, useState } from "react";
+import { FormattedMessage, useIntl } from "react-intl";
 import { VPNumeral } from "../../../../../../../src/FactionSummary";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
 import {
@@ -9,9 +8,10 @@ import {
   strategyCardNumber,
 } from "../../../../../../../src/components/StrategyCardMark/StrategyCardMark";
 import { Strings } from "../../../../../../../src/components/strings";
+import { useOpenMap } from "../../../../../../../src/components/Footer/Footer";
 import {
   useAttachments,
-  useGameId,
+  useLeaders,
   useOptions,
   usePlanets,
   useStrategyCards,
@@ -26,14 +26,18 @@ import {
   useManualFactionVPs,
   useScoredFactionVPs,
 } from "../../../../../../../src/context/gameDataHooks";
+import { useObjectives } from "../../../../../../../src/context/objectiveDataHooks";
 import { useSpeaker } from "../../../../../../../src/context/stateDataHooks";
+import MapMenuSVG from "../../../../../../../src/icons/ui/MapMenu";
 import { getStrategyCardsForFaction } from "../../../../../../../src/util/helpers";
 import {
   applyAllPlanetAttachments,
   filterToClaimedPlanets,
 } from "../../../../../../../src/util/planets";
+import { leaderTypeString } from "../../../../../../../src/util/strings";
+import { ReadOnlyPlanetCards, useFactionPlanets } from "./FactionPlanets";
+import { FactionTechBlock } from "./TechsTab";
 import styles from "./Tabs.module.scss";
-import { setRememberedTab } from "./tabState";
 
 const FactionPanel = dynamic(
   () => import("../../../../../../../src/components/FactionPanel"),
@@ -43,14 +47,281 @@ const FactionPanel = dynamic(
   },
 );
 
-// Every faction in speaker order. Tapping a row opens that faction's page.
+// Every faction in speaker order. Tapping a row opens a read-only look at that
+// player without leaving the tab. Acting as another player is Play As.
 export default function PlayersTab({ factionId }: { factionId: FactionId }) {
   const order = useCompleteOrderedFactionIds("SPEAKER");
+  const openMap = useOpenMap();
+  const [viewing, setViewing] = useState<FactionId | undefined>(undefined);
+
+  if (viewing) {
+    return (
+      <PlayerDetail factionId={viewing} back={() => setViewing(undefined)} />
+    );
+  }
+
   return (
     <div className={styles.Stack} style={{ gap: "0.375rem" }}>
       {order.map((id) => (
-        <PlayerRow key={id} factionId={id} isYou={id === factionId} />
+        <PlayerRow
+          key={id}
+          factionId={id}
+          isYou={id === factionId}
+          open={() => setViewing(id)}
+        />
       ))}
+      {openMap ? (
+        <button className={styles.MapButton} onClick={openMap}>
+          <span className={styles.MapIcon}>
+            <MapMenuSVG />
+          </span>
+          <FormattedMessage
+            id="xDzJ9/"
+            description="Text shown on a button that opens the map."
+            defaultMessage="View Map"
+          />
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
+function LeaderStatus({ factionId }: { factionId: FactionId }) {
+  const intl = useIntl();
+  const leaders = useLeaders();
+  const faction = useFaction(factionId);
+  if (!faction) {
+    return null;
+  }
+  const list = Object.values(leaders)
+    .filter((leader) => leader.faction === factionId)
+    .filter((leader) =>
+      faction.startswith?.faction && leader.subFaction
+        ? leader.subFaction === faction.startswith.faction
+        : true,
+    );
+  if (list.length === 0) {
+    return null;
+  }
+  const label = (leader: Leader) => {
+    const state =
+      leader.state ?? (leader.type === "AGENT" ? "readied" : "locked");
+    switch (state) {
+      case "locked":
+        return intl.formatMessage({
+          id: "PgY67X",
+          description: "Status of a leader that has not been unlocked yet.",
+          defaultMessage: "Locked",
+        });
+      case "readied":
+        return intl.formatMessage({
+          id: "x0uDyH",
+          description: "Status of a leader that is ready to be used.",
+          defaultMessage: "Ready",
+        });
+      case "exhausted":
+        return intl.formatMessage({
+          id: "5j0hPQ",
+          description: "Label on a component that has been exhausted.",
+          defaultMessage: "Exhausted",
+        });
+      case "purged":
+        return intl.formatMessage({
+          id: "kcp2UK",
+          description: "Status of a leader that has been purged from the game.",
+          defaultMessage: "Purged",
+        });
+    }
+  };
+  return (
+    <div className={styles.DetailList}>
+      {list.map((leader) => (
+        <div key={leader.id} className={styles.DetailLine}>
+          <span className={styles.DetailMain}>{leader.name}</span>
+          <span className={styles.DetailMuted}>
+            {leaderTypeString(leader.type, intl)}
+          </span>
+          <span
+            className={`${styles.Tag} ${
+              leader.state === "purged" ? styles.dim : ""
+            }`}
+          >
+            {label(leader)}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ObjectiveStatus({ factionId }: { factionId: FactionId }) {
+  const objectives = useObjectives();
+  const all = Object.values(objectives);
+  const scoredPublic = all.filter(
+    (obj) =>
+      (obj.type === "STAGE ONE" || obj.type === "STAGE TWO") &&
+      (obj.scorers ?? []).includes(factionId),
+  );
+  const secrets = all.filter(
+    (obj) => obj.type === "SECRET" && (obj.scorers ?? []).includes(factionId),
+  ).length;
+  const others = all.filter(
+    (obj) =>
+      obj.type === "OTHER" &&
+      ((obj.scorers ?? []).includes(factionId) ||
+        Object.values(obj.keyedScorers ?? {}).some((list) =>
+          (list ?? []).includes(factionId),
+        )),
+  );
+  return (
+    <div className={styles.DetailList}>
+      {scoredPublic.map((obj) => (
+        <div
+          key={obj.id}
+          className={styles.DetailLine}
+          style={
+            {
+              "--edge": obj.type === "STAGE ONE" ? "orange" : "royalblue",
+            } as CSSProperties
+          }
+        >
+          <span className={styles.DetailMain}>{obj.name}</span>
+          <span className={styles.DetailMuted}>
+            {obj.type === "STAGE ONE" ? "I" : "II"}
+          </span>
+        </div>
+      ))}
+      <div className={styles.DetailLine}>
+        <span className={styles.DetailMain}>
+          <FormattedMessage
+            id="QrrIrN"
+            description="The title of secret objectives."
+            defaultMessage="Secrets"
+          />
+        </span>
+        <span className={styles.DetailMuted}>{secrets}</span>
+      </div>
+      {others.map((obj) => (
+        <div key={obj.id} className={styles.DetailLine}>
+          <span className={styles.DetailMain}>{obj.name}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function DetailSection({
+  title,
+  children,
+}: {
+  title: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className={styles.Stack} style={{ gap: "0.375rem" }}>
+      <h3 className={styles.GroupTitle}>{title}</h3>
+      {children}
+    </div>
+  );
+}
+
+// Read-only: one player's sheet, planets, techs, objectives and leaders.
+function PlayerDetail({
+  factionId,
+  back,
+}: {
+  factionId: FactionId;
+  back: () => void;
+}) {
+  const colors = useFactionColors(factionId);
+  const names = useFactionDisplayNameObject(factionId);
+  const options = useOptions();
+  const speaker = useSpeaker();
+  const manual = useManualFactionVPs(factionId);
+  const scored = useScoredFactionVPs(factionId);
+  const { resources, influence } = useFactionPlanets(factionId);
+
+  return (
+    <div
+      className={styles.Stack}
+      style={{ "--fc": colors.color } as CSSProperties}
+    >
+      <div className={styles.EditHead}>
+        <button onClick={back}>
+          &lsaquo;{" "}
+          <FormattedMessage
+            id="LNmymU"
+            description="Text on a button that goes back to the previous page."
+            defaultMessage="Back"
+          />
+        </button>
+        <div className={styles.EditTitle}>
+          <FactionIcon factionId={factionId} size={28} />
+          <span className={styles.PlayerNameText}>
+            {names.playerName ? `${names.playerName} · ` : ""}
+            <span className={styles.FactionWord}>{names.name}</span>
+          </span>
+          <span className={styles.Info}>
+            <FactionPanel factionId={factionId} options={options} readOnly />
+          </span>
+        </div>
+        <VPNumeral value={manual + scored} size={30} />
+      </div>
+      <div className={styles.PlayerMeta}>
+        {speaker === factionId ? (
+          <span className={styles.Tag}>
+            <Strings.Speaker />
+          </span>
+        ) : null}
+        <span className={styles.Totals}>
+          <span className={styles.Res}>{resources}</span>
+          <span className={styles.Inf}>{influence}</span>
+        </span>
+      </div>
+      <DetailSection
+        title={
+          <FormattedMessage
+            id="1fNqTf"
+            description="Planets."
+            defaultMessage="Planets"
+          />
+        }
+      >
+        <ReadOnlyPlanetCards factionId={factionId} />
+      </DetailSection>
+      <DetailSection
+        title={
+          <FormattedMessage
+            id="ys7uwX"
+            description="Shortened version of technologies."
+            defaultMessage="Techs"
+          />
+        }
+      >
+        <FactionTechBlock factionId={factionId} isYou={false} />
+      </DetailSection>
+      <DetailSection
+        title={
+          <FormattedMessage
+            id="5Bl4Ek"
+            description="Cards that define how to score victory points."
+            defaultMessage="Objectives"
+          />
+        }
+      >
+        <ObjectiveStatus factionId={factionId} />
+      </DetailSection>
+      <DetailSection
+        title={
+          <FormattedMessage
+            id="/MkeMw"
+            defaultMessage="Leaders"
+            description="Agent, commander, and hero cards."
+          />
+        }
+      >
+        <LeaderStatus factionId={factionId} />
+      </DetailSection>
     </div>
   );
 }
@@ -58,12 +329,12 @@ export default function PlayersTab({ factionId }: { factionId: FactionId }) {
 function PlayerRow({
   factionId,
   isYou,
+  open,
 }: {
   factionId: FactionId;
   isYou: boolean;
+  open: () => void;
 }) {
-  const router = useRouter();
-  const gameId = useGameId();
   const colors = useFactionColors(factionId);
   const names = useFactionDisplayNameObject(factionId);
   const faction = useFaction(factionId);
@@ -90,12 +361,6 @@ function PlayerRow({
     influence += planet.influence;
   }
 
-  function open() {
-    // Land on that faction's turn view, as the faction circles do.
-    setRememberedTab("turn");
-    router.push(`/game/${gameId}/${factionId}`);
-  }
-
   function onKey(event: KeyboardEvent) {
     if (event.target === event.currentTarget && event.key === "Enter") {
       open();
@@ -108,7 +373,7 @@ function PlayerRow({
         faction.passed ? styles.passed : ""
       }`}
       style={{ "--fc": colors.color } as CSSProperties}
-      role="link"
+      role="button"
       tabIndex={0}
       onClick={open}
       onKeyDown={onKey}

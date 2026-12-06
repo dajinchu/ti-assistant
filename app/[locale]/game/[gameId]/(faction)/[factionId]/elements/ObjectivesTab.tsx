@@ -2,7 +2,10 @@ import { CSSProperties } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
 import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
-import { useOptions, useViewOnly } from "../../../../../../../src/context/dataHooks";
+import {
+  useOptions,
+  useViewOnly,
+} from "../../../../../../../src/context/dataHooks";
 import { useAllFactionColors } from "../../../../../../../src/context/factionDataHooks";
 import {
   useCompleteOrderedFactionIds,
@@ -26,17 +29,41 @@ function Emblem({
   factionId,
   lit,
   size = 26,
+  onClick,
+  disabled,
+  selected,
+  label,
 }: {
   factionId: FactionId;
   lit: boolean;
   size?: number;
+  onClick?: () => void;
+  disabled?: boolean;
+  selected?: boolean;
+  label?: string;
 }) {
   const colors = useAllFactionColors();
+  const className = `${styles.Emblem} ${lit ? styles.lit : ""} ${
+    selected ? styles.picked : ""
+  }`;
+  const style = { "--fc": colors[factionId]?.color } as CSSProperties;
+  if (onClick) {
+    return (
+      <button
+        className={`${className} ${styles.EmblemButton}`}
+        style={style}
+        onClick={onClick}
+        disabled={disabled}
+        aria-pressed={lit}
+        aria-label={label}
+        title={label}
+      >
+        <FactionIcon factionId={factionId} size={size} />
+      </button>
+    );
+  }
   return (
-    <span
-      className={`${styles.Emblem} ${lit ? styles.lit : ""}`}
-      style={{ "--fc": colors[factionId]?.color } as CSSProperties}
-    >
+    <span className={className} style={style}>
       <FactionIcon factionId={factionId} size={size} />
     </span>
   );
@@ -67,10 +94,7 @@ function ObjectiveCard({
   const edge = objective.type === "STAGE ONE" ? "orange" : "royalblue";
 
   return (
-    <div
-      className={styles.ObjCard}
-      style={{ "--edge": edge } as CSSProperties}
-    >
+    <div className={styles.ObjCard} style={{ "--edge": edge } as CSSProperties}>
       <div className={styles.ObjText}>
         <div className={styles.ObjName}>{objective.name}</div>
         <div className={styles.ObjDesc}>
@@ -181,15 +205,20 @@ export default function ObjectivesTab({ factionId }: { factionId: FactionId }) {
   const stageOne = revealed("STAGE ONE");
   const stageTwo = revealed("STAGE TWO");
 
+  const viewOnly = useViewOnly();
+
   const secretsFor = (id: FactionId) =>
-    all.filter((obj) => obj.type === "SECRET" && (obj.scorers ?? []).includes(id))
-      .length;
+    all.filter(
+      (obj) => obj.type === "SECRET" && (obj.scorers ?? []).includes(id),
+    ).length;
 
   const others = all.filter(
     (obj) =>
       obj.type === "OTHER" &&
       ((obj.scorers ?? []).length > 0 ||
-        Object.values(obj.keyedScorers ?? {}).some((s) => (s ?? []).length > 0)),
+        Object.values(obj.keyedScorers ?? {}).some(
+          (s) => (s ?? []).length > 0,
+        )),
   );
 
   return (
@@ -216,7 +245,10 @@ export default function ObjectivesTab({ factionId }: { factionId: FactionId }) {
         ),
       )}
 
-      <div className={styles.Strip} style={{ "--edge": "red" } as CSSProperties}>
+      <div
+        className={styles.Strip}
+        style={{ "--edge": "red" } as CSSProperties}
+      >
         <h3 className={styles.StripTitle}>
           <FormattedMessage
             id="QrrIrN"
@@ -256,7 +288,10 @@ export default function ObjectivesTab({ factionId }: { factionId: FactionId }) {
                 {obj.keyedScorers
                   ? Object.entries(obj.keyedScorers).flatMap(([key, list]) =>
                       (list ?? []).map((scorer) => (
-                        <span key={`${key}-${scorer}`} className={styles.CountItem}>
+                        <span
+                          key={`${key}-${scorer}`}
+                          className={styles.CountItem}
+                        >
                           <Emblem factionId={scorer} lit size={22} />
                           <span aria-hidden>&rsaquo;</span>
                           <Emblem factionId={key as FactionId} lit size={22} />

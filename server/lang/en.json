@@ -2459,6 +2459,10 @@
     "defaultMessage": "Draw 3 Edicts and choose 1 to resolve.",
     "description": "Instructions for the Tyrant to resolve the Edict phase."
   },
+  "BMcDn8": {
+    "defaultMessage": "Play As",
+    "description": "Title of the menu for switching which player the device is acting as."
+  },
   "Barony of Letnev.Abilities.Armada.Description": {
     "defaultMessage": "The maximum number of non-fighter ships you can have in each system is equal to 2 more than the number of tokens in your fleet pool.",
     "description": "Description for Faction Ability: Armada"
@@ -6603,6 +6607,10 @@
     "defaultMessage": "Pick agent",
     "description": "Badge on a component action: pick an agent next."
   },
+  "PgY67X": {
+    "defaultMessage": "Locked",
+    "description": "Status of a leader that has not been unlocked yet."
+  },
   "Phase.Action": {
     "defaultMessage": "Action",
     "description": "Phase title for Action phase."
@@ -7298,6 +7306,10 @@
   "Promissories.Political Secret.Title": {
     "defaultMessage": "Political Secret",
     "description": "Title of Promissory: Political Secret"
+  },
+  "PwWX4L": {
+    "defaultMessage": "Other Players' Planets",
+    "description": "Heading above the read-only planet lists of the other players."
   },
   "PzyYtG": {
     "defaultMessage": "{count, plural, =0 {VPs} one {VP} other {VPs}}",
@@ -11339,6 +11351,10 @@
     "defaultMessage": "Cards",
     "description": "Cards."
   },
+  "kcp2UK": {
+    "defaultMessage": "Purged",
+    "description": "Status of a leader that has been purged from the game."
+  },
   "knYKVl": {
     "defaultMessage": "Codex II",
     "description": "Text on a button that will enable/disable Codex II."
@@ -11586,6 +11602,10 @@
   "x+prCn": {
     "defaultMessage": "Command Tokens",
     "description": "Tokens used to perform tactical and strategic actions."
+  },
+  "x0uDyH": {
+    "defaultMessage": "Ready",
+    "description": "Status of a leader that is ready to be used."
   },
   "x42AMg": {
     "defaultMessage": "Randomize",

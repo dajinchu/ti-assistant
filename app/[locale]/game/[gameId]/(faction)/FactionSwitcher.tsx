@@ -4,16 +4,12 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FormattedMessage } from "react-intl";
 import FactionCircle from "../../../../../src/components/FactionCircle/FactionCircle";
-import { useGameId, useStrategyCards } from "../../../../../src/context/dataHooks";
+import { useGameId } from "../../../../../src/context/dataHooks";
 import {
   useFaction,
   useFactionDisplayNameObject,
 } from "../../../../../src/context/factionDataHooks";
-import { useActiveFactionId } from "../../../../../src/context/gameDataHooks";
-import { usePhase } from "../../../../../src/context/stateDataHooks";
 import { getFactionBorder } from "../../../../../src/util/factions";
-import { getStrategyCardsForFaction } from "../../../../../src/util/helpers";
-import { rem } from "../../../../../src/util/util";
 import { useFactionSwitcherOrder } from "./factions-section";
 import styles from "./FactionSwitcher.module.scss";
 
@@ -61,7 +57,7 @@ function Switcher({ current }: { current: FactionId }) {
         className={`iconButton ${styles.Trigger}`}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label="Switch player"
+        aria-label="Play As"
         onClick={() => setOpen((o) => !o)}
       >
         <FactionCircle
@@ -77,9 +73,9 @@ function Switcher({ current }: { current: FactionId }) {
         <div className={styles.Menu} role="listbox">
           <div className={styles.MenuTitle}>
             <FormattedMessage
-              id="NcQEV0"
-              description="Label for a list of the players in the game."
-              defaultMessage="Players"
+              id="BMcDn8"
+              description="Title of the menu for switching which player the device is acting as."
+              defaultMessage="Play As"
             />
           </div>
           {orderedFactionIds.map((factionId) => (
@@ -105,21 +101,14 @@ function SwitcherRow({
   selected: boolean;
   close: () => void;
 }) {
-  const activeFactionId = useActiveFactionId();
   const faction = useFaction(factionId);
   const gameId = useGameId();
   const names = useFactionDisplayNameObject(factionId);
-  const phase = usePhase();
   const router = useRouter();
-  const strategyCards = useStrategyCards();
 
   if (!faction) {
     return null;
   }
-  const isActive =
-    (phase === "ACTION" || phase === "STRATEGY") &&
-    activeFactionId === factionId;
-  const cards = getStrategyCardsForFaction(strategyCards, factionId);
   const color = faction.passed
     ? "var(--passed-text)"
     : getFactionBorder(faction);
@@ -149,15 +138,6 @@ function SwitcherRow({
           {names.playerName ? names.shortName : names.name}
         </span>
       </span>
-      {isActive ? <span className={styles.Turn}>&bull;</span> : null}
-      {cards.length > 0 ? (
-        <span
-          className={styles.Cards}
-          style={{ opacity: cards.every((c) => c.used) ? 0.5 : 1 }}
-        >
-          {cards.map((c) => c.order).join(" ")}
-        </span>
-      ) : null}
     </button>
   );
 }

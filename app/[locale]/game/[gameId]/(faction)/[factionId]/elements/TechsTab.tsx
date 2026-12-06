@@ -43,7 +43,7 @@ export default function TechsTab({ factionId }: { factionId: FactionId }) {
   );
 }
 
-function FactionTechBlock({
+export function FactionTechBlock({
   factionId,
   isYou,
 }: {

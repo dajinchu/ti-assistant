@@ -3,39 +3,16 @@ import { FormattedMessage } from "react-intl";
 import Conditional from "../../../../../../../src/components/Conditional/Conditional";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
 import TechSkipIcon from "../../../../../../../src/components/TechSkipIcon/TechSkipIcon";
+import PlanetMenuSVG from "../../../../../../../src/icons/ui/PlanetMenu";
 import ObjectivesMenuSVG from "../../../../../../../src/icons/ui/ObjectivesMenu";
-import { useSelectedAction } from "../../../../../../../src/context/actionLogDataHooks";
 import { useOptions } from "../../../../../../../src/context/dataHooks";
-import { useActiveFactionId } from "../../../../../../../src/context/gameDataHooks";
-import { usePhase } from "../../../../../../../src/context/stateDataHooks";
-import PhaseAdvanceSection from "../../factions-section";
 import styles from "./FactionContent.module.scss";
 import ObjectivesTab from "./ObjectivesTab";
 import PlayersTab from "./PlayersTab";
 import { getRememberedTab, setRememberedTab } from "./tabState";
 import PhaseSection from "./PhaseSection";
-import PlanetTab from "./PlanetTab";
+import PlanetsTab from "./PlanetsTab";
 import TechsTab from "./TechsTab";
-
-// Actions that give the other factions a secondary to resolve.
-const STRATEGIC_ACTIONS = new Set([
-  "Leadership",
-  "Diplomacy",
-  "Politics",
-  "Construction",
-  "Trade",
-  "Warfare",
-  "Technology",
-  "Imperial",
-  "Lux",
-  "Noctis",
-  "Aeterna",
-  "Amicus",
-  "Calamitas",
-  "Civitas",
-  "Magus",
-  "Tyrannus",
-]);
 
 function NavItem({
   id,
@@ -79,28 +56,21 @@ export default function FactionContent({
 }: {
   factionId: FactionId;
 }) {
-  const phase = usePhase();
-  const activeFactionId = useActiveFactionId();
-  const selectedAction = useSelectedAction();
   const options = useOptions();
 
   // Turn is the default; after that the user's choice sticks.
-  const [tabShown, setTabState] = useState<string>(
+  const [chosenTab, setTabState] = useState<string>(
     () => getRememberedTab() ?? "turn",
   );
+  // The Planets tab goes away when the game does not track planets.
+  const tabShown =
+    chosenTab === "planets" && options.hide?.includes("PLANETS")
+      ? "turn"
+      : chosenTab;
   function setTabShown(tab: string) {
     setRememberedTab(tab);
     setTabState(tab);
   }
-
-  // The planet list stays out of the way when there are turn controls to use.
-  const turnIsEmpty =
-    phase === "EDICT" ||
-    phase === "END" ||
-    phase === "UNKNOWN" ||
-    (phase === "ACTION" &&
-      activeFactionId !== factionId &&
-      !STRATEGIC_ACTIONS.has(selectedAction ?? ""));
 
   return (
     <div className={styles.Content}>
@@ -117,6 +87,20 @@ export default function FactionContent({
             defaultMessage="Turn"
           />
         </NavItem>
+        <Conditional appSection="PLANETS">
+          <NavItem
+            id="planets"
+            selectedId={tabShown}
+            select={setTabShown}
+            icon={<PlanetMenuSVG />}
+          >
+            <FormattedMessage
+              id="1fNqTf"
+              description="Planets."
+              defaultMessage="Planets"
+            />
+          </NavItem>
+        </Conditional>
         <Conditional appSection="TECHS">
           <NavItem
             id="techs"
@@ -164,13 +148,12 @@ export default function FactionContent({
         style={{ display: tabShown === "turn" ? "flex" : "none" }}
       >
         <PhaseSection factionId={factionId} />
-        <PhaseAdvanceSection />
-        {options.hide?.includes("PLANETS") ? null : (
-          <div className={styles.Lists}>
-            <PlanetTab factionId={factionId} defaultOpen={turnIsEmpty} />
-          </div>
-        )}
       </div>
+      {tabShown === "planets" && !options.hide?.includes("PLANETS") ? (
+        <div className={styles.Panel}>
+          <PlanetsTab factionId={factionId} />
+        </div>
+      ) : null}
       {tabShown === "techs" ? (
         <div className={styles.Panel}>
           <TechsTab factionId={factionId} />

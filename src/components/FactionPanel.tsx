@@ -487,9 +487,11 @@ function UnitStatBlock({ stats, type }: { stats?: UnitStats; type: UnitType }) {
 function FactionPanelContent({
   factionId,
   options,
+  readOnly,
 }: {
   factionId: FactionId;
   options: Options;
+  readOnly?: boolean;
 }) {
   const abilities = useAbilities();
   const genomes = useGenomes();
@@ -500,7 +502,7 @@ function FactionPanelContent({
   const faction = useFaction(factionId);
   const leaders = useLeaders();
   const techs = useTechs();
-  const viewOnly = useViewOnly();
+  const viewOnly = useViewOnly() || !!readOnly;
 
   if (!faction) {
     return null;
@@ -868,7 +870,7 @@ function FactionPanelContent({
                 );
               })}
               {options.expansions.includes("THUNDERS EDGE") ? (
-                <FactionBreakthrough faction={faction} />
+                <FactionBreakthrough faction={faction} readOnly={readOnly} />
               ) : null}
             </div>
           </CollapsibleSection>
@@ -1129,10 +1131,16 @@ function FactionPanelContent({
   );
 }
 
-function FactionBreakthrough({ faction }: { faction: Faction }) {
+function FactionBreakthrough({
+  faction,
+  readOnly,
+}: {
+  faction: Faction;
+  readOnly?: boolean;
+}) {
   const [reverse, setReverse] = useState(false);
   const dataUpdate = useDataUpdate();
-  const viewOnly = useViewOnly();
+  const viewOnly = useViewOnly() || !!readOnly;
 
   if (!faction.breakthrough?.name) {
     return null;
@@ -1250,9 +1258,11 @@ function FactionBreakthrough({ faction }: { faction: Faction }) {
 export default function FactionPanel({
   factionId,
   options,
+  readOnly,
 }: {
   factionId: FactionId;
   options: Options;
+  readOnly?: boolean;
 }) {
   const { openModal } = use(ModalContext);
 
@@ -1266,7 +1276,11 @@ export default function FactionPanel({
         }}
         onClick={() =>
           openModal(
-            <FactionPanelModal factionId={factionId} options={options} />,
+            <FactionPanelModal
+              factionId={factionId}
+              options={options}
+              readOnly={readOnly}
+            />,
           )
         }
       >
@@ -1279,9 +1293,11 @@ export default function FactionPanel({
 function FactionPanelModal({
   factionId,
   options,
+  readOnly,
 }: {
   factionId: FactionId;
   options: Options;
+  readOnly?: boolean;
 }) {
   return (
     <FullScreenModal
@@ -1293,7 +1309,11 @@ function FactionPanelModal({
         </div>
       }
     >
-      <FactionPanelContent factionId={factionId} options={options} />
+      <FactionPanelContent
+        factionId={factionId}
+        options={options}
+        readOnly={readOnly}
+      />
     </FullScreenModal>
   );
 }

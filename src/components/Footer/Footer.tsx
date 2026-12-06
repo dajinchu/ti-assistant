@@ -41,7 +41,7 @@ import TechSkipIcon from "../TechSkipIcon/TechSkipIcon";
 import { Strings } from "../strings";
 import styles from "./Footer.module.scss";
 
-function shouldBlockSpeakerUpdates(
+export function shouldBlockSpeakerUpdates(
   phase: Phase,
   strategyCards: Partial<Record<StrategyCardId, StrategyCard>>,
 ) {
@@ -94,7 +94,13 @@ function getNumButtons(
   return buttons;
 }
 
-export default function Footer() {
+// The faction page has its own Players tab for everything the phone menu held,
+// so it asks for the menu (and its button) to be left out.
+export default function Footer({
+  hideMobileMenu = false,
+}: {
+  hideMobileMenu?: boolean;
+}) {
   const dataUpdate = useDataUpdate();
   const options = useOptions();
   const orderedFactionIds = useOrderedFactionIds("MAP");
@@ -133,157 +139,161 @@ export default function Footer() {
   const numButtons = getNumButtons(phase, strategyCards, options, !!tyrant);
   return (
     <>
-      <button
-        className={`${styles.MobileMenuButton} ${
-          showMobileMenu ? "selected" : ""
-        }`}
-        onClick={() => setShowMobileMenu(!showMobileMenu)}
-      >
-        <div className={styles.MenuBar}></div>
-        <div className={styles.MenuBar}></div>
-        <div className={styles.MenuBar}></div>
-      </button>
-      <div
-        className={`${styles.MobileMenu} ${showMobileMenu ? styles.shown : ""}`}
-      >
-        {!shouldBlockSpeakerUpdates() ? (
-          <div className="flexRow">
-            <Strings.Speaker />:
-            <FactionSelectRadialMenu
-              borderColor={factionColors[speaker]?.border}
-              selectedFaction={speaker}
-              factions={orderedFactionIds}
-              invalidFactions={[speaker]}
-              size={30}
-              onSelect={async (factionId, _) => {
-                if (!factionId) {
-                  return;
-                }
-                dataUpdate(Events.SetSpeakerEvent(factionId));
-              }}
-              viewOnly={viewOnly}
-            />
-          </div>
-        ) : null}
-        {tyrant ? (
-          <div className="flexRow">
-            <Strings.Tyrant />
-            <FactionSelectRadialMenu
-              borderColor={factionColors[tyrant]?.border}
-              selectedFaction={tyrant}
-              factions={orderedFactionIds}
-              invalidFactions={[speaker, tyrant]}
-              size={30}
-              onSelect={async (factionId, _) => {
-                if (!factionId) {
-                  return;
-                }
-                dataUpdate(Events.SetTyrantEvent(factionId));
-              }}
-              viewOnly={viewOnly}
-            />
-          </div>
-        ) : null}
-        <MapWrapper />
-        <div
-          className="flexRow"
-          onClick={() => openModal(<TechModalContent />)}
-        >
-          <button>
+      {hideMobileMenu ? null : (
+        <>
+          <button
+            className={`${styles.MobileMenuButton} ${
+              showMobileMenu ? "selected" : ""
+            }`}
+            onClick={() => setShowMobileMenu(!showMobileMenu)}
+          >
+            <div className={styles.MenuBar}></div>
+            <div className={styles.MenuBar}></div>
+            <div className={styles.MenuBar}></div>
+          </button>
+          <div
+            className={`${styles.MobileMenu} ${showMobileMenu ? styles.shown : ""}`}
+          >
+            {!shouldBlockSpeakerUpdates() ? (
+              <div className="flexRow">
+                <Strings.Speaker />:
+                <FactionSelectRadialMenu
+                  borderColor={factionColors[speaker]?.border}
+                  selectedFaction={speaker}
+                  factions={orderedFactionIds}
+                  invalidFactions={[speaker]}
+                  size={30}
+                  onSelect={async (factionId, _) => {
+                    if (!factionId) {
+                      return;
+                    }
+                    dataUpdate(Events.SetSpeakerEvent(factionId));
+                  }}
+                  viewOnly={viewOnly}
+                />
+              </div>
+            ) : null}
+            {tyrant ? (
+              <div className="flexRow">
+                <Strings.Tyrant />
+                <FactionSelectRadialMenu
+                  borderColor={factionColors[tyrant]?.border}
+                  selectedFaction={tyrant}
+                  factions={orderedFactionIds}
+                  invalidFactions={[speaker, tyrant]}
+                  size={30}
+                  onSelect={async (factionId, _) => {
+                    if (!factionId) {
+                      return;
+                    }
+                    dataUpdate(Events.SetTyrantEvent(factionId));
+                  }}
+                  viewOnly={viewOnly}
+                />
+              </div>
+            ) : null}
+            <MapWrapper />
             <div
               className="flexRow"
-              style={{
-                position: "relative",
-                fontSize: "1rem",
-              }}
+              onClick={() => openModal(<TechModalContent />)}
             >
+              <button>
+                <div
+                  className="flexRow"
+                  style={{
+                    position: "relative",
+                    fontSize: "1rem",
+                  }}
+                >
+                  {twilightsFallGame ? (
+                    <TFCardIcon size={24} />
+                  ) : (
+                    <TechSkipIcon size={24} outline />
+                  )}
+                </div>
+              </button>
               {twilightsFallGame ? (
-                <TFCardIcon size={24} />
+                "Update Cards"
               ) : (
-                <TechSkipIcon size={24} outline />
+                <FormattedMessage
+                  id="USnh0f"
+                  description="Text shown on a button that opens the update techs panel."
+                  defaultMessage="Update Techs"
+                />
               )}
             </div>
-          </button>
-          {twilightsFallGame ? (
-            "Update Cards"
-          ) : (
-            <FormattedMessage
-              id="USnh0f"
-              description="Text shown on a button that opens the update techs panel."
-              defaultMessage="Update Techs"
-            />
-          )}
-        </div>
-        <div
-          className="flexRow"
-          onClick={() => openModal(<ObjectiveModalContent />)}
-        >
-          <button className="iconButton">
             <div
               className="flexRow"
-              style={{
-                position: "relative",
-                width: "100%",
-                height: "100%",
-              }}
+              onClick={() => openModal(<ObjectiveModalContent />)}
             >
-              <ObjectivesMenuSVG />
+              <button className="iconButton">
+                <div
+                  className="flexRow"
+                  style={{
+                    position: "relative",
+                    width: "100%",
+                    height: "100%",
+                  }}
+                >
+                  <ObjectivesMenuSVG />
+                </div>
+              </button>
+              <FormattedMessage
+                id="Lrn2Da"
+                description="Text shown on a button that opens the update objectives panel."
+                defaultMessage="Update Objectives"
+              />
             </div>
-          </button>
-          <FormattedMessage
-            id="Lrn2Da"
-            description="Text shown on a button that opens the update objectives panel."
-            defaultMessage="Update Objectives"
-          />
-        </div>
-        <div className="flexRow" onClick={() => openModal(<PlanetModal />)}>
-          <button className="iconButton">
-            <div
-              className="flexRow"
-              style={{
-                position: "relative",
-                width: "100%",
-                height: "100%",
-              }}
-            >
-              <PlanetMenuSVG />
+            <div className="flexRow" onClick={() => openModal(<PlanetModal />)}>
+              <button className="iconButton">
+                <div
+                  className="flexRow"
+                  style={{
+                    position: "relative",
+                    width: "100%",
+                    height: "100%",
+                  }}
+                >
+                  <PlanetMenuSVG />
+                </div>
+              </button>
+              <FormattedMessage
+                id="Dw1fzR"
+                description="Text shown on a button that opens the update planets panel."
+                defaultMessage="Update Planets"
+              />
             </div>
-          </button>
-          <FormattedMessage
-            id="Dw1fzR"
-            description="Text shown on a button that opens the update planets panel."
-            defaultMessage="Update Planets"
-          />
-        </div>
-        {(options.expansions.includes("THUNDERS EDGE") ||
-          options.expansions.includes("POK")) &&
-        !hideThundersEdgeModalButton ? (
-          <div
-            className="flexRow"
-            onClick={() => openModal(<OtherModalContent />)}
-          >
-            <button className="iconButton">
+            {(options.expansions.includes("THUNDERS EDGE") ||
+              options.expansions.includes("POK")) &&
+            !hideThundersEdgeModalButton ? (
               <div
                 className="flexRow"
-                style={{
-                  position: "relative",
-                  width: "60%",
-                  height: "60%",
-                }}
+                onClick={() => openModal(<OtherModalContent />)}
               >
-                <ThundersEdgeMenuSVG />
+                <button className="iconButton">
+                  <div
+                    className="flexRow"
+                    style={{
+                      position: "relative",
+                      width: "60%",
+                      height: "60%",
+                    }}
+                  >
+                    <ThundersEdgeMenuSVG />
+                  </div>
+                </button>
+                <span style={{ whiteSpace: "nowrap" }}>
+                  <FormattedMessage
+                    id="sgqLYB"
+                    defaultMessage="Other"
+                    description="Text on a button used to select a non-listed value"
+                  />
+                </span>
               </div>
-            </button>
-            <span style={{ whiteSpace: "nowrap" }}>
-              <FormattedMessage
-                id="sgqLYB"
-                defaultMessage="Other"
-                description="Text on a button used to select a non-listed value"
-              />
-            </span>
+            ) : null}
           </div>
-        ) : null}
-      </div>
+        </>
+      )}
       <LabeledDiv
         className={styles.UpdateBox}
         innerClass={styles.UpdateBoxContent}
@@ -525,7 +535,8 @@ export default function Footer() {
   );
 }
 
-function MapWrapper() {
+// Opens the game map, or is null when the game has no map to show.
+export function useOpenMap() {
   const allPlanets = useAllPlanets();
   const factions = useFactions();
   const options = useOptions();
@@ -543,40 +554,43 @@ function MapWrapper() {
     return null;
   }
 
+  return () =>
+    openModal(
+      <div className="flexRow" style={{ height: `calc(100dvh - ${rem(16)})` }}>
+        <div
+          style={{
+            position: "relative",
+            width: "min(100dvh, 100dvw)",
+            height: "min(100dvh, 100dvw)",
+          }}
+        >
+          <GameMap
+            factions={orderedFactions}
+            wormholeNexus={getWormholeNexusSystemNumber(
+              options,
+              planets,
+              factions,
+            )}
+            mapString={mapString ?? ""}
+            mapStyle={options["map-style"] ?? "standard"}
+            planets={allPlanets}
+            expansions={options.expansions}
+            hideFracture={!fracturePlanetsOwned(allPlanets)}
+          />
+        </div>
+      </div>,
+    );
+}
+
+function MapWrapper() {
+  const openMap = useOpenMap();
+
+  if (!openMap) {
+    return null;
+  }
+
   return (
-    <div
-      className="flexRow"
-      onClick={() =>
-        openModal(
-          <div
-            className="flexRow"
-            style={{ height: `calc(100dvh - ${rem(16)})` }}
-          >
-            <div
-              style={{
-                position: "relative",
-                width: "min(100dvh, 100dvw)",
-                height: "min(100dvh, 100dvw)",
-              }}
-            >
-              <GameMap
-                factions={orderedFactions}
-                wormholeNexus={getWormholeNexusSystemNumber(
-                  options,
-                  planets,
-                  factions,
-                )}
-                mapString={mapString ?? ""}
-                mapStyle={options["map-style"] ?? "standard"}
-                planets={allPlanets}
-                expansions={options.expansions}
-                hideFracture={!fracturePlanetsOwned(allPlanets)}
-              />
-            </div>
-          </div>,
-        )
-      }
-    >
+    <div className="flexRow" onClick={openMap}>
       <button className="iconButton">
         <div
           className="flexRow"

@@ -1,4 +1,4 @@
-import { use, useState } from "react";
+import { ReactNode, use, useState } from "react";
 import { FormattedMessage } from "react-intl";
 import { AddPlanetList } from "../../../../../../../src/AddPlanetList";
 import { ModalContent } from "../../../../../../../src/components/Modal/Modal";
@@ -23,9 +23,11 @@ import styles from "./Lists.module.scss";
 export default function PlanetTab({
   factionId,
   defaultOpen,
+  title,
 }: {
   factionId: FactionId;
   defaultOpen: boolean;
+  title?: ReactNode;
 }) {
   const [chosen, setChosen] = useState<boolean | undefined>(undefined);
   const open = chosen ?? defaultOpen;
@@ -58,11 +60,13 @@ export default function PlanetTab({
             &#x25B8;
           </span>
           <h3 className={styles.SectionTitle}>
-            <FormattedMessage
-              id="6k8RrD"
-              description="Heading of a collapsible list of the planets controlled by the faction being viewed."
-              defaultMessage="Your planets"
-            />
+            {title ?? (
+              <FormattedMessage
+                id="6k8RrD"
+                description="Heading of a collapsible list of the planets controlled by the faction being viewed."
+                defaultMessage="Your planets"
+              />
+            )}
           </h3>
           <span className={styles.Totals}>
             <span className={styles.Resources}>{totalResources}</span>

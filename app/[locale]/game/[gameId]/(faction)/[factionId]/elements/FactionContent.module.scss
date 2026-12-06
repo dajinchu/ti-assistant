@@ -72,8 +72,8 @@
   align-items: stretch;
 }
 
-// Phone: the nav is a bar at the bottom of the screen, to the right of the
-// menu button that the footer places at the bottom left.
+// Phone: the nav is a bar along the bottom of the screen. Everything the old
+// round menu button held is reachable from these four tabs.
 @media only screen and (max-width: 44rem) {
   .Content {
     padding-bottom: 5.5rem;
@@ -85,7 +85,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    padding: 0.375rem 0.375rem 0.375rem 4.5rem;
+    padding: 0.375rem;
     border-radius: 0;
     border-width: 1px 0 0;
     background-color: var(--panel-2);
