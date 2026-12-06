@@ -235,6 +235,8 @@ export default function CombatHelper() {
         <div className={styles.Footer}>
           <CombatDuration combat={activeCombat} />
           <button
+            className="primary"
+            style={{ fontSize: rem(18) }}
             disabled={viewOnly}
             onClick={() =>
               dataUpdate(
