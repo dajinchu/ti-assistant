@@ -31,8 +31,22 @@ function Primary({ factionId }: { factionId: FactionId }) {
   );
 }
 
-function Secondary({ factionId }: { factionId: FactionId }) {
+function Secondary({
+  factionId,
+  bare,
+}: {
+  factionId: FactionId;
+  // Without the faction's label box, for a player's own phone.
+  bare?: boolean;
+}) {
   const colors = useFactionColors(factionId);
+  if (bare) {
+    return (
+      <Conditional appSection="COMMAND_COUNTERS">
+        <GainCommandTokens factionId={factionId} />
+      </Conditional>
+    );
+  }
   return (
     <Conditional appSection="COMMAND_COUNTERS">
       <LabeledDiv

@@ -1,0 +1,279 @@
+import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
+import { CSSProperties, useEffect, useRef } from "react";
+import { FormattedMessage } from "react-intl";
+import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
+import {
+  StrategyCardNumber,
+  strategyCardNumber,
+} from "../../../../../../../src/components/StrategyCardMark/StrategyCardMark";
+import { useSelectedAction } from "../../../../../../../src/context/actionLogDataHooks";
+import {
+  useActiveCombat,
+  useStrategyCards,
+} from "../../../../../../../src/context/dataHooks";
+import {
+  useFactionColors,
+  useFactionDisplayNameObject,
+  useFactionSecondary,
+} from "../../../../../../../src/context/factionDataHooks";
+import { useActiveFactionId } from "../../../../../../../src/context/gameDataHooks";
+import { usePhase } from "../../../../../../../src/context/stateDataHooks";
+import styles from "./Strip.module.scss";
+import { isStrategyCardAction } from "./SecondaryPrompt";
+import { useTurnQueue } from "./turnOrder";
+
+export type StripState =
+  | { kind: "secondary"; action: StrategyCardId }
+  | {
+      kind: "combat";
+      opponent: FactionId;
+      attacking: boolean;
+    }
+  | { kind: "turn" }
+  | { kind: "waiting"; queue: FactionId[] }
+  | { kind: "passed" };
+
+// What the status strip says, most urgent first. The first two and "your turn"
+// are things to do now; the rest is turn-order information.
+export function useStripState(factionId: FactionId): StripState | undefined {
+  const phase = usePhase();
+  const activeFactionId = useActiveFactionId();
+  const action = useSelectedAction();
+  const combat = useActiveCombat();
+  const secondary = useFactionSecondary(factionId);
+  const queue = useTurnQueue(factionId);
+
+  const myTurn =
+    activeFactionId === factionId &&
+    (phase === "STRATEGY" || phase === "ACTION");
+  if (phase !== "ACTION" && !myTurn) {
+    return undefined;
+  }
+  if (activeFactionId && activeFactionId !== factionId) {
+    if (isStrategyCardAction(action) && secondary === "PENDING") {
+      return { kind: "secondary", action: action as StrategyCardId };
+    }
+    if (
+      combat &&
+      (combat.attacker === factionId || combat.defender === factionId)
+    ) {
+      const attacking = combat.attacker === factionId;
+      return {
+        kind: "combat",
+        attacking,
+        opponent: attacking ? combat.defender : combat.attacker,
+      };
+    }
+  }
+  if (myTurn) {
+    return { kind: "turn" };
+  }
+  if (queue === "PASSED") {
+    return { kind: "passed" };
+  }
+  if (queue) {
+    return { kind: "waiting", queue };
+  }
+  return undefined;
+}
+
+// Buzz when the turn arrives, on the change into "your turn" and not when the
+// page loads mid-turn.
+function useVibrateOnTurn(isMyTurn: boolean) {
+  const was = useRef(isMyTurn);
+  useEffect(() => {
+    if (isMyTurn && !was.current) {
+      try {
+        navigator.vibrate?.(200);
+      } catch {
+        // Not allowed before the page has been touched.
+      }
+    }
+    was.current = isMyTurn;
+  }, [isMyTurn]);
+}
+
+function OpponentName({ factionId }: { factionId: FactionId }) {
+  return <FactionLabel factionId={factionId} iconSize={22} colored={false} />;
+}
+
+function Segment({
+  factionId,
+  mine,
+  showName,
+}: {
+  factionId: FactionId;
+  mine: boolean;
+  showName: boolean;
+}) {
+  return (
+    <span className={`${styles.Segment} ${mine ? styles.mine : ""}`}>
+      {showName && !mine ? (
+        <FactionLabel factionId={factionId} iconSize={20} colored={false} />
+      ) : (
+        <FactionIcon factionId={factionId} size={20} />
+      )}
+      {showName && mine ? (
+        <span className={styles.SegmentName}>
+          <FormattedMessage
+            id="KQNUu6"
+            description="Label for the viewing player in a row of upcoming turns."
+            defaultMessage="You"
+          />
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
+// Sits above the tab bar on every tab. Strong colour means act now; waiting is
+// a quiet row of the players ahead of you.
+export default function StatusStrip({
+  factionId,
+  state,
+  goToTurn,
+}: {
+  factionId: FactionId;
+  state: StripState | undefined;
+  goToTurn: () => void;
+}) {
+  const colors = useFactionColors(factionId);
+  const strategyCards = useStrategyCards();
+  useVibrateOnTurn(state?.kind === "turn");
+
+  if (!state) {
+    return null;
+  }
+
+  const chevron = <span className={styles.Chevron}>&rsaquo;</span>;
+
+  switch (state.kind) {
+    case "secondary": {
+      const card = strategyCards[state.action];
+      return (
+        <button
+          data-strip={state.kind}
+          className={`${styles.Strip} ${styles.act}`}
+          onClick={goToTurn}
+        >
+          {card ? (
+            <StrategyCardNumber number={strategyCardNumber(card)} />
+          ) : null}
+          <span className={styles.Text}>
+            <FormattedMessage
+              id="RnB2IL"
+              description="The secondary ability for a strategy card, including the card name."
+              defaultMessage="{cardName} Secondary"
+              values={{ cardName: card?.name }}
+            />
+          </span>
+          {chevron}
+        </button>
+      );
+    }
+    case "combat":
+      return (
+        <button
+          data-strip={state.kind}
+          className={`${styles.Strip} ${styles.act}`}
+          onClick={goToTurn}
+        >
+          <span className={styles.Text}>
+            {state.attacking ? (
+              <FormattedMessage
+                id="GLSbgH"
+                description="Shows the viewing player is the attacker in the current combat."
+                defaultMessage="Attacking {faction}"
+                values={{
+                  faction: <OpponentName factionId={state.opponent} />,
+                }}
+              />
+            ) : (
+              <FormattedMessage
+                id="opWnkD"
+                description="Shows the viewing player is the defender in the current combat."
+                defaultMessage="Defending against {faction}"
+                values={{
+                  faction: <OpponentName factionId={state.opponent} />,
+                }}
+              />
+            )}
+          </span>
+          {chevron}
+        </button>
+      );
+    case "turn":
+      return (
+        <button
+          data-strip={state.kind}
+          className={`${styles.Strip} ${styles.turn}`}
+          onClick={goToTurn}
+        >
+          <FactionIcon factionId={factionId} size={28} />
+          <span className={styles.Text}>
+            <FormattedMessage
+              id="HPbyPj"
+              description="Label showing it is the viewing player's turn."
+              defaultMessage="Your turn"
+            />
+          </span>
+          {chevron}
+        </button>
+      );
+    case "passed":
+      return (
+        <div
+          data-strip={state.kind}
+          className={`${styles.Strip} ${styles.quiet}`}
+        >
+          <span className={styles.Label}>
+            <FormattedMessage
+              id="1FJW5b"
+              description="Shows that the viewing player has passed and takes no more turns this round."
+              defaultMessage="Passed"
+            />
+          </span>
+        </div>
+      );
+    case "waiting": {
+      const turns = state.queue.length - 1;
+      const next = turns === 1;
+      return (
+        <div
+          data-strip={next ? "next" : state.kind}
+          className={`${styles.Strip} ${styles.quiet} ${next ? styles.next : ""}`}
+          style={{ "--fc": colors.color } as CSSProperties}
+        >
+          <span className={styles.Segments}>
+            {state.queue.map((id, index) => (
+              <Segment
+                key={id}
+                factionId={id}
+                mine={index === turns}
+                showName={
+                  index === 0 || (state.queue.length <= 3 && index === turns)
+                }
+              />
+            ))}
+          </span>
+          <span className={styles.Label}>
+            {next ? (
+              <FormattedMessage
+                id="nBvrHx"
+                description="Shows that the viewing player's turn comes right after the active player's."
+                defaultMessage="You're next"
+              />
+            ) : (
+              <FormattedMessage
+                id="hwMqQe"
+                description="Shows how many turns before the viewing player's turn, counting only players who have not passed."
+                defaultMessage="{count, plural, one {# turn away} other {# turns away}}"
+                values={{ count: turns }}
+              />
+            )}
+          </span>
+        </div>
+      );
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import { CSSProperties, use } from "react";
 import { FormattedMessage } from "react-intl";
 import CombatHelper from "../../../../../../../src/components/CombatHelper/CombatHelper";
@@ -12,14 +13,7 @@ import {
 import styles from "./OffTurn.module.scss";
 
 function Opponent({ factionId }: { factionId: FactionId }) {
-  const names = useFactionDisplayNameObject(factionId);
-  const colors = useFactionColors(factionId);
-  return (
-    <span className={styles.With}>
-      <FactionIcon factionId={factionId} size={24} />
-      <span style={{ color: colors.color }}>{names.shortName}</span>
-    </span>
-  );
+  return <FactionLabel factionId={factionId} iconSize={24} />;
 }
 
 // When the viewer is in the active combat: what kind, against whom, and a

@@ -32,17 +32,21 @@ function CardSecondary({
   switch (action) {
     case "Leadership":
     case "Lux":
-      return <StrategicActions.Leadership.Secondary factionId={factionId} />;
+      return (
+        <StrategicActions.Leadership.Secondary factionId={factionId} bare />
+      );
     case "Diplomacy":
       return <StrategicActions.Diplomacy.Secondary factionId={factionId} />;
     case "Noctis":
-      return <StrategicActions.Noctis.Secondary factionId={factionId} />;
+      return <StrategicActions.Noctis.Secondary factionId={factionId} bare />;
     case "Calamitas":
-      return <StrategicActions.Calamitas.Secondary factionId={factionId} />;
+      return (
+        <StrategicActions.Calamitas.Secondary factionId={factionId} bare />
+      );
     case "Magus":
-      return <StrategicActions.Magus.Secondary factionId={factionId} />;
+      return <StrategicActions.Magus.Secondary factionId={factionId} bare />;
     case "Aeterna":
-      return <StrategicActions.Aeterna.Secondary factionId={factionId} />;
+      return <StrategicActions.Aeterna.Secondary factionId={factionId} bare />;
   }
   return null;
 }

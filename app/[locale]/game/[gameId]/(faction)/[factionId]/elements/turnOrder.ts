@@ -2,11 +2,12 @@ import { useMemoizedGameDataValue } from "../../../../../../../src/context/dataH
 import { sortStrategyCards } from "../../../../../../../src/util/strategyCards";
 import { Optional } from "../../../../../../../src/util/types/types";
 
-// How many turns until this faction plays, in the action phase: 1 means they
-// are next. Follows the same initiative order as the main screen, skipping
-// players who have passed. "PASSED" when this faction has passed.
-export function useTurnsAway(factionId: FactionId) {
-  return useMemoizedGameDataValue<GameData, Optional<number | "PASSED">>(
+// Who plays between now and this faction's turn in the action phase, in
+// initiative order, starting with the active player and ending with this
+// faction. Players who have passed are skipped. "PASSED" when this faction has
+// passed; undefined when there is no active player or no order to follow.
+export function useTurnQueue(factionId: FactionId) {
+  return useMemoizedGameDataValue<GameData, Optional<FactionId[] | "PASSED">>(
     "",
     undefined,
     (data) => {
@@ -29,15 +30,15 @@ export function useTurnsAway(factionId: FactionId) {
       if (activeIndex === -1 || !order.includes(factionId)) {
         return undefined;
       }
-      let turns = 0;
+      const queue: FactionId[] = [active];
       for (let step = 1; step < order.length; step++) {
         const id = order[(activeIndex + step) % order.length] as FactionId;
         if (id !== factionId && data.factions[id]?.passed) {
           continue;
         }
-        turns++;
+        queue.push(id);
         if (id === factionId) {
-          return turns;
+          return queue;
         }
       }
       return undefined;

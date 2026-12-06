@@ -59,7 +59,14 @@ function Primary({ factionId }: { factionId: FactionId }) {
   );
 }
 
-function Secondary({ factionId }: { factionId: FactionId }) {
+function Secondary({
+  factionId,
+  bare,
+}: {
+  factionId: FactionId;
+  // Without the faction's label box, for a player's own phone.
+  bare?: boolean;
+}) {
   const currentTurn = useCurrentTurn();
   const faction = useFaction(factionId);
   if (!faction) {
@@ -70,6 +77,19 @@ function Secondary({ factionId }: { factionId: FactionId }) {
   if (researchedTechs.length === 0 && secondaryState === "SKIPPED") {
     return null;
   }
+  const gain = (
+    <>
+      <GainTFCard
+        factionId={factionId}
+        action={{ to: factionId }}
+        numToGain={{ abilities: 1 }}
+        splice
+      />
+    </>
+  );
+  if (bare) {
+    return gain;
+  }
   return (
     <LabeledDiv
       key={factionId}
@@ -79,14 +99,7 @@ function Secondary({ factionId }: { factionId: FactionId }) {
       opts={{ fixedWidth: true }}
       blur
     >
-      <>
-        <GainTFCard
-          factionId={factionId}
-          action={{ to: factionId }}
-          numToGain={{ abilities: 1 }}
-          splice
-        />
-      </>
+      {gain}
     </LabeledDiv>
   );
 }

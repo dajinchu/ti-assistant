@@ -1,3 +1,4 @@
+import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import { CSSProperties } from "react";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
 import {
@@ -18,7 +19,6 @@ function Choice({
   onPick: () => void;
 }) {
   const colors = useFactionColors(factionId);
-  const names = useFactionDisplayNameObject(factionId);
   return (
     <button
       className={`${styles.Choice} ${picked ? styles.picked : ""}`}
@@ -27,10 +27,7 @@ function Choice({
       disabled={disabled}
       onClick={onPick}
     >
-      <FactionIcon factionId={factionId} size={26} />
-      <span className={styles.ChoiceName}>
-        {names.playerName || names.shortName}
-      </span>
+      <FactionLabel factionId={factionId} iconSize={26} colored={false} />
     </button>
   );
 }

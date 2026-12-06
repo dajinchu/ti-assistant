@@ -79,10 +79,6 @@
     "defaultMessage": "Score Crown of Emphidia?",
     "description": "Message asking if a specific player scored the Crown of Emphidia relic."
   },
-  "/rOy8m": {
-    "defaultMessage": "Go to Turn",
-    "description": "Label on the alert that switches to the Turn tab when it becomes the viewing player's turn."
-  },
   "/sF4zW": {
     "defaultMessage": "Choose Starting Tech",
     "description": "Label on a hover menu used to select starting techs."
@@ -4690,6 +4686,10 @@
   "K1ks2a": {
     "defaultMessage": "SPACE CANNON {value}",
     "description": "A unit ability that allows a unit to use SPACE CANNON."
+  },
+  "KQNUu6": {
+    "defaultMessage": "You",
+    "description": "Label for the viewing player in a row of upcoming turns."
   },
   "KeMh1j": {
     "defaultMessage": "Portuguese (pt-BR) Translation: {name}",
@@ -11338,10 +11338,6 @@
   "h5+alf": {
     "defaultMessage": "End of combat",
     "description": "Label for abilities used at the end of a combat."
-  },
-  "hAShWw": {
-    "defaultMessage": "Active Player",
-    "description": "Label for the card showing whose turn it currently is."
   },
   "hIFcXI": {
     "defaultMessage": "PLANETARY SHIELD",

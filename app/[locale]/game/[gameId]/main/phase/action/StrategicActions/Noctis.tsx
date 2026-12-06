@@ -29,13 +29,33 @@ function Primary({ factionId }: { factionId: FactionId }) {
   return null;
 }
 
-function Secondary({ factionId }: { factionId: FactionId }) {
+function Secondary({
+  factionId,
+  bare,
+}: {
+  factionId: FactionId;
+  // Without the faction's label box, for a player's own phone.
+  bare?: boolean;
+}) {
   const faction = useFaction(factionId);
 
   if (faction?.secondary === "SKIPPED") {
     return null;
   }
 
+  const gain = (
+    <>
+      <GainTFCard
+        factionId={factionId}
+        action={{ to: factionId }}
+        numToGain={{ genomes: 1 }}
+        splice
+      />
+    </>
+  );
+  if (bare) {
+    return gain;
+  }
   return (
     <LabeledDiv
       key={factionId}
@@ -45,14 +65,7 @@ function Secondary({ factionId }: { factionId: FactionId }) {
       opts={{ fixedWidth: true }}
       blur
     >
-      <>
-        <GainTFCard
-          factionId={factionId}
-          action={{ to: factionId }}
-          numToGain={{ genomes: 1 }}
-          splice
-        />
-      </>
+      {gain}
     </LabeledDiv>
   );
 }

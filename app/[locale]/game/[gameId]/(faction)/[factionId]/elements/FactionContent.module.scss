@@ -79,6 +79,11 @@
     padding-bottom: 5.5rem;
   }
 
+  // Room for the status strip above the tab bar.
+  .Content.HasStrip {
+    padding-bottom: 9rem;
+  }
+
   // A native-feeling tab bar: translucent, hairline top edge, plain items
   // tinted when selected, room for the home indicator.
   .Nav {

@@ -2,7 +2,6 @@ import { useSelectedAction } from "../../../../../../../src/context/actionLogDat
 import { useActiveFactionId } from "../../../../../../../src/context/gameDataHooks";
 import CombatBanner from "./CombatBanner";
 import GiveNotes from "./GiveNotes";
-import styles from "./OffTurn.module.scss";
 import SecondaryPrompt, { isStrategyCardAction } from "./SecondaryPrompt";
 import TurnBanner from "./TurnBanner";
 import WaitingCard from "./WaitingCard";
@@ -11,7 +10,6 @@ import {
   AdditionalActions,
   FactionActionButtons,
   NextPlayerButtons,
-  StrategyCardColumn,
 } from "../../../main/phase/action/ActionPhase";
 
 export default function FactionActionPhase({
@@ -35,12 +33,9 @@ export default function FactionActionPhase({
           <SecondaryPrompt factionId={factionId} action={selectedAction} />
         ) : null}
         <CombatBanner factionId={factionId} />
-        <WaitingCard factionId={factionId} activeFactionId={activeFactionId} />
+        <WaitingCard activeFactionId={activeFactionId} />
         <div style={{ width: "95%" }}>
           <GiveNotes factionId={factionId} onlyTo={activeFactionId} />
-        </div>
-        <div className={styles.Rail}>
-          <StrategyCardColumn activeFactionId={activeFactionId} inline small />
         </div>
       </>
     );

@@ -16,6 +16,7 @@ import TimerDisplay from "../../../../../../../src/components/TimerDisplay/Timer
 import { useDisplayedTurnTime } from "../../../../../../../src/components/TurnTimer/TurnTimer";
 import FactionCircle from "../../../../../../../src/components/FactionCircle/FactionCircle";
 import FactionComponents from "../../../../../../../src/components/FactionComponents/FactionComponents";
+import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
 import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
 import LabeledDiv from "../../../../../../../src/components/LabeledDiv/LabeledDiv";
@@ -1806,13 +1807,10 @@ type CardWithFaction = StrategyCard & { faction: FactionId };
 export function StrategyCardColumn({
   activeFactionId,
   inline = false,
-  small = false,
 }: {
   activeFactionId: Optional<FactionId>;
   // Show at any width, in the flow of the page (the phone faction page).
   inline?: boolean;
-  // The tighter blocks used for large tables, for a secondary rail.
-  small?: boolean;
 }) {
   const strategyCards = useStrategyCards();
   const numFactions = useNumFactions();
@@ -1849,7 +1847,7 @@ export function StrategyCardColumn({
           <InitiativeBlock
             key={first.id}
             cards={cards}
-            compact={small || numFactions > 6}
+            compact={numFactions > 6}
             isActive={first.faction === activeFactionId}
           />
         );
@@ -1870,9 +1868,7 @@ function InitiativeBlock({
   const factionId = cards[0]?.faction as FactionId;
   const colors = useFactionColors(factionId);
   const isPassed = useIsFactionPassed(factionId);
-  const names = useFactionDisplayNameObject(factionId);
   const initiative = Math.min(...cards.map((card) => card.order));
-  const name = names.name.length > 14 ? names.shortName : names.name;
 
   return (
     <div
@@ -1885,7 +1881,7 @@ function InitiativeBlock({
       <div className={styles.InitiativeBody}>
         <div className={styles.InitiativeFaction}>
           <FactionIcon factionId={factionId} size={compact ? 16 : 18} />
-          <span>{name}</span>
+          <FactionLabel factionId={factionId} />
         </div>
         {cards.map((card) => {
           const used = !!card.used;
