@@ -269,9 +269,11 @@ function FactionHints({
       <span className={styles.FactionLabel}>
         <FactionIcon factionId={factionId} size={18} />
       </span>
-      {hints.map((hint) => (
-        <HintButton key={hint.key} hint={hint} />
-      ))}
+      <div className={styles.HintList}>
+        {hints.map((hint) => (
+          <HintButton key={hint.key} hint={hint} />
+        ))}
+      </div>
     </div>
   );
 }
