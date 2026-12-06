@@ -374,3 +374,10 @@ button.IconBtn {
   background-color: var(--panel-2);
   border: 1px solid var(--panel-4);
 }
+
+.NoWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}

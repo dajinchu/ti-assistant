@@ -40,6 +40,7 @@ import { rem } from "../../../../../../../src/util/util";
 import { computeVotes } from "../../../main/phase/agenda/AgendaPhase";
 import InfluenceCard from "./InfluenceCard";
 import { AgendaCard, VoteCard } from "./VoteCard";
+import WhensAfters from "./WhensAfters";
 
 function AgendaBody({ factionId }: { factionId: FactionId }) {
   const actionLog = useActionLog();
@@ -303,6 +304,11 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
           </LabeledDiv>
         )
       ) : null}
+      <WhensAfters
+        factionId={factionId}
+        agenda={localAgenda}
+        targets={targets}
+      />
       <div
         className="flexColumn"
         style={{ alignItems: "stretch", width: "100%" }}

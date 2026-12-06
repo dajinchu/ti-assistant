@@ -39,7 +39,7 @@ export interface Target {
   name: string;
 }
 
-function useUndoLabel() {
+export function useUndoLabel() {
   return useIntl().formatMessage({
     id: "SHCcel",
     description: "Label on a button that takes back a choice.",
@@ -141,7 +141,7 @@ function Option({
   );
 }
 
-function PlayerOption({
+export function PlayerOption({
   factionId,
   ...rest
 }: {
@@ -161,6 +161,58 @@ function PlayerOption({
         colored={false}
       />
     </Option>
+  );
+}
+
+// The big tappable outcomes: For/Against tiles, a faction grid when electing a
+// player, rows otherwise.
+export function OutcomeOptions({
+  agenda,
+  options,
+  selected,
+  tally,
+  disabled,
+  onPick,
+}: {
+  agenda: Agenda;
+  options: Target[];
+  selected: Optional<string>;
+  tally: Record<string, number>;
+  disabled?: boolean;
+  onPick: (id: string) => void;
+}) {
+  const layout =
+    agenda.elect === "For/Against"
+      ? styles.Two
+      : agenda.elect === "Player"
+        ? styles.Grid
+        : styles.List;
+  return (
+    <div className={`${styles.Options} ${layout}`}>
+      {options.map((t) =>
+        agenda.elect === "Player" ? (
+          <PlayerOption
+            key={t.id}
+            factionId={t.id as FactionId}
+            selected={selected === t.id}
+            tally={tally[t.id] ?? 0}
+            disabled={disabled}
+            onPick={() => onPick(t.id)}
+          />
+        ) : (
+          <Option
+            key={t.id}
+            selected={selected === t.id}
+            tally={tally[t.id] ?? 0}
+            disabled={disabled}
+            onPick={() => onPick(t.id)}
+            className={agenda.elect === "For/Against" ? styles.Big : ""}
+          >
+            {t.name}
+          </Option>
+        ),
+      )}
+    </div>
   );
 }
 
@@ -416,42 +468,18 @@ export function VoteCard({
 
   const abstain = targets.find((t) => t.id === "Abstain");
   const options = targets.filter((t) => t.id !== "Abstain");
-  const layout =
-    agenda.elect === "For/Against"
-      ? styles.Two
-      : agenda.elect === "Player"
-        ? styles.Grid
-        : styles.List;
-
   return (
     <Card label={label} style={{ width: "100%" }}>
       <div className={styles.Vote}>
         <InfluenceNeeded factionId={factionId} />
-        <div className={`${styles.Options} ${layout}`}>
-          {options.map((t) =>
-            agenda.elect === "Player" ? (
-              <PlayerOption
-                key={t.id}
-                factionId={t.id as FactionId}
-                selected={target === t.id}
-                tally={tally[t.id] ?? 0}
-                disabled={viewOnly}
-                onPick={() => pick(t.id)}
-              />
-            ) : (
-              <Option
-                key={t.id}
-                selected={target === t.id}
-                tally={tally[t.id] ?? 0}
-                disabled={viewOnly}
-                onPick={() => pick(t.id)}
-                className={agenda.elect === "For/Against" ? styles.Big : ""}
-              >
-                {t.name}
-              </Option>
-            ),
-          )}
-        </div>
+        <OutcomeOptions
+          agenda={agenda}
+          options={options}
+          selected={target}
+          tally={tally}
+          disabled={viewOnly}
+          onPick={pick}
+        />
         {abstain ? (
           <button
             className={styles.Abstain}

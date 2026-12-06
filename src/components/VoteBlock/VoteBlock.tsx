@@ -487,7 +487,7 @@ export function computeRemainingVotes(
   };
 }
 
-const RIDERS = [
+export const RIDERS = [
   "Galactic Threat",
   "Leadership Rider",
   "Diplomacy Rider",
