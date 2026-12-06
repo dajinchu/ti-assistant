@@ -146,6 +146,8 @@ export default function CombatHelper() {
             </span>
             <CombatParticipant factionId={activeCombat.defender} />
           </div>
+        </div>
+        <div className={styles.EndCombat}>
           <button
             disabled={viewOnly}
             onClick={() =>
