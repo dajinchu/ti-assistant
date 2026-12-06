@@ -220,7 +220,8 @@ export default function AttachmentSelectRadialMenu({
       ) : null}
       <Circle
         borderColor={borderColor}
-        backgroundColor="var(--background-color)"
+        backgroundColor="var(--interactive-bg)"
+        style={{ boxShadow: "0 0.1875rem 0 var(--ledge-color)" }}
         tag={tag}
         tagBorderColor={tagBorderColor}
         size={size}

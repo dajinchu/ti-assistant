@@ -74,8 +74,9 @@ export default function LangSelectHoverMenu({
       ref={menu}
     >
       <Circle
-        backgroundColor="var(--background-color)"
+        backgroundColor="var(--interactive-bg)"
         borderColor="var(--interactive-bg)"
+        style={{ boxShadow: "0 0.1875rem 0 var(--ledge-color)" }}
         size={size}
       >
         <LanguageIcon locale={selectedLocale} />

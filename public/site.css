@@ -402,16 +402,15 @@ button.primary:disabled {
   box-shadow: inset 0.35em 0 0 var(--interactive-bg);
 }
 
-/* Secondary: same footprint as a button, outlined instead of filled. */
+/* Secondary (.outline): same footprint as a button, one surface step darker
+   so it reads as the lesser choice. No outline; still has the ledge. */
 button.outline,
 a.outline {
-  --border-color: var(--interactive-bg);
-  --hover-color: var(--ivory);
-  background-color: var(--background-color);
+  background-color: var(--panel-3);
   color: var(--foreground-color);
-  border: 0.125rem solid var(--border-color);
+  border: none;
   border-radius: 0.1875rem;
-  box-shadow: none;
+  box-shadow: 0 0.1875rem 0 var(--ledge-color);
   padding: 0.25rem 0.75rem;
   text-align: center;
 }
@@ -422,18 +421,18 @@ a.outline {
 
 button.outline:not(:disabled):hover,
 a.outline:hover {
-  background-color: var(--disabled-bg);
-  border-color: var(--hover-color);
+  background-color: var(--hovered-bg);
 }
 
 button.outline:not(:disabled):active {
-  box-shadow: none;
+  transform: translateY(0.125rem);
+  box-shadow: 0 0.0625rem 0 var(--ledge-color);
 }
 
 button.outline:disabled {
-  border-color: var(--interactive-bg);
+  background-color: var(--disabled-bg);
   color: var(--disabled-fg);
-  background-color: var(--background-color);
+  box-shadow: none;
 }
 
 input[type="text"] {

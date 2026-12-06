@@ -215,8 +215,9 @@ export default function ExpeditionSelectRadialMenu({
         </React.Fragment>
       ) : null}
       <Circle
-        backgroundColor="var(--background-color)"
+        backgroundColor="var(--interactive-bg)"
         borderColor={borderColor}
+        style={{ boxShadow: "0 0.1875rem 0 var(--ledge-color)" }}
         tag={tag}
         tagBorderColor={tagBorderColor}
         size={size}

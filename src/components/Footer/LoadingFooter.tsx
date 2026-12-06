@@ -17,9 +17,6 @@ export default function LoadingFooter() {
     <>
       <button
         className={styles.MobileMenuButton}
-        style={{
-          backgroundColor: "#333",
-        }}
       >
         <div className={styles.MenuBar}></div>
         <div className={styles.MenuBar}></div>

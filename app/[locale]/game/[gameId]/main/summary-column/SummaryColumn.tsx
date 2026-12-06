@@ -88,7 +88,7 @@ export default function SummaryColumn() {
         paddingTop: undefined, // numFactions === 8 ? rem(48) : undefined,
       }}
     >
-      {numFactions < 8 ? <h3 className={styles.Heading}>{title}</h3> : null}
+      <h3 className={styles.Heading}>{title}</h3>
 
       {orderedFactionIds.map((factionId) => {
         return <FactionDiv key={factionId} factionId={factionId} />;

@@ -23,7 +23,12 @@ export function StaticFactionTimer({
   return <TimerDisplay time={factionTimer} style={style} width={width} />;
 }
 
-export function FactionTimer({ active, factionId, style }: FactionTimerProps) {
+export function FactionTimer({
+  active,
+  factionId,
+  style,
+  hideHours,
+}: FactionTimerProps & { hideHours?: boolean }) {
   const timers = useTimers();
   const timerFns = use(TimerContext);
   const viewOnly = useViewOnly();
@@ -37,7 +42,9 @@ export function FactionTimer({ active, factionId, style }: FactionTimerProps) {
     return timerFns.activateTimer(factionId);
   }, [factionId, viewOnly, timerFns, active]);
 
-  return <TimerDisplay time={factionTimer} style={style} />;
+  return (
+    <TimerDisplay time={factionTimer} hideHours={hideHours} style={style} />
+  );
 }
 
 export function FactionSecondaryTimer({

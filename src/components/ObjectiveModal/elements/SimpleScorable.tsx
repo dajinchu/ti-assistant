@@ -65,7 +65,9 @@ export default function SimpleScorable({
           width: "100%",
         }}
       >
-        {objective.name}
+        <span style={{ fontWeight: 700, lineHeight: 1.15 }}>
+          {objective.name}
+        </span>
         <div
           className="flexRow"
           style={{ flexWrap: "wrap", gap: rem(4), justifyContent: "center" }}

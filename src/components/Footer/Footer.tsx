@@ -200,9 +200,6 @@ export default function Footer() {
         className={`${styles.MobileMenuButton} ${
           showMobileMenu ? "selected" : ""
         }`}
-        style={{
-          backgroundColor: showMobileMenu ? "#444" : "#333",
-        }}
         onClick={() => setShowMobileMenu(!showMobileMenu)}
       >
         <div className={styles.MenuBar}></div>

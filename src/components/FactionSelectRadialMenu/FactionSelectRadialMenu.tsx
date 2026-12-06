@@ -213,13 +213,13 @@ export default function FactionSelectRadialMenu({
         tag={tag}
         tagBorderColor={tagBorderColor}
         size={size}
+        backgroundColor={
+          disabled ? "var(--background-color)" : "var(--interactive-bg)"
+        }
         style={
           disabled
-            ? {
-                color: "var(--disabled-bg)",
-                backgroundColor: "var(--background-color)",
-              }
-            : undefined
+            ? { color: "var(--disabled-bg)" }
+            : { boxShadow: "0 0.1875rem 0 var(--ledge-color)" }
         }
       />
     </div>

@@ -26,6 +26,7 @@ export function ClientOnlyHoverMenu({
   important,
 }: PropsWithChildren<HoverMenuProps>) {
   const [onClient, setOnClient] = useState(false);
+  const edged = borderColor !== "var(--interactive-bg)";
 
   useEffect(() => {
     setOnClient(true);
@@ -35,19 +36,8 @@ export function ClientOnlyHoverMenu({
     return (
       <div className="hoverParent largeFont" style={buttonStyle}>
         <div
-          className={styles.hoverLabel}
-          style={
-            {
-              "--color": borderColor,
-              border: borderless
-                ? undefined
-                : `var(--border-size) solid ${borderColor}`,
-              borderRadius: "0.3125rem",
-              padding: `0.25rem 0.5rem`,
-              whiteSpace: "nowrap",
-              backgroundColor: "var(--background-color)",
-            } as CSSProperties
-          }
+          className={`${styles.hoverLabel} ${edged ? styles.edged : ""}`}
+          style={{ "--edge-color": borderColor } as CSSProperties}
         >
           {label}
         </div>
@@ -93,6 +83,7 @@ export function HoverMenu({
   postContent,
   important,
 }: PropsWithChildren<HoverMenuProps>) {
+  const edged = borderColor !== "var(--interactive-bg)";
   const menu = useRef<HTMLDivElement>(null);
   const innerMenu = useRef<HTMLDivElement>(null);
   const [direction, setDirection] = useState("down");
@@ -234,32 +225,16 @@ export function HoverMenu({
       style={{ ...buttonDefaultStyle, ...buttonStyle }}
     >
       <div
-        className={`${styles.hoverLabel} ${side === "left" ? styles.left : ""} ${direction === "up" ? styles.up : ""}`}
-        style={
-          {
-            "--color": borderColor,
-            border: borderless
-              ? undefined
-              : `var(--border-size) solid ${borderColor}`,
-            borderRadius: "0.3125rem",
-            padding: `0.25rem 0.5rem`,
-            whiteSpace: "nowrap",
-            backgroundColor: "var(--background-color)",
-          } as CSSProperties
-        }
+        className={`${styles.hoverLabel} ${edged ? styles.edged : ""}`}
+        style={{ "--edge-color": borderColor } as CSSProperties}
       >
         {label}
       </div>
       <div className={classNames} style={hoverMenuStyle} ref={innerMenu}>
         {direction === "down" ? (
           <div
-            className={`${styles.innerHoverLabel} ${side === "left" ? styles.left : ""}`}
-            style={
-              {
-                "--color": borderColor,
-                padding: `0.25rem 0.5rem`,
-              } as CSSProperties
-            }
+            className={`${styles.innerHoverLabel} ${edged ? styles.edged : ""}`}
+            style={{ "--edge-color": borderColor } as CSSProperties}
           >
             {label}
           </div>
@@ -269,10 +244,8 @@ export function HoverMenu({
         {direction !== "up" && postContent ? postContent : null}
         {direction === "up" ? (
           <div
-            className={`${styles.innerHoverLabel} ${side === "left" ? styles.left : ""} ${styles.up}`}
-            style={{
-              padding: `0.25rem 0.5rem`,
-            }}
+            className={`${styles.innerHoverLabel} ${edged ? styles.edged : ""}`}
+            style={{ "--edge-color": borderColor } as CSSProperties}
           >
             {label}
           </div>

@@ -47,6 +47,8 @@ import {
   useFactionColors,
   useFactionSecondary,
   useIsFactionPassed,
+  useFactionDisplayNameObject,
+  useNumFactions,
   usePassedFactionIds,
 } from "../../../../../../../src/context/factionDataHooks";
 import {
@@ -1684,6 +1686,7 @@ function ActivePlayerColumn({
     <FactionTimer
       active={(!primaryCompleted || allSecondariesCompleted) && !activeCombat}
       factionId={activeFactionId}
+      hideHours
       style={
         turnTime
           ? { fontSize: rem(15), fontWeight: 700 }
@@ -1794,21 +1797,29 @@ function OnDeck({ factionId }: { factionId: FactionId }) {
 
 type CardWithFaction = StrategyCard & { faction: FactionId };
 
-// Initiative order: one row per picked strategy card.
+// Initiative order: one block per player, in turn order. Turn order follows a
+// player's lowest card, which sortStrategyCards already puts first. In 3-4
+// player games the block holds both of that player's cards.
 function StrategyCardColumn({
   activeFactionId,
 }: {
   activeFactionId: Optional<FactionId>;
 }) {
   const strategyCards = useStrategyCards();
+  const numFactions = useNumFactions();
 
   const orderedStrategyCards = sortStrategyCards(Object.values(strategyCards));
 
-  const cards: CardWithFaction[] = [];
+  const cardsByFaction: Partial<Record<FactionId, CardWithFaction[]>> = {};
   orderedStrategyCards.forEach((card) => {
-    if (card.faction) {
-      cards.push({ ...card, faction: card.faction });
+    const faction = card.faction;
+    if (!faction) {
+      return;
     }
+    if (!cardsByFaction[faction]) {
+      cardsByFaction[faction] = [];
+    }
+    cardsByFaction[faction]?.push({ ...card, faction });
   });
 
   return (
@@ -1820,46 +1831,70 @@ function StrategyCardColumn({
           defaultMessage="Initiative Order"
         />
       </h3>
-      {cards.map((card) => (
-        <InitiativeRow
-          key={card.id}
-          card={card}
-          isActive={card.faction === activeFactionId}
-        />
-      ))}
+      {Object.values(cardsByFaction).map((cards) => {
+        const first = cards[0];
+        if (!first) {
+          return null;
+        }
+        return (
+          <InitiativeBlock
+            key={first.id}
+            cards={cards}
+            compact={numFactions > 6}
+            isActive={first.faction === activeFactionId}
+          />
+        );
+      })}
     </div>
   );
 }
 
-function InitiativeRow({
-  card,
+function InitiativeBlock({
+  cards,
+  compact,
   isActive,
 }: {
-  card: CardWithFaction;
+  cards: CardWithFaction[];
+  compact: boolean;
   isActive: boolean;
 }) {
-  const colors = useFactionColors(card.faction);
-  const used = !!card.used;
+  const factionId = cards[0]?.faction as FactionId;
+  const colors = useFactionColors(factionId);
+  const isPassed = useIsFactionPassed(factionId);
+  const names = useFactionDisplayNameObject(factionId);
+  const initiative = Math.min(...cards.map((card) => card.order));
+  const name = names.name.length > 14 ? names.shortName : names.name;
+
   return (
     <div
-      className={`${styles.InitiativeRow} ${used ? styles.used : ""} ${
-        isActive ? styles.active : ""
-      }`}
+      className={`${styles.InitiativeBlock} ${isActive ? styles.active : ""} ${
+        isPassed ? styles.passed : ""
+      } ${compact ? styles.compact : ""}`}
+      style={{ "--fc": colors.color } as CSSProperties}
     >
-      <StrategyCardMini
-        number={strategyCardNumber(card)}
-        height={46}
-        faded={used}
-      />
-      <div className={styles.InitiativeText}>
-        <div className={styles.CardName}>
-          {card.name}
-          {used ? <span className={styles.Check}>&#x2713;</span> : null}
+      <div className={styles.InitiativeNumber}>{initiative}</div>
+      <div className={styles.InitiativeBody}>
+        <div className={styles.InitiativeFaction}>
+          <FactionIcon factionId={factionId} size={compact ? 16 : 18} />
+          <span>{name}</span>
         </div>
-        <div className={styles.Holder} style={{ color: colors.color }}>
-          <FactionIcon factionId={card.faction} size={20} />
-          <FactionComponents.Name factionId={card.faction} />
-        </div>
+        {cards.map((card) => {
+          const used = !!card.used;
+          return (
+            <div
+              key={card.id}
+              className={`${styles.InitiativeCard} ${used ? styles.used : ""}`}
+            >
+              <StrategyCardMini
+                number={strategyCardNumber(card)}
+                height={compact ? 20 : 24}
+                faded={used}
+              />
+              <span className={styles.CardName}>{card.name}</span>
+              {used ? <span className={styles.Check}>&#x2713;</span> : null}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
