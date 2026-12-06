@@ -14,7 +14,6 @@ import { useDataUpdate } from "../../util/api/dataUpdate";
 import { Events } from "../../util/api/events";
 import {
   CombatHint,
-  CombatHints,
   getCombatHints,
   getFactionUnits,
   GROUND_UNIT_TYPES,
@@ -69,11 +68,7 @@ const GROUND_STEPS: StepGroup[] = [
 
 // Shows the steps of the active combat and which of each player's
 // technologies, abilities, leaders and units matter at each step.
-export default function CombatHelper({
-  perspective,
-}: {
-  perspective?: FactionId;
-}) {
+export default function CombatHelper() {
   const activeCombat = useActiveCombat();
   const dataUpdate = useDataUpdate();
   const intl = useIntl();
@@ -83,11 +78,6 @@ export default function CombatHelper({
   const techs = useTechs();
   const viewOnly = useViewOnly();
   const [tab, setTab] = useState<Tab>("STEPS");
-  const [focus, setFocus] = useState<"attacker" | "defender">(
-    perspective && perspective === activeCombat?.defender
-      ? "defender"
-      : "attacker",
-  );
 
   const attacker = useFaction(activeCombat?.attacker ?? "Vuil'raith Cabal");
   const defender = useFaction(activeCombat?.defender ?? "Vuil'raith Cabal");
@@ -133,7 +123,7 @@ export default function CombatHelper({
       fullScreenOnMobile
       title={<CombatTypeName type={activeCombat.type} />}
     >
-      <div className={styles.CombatHelper} data-focus={focus}>
+      <div className={styles.CombatHelper}>
         <div className={styles.Participants}>
           <div className={styles.Role}>
             <span className={styles.RoleLabel}>
@@ -200,24 +190,6 @@ export default function CombatHelper({
               />
             </Chip>
           </ChipGroup>
-          <div className={styles.SideSwitch}>
-            <ChipGroup>
-              <Chip
-                selected={focus === "attacker"}
-                toggleFn={() => setFocus("attacker")}
-                fontSize={14}
-              >
-                <FactionIcon factionId={activeCombat.attacker} size={16} />
-              </Chip>
-              <Chip
-                selected={focus === "defender"}
-                toggleFn={() => setFocus("defender")}
-                fontSize={14}
-              >
-                <FactionIcon factionId={activeCombat.defender} size={16} />
-              </Chip>
-            </ChipGroup>
-          </div>
         </div>
         {tab === "STEPS" ? (
           <>
@@ -245,12 +217,10 @@ export default function CombatHelper({
                         {!empty ? (
                           <div className={styles.StepHints}>
                             <FactionHints
-                              className={styles.AttackerHints}
                               factionId={activeCombat.attacker}
                               hints={forAttacker}
                             />
                             <FactionHints
-                              className={styles.DefenderHints}
                               factionId={activeCombat.defender}
                               hints={forDefender}
                             />
@@ -262,26 +232,11 @@ export default function CombatHelper({
                 </Fragment>
               ))}
             </div>
-            <FoldedHints
-              className={styles.FoldedAttacker}
-              factionId={activeCombat.attacker}
-              hints={attackerHints}
-            />
-            <FoldedHints
-              className={styles.FoldedDefender}
-              factionId={activeCombat.defender}
-              hints={defenderHints}
-            />
           </>
         ) : (
           <div className={styles.Units}>
-            {[attacker, defender].map((faction, index) => (
-              <div
-                key={faction.id}
-                className={
-                  index === 0 ? styles.AttackerHints : styles.DefenderHints
-                }
-              >
+            {[attacker, defender].map((faction) => (
+              <div key={faction.id}>
                 <UnitTable
                   faction={faction}
                   types={
@@ -300,11 +255,9 @@ export default function CombatHelper({
 }
 
 function FactionHints({
-  className,
   factionId,
   hints,
 }: {
-  className?: string;
   factionId: FactionId;
   hints: CombatHint[];
 }) {
@@ -312,44 +265,13 @@ function FactionHints({
     return null;
   }
   return (
-    <div className={`${styles.FactionHints} ${className}`}>
+    <div className={styles.FactionHints}>
       <span className={styles.FactionLabel}>
         <FactionIcon factionId={factionId} size={18} />
       </span>
       {hints.map((hint) => (
         <HintButton key={hint.key} hint={hint} />
       ))}
-    </div>
-  );
-}
-
-// On narrow screens, lists the other player's items in one place.
-function FoldedHints({
-  className,
-  factionId,
-  hints,
-}: {
-  className?: string;
-  factionId: FactionId;
-  hints: CombatHints;
-}) {
-  const unique = new Map<string, CombatHint>();
-  for (const stepHints of Object.values(hints)) {
-    for (const hint of stepHints) {
-      unique.set(hint.key, hint);
-    }
-  }
-  if (unique.size === 0) {
-    return null;
-  }
-  return (
-    <div className={`${styles.Folded} ${className}`}>
-      <FactionIcon factionId={factionId} size={20} />
-      <div className={styles.FactionHints}>
-        {Array.from(unique.values()).map((hint) => (
-          <HintButton key={hint.key} hint={hint} />
-        ))}
-      </div>
     </div>
   );
 }
@@ -371,9 +293,6 @@ function HintButton({ hint }: { hint: CombatHint }) {
         <span className={styles.HintTag}>
           {leaderTypeString(hint.leaderType, intl)}
         </span>
-      ) : null}
-      {hint.summary ? (
-        <span className={styles.HintSummary}>{hint.summary}</span>
       ) : null}
     </button>
   );

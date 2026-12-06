@@ -1,8 +1,8 @@
 import { createIntl, createIntlCache, IntlShape } from "react-intl";
 import {
+  COMBAT_HINTS,
   CombatHintData,
   CombatStep,
-  getCombatHintData,
   getGenericUnits,
 } from "../../server/data/combat";
 import { getFactions } from "../../server/data/factions";
@@ -19,7 +19,6 @@ export interface CombatHint {
   kind: CombatHintData["kind"];
   name: string;
   description?: string;
-  summary?: string;
   leaderType?: LeaderType;
   techType?: TechType;
   unit?: Unit;
@@ -215,7 +214,7 @@ export function getCombatHints({
   const englishFaction = baseFaction
     ? buildMergeFunction(expansions)(baseFaction)
     : undefined;
-  for (const data of getCombatHintData(intl)) {
+  for (const data of COMBAT_HINTS) {
     // Techs only need to be owned: Nekro can gain other factions' techs.
     if (data.kind !== "TECH" && data.faction && data.faction !== faction.id) {
       continue;
@@ -235,11 +234,10 @@ export function getCombatHints({
     if (steps.length === 0) {
       continue;
     }
-    const found = getHint(data, faction, englishFaction, leaders, techs);
-    if (!found) {
+    const hint = getHint(data, faction, englishFaction, leaders, techs);
+    if (!hint) {
       continue;
     }
-    const hint: CombatHint = { ...found, summary: data.summary };
     for (const step of steps) {
       // Unit abilities already cover these steps.
       if (hint.unit && UNIT_ABILITY_STEPS.includes(step)) {

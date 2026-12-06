@@ -36,6 +36,6 @@ export function useCombatHelperAutoOpen(factionId?: FactionId) {
     }
     openedCombats.add(key);
     startedOnThisDevice = false;
-    openModal(<CombatHelper perspective={factionId} />);
+    openModal(<CombatHelper />);
   }, [activeCombat, combats.length, factionId, openModal]);
 }
