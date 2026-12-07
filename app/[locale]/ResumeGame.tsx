@@ -38,6 +38,14 @@ export default function ResumeGame({ prevGameId }: { prevGameId?: string }) {
       router.replace(gamePath(stored.gameId, stored.factionId));
       return;
     }
+    // First launch of an install made from a game page: the installed app has
+    // its own empty storage, so the start URL carries the game instead.
+    const params = new URLSearchParams(window.location.search);
+    const resume = params.get("resume");
+    if (launch && !stored && isStandalone() && resume) {
+      router.replace(gamePath(resume, params.get("faction") ?? undefined));
+      return;
+    }
     setLast(stored);
   }, [router]);
 

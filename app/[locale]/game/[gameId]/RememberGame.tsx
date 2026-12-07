@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { Optional } from "../../../../src/util/types/types";
 import { useGameId } from "../../../../src/context/dataHooks";
 import { useFactionDisplayNameObject } from "../../../../src/context/factionDataHooks";
 import {
@@ -18,6 +19,7 @@ export default function RememberGame() {
   const pathname = usePathname();
   const gameId = useGameId();
   const factionId = gameId ? factionFromPathname(pathname, gameId) : undefined;
+  useGameManifest(gameId, factionId);
 
   if (factionId) {
     return <RememberFaction gameId={gameId} factionId={factionId} />;
@@ -53,4 +55,28 @@ function RememberFaction({
     });
   }, [gameId, factionId, name, loaded]);
   return null;
+}
+
+// Point the page's manifest at one whose start URL names this game, so
+// Add to Home Screen from here opens straight into it the first time.
+function useGameManifest(gameId: string, factionId: Optional<string>) {
+  useEffect(() => {
+    const link = document.querySelector<HTMLLinkElement>(
+      'link[rel="manifest"]',
+    );
+    if (!link || !gameId) {
+      return;
+    }
+    const original = link.getAttribute("href");
+    const params = new URLSearchParams({ game: gameId });
+    if (factionId) {
+      params.set("faction", factionId);
+    }
+    link.setAttribute("href", `/api/manifest?${params.toString()}`);
+    return () => {
+      if (original) {
+        link.setAttribute("href", original);
+      }
+    };
+  }, [gameId, factionId]);
 }
