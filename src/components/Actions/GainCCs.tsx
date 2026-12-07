@@ -9,11 +9,17 @@ import { getGainedCCs } from "../../util/actionLog";
 import { useDataUpdate } from "../../util/api/dataUpdate";
 import { Events } from "../../util/api/events";
 import NumberInput from "../NumberInput/NumberInput";
+import styles from "./GainCCs.module.scss";
 
 export default function GainCommandTokens({
   factionId,
+  stepper = false,
+  caption = true,
 }: {
   factionId: FactionId;
+  // A minus / plus stepper with a big number, for the phone.
+  stepper?: boolean;
+  caption?: boolean;
 }) {
   const currentTurn = useCurrentTurn();
   const faction = useFaction(factionId);
@@ -29,6 +35,40 @@ export default function GainCommandTokens({
   }
 
   const gainedCCs = getGainedCCs(currentTurn, factionId);
+
+  if (stepper) {
+    const maxValue = 16 - faction.commandCounters + gainedCCs;
+    const change = (value: number) =>
+      dataUpdate(Events.ManualCCUpdateEvent(factionId, value - gainedCCs));
+    return (
+      <div className={styles.Stepper}>
+        <button
+          aria-label="-1"
+          disabled={viewOnly || gainedCCs <= 0}
+          onClick={() => change(gainedCCs - 1)}
+        >
+          &minus;
+        </button>
+        <span className={styles.Count}>{gainedCCs}</span>
+        <button
+          aria-label="+1"
+          disabled={viewOnly || gainedCCs >= maxValue}
+          onClick={() => change(gainedCCs + 1)}
+        >
+          +
+        </button>
+        {caption ? (
+          <span className={styles.Caption}>
+            <FormattedMessage
+              id="x+prCn"
+              description="Tokens used to perform tactical and strategic actions."
+              defaultMessage="Command Tokens"
+            />
+          </span>
+        ) : null}
+      </div>
+    );
+  }
 
   return (
     <div className="flexRow" style={{ gap: "0.25rem" }}>

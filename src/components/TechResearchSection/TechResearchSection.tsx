@@ -9,6 +9,7 @@ import { Events } from "../../util/api/events";
 import { hasTech } from "../../util/api/techs";
 import { ActionLog, Optional } from "../../util/types/types";
 import LabeledDiv from "../LabeledDiv/LabeledDiv";
+import PhoneTechPicker from "./PhoneTechPicker";
 import TechSelectHoverMenu from "../TechSelectHoverMenu/TechSelectHoverMenu";
 import styles from "./TechResearchSection.module.scss";
 
@@ -63,6 +64,24 @@ function getResearchableTechs(
   return availableTechs;
 }
 
+function TechMenu({
+  phone,
+  ...props
+}: {
+  phone: boolean;
+  factionId: FactionId;
+  ignorePrereqs?: boolean;
+  label: string;
+  techs: Tech[];
+  selectTech: (tech: Tech) => void;
+}) {
+  return phone ? (
+    <PhoneTechPicker {...props} />
+  ) : (
+    <TechSelectHoverMenu {...props} />
+  );
+}
+
 export default function TechResearchSection({
   label,
   factionId,
@@ -72,6 +91,7 @@ export default function TechResearchSection({
   hideWrapper = false,
   hideResearchedTechs = false,
   numTechs = 1,
+  phone = false,
   shareKnowledge = false,
   style,
 }: {
@@ -83,6 +103,8 @@ export default function TechResearchSection({
   hideWrapper?: boolean;
   hideResearchedTechs?: boolean;
   numTechs?: number;
+  // The phone's button and list instead of the hover menu.
+  phone?: boolean;
   shareKnowledge?: boolean;
   style?: CSSProperties;
 }) {
@@ -135,7 +157,8 @@ export default function TechResearchSection({
       )}
       {!viewOnly && researchedTechs.length < numTechs ? (
         factionId !== "Nekro Virus" || gain ? (
-          <TechSelectHoverMenu
+          <TechMenu
+            phone={phone}
             factionId={factionId}
             ignorePrereqs={gain}
             label={

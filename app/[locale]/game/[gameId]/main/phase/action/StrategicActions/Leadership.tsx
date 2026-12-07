@@ -43,7 +43,7 @@ function Secondary({
   if (bare) {
     return (
       <Conditional appSection="COMMAND_COUNTERS">
-        <GainCommandTokens factionId={factionId} />
+        <GainCommandTokens factionId={factionId} stepper />
       </Conditional>
     );
   }

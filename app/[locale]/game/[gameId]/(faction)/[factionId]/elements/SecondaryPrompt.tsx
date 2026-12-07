@@ -12,7 +12,8 @@ import { useFactionSecondary } from "../../../../../../../src/context/factionDat
 import { Optional } from "../../../../../../../src/util/types/types";
 import { useDataUpdate } from "../../../../../../../src/util/api/dataUpdate";
 import { Events } from "../../../../../../../src/util/api/events";
-import { AdditionalActions } from "../../../main/phase/action/ActionPhase";
+import Conditional from "../../../../../../../src/components/Conditional/Conditional";
+import TechResearchSection from "../../../../../../../src/components/TechResearchSection/TechResearchSection";
 import StrategicActions from "../../../main/phase/action/StrategicActions/StrategicActions";
 import styles from "./OffTurn.module.scss";
 
@@ -116,12 +117,15 @@ export default function SecondaryPrompt({
           </button>
         )}
       </div>
-      {action === "Technology" ? (
-        <AdditionalActions
-          factionId={factionId}
-          style={{ width: "100%" }}
-          secondaryOnly={true}
-        />
+      {action === "Technology" && factionId !== "Nekro Virus" ? (
+        <Conditional appSection="TECHS">
+          <TechResearchSection
+            factionId={factionId}
+            numTechs={factionId === "Universities of Jol-Nar" ? 2 : 1}
+            hideWrapper
+            phone
+          />
+        </Conditional>
       ) : null}
       <CardSecondary factionId={factionId} action={action} />
       {pending ? (

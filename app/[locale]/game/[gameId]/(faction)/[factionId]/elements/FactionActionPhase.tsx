@@ -3,6 +3,7 @@ import { useActiveFactionId } from "../../../../../../../src/context/gameDataHoo
 import CombatBanner from "./CombatBanner";
 import GiveNotes from "./GiveNotes";
 import SecondaryPrompt, { isStrategyCardAction } from "./SecondaryPrompt";
+import StrategyPanels, { hasPhoneStrategyPanels } from "./StrategyPanels";
 import TurnBanner from "./TurnBanner";
 import WaitingCard from "./WaitingCard";
 import { useCombatHelperAutoOpen } from "../../../../../../../src/components/CombatHelper/useCombatHelperAutoOpen";
@@ -46,11 +47,15 @@ export default function FactionActionPhase({
         className="flexColumn"
         style={{ width: "95%", alignItems: "flex-start" }}
       >
-        <AdditionalActions
-          factionId={factionId}
-          style={{ width: "100%", alignItems: "flex-start" }}
-          primaryOnly={true}
-        />
+        {selectedAction && hasPhoneStrategyPanels(selectedAction, factionId) ? (
+          <StrategyPanels factionId={factionId} action={selectedAction} />
+        ) : (
+          <AdditionalActions
+            factionId={factionId}
+            style={{ width: "100%", alignItems: "flex-start" }}
+            primaryOnly={true}
+          />
+        )}
         <GiveNotes factionId={factionId} />
       </div>
       {selectedAction ? (
