@@ -145,7 +145,7 @@ export default function UndoButton({ gameId }: { gameId: string }) {
             fontSize: "1rem",
           }}
           aria-label={intl.formatMessage({
-            id: "kD1p0r",
+            id: "YWivzc",
             description:
               "Label on a button that redoes the last undone action.",
             defaultMessage: "Redo",
