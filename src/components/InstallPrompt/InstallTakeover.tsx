@@ -10,6 +10,7 @@ import {
   isPhoneGamePath,
   markInstallSeen,
   promptInstall,
+  safariMajorVersion,
   setInstallSheetOpen,
   useInstallKind,
   useInstallSheetOpen,
@@ -80,16 +81,7 @@ function Sheet({
           description: "Button that installs the app on the device.",
         })}
       </button>
-    ) : kind === "ios" ? (
-      <button className={`primary ${styles.Primary}`} onClick={close}>
-        {intl.formatMessage({
-          id: "8pDaHZ",
-          defaultMessage: "Got it",
-          description:
-            "Button that closes the install instructions on the last step.",
-        })}
-      </button>
-    ) : (
+    ) : kind === "ios" ? null : (
       <button
         className={`primary ${styles.Primary}`}
         onClick={async () => {
@@ -120,7 +112,9 @@ function Sheet({
 
   return (
     <div className={styles.Sheet} role="dialog" aria-modal="true">
-      <div className={styles.Column}>
+      <div
+        className={`${styles.Column} ${kind === "ios" ? styles.pointing : ""}`}
+      >
         <div className={styles.Head}>
           <h2 className={styles.Headline}>
             {intl.formatMessage({
@@ -164,6 +158,32 @@ function Sheet({
           </button>
         </div>
       </div>
+      {kind === "ios" ? <SafariPointer /> : null}
+    </div>
+  );
+}
+
+// A bouncing arrow at the bottom edge, over where Safari's first button sits:
+// the page menu at the left of the address bar from iOS 26, the centred
+// Share button before that. Assumes Safari's default bottom bar.
+function SafariPointer() {
+  const version = safariMajorVersion();
+  const legacy = version !== undefined && version < 26;
+  return (
+    <div
+      className={styles.Pointer}
+      style={{ left: legacy ? "50%" : "30%" }}
+      aria-hidden
+    >
+      <svg viewBox="0 0 24 32" fill="none">
+        <path
+          d="M12 2v24M4 18l8 8 8-8"
+          stroke="currentColor"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
     </div>
   );
 }

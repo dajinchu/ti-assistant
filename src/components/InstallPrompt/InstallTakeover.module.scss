@@ -75,6 +75,7 @@
 }
 
 .NotNow {
+  align-self: center;
   background: none;
   border: none;
   box-shadow: none;
@@ -261,4 +262,43 @@
   .Ring {
     animation: none;
   }
+}
+
+.Pointer {
+  position: fixed;
+  bottom: max(0.25rem, env(safe-area-inset-bottom));
+  width: 2rem;
+  height: 2.75rem;
+  margin-left: -1rem;
+  color: #e6c75c;
+  filter: drop-shadow(0 0 0.5rem rgba(230, 199, 92, 0.6));
+  animation: point 1.1s ease-in-out infinite;
+  pointer-events: none;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@keyframes point {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Pointer {
+    animation: none;
+  }
+}
+
+// Room under "Not now" for the arrow pointing at Safari's bar.
+.Column.pointing {
+  padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
 }

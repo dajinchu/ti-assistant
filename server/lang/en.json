@@ -339,10 +339,6 @@
     "defaultMessage": "Win Rate",
     "description": "Label for a section describing the win rate."
   },
-  "8pDaHZ": {
-    "defaultMessage": "Got it",
-    "description": "Button that closes the install instructions on the last step."
-  },
   "8v2LV4": {
     "defaultMessage": "Increase",
     "description": "Label for a button that raises a number by one."
