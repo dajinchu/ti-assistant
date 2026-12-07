@@ -3,6 +3,8 @@ import { DatabaseFnsContext } from "../../context/contexts";
 import { updateGameData } from "./handler";
 import { getOppositeHandler } from "./opposite";
 import { updateActionLog } from "./update";
+import { clearRedo, popRedo, pushRedo } from "../redo";
+import { getHandler } from "./gameLog";
 import { poster } from "./util";
 
 export function useUndo() {
@@ -14,6 +16,11 @@ export function useUndo() {
 
     const now = Date.now();
     const gameTime: number = databaseFns.getValue("timers.game") ?? 0;
+
+    const log: ActionLogEntry<GameUpdateData>[] =
+      databaseFns.getValue("actionLog") ?? [];
+    const undone = log[0];
+    const expectedTop = log[1]?.timestampMillis;
 
     const updatePromise = poster(
       `/api/${gameId}/dataUpdate`,
@@ -50,9 +57,60 @@ export function useUndo() {
       return storedGameData;
     }, "CLIENT");
 
+    const afterLog: ActionLogEntry<GameUpdateData>[] =
+      databaseFns.getValue("actionLog") ?? [];
+    const applied =
+      !!undone && afterLog[0]?.timestampMillis !== undone.timestampMillis;
+    if (applied) {
+      pushRedo(gameId, undone.data, expectedTop);
+    }
+
     try {
       return await updatePromise;
     } catch (_) {
+      clearRedo();
+      databaseFns.reset();
+    }
+  };
+}
+
+// Sends the most recently undone update again, exactly like the original tap.
+export function useRedo() {
+  const databaseFns = use(DatabaseFnsContext);
+  return async (gameId: string) => {
+    const data = popRedo(gameId);
+    if (!data) {
+      return;
+    }
+    const sent = structuredClone(data);
+    const now = Date.now();
+    const gameTime: number = databaseFns.getValue("timers.game") ?? 0;
+
+    let valid = false;
+    databaseFns.update((storedGameData) => {
+      const handler = getHandler(storedGameData, sent);
+      if (!handler || !handler.validate()) {
+        return storedGameData;
+      }
+      valid = true;
+      updateGameData(storedGameData, handler.getUpdates());
+      const gameTimer = storedGameData.timers?.game;
+      updateActionLog(storedGameData, handler, now, gameTimer ?? 0);
+      if (storedGameData.timers) {
+        storedGameData.timers.paused = false;
+      }
+      return storedGameData;
+    }, "CLIENT");
+
+    if (!valid) {
+      clearRedo();
+      return;
+    }
+
+    try {
+      return await poster(`/api/${gameId}/dataUpdate`, sent, now, gameTime);
+    } catch (_) {
+      clearRedo();
       databaseFns.reset();
     }
   };

@@ -4,7 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useIntl } from "react-intl";
 import { useActionLog } from "../../context/dataHooks";
 import UndoSVG from "../../icons/ui/Undo";
-import { useUndo } from "../../util/api/undo";
+import { useRedo, useUndo } from "../../util/api/undo";
+import { clearRedo, syncRedoWithLog, useRedoCount } from "../../util/redo";
+import RedoSVG from "../../icons/ui/Redo";
 import { rem } from "../../util/util";
 import { usePathname } from "next/navigation";
 
@@ -12,7 +14,10 @@ export default function UndoButton({ gameId }: { gameId: string }) {
   const actionLog = useActionLog();
   const pathname = usePathname();
   const undo = useUndo();
+  const redo = useRedo();
+  const redoCount = useRedoCount(gameId);
   const intl = useIntl();
+  const newestTimestamp = actionLog?.[0]?.timestampMillis;
   // Two taps: the first arms the button, the second undoes. It disarms itself
   // after a few seconds.
   const [armed, setArmed] = useState(false);
@@ -20,16 +25,33 @@ export default function UndoButton({ gameId }: { gameId: string }) {
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  // Drop the redo stack when the game changes or someone else acts.
+  useEffect(() => {
+    syncRedoWithLog(gameId, newestTimestamp);
+  }, [gameId, newestTimestamp]);
+  useEffect(() => () => clearRedo(), [gameId]);
+
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
-      if (!gameId || !actionLog || actionLog.length === 0) {
+      if (!gameId || !pathname.includes("/game/")) {
         return;
       }
-      if (event.ctrlKey && event.key === "z") {
+      if (!event.ctrlKey) {
+        return;
+      }
+      const key = event.key.toLowerCase();
+      if (key === "y" || (key === "z" && event.shiftKey)) {
+        if (redoCount > 0) {
+          event.preventDefault();
+          redo(gameId);
+        }
+        return;
+      }
+      if (key === "z" && actionLog && actionLog.length > 0) {
         undo(gameId);
       }
     },
-    [gameId, actionLog],
+    [gameId, actionLog, redoCount, pathname],
   );
 
   useEffect(() => {
@@ -40,20 +62,13 @@ export default function UndoButton({ gameId }: { gameId: string }) {
     };
   }, [handleKeyDown]);
 
-  if (!actionLog || actionLog.length === 0) {
-    return null;
-  }
-
   if (!pathname.includes("/game/")) {
     return null;
   }
 
-  const latestEntry = actionLog.at(actionLog.length - 1);
-  if (!latestEntry) {
-    return null;
-  }
+  const hasLog = !!actionLog && actionLog.length > 0;
 
-  return (
+  const undoButton = (
     <button
       className="iconButton"
       onKeyDown={(event) => {
@@ -112,5 +127,36 @@ export default function UndoButton({ gameId }: { gameId: string }) {
         defaultMessage="Undo"
       /> */}
     </button>
+  );
+
+  return (
+    <>
+      {hasLog ? undoButton : null}
+      {redoCount > 0 ? (
+        <button
+          className="iconButton"
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            borderRadius: "100%",
+            width: rem(32),
+            height: rem(32),
+            fontSize: "1rem",
+          }}
+          aria-label={intl.formatMessage({
+            id: "kD1p0r",
+            description:
+              "Label on a button that redoes the last undone action.",
+            defaultMessage: "Redo",
+          })}
+          onClick={() => redo(gameId)}
+        >
+          <div className="flexRow" style={{ width: rem(24), height: rem(24) }}>
+            <RedoSVG />
+          </div>
+        </button>
+      ) : null}
+    </>
   );
 }
