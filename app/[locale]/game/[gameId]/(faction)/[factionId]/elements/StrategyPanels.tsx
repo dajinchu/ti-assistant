@@ -190,7 +190,7 @@ function SecondaryRow({
   return (
     <div className={styles.Row}>
       <div className={styles.RowHead}>
-        <FactionLabel factionId={factionId} iconSize={26} />
+        <FactionLabel factionId={factionId} iconSize={30} layout="stacked" />
       </div>
       <SecondaryBody action={action} factionId={factionId} />
       <div className={styles.Choices}>
