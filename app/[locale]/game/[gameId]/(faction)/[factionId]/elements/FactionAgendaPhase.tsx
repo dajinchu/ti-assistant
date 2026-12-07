@@ -420,7 +420,7 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
             </LabeledDiv>
           )
         ) : null}
-        {selectedTargets.length === 1 || tieBreak ? (
+        {isSpeaker && (selectedTargets.length === 1 || tieBreak) ? (
           <div
             className="flexRow"
             style={{ width: "100%", justifyContent: "center" }}
