@@ -154,40 +154,6 @@ function AddRow({ label }: { label: string }) {
   );
 }
 
-// 5. The Add button, with Open as Web App left on.
-function AddButton({ label }: { label: string }) {
-  return (
-    <Thumb>
-      <rect className={styles.Sheet} width="160" height="64" rx="12" />
-      <circle className={styles.Row} cx="20" cy="18" r="11" />
-      <path className={styles.GlyphDim} d="M16 14l8 8M24 14l-8 8" />
-      <rect className={styles.Bar} x="42" y="15" width="56" height="6" rx="3" />
-      <rect
-        className={styles.AddPill}
-        x="110"
-        y="7"
-        width="42"
-        height="22"
-        rx="11"
-      />
-      <text className={styles.AddText} x="131" y="22" textAnchor="middle">
-        {label}
-      </text>
-      <Ring x={107} y={4} w={48} h={28} r={14} />
-      <rect className={styles.Bar} x="14" y="45" width="70" height="6" rx="3" />
-      <rect
-        className={styles.Toggle}
-        x="118"
-        y="39"
-        width="30"
-        height="18"
-        rx="9"
-      />
-      <circle className={styles.Knob} cx="139" cy="48" r="7" />
-    </Thumb>
-  );
-}
-
 // Before iOS 26: the Share button in the bottom toolbar.
 function Toolbar() {
   return (
@@ -202,30 +168,6 @@ function Toolbar() {
       <path className={styles.GlyphDim} d="M106 35h14v14h-14zM113 35v14" />
       <path className={styles.GlyphDim} d="M138 37h10v10h-10zM141 34h10v10" />
       <Ring x={65} y={26} w={30} h={30} r={8} />
-    </Thumb>
-  );
-}
-
-// Before iOS 26: the Add button, plain text, no Web App switch.
-function LegacyAdd({ label }: { label: string }) {
-  return (
-    <Thumb>
-      <rect className={styles.Sheet} width="160" height="64" rx="12" />
-      <rect className={styles.Bar} x="14" y="15" width="34" height="6" rx="3" />
-      <rect className={styles.Bar} x="60" y="15" width="56" height="6" rx="3" />
-      <text className={styles.AddLink} x="146" y="22" textAnchor="end">
-        {label}
-      </text>
-      <Ring x={118} y={6} w={36} h={24} r={8} />
-      <rect
-        className={styles.Row}
-        x="10"
-        y="38"
-        width="20"
-        height="20"
-        rx="5"
-      />
-      <rect className={styles.Bar} x="40" y="45" width="70" height="6" rx="3" />
     </Thumb>
   );
 }
@@ -249,12 +191,6 @@ export function IosSteps() {
     description:
       "Name of the iPhone menu action that installs a website as an app.",
   });
-  const add = intl.formatMessage({
-    id: "VyghAo",
-    defaultMessage: "Add",
-    description:
-      "Name of the Add button in the iPhone Add to Home Screen dialog.",
-  });
 
   const version = safariMajorVersion();
   const legacy = version !== undefined && version < 26;
@@ -277,11 +213,7 @@ export function IosSteps() {
     ),
   };
   const steps: { thumb: ReactNode; caption: ReactNode }[] = legacy
-    ? [
-        shareStep,
-        addToHomeStep,
-        { thumb: <LegacyAdd label={add} />, caption: add },
-      ]
+    ? [shareStep, addToHomeStep]
     : [
         {
           thumb: <AddressBar />,
@@ -290,7 +222,6 @@ export function IosSteps() {
         shareStep,
         { thumb: <ViewMore />, caption: viewMore },
         addToHomeStep,
-        { thumb: <AddButton label={add} />, caption: add },
       ];
 
   return (

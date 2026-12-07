@@ -10623,10 +10623,6 @@
     "defaultMessage": "The Terror Between",
     "description": "Title of Faction Unit: The Terror Between"
   },
-  "VyghAo": {
-    "defaultMessage": "Add",
-    "description": "Name of the Add button in the iPhone Add to Home Screen dialog."
-  },
   "W9OGxl": {
     "defaultMessage": "Cybernetic",
     "description": "Title of yellow techs."
@@ -11567,6 +11563,10 @@
     "defaultMessage": "Choose",
     "description": "Badge on a component action: make a choice next."
   },
+  "j0v49B": {
+    "defaultMessage": "Close",
+    "description": "Label for the button that closes a picker sheet."
+  },
   "j3n7Nr": {
     "defaultMessage": "Tech Skips",
     "description": "Text on a button that will show planets with tech skips."
@@ -11946,6 +11946,10 @@
   "yBACfb": {
     "defaultMessage": "Main Screen",
     "description": "Text on a button that opens the main screen of the assistant."
+  },
+  "yJZeNG": {
+    "defaultMessage": "Search",
+    "description": "Placeholder for the search field in a picker sheet."
   },
   "yOqXY2": {
     "defaultMessage": "Rider: {rider}",
