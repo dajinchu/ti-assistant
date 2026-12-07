@@ -115,10 +115,6 @@
     "defaultMessage": "End Combat",
     "description": "Text on a button that ends the current combat."
   },
-  "1DmarD": {
-    "defaultMessage": "Next",
-    "description": "Button that shows the next install step."
-  },
   "1FJW5b": {
     "defaultMessage": "Passed",
     "description": "Shows that the viewing player has passed and takes no more turns this round."
@@ -3646,10 +3642,6 @@
   "Dg3QhI": {
     "defaultMessage": "Gain tech",
     "description": "Badge on a component action: gain a technology next."
-  },
-  "Dk6c1o": {
-    "defaultMessage": "More",
-    "description": "Name of a menu entry in the iPhone browser that may hold Add to Home Screen."
   },
   "Dw1fzR": {
     "defaultMessage": "Update Planets",
@@ -7463,6 +7455,10 @@
     "defaultMessage": "Camera unavailable",
     "description": "Error shown when the camera cannot be opened to scan a QR code."
   },
+  "QYbjDt": {
+    "defaultMessage": "View More",
+    "description": "Name of the button in the iPhone share sheet that shows more actions."
+  },
   "Qo4+d0": {
     "defaultMessage": "w/ Tech",
     "description": "Label for a section for a stat with a tech."
@@ -10818,10 +10814,6 @@
   "Xf1B6k": {
     "defaultMessage": "Aeterna Points",
     "description": "The title of points granted from using Aeterna."
-  },
-  "XtEKZ5": {
-    "defaultMessage": "or",
-    "description": "Joins two alternatives, as in: this icon or that icon."
   },
   "Xxcha Kingdom.Abilities.Peace Accords.Description": {
     "defaultMessage": "After you resolve the primary or secondary ability of the \"Diplomacy\" strategy card, you may gain control of 1 planet other than Mecatol Rex that does not contain any units and is in a system that is adjacent to a planet you control.",

@@ -1,12 +1,22 @@
 import { SVGProps } from "react";
 
 // Simple hand-drawn glyphs (not Apple artwork).
-export function DotsIcon(props: SVGProps<SVGSVGElement>) {
+// Safari's page menu button, at the left of the address bar.
+export function PageMenuIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
-      <circle cx="5.5" cy="12" r="2" />
-      <circle cx="12" cy="12" r="2" />
-      <circle cx="18.5" cy="12" r="2" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      {...props}
+    >
+      <rect x="3.5" y="3.5" width="7" height="5" rx="1.5" />
+      <path d="M10.5 6h2" />
+      <path d="M3.5 13h17M3.5 18.5h12" />
     </svg>
   );
 }

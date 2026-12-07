@@ -16,13 +16,13 @@ import {
   usePhoneWidth,
 } from "../../util/install";
 import { useEscapeToClose } from "../../util/useEscapeToClose";
-import { useIosSteps } from "./IosSteps";
+import { IosSteps } from "./IosSteps";
 import styles from "./InstallTakeover.module.scss";
 
 // Full-screen "install the app" sheet, shown the first time this device views
 // a game on a phone, and again from the nav bar entry. Android/Chromium gets a
 // real Install button (beforeinstallprompt); iOS Safari gets illustrated
-// steps, since sites cannot trigger Add to Home Screen on iOS.
+// steps in a stack, since sites cannot trigger Add to Home Screen on iOS.
 // Layout idea (icon steps) borrowed from @khmyznikov/pwa-install, MIT.
 export default function InstallTakeover() {
   const pathname = usePathname();
@@ -69,7 +69,6 @@ function Sheet({
   close: () => void;
 }) {
   const intl = useIntl();
-  const steps = useIosSteps();
   const [copied, setCopied] = useState(false);
 
   const primary =
@@ -82,22 +81,13 @@ function Sheet({
         })}
       </button>
     ) : kind === "ios" ? (
-      <button
-        className={`primary ${styles.Primary}`}
-        onClick={steps.last ? close : steps.next}
-      >
-        {steps.last
-          ? intl.formatMessage({
-              id: "8pDaHZ",
-              defaultMessage: "Got it",
-              description:
-                "Button that closes the install instructions on the last step.",
-            })
-          : intl.formatMessage({
-              id: "1DmarD",
-              defaultMessage: "Next",
-              description: "Button that shows the next install step.",
-            })}
+      <button className={`primary ${styles.Primary}`} onClick={close}>
+        {intl.formatMessage({
+          id: "8pDaHZ",
+          defaultMessage: "Got it",
+          description:
+            "Button that closes the install instructions on the last step.",
+        })}
       </button>
     ) : (
       <button
@@ -150,7 +140,7 @@ function Sheet({
         </div>
         <div className={styles.Body}>
           {kind === "ios" ? (
-            steps.view
+            <IosSteps />
           ) : kind === "ios-other" ? (
             <p className={styles.Safari}>
               {intl.formatMessage({
