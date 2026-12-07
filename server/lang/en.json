@@ -5071,6 +5071,10 @@
     "defaultMessage": "Decrease",
     "description": "Label for a button that lowers a number by one."
   },
+  "MT9r3I": {
+    "defaultMessage": "Undo",
+    "description": "Label on a button that undoes the last action."
+  },
   "MY1df7": {
     "defaultMessage": "Copied",
     "description": "Confirmation shown after the page address was copied."
@@ -11822,6 +11826,10 @@
   "t6v2oN": {
     "defaultMessage": "{count, plural, one {Directive} other {Directives}}",
     "description": "Agenda cards that do not have an ongoing effect."
+  },
+  "tKww3Z": {
+    "defaultMessage": "Tap again to undo",
+    "description": "Label on the undo button after the first tap; tapping again undoes the last action."
   },
   "tRSmnH": {
     "defaultMessage": "By tech",
