@@ -1,4 +1,9 @@
-import React, { PropsWithChildren, useState } from "react";
+import React, {
+  PropsWithChildren,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
 import ActiveFrame from "../../../../../../../src/components/ActiveFrame/ActiveFrame";
 import {
@@ -471,6 +476,54 @@ function HolderTag({ factionId }: { factionId: FactionId }) {
   );
 }
 
+// On wide screens the grid is limited by width, not height, so the cards are
+// drawn taller to fill the rest of the screen: the extra height (in card
+// viewBox units) that makes two rows reach the bottom of the viewport.
+const CARD_GRID_GAP = 12;
+const CARD_GRID_BOTTOM = 24;
+const MAX_CARD_ASPECT = 2.3;
+
+function useCardExtraHeight() {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [extra, setExtra] = useState(0);
+
+  useLayoutEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) {
+      return;
+    }
+    const measure = () => {
+      // Below the two-column breakpoint the cards keep their own shape.
+      if (window.innerWidth <= 900) {
+        setExtra(0);
+        return;
+      }
+      const top = grid.getBoundingClientRect().top + window.scrollY;
+      const rowHeight =
+        (window.innerHeight - top - CARD_GRID_BOTTOM - CARD_GRID_GAP) / 2;
+      const colWidth = (grid.clientWidth - 3 * CARD_GRID_GAP) / 4;
+      if (colWidth <= 0) {
+        return;
+      }
+      const aspect = Math.min(
+        Math.max(rowHeight / colWidth, 1.25),
+        MAX_CARD_ASPECT,
+      );
+      setExtra(Math.round(400 * aspect - 500));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(grid);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  return { gridRef, extra };
+}
+
 // The eight strategy cards, as the printed cards: trade goods on the ones
 // still available, the holder on the ones taken.
 function StrategyCardPicker() {
@@ -488,8 +541,10 @@ function StrategyCardPicker() {
   const checksAndBalances =
     !!checksAndBalancesAgenda && !!checksAndBalancesAgenda.passed;
 
+  const { gridRef, extra } = useCardExtraHeight();
+
   return (
-    <div className={styles.CardGrid}>
+    <div className={styles.CardGrid} ref={gridRef}>
       {orderedStrategyCards.map((card) => {
         const taken = !!card.faction || !!card.invalid;
         const canPick =
@@ -505,6 +560,7 @@ function StrategyCardPicker() {
             number={strategyCardNumber(card)}
             name={card.name}
             faded={taken}
+            extra={extra}
             onClick={
               canPick && activeFactionId
                 ? () =>

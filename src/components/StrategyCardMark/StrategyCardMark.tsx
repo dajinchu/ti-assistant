@@ -98,6 +98,7 @@ export function StrategyCardBig({
   lower,
   onClick,
   disabled,
+  extra = 0,
 }: {
   number: number;
   name: string;
@@ -106,14 +107,26 @@ export function StrategyCardBig({
   lower?: ReactNode;
   onClick?: () => void;
   disabled?: boolean;
+  // Extra height in viewBox units (the card is 400 wide, 500 tall at 0),
+  // shared between the two inner panels.
+  extra?: number;
 }) {
   const nameSize = name.length > 10 ? 29 : 34;
+  const h = 500 + extra;
+  const half = extra / 2;
+  const pct = (n: number) => `${((n / h) * 100).toFixed(3)}%`;
   const body = (
     <>
-      <svg className={styles.Svg} viewBox="0 0 400 500" aria-hidden="true">
-        <path d="M0 0H400V100L300 500H0Z" fill="var(--bd)" />
-        <path d="M12 12H388V98.4L290.6 488H12Z" fill="var(--panel-1)" />
-        <path d="M12 270L22 280V300L12 310Z" fill="var(--bd)" />
+      <svg className={styles.Svg} viewBox={`0 0 400 ${h}`} aria-hidden="true">
+        <path d={`M0 0H400V100L${xr(h, 0)} ${h}H0Z`} fill="var(--bd)" />
+        <path
+          d={`M12 12H388V98.4L${xr(h - 12, 12)} ${h - 12}H12Z`}
+          fill="var(--panel-1)"
+        />
+        <path
+          d={`M12 ${270 + half}L22 ${280 + half}V${300 + half}L12 ${310 + half}Z`}
+          fill="var(--bd)"
+        />
         <path
           d="M12 60H262L290 32"
           fill="none"
@@ -135,26 +148,42 @@ export function StrategyCardBig({
           {name.toUpperCase()}
         </text>
         <path
-          d={`M26 88L42 72H268L308 112H${xr(112, 24)}L${xr(286, 24)} 286H42L26 270Z`}
+          d={`M26 88L42 72H268L308 112H${xr(112, 24)}L${xr(286 + half, 24)} ${286 + half}H42L26 ${270 + half}Z`}
           fill="var(--panel-2)"
         />
         <path
-          d={`M42 302H${xr(302, 24)}L${xr(476, 24)} 476H26V318Z`}
+          d={`M42 ${302 + half}H${xr(302 + half, 24)}L${xr(476 + extra, 24)} ${476 + extra}H26V${318 + half}Z`}
           fill="var(--panel-2)"
         />
       </svg>
-      <div className={styles.Upper}>{upper}</div>
-      <div className={styles.Lower}>{lower}</div>
+      <div
+        className={styles.Upper}
+        style={extra ? { top: pct(112), height: pct(174 + half) } : undefined}
+      >
+        {upper}
+      </div>
+      <div
+        className={styles.Lower}
+        style={
+          extra ? { top: pct(302 + half), height: pct(174 + half) } : undefined
+        }
+      >
+        {lower}
+      </div>
     </>
   );
   const className = `${styles.Big} ${faded ? styles.faded : ""} ${
     onClick ? styles.clickable : ""
   }`;
+  const style = {
+    ...colorVars(number),
+    ...(extra ? { aspectRatio: `400 / ${h}` } : null),
+  };
   if (onClick) {
     return (
       <button
         className={className}
-        style={colorVars(number)}
+        style={style}
         onClick={onClick}
         disabled={disabled}
       >
@@ -163,7 +192,7 @@ export function StrategyCardBig({
     );
   }
   return (
-    <div className={className} style={colorVars(number)}>
+    <div className={className} style={style}>
       {body}
     </div>
   );

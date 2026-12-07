@@ -58,15 +58,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 0.375rem;
-  font-size: 1.5rem;
+  font-size: max(1.5rem, 11cqi);
   font-weight: 800;
   color: var(--relic-color);
 }
 
 .TradeGood {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: max(2.25rem, 17cqi);
+  height: max(2.25rem, 17cqi);
   position: relative;
 }
 
@@ -95,7 +96,7 @@
 
 .HolderFaction {
   font-weight: 800;
-  font-size: 0.8125rem;
+  font-size: max(0.8125rem, 7.5cqi);
   line-height: 1.05;
   white-space: nowrap;
   overflow: hidden;
@@ -105,7 +106,7 @@
 .HolderPlayer {
   margin-top: 0.25rem;
   font-weight: 700;
-  font-size: 0.8125rem;
+  font-size: max(0.8125rem, 7.5cqi);
   line-height: 1;
 }
 
