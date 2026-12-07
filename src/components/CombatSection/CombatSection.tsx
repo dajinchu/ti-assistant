@@ -24,6 +24,7 @@ import CombatHelper from "../CombatHelper/CombatHelper";
 import { markCombatStartedOnThisDevice } from "../CombatHelper/useCombatHelperAutoOpen";
 import FactionIcon from "../FactionIcon/FactionIcon";
 import FactionLabel from "../FactionLabel/FactionLabel";
+import PickerOrMenu from "../PickerSheet/PickerSheet";
 import TimerDisplay from "../TimerDisplay/TimerDisplay";
 import styles from "./CombatSection.module.scss";
 
@@ -126,7 +127,7 @@ export default function CombatSection({
             </div>
           </div>
         ) : viewOnly ? null : (
-          <ClientOnlyHoverMenu
+          <PickerOrMenu
             label={
               hadSpaceCombat ? (
                 <FormattedMessage
@@ -142,22 +143,57 @@ export default function CombatSection({
                 />
               )
             }
-            renderProps={(closeFn) => (
-              <div className={styles.OpponentList}>
-                {opponents.map((factionId) => (
-                  <OpponentRow
-                    key={factionId}
-                    factionId={factionId}
-                    onSelect={() => {
-                      closeFn();
-                      // Space combat comes first; with no ships to fight, end
-                      // it straight away and begin the ground combat.
-                      startCombat(hadSpaceCombat ? "GROUND" : "SPACE", factionId);
-                    }}
-                  />
-                ))}
-              </div>
-            )}
+            items={opponents.map((factionId) => ({
+              id: factionId,
+              label: (
+                <FactionLabel
+                  factionId={factionId}
+                  iconSize={32}
+                  layout="stacked"
+                />
+              ),
+            }))}
+            onSelect={(factionId) =>
+              startCombat(hadSpaceCombat ? "GROUND" : "SPACE", factionId)
+            }
+            fallback={
+              <ClientOnlyHoverMenu
+                label={
+                  hadSpaceCombat ? (
+                    <FormattedMessage
+                      id="lA3tSl"
+                      description="Text on a button that opens a list of opponents to start a ground combat with."
+                      defaultMessage="Begin Ground Combat"
+                    />
+                  ) : (
+                    <FormattedMessage
+                      id="OBWEr2"
+                      description="Text on a button that opens a list of opponents to start a combat with."
+                      defaultMessage="Begin Combat"
+                    />
+                  )
+                }
+                renderProps={(closeFn) => (
+                  <div className={styles.OpponentList}>
+                    {opponents.map((factionId) => (
+                      <OpponentRow
+                        key={factionId}
+                        factionId={factionId}
+                        onSelect={() => {
+                          closeFn();
+                          // Space combat comes first; with no ships to fight, end
+                          // it straight away and begin the ground combat.
+                          startCombat(
+                            hadSpaceCombat ? "GROUND" : "SPACE",
+                            factionId,
+                          );
+                        }}
+                      />
+                    ))}
+                  </div>
+                )}
+              />
+            }
           />
         )}
       </div>

@@ -2,6 +2,7 @@ import { CSSProperties, ReactNode } from "react";
 import { useIntl } from "react-intl";
 import { ClientOnlyHoverMenu } from "../../HoverMenu";
 import { useViewOnly } from "../../context/dataHooks";
+import PickerOrMenu from "../PickerSheet/PickerSheet";
 import ObjectiveCard from "../ObjectiveRow/ObjectiveCard";
 import styles from "./ObjectiveSelectHoverMenu.module.scss";
 
@@ -44,34 +45,52 @@ export default function ObjectiveSelectHoverMenu({
   });
 
   return (
-    <ClientOnlyHoverMenu
+    <PickerOrMenu
       label={label}
-      renderProps={(closeFn) => (
-        <div className={styles.Container} style={objectiveGridCSSProperties}>
-          <div
-            className={styles.ObjectiveGrid}
-            style={objectiveGridCSSProperties}
-          >
-            {sortedObjectives.map((objective) => {
-              return (
-                <button
-                  key={objective.id}
-                  className={`${styles.ObjectiveButton}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    action(objective.id);
-                  }}
-                  disabled={viewOnly}
-                  style={{ padding: "0.25rem", fontSize }}
-                >
-                  <ObjectiveCard objectiveId={objective.id} hideZoomButton />
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
-      buttonStyle={buttonStyle}
-    ></ClientOnlyHoverMenu>
+      items={sortedObjectives.map((objective) => ({
+        id: objective.id,
+        label: objective.name,
+        secondary: objective.description,
+      }))}
+      onSelect={action}
+      disabled={viewOnly}
+      fallback={
+        <ClientOnlyHoverMenu
+          label={label}
+          renderProps={(closeFn) => (
+            <div
+              className={styles.Container}
+              style={objectiveGridCSSProperties}
+            >
+              <div
+                className={styles.ObjectiveGrid}
+                style={objectiveGridCSSProperties}
+              >
+                {sortedObjectives.map((objective) => {
+                  return (
+                    <button
+                      key={objective.id}
+                      className={`${styles.ObjectiveButton}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        action(objective.id);
+                      }}
+                      disabled={viewOnly}
+                      style={{ padding: "0.25rem", fontSize }}
+                    >
+                      <ObjectiveCard
+                        objectiveId={objective.id}
+                        hideZoomButton
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+          buttonStyle={buttonStyle}
+        ></ClientOnlyHoverMenu>
+      }
+    />
   );
 }

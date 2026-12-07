@@ -21,6 +21,8 @@ import AttachmentSelectRadialMenu from "../AttachmentSelectRadialMenu/Attachment
 import Card from "../Card/Card";
 import LabeledDiv from "../LabeledDiv/LabeledDiv";
 import PlanetIcon from "../PlanetIcon/PlanetIcon";
+import ResourcesIcon from "../ResourcesIcon/ResourcesIcon";
+import PickerOrMenu from "../PickerSheet/PickerSheet";
 import PlanetRow from "../PlanetRow/PlanetRow";
 import styles from "./ClaimPlanetsSection.module.scss";
 
@@ -89,7 +91,7 @@ export default function ClaimPlanetsSection({
         hideWrapper={hideWrapper}
       />
       {!complete && availablePlanets.length > 0 ? (
-        <ClientOnlyHoverMenu
+        <PickerOrMenu
           label={
             <FormattedMessage
               id="+8kwFc"
@@ -97,33 +99,61 @@ export default function ClaimPlanetsSection({
               defaultMessage="Take Control of Planet"
             />
           }
-          renderProps={(closeFn) => (
-            <div className="flexRow" style={targetButtonStyle}>
-              {availablePlanets.map((planet) => {
-                return (
-                  <button
-                    key={planet.id}
-                    style={{
-                      minWidth:
-                        availablePlanets.length > 50 ? rem(72) : rem(90),
-                      fontSize:
-                        availablePlanets.length > 50 ? rem(14) : undefined,
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                    }}
-                    onClick={() => {
-                      closeFn();
-                      dataUpdate(Events.ClaimPlanetEvent(factionId, planet.id));
-                    }}
-                    disabled={viewOnly}
-                  >
-                    {planet.name}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        ></ClientOnlyHoverMenu>
+          items={availablePlanets.map((planet) => ({
+            id: planet.id,
+            label: planet.name,
+            icon: (
+              <ResourcesIcon
+                resources={planet.resources}
+                influence={planet.influence}
+                height={32}
+              />
+            ),
+          }))}
+          onSelect={(planetId) =>
+            dataUpdate(Events.ClaimPlanetEvent(factionId, planetId))
+          }
+          disabled={viewOnly}
+          fallback={
+            <ClientOnlyHoverMenu
+              label={
+                <FormattedMessage
+                  id="+8kwFc"
+                  description="Text on a hover menu allowing a player to take control of planets."
+                  defaultMessage="Take Control of Planet"
+                />
+              }
+              renderProps={(closeFn) => (
+                <div className="flexRow" style={targetButtonStyle}>
+                  {availablePlanets.map((planet) => {
+                    return (
+                      <button
+                        key={planet.id}
+                        style={{
+                          minWidth:
+                            availablePlanets.length > 50 ? rem(72) : rem(90),
+                          fontSize:
+                            availablePlanets.length > 50 ? rem(14) : undefined,
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                        }}
+                        onClick={() => {
+                          closeFn();
+                          dataUpdate(
+                            Events.ClaimPlanetEvent(factionId, planet.id),
+                          );
+                        }}
+                        disabled={viewOnly}
+                      >
+                        {planet.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            ></ClientOnlyHoverMenu>
+          }
+        />
       ) : null}
     </Card>
   );

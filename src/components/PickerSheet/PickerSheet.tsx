@@ -1,0 +1,210 @@
+"use client";
+
+import {
+  createContext,
+  PropsWithChildren,
+  ReactNode,
+  use,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+// @ts-ignore -- @types/react-dom is not installed.
+import { createPortal } from "react-dom";
+import { useIntl } from "react-intl";
+import { useEscapeToClose } from "../../util/useEscapeToClose";
+import styles from "./PickerSheet.module.scss";
+
+// Provided by the phone faction page. Pickers outside of it (the main screen)
+// keep their hover menus.
+const PhonePickerContext = createContext(false);
+
+export function PhonePickerProvider({ children }: PropsWithChildren) {
+  return <PhonePickerContext value={true}>{children}</PhonePickerContext>;
+}
+
+export function usePhonePicker() {
+  return use(PhonePickerContext);
+}
+
+export interface PickerItem<T extends string = string> {
+  id: T;
+  // What the row shows.
+  label: ReactNode;
+  // Plain text used by the search field. Defaults to the label when a string.
+  searchText?: string;
+  icon?: ReactNode;
+  secondary?: ReactNode;
+}
+
+const SEARCH_THRESHOLD = 10;
+
+// Renders the bottom sheet picker on the phone, and the given fallback (the
+// hover menu) everywhere else.
+export default function PickerOrMenu<T extends string>({
+  fallback,
+  ...props
+}: PickerSheetProps<T> & { fallback: ReactNode }) {
+  const phone = usePhonePicker();
+  if (!phone) {
+    return fallback;
+  }
+  return <PickerSheet {...props} />;
+}
+
+interface PickerSheetProps<T extends string = string> {
+  // Text of the trigger button, and the sheet title.
+  label: ReactNode;
+  items: PickerItem<T>[];
+  onSelect: (id: T) => void;
+  disabled?: boolean;
+}
+
+export function PickerSheet<T extends string>({
+  label,
+  items,
+  onSelect,
+  disabled,
+}: PickerSheetProps<T>) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <button
+        type="button"
+        className={styles.Trigger}
+        onClick={() => setOpen(true)}
+        disabled={disabled}
+        aria-haspopup="dialog"
+      >
+        <span>{label}</span>
+        <span className={styles.Chevron} aria-hidden="true" />
+      </button>
+      {open ? (
+        <Sheet
+          title={label}
+          items={items}
+          onClose={() => setOpen(false)}
+          onSelect={(id) => {
+            setOpen(false);
+            onSelect(id);
+          }}
+        />
+      ) : null}
+    </>
+  );
+}
+
+function Sheet<T extends string>({
+  title,
+  items,
+  onClose,
+  onSelect,
+}: {
+  title: ReactNode;
+  items: PickerItem<T>[];
+  onClose: () => void;
+  onSelect: (id: T) => void;
+}) {
+  const intl = useIntl();
+  const [query, setQuery] = useState("");
+  const [mounted, setMounted] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const searchable = items.length > SEARCH_THRESHOLD;
+
+  useEscapeToClose(true, onClose);
+
+  useEffect(() => {
+    setMounted(true);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    // Don't raise the keyboard on touch screens.
+    if (!window.matchMedia("(pointer: coarse)").matches) {
+      searchRef.current?.focus();
+    }
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, []);
+
+  if (!mounted) {
+    return null;
+  }
+
+  const needle = query.trim().toLowerCase();
+  const visible = needle
+    ? items.filter((item) => {
+        const text =
+          item.searchText ??
+          (typeof item.label === "string" ? item.label : item.id);
+        return text.toLowerCase().includes(needle);
+      })
+    : items;
+
+  return createPortal(
+    <div className={styles.Overlay} onClick={onClose}>
+      <div
+        className={styles.Sheet}
+        role="dialog"
+        aria-modal="true"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className={styles.Header}>
+          <div className={styles.Title}>{title}</div>
+          <button
+            type="button"
+            className={styles.Close}
+            onClick={onClose}
+            aria-label={intl.formatMessage({
+              id: "j0v49B",
+              description: "Label for the button that closes a picker sheet.",
+              defaultMessage: "Close",
+            })}
+          >
+            &#x2715;
+          </button>
+        </div>
+        {searchable ? (
+          <input
+            ref={searchRef}
+            className={styles.Search}
+            type="search"
+            enterKeyHint="search"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={intl.formatMessage({
+              id: "yJZeNG",
+              description:
+                "Placeholder for the search field in a picker sheet.",
+              defaultMessage: "Search",
+            })}
+          />
+        ) : null}
+        <div className={styles.List}>
+          {visible.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={styles.Row}
+              onClick={() => onSelect(item.id)}
+            >
+              {item.icon ? (
+                <span className={styles.Icon}>{item.icon}</span>
+              ) : null}
+              <span className={styles.Text}>
+                <span className={styles.Name}>{item.label}</span>
+                {item.secondary ? (
+                  <span className={styles.Secondary}>{item.secondary}</span>
+                ) : null}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
