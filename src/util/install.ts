@@ -71,6 +71,16 @@ function isIosSafari() {
   return /Version\/[\d.]+/.test(ua) && /Safari\//.test(ua);
 }
 
+// Safari's major version, which matches the iOS release (Safari 26 on iOS 26).
+// The "OS 18_6" token is frozen from iOS 26 on, so read "Version/" instead.
+export function safariMajorVersion(): number | undefined {
+  if (typeof navigator === "undefined") {
+    return undefined;
+  }
+  const match = /Version\/(\d+)/.exec(navigator.userAgent);
+  return match ? parseInt(match[1] ?? "", 10) : undefined;
+}
+
 export function getInstallKind(): InstallKind {
   if (typeof window === "undefined" || installed || isStandalone()) {
     return undefined;

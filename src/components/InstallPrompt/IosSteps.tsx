@@ -2,10 +2,12 @@
 
 import { ReactNode } from "react";
 import { useIntl } from "react-intl";
+import { safariMajorVersion } from "../../util/install";
 import styles from "./InstallTakeover.module.scss";
 import { AddIcon, PageMenuIcon, ShareIcon } from "./icons";
 
-// The iOS Safari steps (iOS 26 layout), all visible at once as a stack. Each
+// The iOS Safari steps, all visible at once as a stack. iOS 26 moved Share
+// into the address bar's page menu; older versions have it in the toolbar. Each
 // step has a small drawing of the control to tap (grey shapes, not Apple
 // artwork) and its name.
 
@@ -186,6 +188,48 @@ function AddButton({ label }: { label: string }) {
   );
 }
 
+// Before iOS 26: the Share button in the bottom toolbar.
+function Toolbar() {
+  return (
+    <Thumb>
+      <rect className={styles.Page} width="160" height="64" />
+      <rect className={styles.Chrome} y="20" width="160" height="44" />
+      <path className={styles.Glyph} d="M22 36l-6 6 6 6" />
+      <path className={styles.GlyphDim} d="M46 36l6 6-6 6" />
+      <g transform="translate(69 30)" className={styles.GlyphStroke}>
+        <ShareIcon width="22" height="22" />
+      </g>
+      <path className={styles.GlyphDim} d="M106 35h14v14h-14zM113 35v14" />
+      <path className={styles.GlyphDim} d="M138 37h10v10h-10zM141 34h10v10" />
+      <Ring x={65} y={26} w={30} h={30} r={8} />
+    </Thumb>
+  );
+}
+
+// Before iOS 26: the Add button, plain text, no Web App switch.
+function LegacyAdd({ label }: { label: string }) {
+  return (
+    <Thumb>
+      <rect className={styles.Sheet} width="160" height="64" rx="12" />
+      <rect className={styles.Bar} x="14" y="15" width="34" height="6" rx="3" />
+      <rect className={styles.Bar} x="60" y="15" width="56" height="6" rx="3" />
+      <text className={styles.AddLink} x="146" y="22" textAnchor="end">
+        {label}
+      </text>
+      <Ring x={118} y={6} w={36} h={24} r={8} />
+      <rect
+        className={styles.Row}
+        x="10"
+        y="38"
+        width="20"
+        height="20"
+        rx="5"
+      />
+      <rect className={styles.Bar} x="40" y="45" width="70" height="6" rx="3" />
+    </Thumb>
+  );
+}
+
 export function IosSteps() {
   const intl = useIntl();
   const share = intl.formatMessage({
@@ -212,32 +256,42 @@ export function IosSteps() {
       "Name of the Add button in the iPhone Add to Home Screen dialog.",
   });
 
-  const steps: { thumb: ReactNode; caption: ReactNode }[] = [
-    {
-      thumb: <AddressBar />,
-      caption: <PageMenuIcon className={styles.CapIcon} />,
-    },
-    {
-      thumb: <MenuShare label={share} />,
-      caption: (
-        <>
-          <ShareIcon className={styles.CapIcon} />
-          {share}
-        </>
-      ),
-    },
-    { thumb: <ViewMore />, caption: viewMore },
-    {
-      thumb: <AddRow label={addToHome} />,
-      caption: (
-        <>
-          <AddIcon className={styles.CapIcon} />
-          {addToHome}
-        </>
-      ),
-    },
-    { thumb: <AddButton label={add} />, caption: add },
-  ];
+  const version = safariMajorVersion();
+  const legacy = version !== undefined && version < 26;
+  const shareStep = {
+    thumb: legacy ? <Toolbar /> : <MenuShare label={share} />,
+    caption: (
+      <>
+        <ShareIcon className={styles.CapIcon} />
+        {share}
+      </>
+    ),
+  };
+  const addToHomeStep = {
+    thumb: <AddRow label={addToHome} />,
+    caption: (
+      <>
+        <AddIcon className={styles.CapIcon} />
+        {addToHome}
+      </>
+    ),
+  };
+  const steps: { thumb: ReactNode; caption: ReactNode }[] = legacy
+    ? [
+        shareStep,
+        addToHomeStep,
+        { thumb: <LegacyAdd label={add} />, caption: add },
+      ]
+    : [
+        {
+          thumb: <AddressBar />,
+          caption: <PageMenuIcon className={styles.CapIcon} />,
+        },
+        shareStep,
+        { thumb: <ViewMore />, caption: viewMore },
+        addToHomeStep,
+        { thumb: <AddButton label={add} />, caption: add },
+      ];
 
   return (
     <ol className={styles.Stack}>
