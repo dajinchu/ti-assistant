@@ -116,9 +116,7 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
             id: agenda.id,
             label: agenda.name,
           }))}
-          onSelect={(id) =>
-            dataUpdate(Events.RevealAgendaEvent(id))
-          }
+          onSelect={(id) => dataUpdate(Events.RevealAgendaEvent(id))}
           disabled={viewOnly}
         />
       </LabeledDiv>
