@@ -75,6 +75,10 @@
     "defaultMessage": "Space Cannon Defense",
     "description": "Name of the Space Cannon Defense step of an invasion."
   },
+  "/au2yy": {
+    "defaultMessage": "Dark",
+    "description": "Option to use the dark theme."
+  },
   "/lAAq/": {
     "defaultMessage": "Score Crown of Emphidia?",
     "description": "Message asking if a specific player scored the Crown of Emphidia relic."
@@ -10287,6 +10291,10 @@
     "defaultMessage": "Max",
     "description": "Button that fills in the largest number allowed."
   },
+  "UEcW6G": {
+    "defaultMessage": "Theme",
+    "description": "Label for the light or dark theme setting."
+  },
   "UJSVtn": {
     "defaultMessage": "Map String",
     "description": "Label for a textbox used to specify the map string."
@@ -10951,6 +10959,10 @@
     "defaultMessage": "Each round",
     "description": "Label for combat steps that repeat every combat round."
   },
+  "YWivzc": {
+    "defaultMessage": "Redo",
+    "description": "Label on a button that redoes the last undone action."
+  },
   "YaZIe9": {
     "defaultMessage": "Completed",
     "description": "Shows the viewing player's strategy card secondary is completed."
@@ -11411,6 +11423,10 @@
     "defaultMessage": "Breakthrough",
     "description": "Faction ability introduced in Thunder's Edge that usually includes a tech synergy."
   },
+  "eRgell": {
+    "defaultMessage": "Light",
+    "description": "Option to use the light theme."
+  },
   "entq4x": {
     "defaultMessage": "Titles",
     "description": "Text on a button that will display titles."
@@ -11586,6 +11602,10 @@
   "k5sXtA": {
     "defaultMessage": "Start of combat",
     "description": "Label for abilities used at the start of a combat."
+  },
+  "k7Yqtw": {
+    "defaultMessage": "Language",
+    "description": "Label for the language setting."
   },
   "kGGZS+": {
     "defaultMessage": "Cards",

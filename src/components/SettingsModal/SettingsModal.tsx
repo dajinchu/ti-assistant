@@ -22,6 +22,7 @@ import FactionComponents from "../FactionComponents/FactionComponents";
 import LabeledDiv from "../LabeledDiv/LabeledDiv";
 import NumberInput from "../NumberInput/NumberInput";
 import TechIcon from "../TechIcon/TechIcon";
+import AppPreferences from "./AppPreferences";
 import TurnAlertSettings from "./TurnAlertSettings";
 import { DummyTechTree } from "../TechTree/TechTree";
 
@@ -95,6 +96,7 @@ function SettingsModalContent() {
 
   return (
     <>
+      <AppPreferences />
       <ChipGroup style={{ fontSize: rem(24), width: "min-content" }}>
         <Chip
           toggleFn={() => setSelectedTab("DISPLAY SETTINGS")}
