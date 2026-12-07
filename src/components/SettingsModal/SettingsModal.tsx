@@ -94,31 +94,13 @@ function SettingsModalContent() {
 
   const [selectedTab, setSelectedTab] =
     useState<SettingsTab>("DISPLAY SETTINGS");
-  // Display settings lay out the main screen's faction rows, and turn alert
-  // sounds only play on the main screen, so phones get just the game options.
+  // Display settings lay out the main screen's faction rows, turn alert sounds
+  // only play on the main screen, and game options are the host's job, so
+  // phones get just the device preferences.
   const phone = usePhoneWidth();
 
   if (phone) {
-    return (
-      <>
-        <AppPreferences />
-        {gameId && !viewOnly ? (
-          <div
-            className="flexColumn"
-            style={{
-              width: "100%",
-              backgroundColor: "var(--background-color)",
-              borderRadius: rem(4),
-              border: `${rem(1)} solid var(--hidden-border)`,
-              padding: rem(8),
-              boxSizing: "border-box",
-            }}
-          >
-            <GameSettings gameId={gameId} />
-          </div>
-        ) : null}
-      </>
-    );
+    return <AppPreferences />;
   }
 
   return (
