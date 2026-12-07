@@ -7,6 +7,8 @@ import { use, useEffect, useState } from "react";
 import { ModalContext } from "../../context/contexts";
 import { FormattedMessage, useIntl } from "react-intl";
 import { InstallAppIcon } from "../InstallPrompt/icons";
+import DarkModeSVG from "../../icons/ui/DarkModeSVG";
+import LightModeSVG from "../../icons/ui/LightMode";
 import { setInstallSheetOpen, useInstallKind } from "../../util/install";
 import { rem } from "../../util/util";
 import Chip from "../Chip/Chip";
@@ -139,6 +141,18 @@ function ThemeRow() {
           style={{ height: rem(32) }}
           fontSize={14}
         >
+          <span
+            style={{
+              display: "inline-flex",
+              width: rem(18),
+              height: rem(18),
+              marginRight: rem(6),
+              ["--foreground-color" as string]: "currentColor",
+            }}
+            aria-hidden
+          >
+            <LightModeSVG />
+          </span>
           <FormattedMessage
             id="eRgell"
             description="Option to use the light theme."
@@ -151,6 +165,18 @@ function ThemeRow() {
           style={{ height: rem(32) }}
           fontSize={14}
         >
+          <span
+            style={{
+              display: "inline-flex",
+              width: rem(18),
+              height: rem(18),
+              marginRight: rem(6),
+              ["--foreground-color" as string]: "currentColor",
+            }}
+            aria-hidden
+          >
+            <DarkModeSVG />
+          </span>
           <FormattedMessage
             id="/au2yy"
             description="Option to use the dark theme."

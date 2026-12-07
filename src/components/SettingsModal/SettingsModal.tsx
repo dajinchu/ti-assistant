@@ -1,5 +1,6 @@
 import Cookies from "js-cookie";
 import { useContext, useState } from "react";
+import { usePhoneWidth } from "../../util/install";
 import { FormattedMessage } from "react-intl";
 import ColorPicker from "../../../app/[locale]/setup/components/ColorPicker";
 import PlayerNameInput from "../../../app/[locale]/setup/components/PlayerNameInput";
@@ -91,20 +92,25 @@ function SettingsModalContent() {
 
   const techSummarySetting = localSettings["fs-tech-summary-display"];
 
-  const [selectedTab, setSelectedTab] =
-    useState<SettingsTab>("DISPLAY SETTINGS");
+  const [chosenTab, setSelectedTab] = useState<SettingsTab>("DISPLAY SETTINGS");
+  // Display settings lay out the main screen's faction rows; phones skip them.
+  const phone = usePhoneWidth();
+  const selectedTab =
+    phone && chosenTab === "DISPLAY SETTINGS" ? "TIMER SETTINGS" : chosenTab;
 
   return (
     <>
       <AppPreferences />
       <ChipGroup style={{ fontSize: rem(24), width: "min-content" }}>
-        <Chip
-          toggleFn={() => setSelectedTab("DISPLAY SETTINGS")}
-          selected={selectedTab === "DISPLAY SETTINGS"}
-          style={{ fontSize: rem(16) }}
-        >
-          Display Settings
-        </Chip>
+        {phone ? null : (
+          <Chip
+            toggleFn={() => setSelectedTab("DISPLAY SETTINGS")}
+            selected={selectedTab === "DISPLAY SETTINGS"}
+            style={{ fontSize: rem(16) }}
+          >
+            Display Settings
+          </Chip>
+        )}
         <Chip
           toggleFn={() => setSelectedTab("TIMER SETTINGS")}
           selected={selectedTab === "TIMER SETTINGS"}
