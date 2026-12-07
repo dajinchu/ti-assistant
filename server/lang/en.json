@@ -11607,6 +11607,10 @@
     "defaultMessage": "TI Assistant keeps track of whose turn it is, how much time has elapsed, and all the other details so you can focus on playing the game.",
     "description": "More info on the home page for TI Assistant."
   },
+  "l6QeQP": {
+    "defaultMessage": "Home",
+    "description": "Text on a button that goes back to the home page."
+  },
   "l6pQCt": {
     "defaultMessage": "Swap {firstCard} for {secondCard}",
     "description": "Text describing which strategy card a player is swapping for a different card."
@@ -11986,6 +11990,10 @@
   "zXrdrP": {
     "defaultMessage": "Codex III",
     "description": "Text on a button that will enable/disable Codex III."
+  },
+  "ze9+bb": {
+    "defaultMessage": "Game not found",
+    "description": "Heading shown when no game exists for the id in the URL."
   },
   "zeiETa": {
     "defaultMessage": "Change",

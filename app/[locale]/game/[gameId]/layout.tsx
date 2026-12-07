@@ -1,7 +1,8 @@
-import { Suspense } from "react";
+import { ReactNode, Suspense } from "react";
 import InstallTakeover from "../../../../src/components/InstallPrompt/InstallTakeover";
 import "server-only";
 import {
+  gameExists,
   getGameData,
   getGamePassword,
   getSession,
@@ -13,6 +14,7 @@ import { getSessionIdFromCookie } from "../../../../src/util/server";
 import { Optional } from "../../../../src/util/types/types";
 import DynamicSidebars from "./dynamic-sidebars";
 import GameLoader from "./game-loader";
+import GameNotFound from "./game-not-found";
 import RememberGame from "./RememberGame";
 
 async function fetchGameData(gameId: string, sessionId: Optional<string>) {
@@ -49,18 +51,40 @@ export default async function Layout({
   children,
   params,
 }: LayoutProps<"/[locale]/game/[gameId]">) {
-  const { gameId } = await params;
+  const { gameId, locale } = await params;
 
   const sessionId = await getSessionIdFromCookie();
 
   return (
     <Suspense fallback={<GameLoader />}>
-      <DataInitializer gameId={gameId} data={fetchGameData(gameId, sessionId)}>
-        <DynamicSidebars />
-        <RememberGame />
-        <InstallTakeover />
-        {children}
-      </DataInitializer>
+      <Existing gameId={gameId} locale={locale}>
+        <DataInitializer
+          gameId={gameId}
+          data={fetchGameData(gameId, sessionId)}
+        >
+          <DynamicSidebars />
+          <RememberGame />
+          <InstallTakeover />
+          {children}
+        </DataInitializer>
+      </Existing>
     </Suspense>
   );
+}
+
+// A game id with no game behind it gets a short message instead of an empty
+// setup page.
+async function Existing({
+  gameId,
+  locale,
+  children,
+}: {
+  gameId: string;
+  locale: string;
+  children: ReactNode;
+}) {
+  if (!(await gameExists(gameId))) {
+    return <GameNotFound gameId={gameId} locale={locale} />;
+  }
+  return children;
 }

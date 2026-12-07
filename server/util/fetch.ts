@@ -22,6 +22,12 @@ type GamePath = "archive" | "games";
 /**
  * Returns the game data for a given game.
  */
+export async function gameExists(gameId: string, path: GamePath = "games") {
+  const db = await getFirestoreAdmin();
+  const game = await db.collection(path).doc(gameId).get();
+  return game.exists;
+}
+
 export async function getGameData(
   gameId: string,
   path: GamePath,
