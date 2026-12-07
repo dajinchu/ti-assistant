@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PropsWithChildren } from "react";
 import GameViewsLink from "../../src/components/GameViewsLink/GameViewsLink";
-import LangSelectHoverMenu from "../../src/components/LangSelectHoverMenu/LangSelectHoverMenu";
+import QRCodeButtonWrapper from "../../src/components/QRCode/QRCodeButtonWrapper";
 import Sidebars from "../../src/components/Sidebars/Sidebars";
 import SiteLogo from "../../src/components/SiteLogo/SiteLogo";
 import DataStoreWrapper from "../../src/context/DataStoreWrapper";
@@ -10,8 +10,6 @@ import TimerProvider from "../../src/context/TimerProvider";
 import NavBarButtons from "./NavBarButtons";
 import styles from "./root.module.scss";
 import Wrapper, { SettingsProvider } from "./wrapper";
-
-const SUPPORTED_LOCALES = ["en", "de", "fr", "ru", "pl", "pt-BR"];
 
 export async function InnerLayout({
   children,
@@ -42,14 +40,7 @@ export async function InnerLayout({
                       <span className={styles.ShortName}>TI Assistant</span>
                     </Link>
                   </GameViewsLink>
-                  <div className={styles.LangSelect}>
-                    <LangSelectHoverMenu
-                      selectedLocale={locale}
-                      locales={SUPPORTED_LOCALES}
-                      invalidLocales={[locale]}
-                      size={24}
-                    />
-                  </div>
+                  <QRCodeButtonWrapper />
                 </div>
                 <NavBarButtons />
               </div>

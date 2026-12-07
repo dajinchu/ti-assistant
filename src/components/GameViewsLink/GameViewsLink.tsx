@@ -8,7 +8,7 @@ import { rem } from "../../util/util";
 
 // Main, objectives and faction pages have no other way back to the page that
 // lists them, so on those pages the nav bar's home link is replaced with a
-// link to it. Everywhere else, `children` (the home link) is shown.
+// back arrow to it (the game id beside it is a separate QR chip). Everywhere else, `children` (the home link) is shown.
 export default function GameViewsLink({ children }: PropsWithChildren) {
   const pathname = usePathname();
   const gameId = useGameId();
@@ -21,10 +21,11 @@ export default function GameViewsLink({ children }: PropsWithChildren) {
     <Link
       href={`/game/${gameId}`}
       title="Switch view"
+      aria-label="Switch view"
       style={{
         display: "flex",
         alignItems: "center",
-        gap: rem(4),
+        paddingInline: rem(6),
         height: rem(32),
         fontSize: rem(18),
         fontFamily: "var(--main-font)",
@@ -33,7 +34,6 @@ export default function GameViewsLink({ children }: PropsWithChildren) {
       }}
     >
       <span style={{ fontSize: rem(24), lineHeight: 1 }}>‹</span>
-      {gameId}
     </Link>
   );
 }

@@ -25,21 +25,29 @@ export default function QRCodeButton({
 
   return (
     <button
-      className="iconButton"
+      aria-label={`QR ${gameId}`}
       style={{
         display: "flex",
-        justifyContent: "center",
         alignItems: "center",
-        borderRadius: "100%",
-        width: rem(32),
+        gap: rem(6),
         height: rem(32),
-        fontSize: "1rem",
+        padding: `0 ${rem(10)}`,
+        borderRadius: rem(6),
+        border: "1px solid var(--neutral-border)",
+        backgroundColor: "var(--panel-2, var(--background-color))",
+        color: "var(--foreground-color)",
+        fontFamily: "var(--main-font)",
+        fontWeight: 800,
+        fontSize: rem(16),
+        letterSpacing: "0.04em",
+        boxShadow: "none",
       }}
       onClick={() => {
         openModal(<QRCodeModal gameId={gameId} qrCode={qrCode} />);
       }}
     >
-      <div className="flexRow" style={{ width: rem(24), height: rem(24) }}>
+      {gameId}
+      <div className="flexRow" style={{ width: rem(16), height: rem(16) }}>
         <QRCodeSVG />
       </div>
     </button>
