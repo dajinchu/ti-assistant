@@ -17,7 +17,10 @@ export default function UndoButton({ gameId }: { gameId: string }) {
   const redo = useRedo();
   const redoCount = useRedoCount(gameId);
   const intl = useIntl();
-  const newestTimestamp = actionLog?.[0]?.timestampMillis;
+  const newest = actionLog?.[0];
+  const newestTimestamp = newest?.timestampMillis;
+  const newestAction = newest?.data.action;
+  const logLength = actionLog?.length ?? 0;
   // Two taps: the first arms the button, the second undoes. It disarms itself
   // after a few seconds.
   const [armed, setArmed] = useState(false);
@@ -27,8 +30,17 @@ export default function UndoButton({ gameId }: { gameId: string }) {
 
   // Drop the redo stack when the game changes or someone else acts.
   useEffect(() => {
-    syncRedoWithLog(gameId, newestTimestamp);
-  }, [gameId, newestTimestamp]);
+    syncRedoWithLog(
+      gameId,
+      newestTimestamp !== undefined && newestAction
+        ? {
+            timestamp: newestTimestamp,
+            action: newestAction,
+            length: logLength,
+          }
+        : undefined,
+    );
+  }, [gameId, newestTimestamp, newestAction, logLength]);
   useEffect(() => () => clearRedo(), [gameId]);
 
   const handleKeyDown = useCallback(

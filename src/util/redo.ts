@@ -6,12 +6,20 @@ import { useSyncExternalStore } from "react";
 // entry it removed; redo pops it and sends it through the normal update path.
 // `expectedTop` is the timestamp of the newest action log entry we expect to
 // see (the one undo/redo left on top); if the log changes to anything else,
-// someone made a new action and the stack is stale.
+// someone made a new action and the stack is stale. The server stamps its own
+// timestamp on an entry we added optimistically, so a top entry with the same
+// action, the same log length and a nearby timestamp counts as the same one.
+
+export interface LogTop {
+  timestamp: number;
+  action: string;
+  length: number;
+}
 
 interface RedoState {
   gameId: string;
   stack: GameUpdateData[];
-  expectedTop: number | undefined;
+  expectedTop: LogTop | undefined;
   // A redo was sent and its new log entry has not shown up yet.
   pending: boolean;
 }
@@ -46,7 +54,7 @@ export function useRedoCount(gameId: string): number {
 export function pushRedo(
   gameId: string,
   data: GameUpdateData,
-  expectedTop: number | undefined,
+  expectedTop: LogTop | undefined,
 ) {
   const stack = state.gameId === gameId ? state.stack : [];
   set({
@@ -73,24 +81,36 @@ export function clearRedo() {
   }
 }
 
-// Called whenever the newest action log timestamp may have changed.
-export function syncRedoWithLog(
-  gameId: string,
-  newestTimestamp: number | undefined,
-) {
+function sameTop(a: LogTop | undefined, b: LogTop | undefined) {
+  if (!a || !b) {
+    return a === b;
+  }
+  return (
+    a.timestamp === b.timestamp ||
+    (a.action === b.action &&
+      a.length === b.length &&
+      Math.abs(a.timestamp - b.timestamp) < 10000)
+  );
+}
+
+// Called whenever the newest action log entry may have changed.
+export function syncRedoWithLog(gameId: string, top: LogTop | undefined) {
   if (state.gameId !== gameId) {
     if (state.gameId !== "") {
       clearRedo();
     }
     return;
   }
-  if (state.pending) {
-    if (newestTimestamp !== state.expectedTop) {
-      set({ ...state, pending: false, expectedTop: newestTimestamp });
+  if (sameTop(top, state.expectedTop)) {
+    // Keep following the server's timestamp for the same entry.
+    if (top !== state.expectedTop && top) {
+      state = { ...state, expectedTop: top };
     }
     return;
   }
-  if (newestTimestamp !== state.expectedTop) {
-    clearRedo();
+  if (state.pending) {
+    set({ ...state, pending: false, expectedTop: top });
+    return;
   }
+  clearRedo();
 }

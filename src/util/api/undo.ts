@@ -3,7 +3,7 @@ import { DatabaseFnsContext } from "../../context/contexts";
 import { updateGameData } from "./handler";
 import { getOppositeHandler } from "./opposite";
 import { updateActionLog } from "./update";
-import { clearRedo, popRedo, pushRedo } from "../redo";
+import { LogTop, clearRedo, popRedo, pushRedo } from "../redo";
 import { getHandler } from "./gameLog";
 import { poster } from "./util";
 
@@ -20,7 +20,14 @@ export function useUndo() {
     const log: ActionLogEntry<GameUpdateData>[] =
       databaseFns.getValue("actionLog") ?? [];
     const undone = log[0];
-    const expectedTop = log[1]?.timestampMillis;
+    const second = log[1];
+    const expectedTop: LogTop | undefined = second
+      ? {
+          timestamp: second.timestampMillis,
+          action: second.data.action,
+          length: log.length - 1,
+        }
+      : undefined;
 
     const updatePromise = poster(
       `/api/${gameId}/dataUpdate`,
