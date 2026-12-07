@@ -10,7 +10,6 @@ import {
   isPhoneGamePath,
   markInstallSeen,
   promptInstall,
-  safariMajorVersion,
   setInstallSheetOpen,
   useInstallKind,
   useInstallSheetOpen,
@@ -163,23 +162,17 @@ function Sheet({
   );
 }
 
-// A bouncing arrow at the bottom edge, over where Safari's first button sits:
-// the page menu at the left of the address bar from iOS 26, the centred
-// Share button before that. Assumes Safari's default bottom bar.
+// A wide bouncing arrow at the bottom centre, pointing down at Safari's bar.
+// The exact button moves with iOS version and the user's tab bar layout, so
+// it points at the bar as a whole; step 1 shows which button.
 function SafariPointer() {
-  const version = safariMajorVersion();
-  const legacy = version !== undefined && version < 26;
   return (
-    <div
-      className={styles.Pointer}
-      style={{ left: legacy ? "50%" : "30%" }}
-      aria-hidden
-    >
-      <svg viewBox="0 0 24 32" fill="none">
+    <div className={styles.Pointer} aria-hidden>
+      <svg viewBox="0 0 96 32" fill="none">
         <path
-          d="M12 2v24M4 18l8 8 8-8"
+          d="M10 4l38 12 38-12M10 16l38 12 38-12"
           stroke="currentColor"
-          strokeWidth="3"
+          strokeWidth="3.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
