@@ -43,15 +43,15 @@ export default function ActiveFrame({
   const options = useOptions();
   const speaker = useSpeaker();
 
+  // The longest word caps the size too, otherwise it gets split mid-word.
+  // A line holds about 12rem (compact) or 18rem of uppercase text.
+  const longestWord = Math.max(...names.name.split(/\s+/).map((w) => w.length));
   const nameSize = compact
-    ? names.name.length > 14
-      ? 1.375
-      : 1.875
-    : names.name.length > 16
-      ? 1.5
-      : names.name.length > 11
-        ? 2
-        : 2.75;
+    ? Math.min(names.name.length > 14 ? 1.375 : 1.875, 12 / longestWord)
+    : Math.min(
+        names.name.length > 16 ? 1.5 : names.name.length > 11 ? 2 : 2.75,
+        Math.max(1.25, 18 / longestWord),
+      );
 
   return (
     <div
