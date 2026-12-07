@@ -13,6 +13,7 @@ import { setInstallSheetOpen, useInstallKind } from "../../util/install";
 import { rem } from "../../util/util";
 import Chip from "../Chip/Chip";
 import ChipGroup from "../Chip/ChipGroup";
+import styles from "./AppPreferences.module.scss";
 
 const LOCALES: { locale: string; name: string }[] = [
   { locale: "en", name: "English" },
@@ -73,42 +74,44 @@ function LanguageRow() {
         />
       }
     >
-      <ChipGroup style={{ flexWrap: "wrap" }}>
-        {LOCALES.map(({ locale, name }) => (
-          <Chip
-            key={locale}
-            selected={intl.locale === locale}
-            toggleFn={() => {
-              Cookies.set("TI_LOCALE", locale);
-              const parts = pathname.split("/");
-              parts[1] = locale;
-              popModal();
-              router.push(parts.join("/"));
-            }}
-            style={{ height: rem(32) }}
-            fontSize={14}
-          >
-            <div className="flexRow" style={{ gap: rem(6) }}>
-              <div
-                style={{
-                  position: "relative",
-                  width: rem(20),
-                  height: rem(20),
-                }}
-              >
-                <Image
-                  src={`/images/flags/${locale}.png`}
-                  alt=""
-                  fill
-                  sizes={rem(40)}
-                  style={{ objectFit: "contain", pointerEvents: "none" }}
-                />
-              </div>
+      <label className={styles.Select}>
+        <span className={styles.Flag}>
+          <Image
+            src={`/images/flags/${intl.locale}.png`}
+            alt=""
+            fill
+            sizes={rem(40)}
+            style={{ objectFit: "contain" }}
+          />
+        </span>
+        <select
+          value={intl.locale}
+          onChange={(e) => {
+            const locale = e.target.value;
+            Cookies.set("TI_LOCALE", locale);
+            const parts = pathname.split("/");
+            parts[1] = locale;
+            popModal();
+            router.push(parts.join("/"));
+          }}
+        >
+          {LOCALES.map(({ locale, name }) => (
+            <option key={locale} value={locale}>
               {name}
-            </div>
-          </Chip>
-        ))}
-      </ChipGroup>
+            </option>
+          ))}
+        </select>
+        <svg className={styles.Chevron} viewBox="0 0 14 14" aria-hidden>
+          <path
+            d="M2 5l5 5 5-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </label>
     </Row>
   );
 }

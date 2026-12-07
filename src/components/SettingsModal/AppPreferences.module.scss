@@ -1,0 +1,52 @@
+.Select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  border: 0.125rem solid var(--interactive-bg);
+  border-radius: 0.25rem;
+  background-color: var(--panel-3);
+
+  &:focus-within {
+    border-color: var(--foreground-color);
+  }
+
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 2.25rem 0 2.5rem;
+    border: none;
+    background: transparent;
+    color: var(--foreground-color);
+    font-family: var(--main-font);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+  }
+
+  option {
+    color: initial;
+    background-color: initial;
+  }
+}
+
+.Flag {
+  position: absolute;
+  left: 0.625rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  pointer-events: none;
+}
+
+.Chevron {
+  position: absolute;
+  right: 0.75rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  pointer-events: none;
+  color: var(--foreground-color);
+}
