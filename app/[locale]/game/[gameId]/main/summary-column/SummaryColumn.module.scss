@@ -67,40 +67,14 @@
   gap: 0.375rem;
   min-width: 0;
   font-weight: 800;
-  font-size: 1.0625rem;
   font-stretch: 108%;
-  line-height: 1.1;
 }
 
-.NameText {
-  display: flex;
-  flex-direction: row;
-  min-width: 0;
-}
-
-.Player {
-  color: var(--foreground-color);
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.Dot {
-  flex: none;
-  margin: 0 0.3em;
-  color: var(--muted-text);
-}
-
-.FactionName {
-  color: var(--fc);
-  flex: 0 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.Player + .Dot + .FactionName {
-  flex: none;
+// Player and faction stack, so both show in full instead of truncating.
+.Label {
+  font-size: 1.0625rem;
+  line-height: 1.15;
+  align-items: flex-start;
 }
 
 .RowRight {
@@ -131,7 +105,6 @@
 // Tablets: the speaker order drops under the phase content as a full-width
 // block, two rows to a line.
 @media only screen and (max-width: 68.75rem) {
-
   // Narrow rows keep the whole name and let the speaker tag and timer drop
   // to a second line.
   .RowHead {

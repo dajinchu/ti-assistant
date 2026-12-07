@@ -9,7 +9,6 @@ import { SettingsContext } from "../../../../../../src/context/contexts";
 import { useOptions } from "../../../../../../src/context/dataHooks";
 import {
   useFactionColors,
-  useFactionDisplayNameObject,
   useIsFactionPassed,
   useNumFactions,
 } from "../../../../../../src/context/factionDataHooks";
@@ -33,7 +32,7 @@ import { StaticFactionTimer } from "../../../../../../src/Timer";
 import { SummaryLabel } from "../../../../../../src/util/settings";
 import { rem } from "../../../../../../src/util/util";
 import styles from "./SummaryColumn.module.scss";
-import FactionIcon from "../../../../../../src/components/FactionIcon/FactionIcon";
+import FactionLabel from "../../../../../../src/components/FactionLabel/FactionLabel";
 
 const FactionPanel = dynamic(
   () => import("../../../../../../src/components/FactionPanel"),
@@ -156,29 +155,14 @@ function FactionRowName({
   factionId: FactionId;
   options: Options;
 }) {
-  const names = useFactionDisplayNameObject(factionId);
-
-  let player = names.playerName;
-  if (player && player.length > 12) {
-    player = `${player.substring(0, 12).trim()}...`;
-  }
-
   return (
     <div className={styles.Name}>
-      <FactionIcon factionId={factionId} size={20} />
-      <span className={styles.NameText}>
-        {player ? (
-          <>
-            <span className={styles.Player}>{player}</span>
-            <span className={styles.Dot}>·</span>
-            <span className={styles.FactionName}>{names.shortName}</span>
-          </>
-        ) : (
-          <span className={styles.FactionName}>
-            {names.name.length > 16 ? names.shortName : names.name}
-          </span>
-        )}
-      </span>
+      <FactionLabel
+        factionId={factionId}
+        layout="stacked"
+        iconSize={24}
+        className={styles.Label}
+      />
       <FactionPanel factionId={factionId} options={options} />
     </div>
   );
