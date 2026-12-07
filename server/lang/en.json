@@ -11307,6 +11307,10 @@
     "defaultMessage": "Add system",
     "description": "Badge on a component action: add a system to the map next."
   },
+  "c4GmZu": {
+    "defaultMessage": "{count, plural, one {Winner} other {Winners}}",
+    "description": "Heading on the phone when the game is over, above the winners."
+  },
   "c4LYqr": {
     "defaultMessage": "Cannot Vote",
     "description": "Text informing a player that they cannot vote."

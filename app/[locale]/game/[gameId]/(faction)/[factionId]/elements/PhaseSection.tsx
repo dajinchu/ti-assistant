@@ -3,6 +3,7 @@ import { FactionCCSummary } from "../../../../../../../src/FactionSummary";
 import Conditional from "../../../../../../../src/components/Conditional/Conditional";
 import { usePhase } from "../../../../../../../src/context/stateDataHooks";
 import styles from "./Turn.module.scss";
+import FactionEndPhase from "./FactionEndPhase";
 import FactionActionPhase from "./FactionActionPhase";
 import FactionAgendaPhase from "./FactionAgendaPhase";
 import FactionSetupPhase from "./FactionSetupPhase";
@@ -28,6 +29,9 @@ export default function PhaseSection({ factionId }: { factionId: FactionId }) {
       break;
     case "AGENDA":
       phaseContent = <FactionAgendaPhase factionId={factionId} />;
+      break;
+    case "END":
+      phaseContent = <FactionEndPhase factionId={factionId} />;
       break;
   }
 
