@@ -1,11 +1,4 @@
 import React, { PropsWithChildren, useState } from "react";
-import { VPNumeral } from "../../../../../../../src/FactionSummary";
-import {
-  useManualFactionVPs,
-  useScoredFactionVPs,
-  useCompleteOrderedFactionIds,
-} from "../../../../../../../src/context/gameDataHooks";
-import { StrategyCardMini } from "../../../../../../../src/components/StrategyCardMark/StrategyCardMark";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
 import ActiveFrame from "../../../../../../../src/components/ActiveFrame/ActiveFrame";
 import {
@@ -44,10 +37,7 @@ import { useRound } from "../../../../../../../src/context/stateDataHooks";
 import { ClientOnlyHoverMenu } from "../../../../../../../src/HoverMenu";
 import { InfoRow } from "../../../../../../../src/InfoRow";
 import { NumberedItem } from "../../../../../../../src/NumberedItem";
-import {
-  FactionTimer,
-  StaticFactionTimer,
-} from "../../../../../../../src/Timer";
+import { FactionTimer } from "../../../../../../../src/Timer";
 import { useDataUpdate } from "../../../../../../../src/util/api/dataUpdate";
 import { Events } from "../../../../../../../src/util/api/events";
 import { sortStrategyCards } from "../../../../../../../src/util/strategyCards";
@@ -455,75 +445,6 @@ export function StrategyCardSelectList({ mobile }: { mobile: boolean }) {
     return <StrategyCardPicker />;
   }
   return <CompactStrategyCardSelectList mobile={mobile} />;
-}
-
-// Compact pick order for the left column: who picks when, what they hold,
-// their time and victory points.
-function PickOrder() {
-  const factionIds = useCompleteOrderedFactionIds("SPEAKER", "SPEAKER");
-  return (
-    <div className={styles.PickOrder}>
-      <h3 className={styles.PickHeading}>
-        <FormattedMessage
-          id="L4UH+0"
-          description="An ordering of factions based on the speaker."
-          defaultMessage="Speaker Order"
-        />
-      </h3>
-      {factionIds.map((factionId) => (
-        <PickOrderRow key={factionId} factionId={factionId} />
-      ))}
-    </div>
-  );
-}
-
-function PickOrderRow({ factionId }: { factionId: FactionId }) {
-  const colors = useFactionColors(factionId);
-  const names = useFactionDisplayNameObject(factionId);
-  const strategyCards = useStrategyCards();
-  const manualVPs = useManualFactionVPs(factionId);
-  const scoredVPs = useScoredFactionVPs(factionId);
-  const activeFactionId = useActiveFactionId();
-
-  const held = sortStrategyCards(
-    Object.values(strategyCards).filter((card) => card.faction === factionId),
-    /* ignoreZero */ true,
-  );
-
-  return (
-    <div
-      className={`${styles.PickRow} ${
-        activeFactionId === factionId ? styles.activeRow : ""
-      }`}
-      style={{ "--fc": colors.color } as React.CSSProperties}
-    >
-      <div className={styles.PickMain}>
-        <div className={styles.PickName}>
-          <FactionIcon factionId={factionId} size={20} />
-          {names.playerName ? (
-            <>
-              <span className={styles.PickPlayer}>{names.playerName}</span>
-              <span>&middot;</span>
-            </>
-          ) : null}
-          <span style={{ color: colors.color }}>{names.shortName}</span>
-        </div>
-        <div className={styles.PickMeta}>
-          {held.map((card) => (
-            <StrategyCardMini
-              key={card.id}
-              number={strategyCardNumber(card)}
-              height={28}
-            />
-          ))}
-          <span className={styles.PickTime}>
-            <StaticFactionTimer active={false} factionId={factionId} />
-          </span>
-        </div>
-      </div>
-      <VPNumeral value={manualVPs + scoredVPs} size={34} />
-    </div>
-  );
 }
 
 function HolderTag({ factionId }: { factionId: FactionId }) {
@@ -986,7 +907,6 @@ export default function StrategyPhase() {
           activeFactionId={activeFactionId}
           onDeckFactionId={onDeckFactionId}
         />
-        <PickOrder />
         {hasStartOfStrategyPhaseAbilities() ? (
           <div className="flexColumn">
             <FormattedMessage
