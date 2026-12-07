@@ -44,6 +44,7 @@ import { sortStrategyCards } from "../../../../../../../src/util/strategyCards";
 import { phaseString } from "../../../../../../../src/util/strings";
 import { Optional } from "../../../../../../../src/util/types/types";
 import { objectEntries, rem } from "../../../../../../../src/util/util";
+import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import styles from "./StrategyPhase.module.scss";
 
 function ChecksAndBalancesMenu({
@@ -649,7 +650,6 @@ function PickerFrame({
 }) {
   const intl = useIntl();
   const turnTime = useDisplayedTurnTime();
-  const onDeckColors = useFactionColors(onDeckFactionId ?? "Vuil'raith Cabal");
 
   if (!activeFactionId) {
     return (
@@ -706,16 +706,11 @@ function PickerFrame({
             description="Label showing that the specific player is up next."
             defaultMessage="On Deck"
           />
-          <FactionIcon factionId={onDeckFactionId} size={20} />
-          <span
-            style={{
-              color: onDeckColors.color,
-              fontFamily: "var(--main-font)",
-              fontWeight: 800,
-            }}
-          >
-            <FactionComponents.Name factionId={onDeckFactionId} />
-          </span>
+          <FactionLabel
+            factionId={onDeckFactionId}
+            layout="stacked"
+            iconSize={28}
+          />
         </div>
       ) : null}
     </div>
