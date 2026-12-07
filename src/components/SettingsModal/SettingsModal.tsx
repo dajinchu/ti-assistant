@@ -92,25 +92,46 @@ function SettingsModalContent() {
 
   const techSummarySetting = localSettings["fs-tech-summary-display"];
 
-  const [chosenTab, setSelectedTab] = useState<SettingsTab>("DISPLAY SETTINGS");
-  // Display settings lay out the main screen's faction rows; phones skip them.
+  const [selectedTab, setSelectedTab] =
+    useState<SettingsTab>("DISPLAY SETTINGS");
+  // Display settings lay out the main screen's faction rows, and turn alert
+  // sounds only play on the main screen, so phones get just the game options.
   const phone = usePhoneWidth();
-  const selectedTab =
-    phone && chosenTab === "DISPLAY SETTINGS" ? "TIMER SETTINGS" : chosenTab;
+
+  if (phone) {
+    return (
+      <>
+        <AppPreferences />
+        {gameId && !viewOnly ? (
+          <div
+            className="flexColumn"
+            style={{
+              width: "100%",
+              backgroundColor: "var(--background-color)",
+              borderRadius: rem(4),
+              border: `${rem(1)} solid var(--hidden-border)`,
+              padding: rem(8),
+              boxSizing: "border-box",
+            }}
+          >
+            <GameSettings gameId={gameId} />
+          </div>
+        ) : null}
+      </>
+    );
+  }
 
   return (
     <>
       <AppPreferences />
       <ChipGroup style={{ fontSize: rem(24), width: "min-content" }}>
-        {phone ? null : (
-          <Chip
-            toggleFn={() => setSelectedTab("DISPLAY SETTINGS")}
-            selected={selectedTab === "DISPLAY SETTINGS"}
-            style={{ fontSize: rem(16) }}
-          >
-            Display Settings
-          </Chip>
-        )}
+        <Chip
+          toggleFn={() => setSelectedTab("DISPLAY SETTINGS")}
+          selected={selectedTab === "DISPLAY SETTINGS"}
+          style={{ fontSize: rem(16) }}
+        >
+          Display Settings
+        </Chip>
         <Chip
           toggleFn={() => setSelectedTab("TIMER SETTINGS")}
           selected={selectedTab === "TIMER SETTINGS"}
