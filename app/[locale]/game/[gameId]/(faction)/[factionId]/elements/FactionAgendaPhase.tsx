@@ -24,7 +24,7 @@ import {
   useGameState,
   useSpeaker,
 } from "../../../../../../../src/context/stateDataHooks";
-import { ClientOnlyHoverMenu } from "../../../../../../../src/HoverMenu";
+import { PickerSheet } from "../../../../../../../src/components/PickerSheet/PickerSheet";
 import { SelectableRow } from "../../../../../../../src/SelectableRow";
 import {
   getActiveAgenda,
@@ -104,7 +104,7 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
         }
         innerStyle={{ paddingTop: rem(12) }}
       >
-        <ClientOnlyHoverMenu
+        <PickerSheet
           label={
             <FormattedMessage
               id="ZAYAbS"
@@ -112,38 +112,15 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
               defaultMessage="Reveal and Read one Agenda"
             />
           }
-        >
-          <div
-            className="flexRow"
-            style={{
-              maxWidth: "85vw",
-              gap: rem(4),
-              display: "grid",
-              gridAutoFlow: "column",
-              gridTemplateRows: "repeat(8, auto)",
-              whiteSpace: "nowrap",
-              padding: rem(8),
-              alignItems: "stretch",
-              justifyContent: "flex-start",
-              overflowX: "auto",
-            }}
-          >
-            {orderedAgendas.map((agenda) => {
-              return (
-                <button
-                  key={agenda.id}
-                  style={{ writingMode: "horizontal-tb" }}
-                  onClick={() =>
-                    dataUpdate(Events.RevealAgendaEvent(agenda.id))
-                  }
-                  disabled={viewOnly}
-                >
-                  {agenda.name}
-                </button>
-              );
-            })}
-          </div>
-        </ClientOnlyHoverMenu>
+          items={orderedAgendas.map((agenda) => ({
+            id: agenda.id,
+            label: agenda.name,
+          }))}
+          onSelect={(id) =>
+            dataUpdate(Events.RevealAgendaEvent(id))
+          }
+          disabled={viewOnly}
+        />
       </LabeledDiv>
     );
   }
@@ -268,7 +245,7 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
             style={{ marginTop: rem(4) }}
             innerStyle={{ paddingTop: rem(12) }}
           >
-            <ClientOnlyHoverMenu
+            <PickerSheet
               label={
                 <FormattedMessage
                   id="cKaLW8"
@@ -276,31 +253,15 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
                   defaultMessage="Reveal Eligible Outcomes"
                 />
               }
-            >
-              <div
-                className="flexColumn"
-                style={{
-                  padding: rem(8),
-                  gap: rem(4),
-                  alignItems: "stretch",
-                  justifyContent: "flex-start",
-                }}
-              >
-                {Array.from(outcomes).map((outcome) => {
-                  return (
-                    <button
-                      key={outcome}
-                      onClick={() =>
-                        dataUpdate(Events.SelectEligibleOutcomesEvent(outcome))
-                      }
-                      disabled={viewOnly}
-                    >
-                      {outcome}
-                    </button>
-                  );
-                })}
-              </div>
-            </ClientOnlyHoverMenu>
+              items={Array.from(outcomes).map((outcome) => ({
+                id: outcome,
+                label: outcome,
+              }))}
+              onSelect={(id) =>
+                dataUpdate(Events.SelectEligibleOutcomesEvent(id))
+              }
+              disabled={viewOnly}
+            />
           </LabeledDiv>
         )
       ) : null}
@@ -344,7 +305,7 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
               }
               innerStyle={{ paddingTop: rem(12) }}
             >
-              <ClientOnlyHoverMenu
+              <PickerSheet
                 label={
                   <FormattedMessage
                     id="Kzzn9t"
@@ -352,56 +313,22 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
                     defaultMessage="Choose outcome if tied"
                   />
                 }
-              >
-                <div
-                  className="flexRow"
-                  style={{
-                    maxWidth: "85vw",
-                    gap: rem(4),
-                    whiteSpace: "nowrap",
-                    padding: rem(8),
-                    alignItems: "stretch",
-                    display: "grid",
-                    gridAutoFlow: "column",
-                    gridTemplateRows: `repeat(${items}, auto)`,
-                    justifyContent: "flex-start",
-                    overflowX: "auto",
-                  }}
-                >
-                  {selectedTargets.length > 0
-                    ? selectedTargets.map((target) => {
-                        return (
-                          <button
-                            key={target}
-                            style={{ writingMode: "horizontal-tb" }}
-                            onClick={() =>
-                              dataUpdate(Events.SpeakerTieBreakEvent(target))
-                            }
-                            disabled={viewOnly}
-                          >
-                            {target}
-                          </button>
-                        );
-                      })
-                    : targets.map((target) => {
-                        if (target.id === "Abstain") {
-                          return null;
-                        }
-                        return (
-                          <button
-                            key={target.id}
-                            style={{ writingMode: "horizontal-tb" }}
-                            onClick={() =>
-                              dataUpdate(Events.SpeakerTieBreakEvent(target.id))
-                            }
-                            disabled={viewOnly}
-                          >
-                            {target.name}
-                          </button>
-                        );
-                      })}
-                </div>
-              </ClientOnlyHoverMenu>
+                items={
+                  selectedTargets.length > 0
+                    ? selectedTargets.map((target) => ({
+                        id: target,
+                        label: target,
+                      }))
+                    : targets
+                        .filter((target) => target.id !== "Abstain")
+                        .map((target) => ({
+                          id: target.id,
+                          label: target.name,
+                        }))
+                }
+                onSelect={(id) => dataUpdate(Events.SpeakerTieBreakEvent(id))}
+                disabled={viewOnly}
+              />
             </LabeledDiv>
           ) : (
             <LabeledDiv

@@ -1,6 +1,7 @@
 import { FormattedMessage } from "react-intl";
 import LabeledDiv from "../../../../../../../src/components/LabeledDiv/LabeledDiv";
 import ObjectiveRow from "../../../../../../../src/components/ObjectiveRow/ObjectiveRow";
+import { PickerSheet } from "../../../../../../../src/components/PickerSheet/PickerSheet";
 import StartingComponents from "../../../../../../../src/components/StartingComponents/StartingComponents";
 import {
   useCurrentTurn,
@@ -8,7 +9,6 @@ import {
   useViewOnly,
 } from "../../../../../../../src/context/dataHooks";
 import { useObjectives } from "../../../../../../../src/context/objectiveDataHooks";
-import { ClientOnlyHoverMenu } from "../../../../../../../src/HoverMenu";
 import { getLogEntries } from "../../../../../../../src/util/actionLog";
 import { useDataUpdate } from "../../../../../../../src/util/api/dataUpdate";
 import { Events } from "../../../../../../../src/util/api/events";
@@ -85,7 +85,7 @@ export default function FactionSetupPhase({
           </LabeledDiv>
         ) : null}
         {revealedObjectiveIds.length < 2 ? (
-          <ClientOnlyHoverMenu
+          <PickerSheet
             label={
               <FormattedMessage
                 id="6L07nG"
@@ -93,42 +93,13 @@ export default function FactionSetupPhase({
                 defaultMessage="Reveal Objective"
               />
             }
-          >
-            <div
-              className="flexRow"
-              style={{
-                display: "grid",
-                gridAutoFlow: "column",
-                gridTemplateRows: "repeat(10, auto)",
-                justifyContent: "flex-start",
-                whiteSpace: "nowrap",
-                padding: rem(8),
-                gap: rem(4),
-                alignItems: "stretch",
-                maxWidth: "85vw",
-                overflowX: "auto",
-              }}
-            >
-              {Object.values(availableObjectives)
-                .filter((objective) => {
-                  return objective.type === "STAGE ONE";
-                })
-                .map((objective) => {
-                  return (
-                    <button
-                      key={objective.id}
-                      style={{ writingMode: "horizontal-tb" }}
-                      onClick={() =>
-                        dataUpdate(Events.RevealObjectiveEvent(objective.id))
-                      }
-                      disabled={viewOnly}
-                    >
-                      {objective.name}
-                    </button>
-                  );
-                })}
-            </div>
-          </ClientOnlyHoverMenu>
+            items={availableObjectives.map((objective) => ({
+              id: objective.id,
+              label: objective.name,
+            }))}
+            onSelect={(id) => dataUpdate(Events.RevealObjectiveEvent(id))}
+            disabled={viewOnly}
+          />
         ) : null}
       </LabeledDiv>
     </>
