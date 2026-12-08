@@ -13,7 +13,9 @@ import {
 } from "../context/dataHooks";
 import { useFactions } from "../context/factionDataHooks";
 import { ClientOnlyHoverMenu } from "../HoverMenu";
+import MapMenuSVG from "../icons/ui/MapMenu";
 import ObjectivesMenuSVG from "../icons/ui/ObjectivesMenu";
+import RelicMenuSVG from "../icons/ui/RelicMenu";
 import { SelectableRow } from "../SelectableRow";
 import {
   getAdjudicatorBaalSystem,
@@ -188,6 +190,41 @@ export function TacticalAction({
     </Card>
   );
 
+  const custodians = hasCustodiansPoint ? (
+    <FormattedMessage
+      id="64NLXu"
+      description="Text telling the player that they gained a victory point for removing the Custodians Token."
+      defaultMessage="+1 VP for Custodians Token"
+    />
+  ) : null;
+
+  const showRelic = relic && frontier && conqueredPlanets.length === 0;
+  const showFrontier =
+    frontier && canExploreFrontier && conqueredPlanets.length === 0 && !relic;
+  const showNekro =
+    activeFactionId === "Nekro Virus" &&
+    (nekroTechs.length > 0 || nekroPossibleTechs.size > 0);
+
+  const nekroTech = (
+    <TechResearchSection
+      factionId={activeFactionId}
+      label={intl.formatMessage({
+        id: "Nekro Virus.Abilities.Technological Singularity.Title",
+        description: "Title of Faction Ability: Technological Singularity",
+        defaultMessage: "Technological Singularity",
+      })}
+      filter={(tech) => nekroPossibleTechs.has(tech.id)}
+      numTechs={4}
+      gain
+      phone={!!rows}
+      style={{ alignItems: "center" }}
+    />
+  );
+  const frontierExploration = (
+    <FrontierExploration factionId={activeFactionId} />
+  );
+  const martyr = <BecomeAMartyr conqueredPlanets={conqueredPlanets} />;
+
   return (
     <div
       className={`flexColumn largeFont ${styles.TacticalAction}`}
@@ -198,6 +235,9 @@ export function TacticalAction({
           <TacticalRow icon={<CombatIcon />}>{combat}</TacticalRow>
           <TacticalRow icon={<PlanetMenuSVG color="currentColor" />}>
             {planets}
+            {custodians ? (
+              <div className={styles.RowNote}>{custodians}</div>
+            ) : null}
           </TacticalRow>
           <Conditional appSection="OBJECTIVES">
             <TacticalRow
@@ -211,6 +251,39 @@ export function TacticalAction({
               {objectivesCard}
             </TacticalRow>
           </Conditional>
+          {showRelic ? (
+            <TacticalRow plain icon={<RelicMenuSVG color="currentColor" />}>
+              <GainRelic factionId={activeFactionId} />
+            </TacticalRow>
+          ) : null}
+          {showFrontier ? (
+            <TacticalRow plain icon={<RelicMenuSVG color="currentColor" />}>
+              {frontierExploration}
+            </TacticalRow>
+          ) : null}
+          <Conditional appSection="TECHS">
+            {showNekro ? (
+              <TacticalRow plain icon={<TechChipIcon />}>
+                {nekroTech}
+              </TacticalRow>
+            ) : null}
+          </Conditional>
+          {activeFactionId === "Embers of Muaat" ? (
+            <TacticalRow plain icon={<MapMenuSVG />}>
+              <AdjudicatorBaal />
+            </TacticalRow>
+          ) : null}
+          <TacticalRow
+            plain
+            icon={
+              <ObjectivesMenuSVG
+                color="currentColor"
+                borderColor="currentColor"
+              />
+            }
+          >
+            {martyr}
+          </TacticalRow>
         </div>
       ) : (
         <>
@@ -218,90 +291,66 @@ export function TacticalAction({
           {planets}
         </>
       )}
-      {hasCustodiansPoint ? (
-        <FormattedMessage
-          id="64NLXu"
-          description="Text telling the player that they gained a victory point for removing the Custodians Token."
-          defaultMessage="+1 VP for Custodians Token"
-        />
-      ) : null}
       {rows ? null : (
-        <Conditional appSection="OBJECTIVES">{objectivesCard}</Conditional>
+        <>
+          {custodians}
+          <Conditional appSection="OBJECTIVES">{objectivesCard}</Conditional>
+          {showRelic ? <GainRelic factionId={activeFactionId} blur /> : null}
+          <Conditional appSection="TECHS">
+            {showNekro ? nekroTech : null}
+          </Conditional>
+          {showFrontier ? (
+            <Card label="Frontier Exploration">
+              <div
+                className={styles.OuterTechSelectMenu}
+                style={{
+                  alignItems: "flex-start",
+                  overflow: "visible",
+                  width: "100%",
+                }}
+              >
+                {frontierExploration}
+              </div>
+            </Card>
+          ) : null}
+          {activeFactionId === "Embers of Muaat" ? <AdjudicatorBaal /> : null}
+          <OtherFactionsSection>{martyr}</OtherFactionsSection>
+        </>
       )}
-      {relic && frontier && conqueredPlanets.length === 0 ? (
-        <GainRelic factionId={activeFactionId} blur />
-      ) : null}
-      <Conditional appSection="TECHS">
-        {activeFactionId === "Nekro Virus" &&
-        (nekroTechs.length > 0 || nekroPossibleTechs.size > 0) ? (
-          <React.Fragment>
-            <TechResearchSection
-              factionId={activeFactionId}
-              label={intl.formatMessage({
-                id: "Nekro Virus.Abilities.Technological Singularity.Title",
-                description:
-                  "Title of Faction Ability: Technological Singularity",
-                defaultMessage: "Technological Singularity",
-              })}
-              filter={(tech) => nekroPossibleTechs.has(tech.id)}
-              numTechs={4}
-              gain
-              style={{ alignItems: "center" }}
-            />
-          </React.Fragment>
-        ) : null}
-      </Conditional>
-      {frontier &&
-      canExploreFrontier &&
-      conqueredPlanets.length === 0 &&
-      !relic ? (
-        <Card label="Frontier Exploration">
-          {/* <ClientOnlyHoverMenu
-            label={
-              <FormattedMessage
-                id="GyiC2A"
-                description="Text on a hover menu for selecting the result of frontier exploration."
-                defaultMessage="Frontier Exploration"
-              />
-            }
-            style={{ whiteSpace: "nowrap" }}
-            buttonStyle={{ fontSize: rem(14) }}
-          > */}
-          <div
-            className={styles.OuterTechSelectMenu}
-            style={{
-              // padding: rem(8),
-              alignItems: "flex-start",
-              overflow: "visible",
-              width: "100%",
-            }}
-          >
-            <FrontierExploration factionId={activeFactionId} />
-          </div>
-          {/* </ClientOnlyHoverMenu> */}
-        </Card>
-      ) : null}
-      {activeFactionId === "Embers of Muaat" ? <AdjudicatorBaal /> : null}
-
-      <OtherFactionsSection>
-        <BecomeAMartyr conqueredPlanets={conqueredPlanets} />
-      </OtherFactionsSection>
     </div>
   );
 }
 
 // One step of the turn: an icon, then the section's button and what it did.
+// A plain row holds something that is not a Card; it hides itself when empty.
 export function TacticalRow({
   icon,
+  plain = false,
   children,
-}: PropsWithChildren<{ icon: React.ReactNode }>) {
+}: PropsWithChildren<{ icon: React.ReactNode; plain?: boolean }>) {
   return (
-    <div className={styles.Row}>
+    <div className={`${styles.Row} ${plain ? styles.Plain : ""}`}>
       <span className={styles.RowIcon} aria-hidden="true">
         {icon}
       </span>
       <div className={styles.RowBody}>{children}</div>
     </div>
+  );
+}
+
+function TechChipIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="6" y="6" width="12" height="12" rx="1.5" />
+      <path d="M9.5 9.5h5v5h-5zM9 2.5v3.5M15 2.5v3.5M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5" />
+    </svg>
   );
 }
 
