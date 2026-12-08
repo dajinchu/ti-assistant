@@ -543,13 +543,13 @@ input[type="textbox"]:invalid {
 }
 
 .hoverInfo {
-  /* display: none; */
+  /* Menus fade in at their final size; no clip-path (it makes them look like
+     they grow, and clips shadows and nested menus). */
   visibility: hidden;
-  transform-origin: top left;
+  opacity: 0;
   position: absolute;
-  transition: display 200ms allow-discrete, visibility 200ms allow-discrete, clip-path 200ms;
+  transition: opacity 120ms, visibility 120ms allow-discrete;
   box-sizing: border-box;
-  clip-path: polygon(0% 0%, 0% 0%, 0% 0%, 0% 0%);
 }
 
 .hoverRadio {
@@ -574,26 +574,6 @@ input[type="textbox"]:invalid {
   font-family: var(--main-font);
   font-weight: normal;
   font-size: 90%;
-}
-
-.hoverInfo.down {
-  clip-path: polygon(0% 0%, 0% 0%, 0% 0%, 0% 0%);
-}
-
-.hoverInfo.up {
-  clip-path: polygon(0% 101%, 0% 101%, 0% 101%, 0% 101%);
-}
-
-.hoverInfo.left {
-  clip-path: polygon(101% 0%, 101% 0%, 101% 0%, 101% 0%);
-}
-
-.hoverInfo.down.left {
-  clip-path: polygon(0% 0%, 0% 0%, 0% 0%, 0% 0%);
-}
-
-.hoverInfo.up.left {
-  clip-path: polygon(101% 101%, 101% 101%, 101% 101%, 101% 101%);
 }
 
 .hiddenButton {
@@ -623,8 +603,8 @@ input[type="textbox"]:invalid {
   visibility: visible;
   position: absolute;
   z-index: 1000;
-  clip-path: polygon(0% 0%, 0% 101%, 101% 101%, 101% 0%);
-  @starting-style { clip-path: polygon(0% 0%, 0% 0%, 0% 0%, 0% 0%); }
+  opacity: 1;
+  @starting-style { opacity: 0; }
 }
 .hoverParent.hover > .hoverRadio,
 .hoverParent:focus-within > .hoverRadio {
@@ -632,27 +612,6 @@ input[type="textbox"]:invalid {
   position: absolute;
   z-index: 1000;
   clip-path: polygon(0% 0%, 0% 101%, 101% 101%, 101% 0%);
-}
-
-/* Firefox will have a degraded animation experience, but this will ensure functionality. */
-@supports not selector(:has(.hoverParent.hover)) {
-  .hoverParent.hover > .hoverInfo {
-    clip-path: polygon(-1000% -1000%, -1000% 1000%, 1000% 1000%, 1000% -1000%);
-  }
-}
-
-.hoverInfo:has(.hoverParent.hover),
-.hoverInfo:has(.hoverParent:focus-within) {
-  clip-path: polygon(-1000% -1000%, -1000% 1000%, 1000% 1000%, 1000% -1000%);
-}
-
-.hoverInfo:has(.hover),
-.hoverInfo:has(:focus-within) {
-  clip-path: polygon(-1000% -1000%, -1000% 1000%, 1000% 1000%, 1000% -1000%) !important;
-}
-
-.hoverInfo:has(.modal.shown) {
-  clip-path: polygon(-1000% -1000%, -1000% 1000%, 1000% 1000%, 1000% -1000%);
 }
 
 .hiddenButtonParent:hover .hiddenButton {
