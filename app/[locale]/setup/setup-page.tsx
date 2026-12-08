@@ -13,6 +13,7 @@ import {
 import { FormattedMessage, useIntl } from "react-intl";
 import { getFactions } from "../../../server/data/factions";
 import Chip from "../../../src/components/Chip/Chip";
+import SpeakerToken from "../../../src/components/SpeakerToken/SpeakerToken";
 import ExpansionIcon from "../../../src/components/ExpansionIcon/ExpansionIcon";
 import FactionComponents from "../../../src/components/FactionComponents/FactionComponents";
 import FactionSelectRadialMenu from "../../../src/components/FactionSelectRadialMenu/FactionSelectRadialMenu";
@@ -1011,7 +1012,7 @@ function FactionSelect({
     >
       {isSpeaker ? (
         <span className={styles.SpeakerTag}>
-          <Strings.Speaker />
+          <SpeakerToken height={18} />
         </span>
       ) : null}
       <button

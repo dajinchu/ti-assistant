@@ -67,6 +67,12 @@
 .More {
   padding-top: 0.625rem;
   border-top: 1px solid var(--hidden-border);
+
+  // The variant chips are wider than a phone; let them wrap.
+  [class*="__ChipGroup"] {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
 }
 
 button.MoreButton {
@@ -153,18 +159,9 @@ button.Seat:not(:disabled):active {
 
 .SpeakerTag {
   position: absolute;
-  top: -0.4375rem;
+  top: -0.5rem;
   left: 2.25rem;
-  padding: 0.0625rem 0.3125rem;
-  font-family: var(--main-font);
-  font-weight: 800;
-  font-size: 0.59rem;
-  letter-spacing: 0.1em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  color: var(--primary-fg);
-  background-color: var(--ivory);
-  border-radius: 0.125rem;
+  display: inline-flex;
   pointer-events: none;
 }
 
@@ -482,6 +479,8 @@ button.StartButton {
   }
 
   // Expansions label inline with its toggles, to keep the Game panel short.
+  // The More options groups keep their label on top so the chips get the full
+  // width and wrap instead of stacking one per line.
   .Side .Stack {
     flex-direction: row;
     align-items: baseline;
@@ -490,6 +489,38 @@ button.StartButton {
     .Chips {
       flex: 1 1 0;
       min-width: 0;
+    }
+  }
+
+  // On the big screen More options opens as a panel over the map, so a long
+  // events list never pushes the seats and the map around.
+  .Side .GameOptions {
+    position: relative;
+  }
+
+  .Side .More {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: -0.5rem;
+    z-index: 20;
+    width: min(32rem, calc(100vw - 4rem));
+    max-height: calc(100dvh - 8rem);
+    overflow-y: auto;
+    padding: 0.625rem;
+    background-color: var(--panel-2);
+    border: 1px solid var(--hidden-border);
+    border-radius: 0.25rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.6);
+
+    .Stack {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+
+      .Chips {
+        flex: 0 0 auto;
+        width: 100%;
+      }
     }
   }
 
