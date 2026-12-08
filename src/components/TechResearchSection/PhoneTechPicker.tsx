@@ -1,7 +1,6 @@
 "use client";
 
-import { CSSProperties, useState } from "react";
-import { FormattedMessage } from "react-intl";
+import { CSSProperties } from "react";
 import {
   useAttachments,
   useOptions,
@@ -19,6 +18,7 @@ import {
   sortTechsByName,
   sortTechsByPreReqAndExpansion,
 } from "../../util/techs";
+import { PickerItem, PickerSheet } from "../PickerSheet/PickerSheet";
 import TechIcon from "../TechIcon/TechIcon";
 import TechPrereqDots from "../TechSelectHoverMenu/TechPrereqDots";
 import UnitIcon from "../Units/Icons";
@@ -26,8 +26,8 @@ import styles from "./PhoneTechPicker.module.scss";
 
 const TYPE_ORDER: TechType[] = ["GREEN", "BLUE", "YELLOW", "RED", "UPGRADE"];
 
-// The phone's version of the research menu: a clear button that opens a list
-// of tech names, grouped and coloured by type, right in the page.
+// The phone's version of the research menu: a button that opens the bottom
+// sheet with every tech, grouped and coloured by type, with search.
 export default function PhoneTechPicker({
   factionId,
   ignorePrereqs = false,
@@ -41,7 +41,6 @@ export default function PhoneTechPicker({
   techs: Tech[];
   selectTech: (tech: Tech) => void;
 }) {
-  const [open, setOpen] = useState(false);
   const attachments = useAttachments();
   const factions = useFactions();
   const faction = useFaction(factionId);
@@ -55,15 +54,13 @@ export default function PhoneTechPicker({
     return null;
   }
 
-  const prereqs = open
-    ? getFactionPreReqs(
-        factions[factionId],
-        allTechs,
-        options,
-        applyAllPlanetAttachments(Object.values(planets), attachments),
-        relics,
-      )
-    : undefined;
+  const prereqs = getFactionPreReqs(
+    factions[factionId],
+    allTechs,
+    options,
+    applyAllPlanetAttachments(Object.values(planets), attachments),
+    relics,
+  );
 
   const sorted = [...techs];
   sortTechsByPreReqAndExpansion(sorted);
@@ -77,66 +74,53 @@ export default function PhoneTechPicker({
     })
     .filter((group) => group.techs.length > 0);
 
+  // Grouped by colour, searchable; techs whose prerequisites aren't met
+  // are dimmed but still pickable.
+  const byId = new Map(sorted.map((tech) => [tech.id, tech]));
+  const items: PickerItem<TechId>[] = groups.flatMap((group) =>
+    group.techs.map((tech) => {
+      const isTechOwned = Object.values(factions).some(
+        (other) => other.techs[tech.id],
+      );
+      const canResearch =
+        ignorePrereqs ||
+        canResearchTech(tech, options, prereqs, faction, isTechOwned, allTechs);
+      const style = {
+        "--tc": getTechTypeColor(tech.type),
+        opacity: canResearch ? 1 : 0.45,
+      } as CSSProperties;
+      return {
+        id: tech.id,
+        searchText: tech.name,
+        icon: (
+          <span className={styles.ItemIcon} style={style}>
+            <TechIcon type={tech.type} size="1.25em" color="var(--tc)" />
+          </span>
+        ),
+        label: (
+          <span className={styles.ItemName} style={style}>
+            <span className={styles.ItemText}>{tech.name}</span>
+            {tech.type === "UPGRADE" ? (
+              <UnitIcon type={tech.unitType} size={18} />
+            ) : null}
+            <TechPrereqDots prereqs={tech.prereqs} />
+          </span>
+        ),
+      };
+    }),
+  );
+
   return (
-    <div className={styles.Picker}>
-      <button
-        type="button"
-        className={`${styles.Trigger} ${open ? styles.open : ""}`}
-        aria-expanded={open}
-        disabled={viewOnly}
-        onClick={() => setOpen(!open)}
-      >
-        {label}
-        <span className={styles.Chevron} aria-hidden>
-          {open ? "▴" : "▾"}
-        </span>
-      </button>
-      {open && prereqs ? (
-        <div className={styles.List}>
-          {groups.map((group) => (
-            <div key={group.type} className={styles.Group}>
-              {group.techs.map((tech) => {
-                const isTechOwned = Object.values(factions).some(
-                  (other) => other.techs[tech.id],
-                );
-                const canResearch =
-                  ignorePrereqs ||
-                  canResearchTech(
-                    tech,
-                    options,
-                    prereqs,
-                    faction,
-                    isTechOwned,
-                    allTechs,
-                  );
-                return (
-                  <button
-                    key={tech.id}
-                    className={`${styles.Item} ${canResearch ? "" : styles.faded}`}
-                    style={
-                      {
-                        "--tc": getTechTypeColor(tech.type),
-                      } as CSSProperties
-                    }
-                    disabled={viewOnly}
-                    onClick={() => {
-                      setOpen(false);
-                      selectTech(tech);
-                    }}
-                  >
-                    <TechIcon type={tech.type} size="1.5em" color="var(--tc)" />
-                    <span className={styles.Name}>{tech.name}</span>
-                    {tech.type === "UPGRADE" ? (
-                      <UnitIcon type={tech.unitType} size={18} />
-                    ) : null}
-                    <TechPrereqDots prereqs={tech.prereqs} />
-                  </button>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      ) : null}
-    </div>
+    <PickerSheet
+      label={label}
+      items={items}
+      disabled={viewOnly}
+      onSelect={(id) => {
+        const tech = byId.get(id);
+        if (tech) {
+          selectTech(tech);
+        }
+      }}
+    />
   );
 }
