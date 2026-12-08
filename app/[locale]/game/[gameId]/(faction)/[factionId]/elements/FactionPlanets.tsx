@@ -67,30 +67,32 @@ export function FactionPlanetsBlock({
 
   return (
     <section
-      className={`${styles.Block} ${lists.CompactBlock}`}
+      className={styles.Block}
       style={{ "--fc": colors.color } as CSSProperties}
     >
       <button
-        className={lists.CompactHead}
+        className={lists.Disclosure}
+        style={{ width: "100%" }}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
         <span className={`${lists.Chevron} ${open ? lists.open : ""}`}>
           &#x25B8;
         </span>
-        <FactionIcon factionId={factionId} size={24} />
-        <span className={lists.CompactName}>
-          {names.playerName ? (
-            <span className={lists.CompactPlayer}>{names.playerName}</span>
-          ) : null}
-          <span className={`${styles.FactionWord} ${lists.CompactFaction}`}>
-            {names.shortName}
+        <FactionIcon factionId={factionId} size={26} />
+        {/* Faction over player, so long faction names don't wrap mid-line. */}
+        <span className={`${styles.BlockTitle} ${styles.stacked}`}>
+          <span className={styles.FactionWord}>
+            {names.name.length > 14 ? names.shortName : names.name}
           </span>
+          {names.playerName ? (
+            <span className={styles.BlockPlayer}>{names.playerName}</span>
+          ) : null}
         </span>
-        <PlanetTotals resources={resources} influence={influence} compact />
+        <PlanetTotals resources={resources} influence={influence} />
       </button>
       {open && planets.length > 0 ? (
-        <div style={{ padding: "0.25rem 0 0.5rem" }}>
+        <div style={{ paddingTop: "0.5rem" }}>
           <ReadOnlyPlanetCards factionId={factionId} />
         </div>
       ) : null}
