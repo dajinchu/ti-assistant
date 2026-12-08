@@ -11403,6 +11403,10 @@
     "defaultMessage": "Imperial Points",
     "description": "The title of points granted from using Imperial."
   },
+  "eNt1tO": {
+    "defaultMessage": "All Views",
+    "description": "Link in the play-as menu to the page listing every view and faction of the game."
+  },
   "eO0b2t": {
     "defaultMessage": "Agent",
     "description": "The title of an agent: a leader that can get used once per round."

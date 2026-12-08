@@ -7,6 +7,7 @@ import SiteLogo from "../../src/components/SiteLogo/SiteLogo";
 import DataStoreWrapper from "../../src/context/DataStoreWrapper";
 import ModalProvider from "../../src/context/ModalProvider";
 import TimerProvider from "../../src/context/TimerProvider";
+import NavBarLeft from "./NavBarLeft";
 import NavBarButtons from "./NavBarButtons";
 import styles from "./root.module.scss";
 import Wrapper, { SettingsProvider } from "./wrapper";
@@ -29,18 +30,20 @@ export async function InnerLayout({
             <ModalProvider>
               <div className={styles.NavBar}>
                 <div className="flexRow" style={{ marginInlineEnd: "auto" }}>
-                  <GameViewsLink>
-                    <Link href={"/"} className={styles.HomeLink}>
-                      <div className={styles.Logo}>
-                        <SiteLogo />
-                      </div>
-                      <span className={styles.FullName}>
-                        Twilight Imperium Assistant
-                      </span>
-                      <span className={styles.ShortName}>TI Assistant</span>
-                    </Link>
-                  </GameViewsLink>
-                  <QRCodeButtonWrapper />
+                  <NavBarLeft>
+                    <GameViewsLink>
+                      <Link href={"/"} className={styles.HomeLink}>
+                        <div className={styles.Logo}>
+                          <SiteLogo />
+                        </div>
+                        <span className={styles.FullName}>
+                          Twilight Imperium Assistant
+                        </span>
+                        <span className={styles.ShortName}>TI Assistant</span>
+                      </Link>
+                    </GameViewsLink>
+                    <QRCodeButtonWrapper />
+                  </NavBarLeft>
                 </div>
                 <NavBarButtons />
               </div>

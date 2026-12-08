@@ -54,6 +54,39 @@ export default function QRCodeButton({
   );
 }
 
+export function QRCodeIconButton({
+  gameId,
+  qrCode,
+}: {
+  gameId: string;
+  qrCode: string;
+}) {
+  const { openModal } = use(ModalContext);
+
+  return (
+    <button
+      className="iconButton"
+      aria-label={`QR ${gameId}`}
+      style={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        borderRadius: "100%",
+        width: rem(32),
+        height: rem(32),
+        fontSize: "1rem",
+      }}
+      onClick={() => {
+        openModal(<QRCodeModal gameId={gameId} qrCode={qrCode} />);
+      }}
+    >
+      <div className="flexRow" style={{ width: rem(22), height: rem(22) }}>
+        <QRCodeSVG />
+      </div>
+    </button>
+  );
+}
+
 export function MapButton({}) {
   const pathname = usePathname();
   const allPlanets = useAllPlanets();

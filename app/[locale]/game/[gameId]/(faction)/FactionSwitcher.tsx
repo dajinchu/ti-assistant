@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import Conditional from "../../../../../src/components/Conditional/Conditional";
 import { FormattedMessage } from "react-intl";
 import FactionCircle from "../../../../../src/components/FactionCircle/FactionCircle";
 import { useGameId } from "../../../../../src/context/dataHooks";
@@ -9,6 +11,7 @@ import {
   useFaction,
   useFactionDisplayNameObject,
 } from "../../../../../src/context/factionDataHooks";
+import { isFactionPath } from "../../../../../src/util/factionPath";
 import { getFactionBorder } from "../../../../../src/util/factions";
 import { useFactionSwitcherOrder } from "./factions-section";
 import styles from "./FactionSwitcher.module.scss";
@@ -18,7 +21,7 @@ import styles from "./FactionSwitcher.module.scss";
 export default function FactionSwitcher() {
   const pathname = usePathname();
   const match = /\/game\/[^/]+\/([^/?#]+)\/?$/.exec(pathname);
-  if (!match || !match[1]) {
+  if (!match || !match[1] || !isFactionPath(pathname)) {
     return null;
   }
   return <Switcher current={decodeURIComponent(match[1]) as FactionId} />;
@@ -27,6 +30,8 @@ export default function FactionSwitcher() {
 function Switcher({ current }: { current: FactionId }) {
   const currentFaction = useFaction(current);
   const orderedFactionIds = useFactionSwitcherOrder();
+  const gameId = useGameId();
+  const names = useFactionDisplayNameObject(current);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -65,6 +70,9 @@ function Switcher({ current }: { current: FactionId }) {
           factionId={current}
           size={30}
         />
+        <span className={styles.Name}>
+          {names.playerName || names.shortName}
+        </span>
         <span className={styles.Chevron} aria-hidden>
           &#9662;
         </span>
@@ -86,6 +94,43 @@ function Switcher({ current }: { current: FactionId }) {
               close={() => setOpen(false)}
             />
           ))}
+          <div className={styles.Views}>
+            <Link
+              href={`/game/${gameId}/main`}
+              className={styles.ViewLink}
+              onClick={() => setOpen(false)}
+            >
+              <FormattedMessage
+                id="yBACfb"
+                description="Text on a button that opens the main screen of the assistant."
+                defaultMessage="Main Screen"
+              />
+            </Link>
+            <Conditional appSection="OBJECTIVES">
+              <Link
+                href={`/game/${gameId}/objectives`}
+                className={styles.ViewLink}
+                onClick={() => setOpen(false)}
+              >
+                <FormattedMessage
+                  id="9m91nk"
+                  description="Text on a button that opens the objective view of the assistant."
+                  defaultMessage="Objective View"
+                />
+              </Link>
+            </Conditional>
+            <Link
+              href={`/game/${gameId}`}
+              className={styles.ViewLink}
+              onClick={() => setOpen(false)}
+            >
+              <FormattedMessage
+                id="eNt1tO"
+                description="Link in the play-as menu to the page listing every view and faction of the game."
+                defaultMessage="All Views"
+              />
+            </Link>
+          </div>
         </div>
       ) : null}
     </div>
