@@ -147,6 +147,8 @@ function SecondaryStatus({
   primaryCompleted: boolean;
 }) {
   const state = useFactionSecondary(factionId);
+  const dataUpdate = useDataUpdate();
+  const viewOnly = useViewOnly();
   const intl = useIntl();
   const names = useFactionDisplayNameObject(factionId);
   const stateLabel =
@@ -165,8 +167,14 @@ function SecondaryStatus({
             defaultMessage: "Skip",
           })
         : "";
+  // Tap cycles: to choose -> done -> skipped -> to choose.
+  const next =
+    state === "DONE" ? "SKIPPED" : state === "SKIPPED" ? "PENDING" : "DONE";
   return (
-    <span
+    <button
+      type="button"
+      disabled={viewOnly}
+      onClick={() => dataUpdate(Events.MarkSecondaryEvent(factionId, next))}
       className={`${styles.StatusChip} ${state === "DONE" ? styles.done : state === "SKIPPED" ? styles.skipped : ""}`}
       title={`${names.name}${stateLabel ? ` · ${stateLabel}` : ""}`}
     >
@@ -181,7 +189,7 @@ function SecondaryStatus({
           active={primaryCompleted && state === "PENDING"}
         />
       </span>
-    </span>
+    </button>
   );
 }
 
@@ -248,8 +256,6 @@ export default function StrategyPanels({
           )}
           innerStyle={{ gap: "0.5rem", padding: "0.25rem" }}
         >
-          {/* Each player marks their own secondary on their phone (or the
-              TV), so here it is only who has done it. */}
           <div className={styles.SecondaryStatus}>
             {others.map((id) => (
               <SecondaryStatus
