@@ -1267,9 +1267,9 @@ function AvailableVotes({
                 </div>
               </div>
             </>
-          ) : (
+          ) : extraVotes ? (
             <>+ {extraVotes}</>
-          )}
+          ) : null}
         </div>
       </Conditional>
     </div>
