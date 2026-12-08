@@ -1854,6 +1854,9 @@ export default function SetupPage() {
               reset={reset}
             />
           </LabeledDiv>
+          <LabeledDiv label={trackLabel}>
+            <TrackOptions options={options} toggleHide={toggleHide} />
+          </LabeledDiv>
           </div>
           <div className={`${styles.SeatColumn} ${styles.SeatRight}`}>
             <FactionSelect {...seatProps} position={1} />
@@ -1867,9 +1870,6 @@ export default function SetupPage() {
             ) : null}
           </div>
           <div className={styles.SideBottom}>
-          <LabeledDiv label={trackLabel}>
-            <TrackOptions options={options} toggleHide={toggleHide} />
-          </LabeledDiv>
           <div className={styles.StartSection}>
             <StartSection {...startProps} />
           </div>

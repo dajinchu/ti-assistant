@@ -399,10 +399,10 @@ button.StartButton {
     // Both side columns share these rows, so the left and right seats line
     // up with each other and with the map.
     grid-template-rows: auto minmax(0, 1fr) auto;
-    gap: 1.5rem;
+    gap: 1.25rem;
     width: 100%;
-    min-height: calc(100dvh - 4rem);
-    padding-bottom: 1rem;
+    min-height: calc(100dvh - 4.5rem);
+    padding-bottom: 0.5rem;
   }
 
   .Side {
@@ -506,7 +506,7 @@ button.StartButton {
 
   .MapBox {
     position: relative;
-    width: min(40rem, calc(100dvh - 15rem));
+    width: min(40rem, calc(100dvh - 15.5rem));
     max-width: 100%;
     aspect-ratio: 1;
   }
