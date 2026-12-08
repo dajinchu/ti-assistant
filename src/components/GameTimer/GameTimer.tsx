@@ -9,23 +9,30 @@ import TimerDisplay from "../TimerDisplay/TimerDisplay";
 import TurnTimer from "../TurnTimer/TurnTimer";
 import styles from "./GameTimer.module.scss";
 
-export default function GameTimer({ frozen = false }) {
-  const gameId = useGameId();
-  const setGlobalPause = useSetGlobalPause();
+// Counts the game clock on this device. Every open device counts; the timers
+// listener merges them by taking the larger value, so they stay in step
+// instead of waiting for whichever device saves next.
+export function useGameClock() {
   const phase = usePhase();
-  const timers = useTimers();
   const timerFns = use(TimerContext);
-
   const viewOnly = useViewOnly();
-
-  const gameTimer = timers.game ?? 0;
-
   useEffect(() => {
     if (viewOnly || phase === "END") {
       return;
     }
     return timerFns.activateTimer("game");
   }, [viewOnly, timerFns, phase]);
+}
+
+export default function GameTimer({ frozen = false }) {
+  const gameId = useGameId();
+  const setGlobalPause = useSetGlobalPause();
+  const timers = useTimers();
+  const viewOnly = useViewOnly();
+
+  const gameTimer = timers.game ?? 0;
+
+  useGameClock();
 
   const paused = timers.paused;
 

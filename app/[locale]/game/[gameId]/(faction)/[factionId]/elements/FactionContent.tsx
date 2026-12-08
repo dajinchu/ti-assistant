@@ -17,6 +17,7 @@ import StatusStrip, { stripLeadsToTurn, useStripState } from "./StatusStrip";
 import { useWakeLock } from "../../../../../../../src/util/useWakeLock";
 import PhaseLine from "../../../../../../../src/components/PhaseLine/PhaseLine";
 import strip from "./Strip.module.scss";
+import { useGameClock } from "../../../../../../../src/components/GameTimer/GameTimer";
 
 function NavItem({
   id,
@@ -64,6 +65,8 @@ export default function FactionContent({
   const stripState = useStripState(factionId);
   // Phones sit on the table between turns; don't let them lock.
   useWakeLock();
+  // Keep this device's clocks running, not just jumping on the TV's saves.
+  useGameClock();
 
   // The status strip pins to the top of the phone tab bar. Measure the bar so
   // the two meet exactly, whatever the safe area or font size.

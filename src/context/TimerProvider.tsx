@@ -21,13 +21,15 @@ const MAX_SAVE_JITTER_SECONDS = 15;
 export default function TimerProvider({ children }: PropsWithChildren) {
   const databaseFns = use(DatabaseFnsContext);
 
-  const activeTimers: Set<string> = new Set();
+  // Counted, so two components can run the same timer (e.g. the game clock)
+  // without the first to unmount stopping it for the other.
+  const activeTimers: Map<string, number> = new Map();
   let lastIncrease: number = Date.now();
 
   function updateTimers(storedData: StoredGameData) {
     const updatedTimers = structuredClone(storedData.timers ?? {});
 
-    for (const timer of activeTimers) {
+    for (const timer of activeTimers.keys()) {
       const prevTimer = updatedTimers[timer] ?? 0;
       updatedTimers[timer] = prevTimer + 1;
     }
@@ -49,9 +51,14 @@ export default function TimerProvider({ children }: PropsWithChildren) {
   }
 
   function activateTimer(timer: string) {
-    activeTimers.add(timer);
+    activeTimers.set(timer, (activeTimers.get(timer) ?? 0) + 1);
     return () => {
-      activeTimers.delete(timer);
+      const count = (activeTimers.get(timer) ?? 1) - 1;
+      if (count > 0) {
+        activeTimers.set(timer, count);
+      } else {
+        activeTimers.delete(timer);
+      }
     };
   }
 
