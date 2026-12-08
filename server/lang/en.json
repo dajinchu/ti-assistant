@@ -115,6 +115,10 @@
     "defaultMessage": "Polish (pl) Translation: {name}",
     "description": "Credit for the polish translation of TI Assistant."
   },
+  "0qKFAQ": {
+    "defaultMessage": "VP",
+    "description": "Abbreviation for victory points, shown before a player's score."
+  },
   "0rSMZW": {
     "defaultMessage": "Large",
     "description": "Text on a button specifying that the map style should be large."

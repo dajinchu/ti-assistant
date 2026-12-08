@@ -625,6 +625,12 @@
   color: var(--foreground-color);
 }
 
+.TokenIcon {
+  display: inline-flex;
+  width: 2rem;
+  height: 1.75rem;
+}
+
 .UnitAbilities {
   grid-column: 1 / -1;
   margin-top: 0.125rem;

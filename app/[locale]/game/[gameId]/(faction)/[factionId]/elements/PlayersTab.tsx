@@ -1,12 +1,10 @@
 import { CSSProperties, KeyboardEvent, use } from "react";
 import { useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
-import { VPNumeral } from "../../../../../../../src/FactionSummary";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
 import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
 import { ModalContent } from "../../../../../../../src/components/Modal/Modal";
-import { useOpenMap } from "../../../../../../../src/components/Footer/Footer";
 import {
   StrategyCardMini,
   strategyCardNumber,
@@ -34,7 +32,6 @@ import {
 } from "../../../../../../../src/context/gameDataHooks";
 import { useObjectives } from "../../../../../../../src/context/objectiveDataHooks";
 import { useSpeaker } from "../../../../../../../src/context/stateDataHooks";
-import MapMenuSVG from "../../../../../../../src/icons/ui/MapMenu";
 import { hasTech } from "../../../../../../../src/util/api/techs";
 import { getTechColor } from "../../../../../../../src/util/techs";
 import { Optional } from "../../../../../../../src/util/types/types";
@@ -43,6 +40,7 @@ import { getStrategyCardsForFaction } from "../../../../../../../src/util/helper
 import { leaderTypeString } from "../../../../../../../src/util/strings";
 import { useFactionPlanets } from "./FactionPlanets";
 import PlanetTotals from "./PlanetTotals";
+import CommandTokensSVG from "../../../../../../../src/icons/ui/CommandTokens";
 import styles from "./Tabs.module.scss";
 
 // The last player looked at, so the choice survives tab switches.
@@ -53,7 +51,6 @@ let rememberedPlayer: FactionId | undefined;
 export default function PlayersTab({ factionId }: { factionId: FactionId }) {
   const order = useCompleteOrderedFactionIds("SPEAKER");
   const ordered = [factionId, ...order.filter((id) => id !== factionId)];
-  const openMap = useOpenMap();
   const [picked, setPicked] = useState<FactionId | undefined>(rememberedPlayer);
 
   // Never default to yourself unless you are the only faction: take the first
@@ -73,18 +70,6 @@ export default function PlayersTab({ factionId }: { factionId: FactionId }) {
     <div className={styles.Stack} style={{ gap: "0.5rem" }}>
       <PlayerChips ordered={ordered} selected={viewing} choose={choose} />
       <PlayerDetail factionId={viewing} viewer={factionId} />
-      {openMap ? (
-        <button className={styles.MapButton} onClick={openMap}>
-          <span className={styles.MapIcon}>
-            <MapMenuSVG />
-          </span>
-          <FormattedMessage
-            id="xDzJ9/"
-            description="Text shown on a button that opens the map."
-            defaultMessage="View Map"
-          />
-        </button>
-      ) : null}
     </div>
   );
 }
@@ -821,6 +806,7 @@ function PlayerDetail({
   const manual = useManualFactionVPs(factionId);
   const scored = useScoredFactionVPs(factionId);
   const { resources, influence } = useFactionPlanets(factionId);
+  const intl = useIntl();
 
   if (!faction) {
     return null;
@@ -835,17 +821,16 @@ function PlayerDetail({
       className={styles.Stack}
       style={{ "--fc": colors.color } as CSSProperties}
     >
-      <div className={styles.EditHead}>
-        <div className={styles.EditTitle}>
-          <FactionIcon factionId={factionId} size={28} />
-          <FactionLabel
-            factionId={factionId}
-            className={styles.PlayerNameText}
-          />
-        </div>
-        <VPNumeral value={manual + scored} size={30} />
-      </div>
+      {/* The chip above already names the player; this line is their state. */}
       <div className={styles.PlayerMeta}>
+        <span className={styles.Tokens}>
+          <FormattedMessage
+            id="0qKFAQ"
+            description="Abbreviation for victory points, shown before a player's score."
+            defaultMessage="VP"
+          />
+          <b>{manual + scored}</b>
+        </span>
         {cards.map((card) => (
           <StrategyCardMini
             key={card.id}
@@ -870,13 +855,16 @@ function PlayerDetail({
           </span>
         ) : null}
         {showTokens ? (
-          <span className={styles.Tokens}>
-            <FormattedMessage
-              id="x+prCn"
-              description="Tokens used to perform tactical and strategic actions."
-              defaultMessage="Command Tokens"
-            />
-            <b>{faction.commandCounters}</b>
+          <span
+            className={styles.TokenIcon}
+            title={intl.formatMessage({
+              id: "x+prCn",
+              description:
+                "Tokens used to perform tactical and strategic actions.",
+              defaultMessage: "Command Tokens",
+            })}
+          >
+            <CommandTokensSVG tokens={faction.commandCounters ?? 0} />
           </span>
         ) : null}
         {options.hide?.includes("PLANETS") ? null : (
