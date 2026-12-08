@@ -15,8 +15,8 @@ import {
 import { FactionTimer } from "../../../../../../../src/Timer";
 import styles from "./Turn.module.scss";
 
-// Top of the Turn tab when a player is up: the turn time, large, with whose
-// turn it is beside it. Same time the main screen's active frame shows.
+// Top of the Turn tab when a player is up: one row, whose turn on the left and
+// the turn time on the right (their total for the game under it). Same time the main screen's active frame shows.
 export default function TurnBanner({
   factionId,
   mine,
@@ -38,8 +38,8 @@ export default function TurnBanner({
       hideHours
       style={
         turnTime
-          ? { fontSize: "0.9375rem", fontWeight: 700 }
-          : { fontSize: "3rem", fontWeight: 800 }
+          ? { fontSize: "0.875rem", fontWeight: 700 }
+          : { fontSize: "2.25rem", fontWeight: 800 }
       }
     />
   );
@@ -73,7 +73,7 @@ export default function TurnBanner({
               time={turnTime.time}
               hideHours
               style={{
-                fontSize: "3rem",
+                fontSize: "2.25rem",
                 fontWeight: 800,
                 lineHeight: 1,
                 color: turnTime.color,
