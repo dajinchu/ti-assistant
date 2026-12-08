@@ -1769,10 +1769,23 @@ export default function SetupPage() {
       {/* Large Screen */}
       <div className={styles.SetupGrid}>
         <div className={styles.Side}>
-          {title}
-          <LabeledDiv label={gameLabel}>
-            <GameOptions {...optionProps} />
-          </LabeledDiv>
+          <div className={styles.SideTop}>
+            {title}
+            <LabeledDiv label={gameLabel}>
+              <GameOptions {...optionProps} />
+            </LabeledDiv>
+          </div>
+          <div className={`${styles.SeatColumn} ${styles.SeatLeft}`}>
+            <FactionSelect {...seatProps} position={7} />
+            {numFactions > 3 &&
+            !(numFactions === 4 && options["map-style"] === "standard") ? (
+              <FactionSelect {...seatProps} position={6} />
+            ) : null}
+            {numFactions > 6 ? (
+              <FactionSelect {...seatProps} position={5} />
+            ) : null}
+          </div>
+          <div className={styles.SideBottom}>
           <LabeledDiv
             label={
               <FormattedMessage
@@ -1789,6 +1802,7 @@ export default function SetupPage() {
               updateAllPlayerFactions={updateAllPlayerFactions}
             />
           </LabeledDiv>
+          </div>
         </div>
         <div className={styles.Board}>
           <div
@@ -1804,16 +1818,6 @@ export default function SetupPage() {
           >
             <FactionSelect {...seatProps} position={0} />
           </div>
-          <div className={`${styles.SeatColumn} ${styles.SeatLeft}`}>
-            <FactionSelect {...seatProps} position={7} />
-            {numFactions > 3 &&
-            !(numFactions === 4 && options["map-style"] === "standard") ? (
-              <FactionSelect {...seatProps} position={6} />
-            ) : null}
-            {numFactions > 6 ? (
-              <FactionSelect {...seatProps} position={5} />
-            ) : null}
-          </div>
           <div className={styles.MapBox}>
             <GameMap
               mapStyle={options["map-style"]}
@@ -1824,17 +1828,6 @@ export default function SetupPage() {
               hideFracture
               expansions={Array.from(options.expansions)}
             />
-          </div>
-          <div className={`${styles.SeatColumn} ${styles.SeatRight}`}>
-            <FactionSelect {...seatProps} position={1} />
-            {numFactions > 3 &&
-            !(numFactions === 4 && options["map-style"] === "standard") ? (
-              <FactionSelect {...seatProps} position={2} />
-            ) : null}
-            {(numFactions > 6 && options["map-style"] === "standard") ||
-            numFactions > 7 ? (
-              <FactionSelect {...seatProps} position={3} />
-            ) : null}
           </div>
           <div
             className={styles.SeatBottom}
@@ -1851,6 +1844,7 @@ export default function SetupPage() {
           </div>
         </div>
         <div className={styles.Side}>
+          <div className={styles.SideTop}>
           <LabeledDiv label={playersLabel}>
             <PlayerActions
               split
@@ -1860,11 +1854,25 @@ export default function SetupPage() {
               reset={reset}
             />
           </LabeledDiv>
+          </div>
+          <div className={`${styles.SeatColumn} ${styles.SeatRight}`}>
+            <FactionSelect {...seatProps} position={1} />
+            {numFactions > 3 &&
+            !(numFactions === 4 && options["map-style"] === "standard") ? (
+              <FactionSelect {...seatProps} position={2} />
+            ) : null}
+            {(numFactions > 6 && options["map-style"] === "standard") ||
+            numFactions > 7 ? (
+              <FactionSelect {...seatProps} position={3} />
+            ) : null}
+          </div>
+          <div className={styles.SideBottom}>
           <LabeledDiv label={trackLabel}>
             <TrackOptions options={options} toggleHide={toggleHide} />
           </LabeledDiv>
           <div className={styles.StartSection}>
             <StartSection {...startProps} />
+          </div>
           </div>
         </div>
       </div>
