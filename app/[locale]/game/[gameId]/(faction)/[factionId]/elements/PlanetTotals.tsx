@@ -6,12 +6,14 @@ import styles from "./Lists.module.scss";
 export default function PlanetTotals({
   resources,
   influence,
+  compact,
 }: {
   resources: number;
   influence: number;
+  compact?: boolean;
 }) {
   return (
-    <span className={styles.Totals}>
+    <span className={`${styles.Totals} ${compact ? styles.compact : ""}`}>
       <span className={styles.TotalSymbol}>
         <ResourcesSVG resources={resources} />
       </span>
