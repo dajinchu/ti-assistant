@@ -4,7 +4,7 @@ import {
 } from "../../context/factionDataHooks";
 import { BLACK_BORDER_GLOW } from "../../util/borderGlow";
 import { rem } from "../../util/util";
-import FactionComponents from "../FactionComponents/FactionComponents";
+import FactionLabel from "../FactionLabel/FactionLabel";
 import styles from "./FactionTile.module.scss";
 
 interface FactionTileProps {
@@ -38,10 +38,7 @@ export default function FactionTile({
           fontFamily: "var(--primary-font)",
         }}
       >
-        <div className={styles.Name}>
-          <FactionComponents.Icon factionId={factionId} size={20} />
-          <FactionComponents.Name factionId={factionId} />
-        </div>
+        <FactionLabel factionId={factionId} iconSize={20} />
       </div>
     </div>
   );
