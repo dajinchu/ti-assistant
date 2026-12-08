@@ -14,7 +14,7 @@ import { getRememberedTab, setRememberedTab } from "./tabState";
 import PhaseSection from "./PhaseSection";
 import PlanetsTab from "./PlanetsTab";
 import TechsTab from "./TechsTab";
-import StatusStrip, { stripLeadsToTurn, useStripState } from "./StatusStrip";
+import StatusStrip, { useStripState, visibleStrip } from "./StatusStrip";
 import { useWakeLock } from "../../../../../../../src/util/useWakeLock";
 import PhaseLine from "../../../../../../../src/components/PhaseLine/PhaseLine";
 import strip from "./Strip.module.scss";
@@ -103,9 +103,7 @@ export default function FactionContent({
   return (
     <div
       className={`${styles.Content} ${
-        stripState && !(tabShown === "turn" && stripLeadsToTurn(stripState))
-          ? styles.HasStrip
-          : ""
+        visibleStrip(stripState, tabShown === "turn") ? styles.HasStrip : ""
       }`}
       style={
         navHeight ? ({ "--nav-h": `${navHeight}px` } as CSSProperties) : {}

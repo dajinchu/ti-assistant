@@ -48,19 +48,8 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   min-height: 12rem;
-  max-height: max(22rem, calc(100dvh - 31.5rem));
+  max-height: max(12rem, calc(100dvh - 32rem));
   padding-right: 0.25rem;
-}
-
-// Tablet and TV: no inner scroll box while choosing. The list takes the
-// height it needs and the page scrolls, pushing End of Turn below it.
-@media (min-width: 56rem) {
-  .Scroll {
-    overflow-y: visible;
-    max-height: none;
-    min-height: 0;
-    padding-right: 0;
-  }
 }
 
 .Section {

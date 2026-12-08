@@ -1591,7 +1591,7 @@ export function NextPlayerButtons({
   }
 
   return (
-    <div className="flexColumn" style={{ alignItems: "flex-start" }}>
+    <div className={`flexColumn ${styles.EndRow}`}>
       <div className={`flexRow ${styles.NextRow}`} style={{ gap: rem(12) }}>
         <button
           onClick={() => dataUpdate(Events.EndTurnEvent({}))}

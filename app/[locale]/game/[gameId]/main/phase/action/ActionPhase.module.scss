@@ -193,6 +193,17 @@
   width: 100%;
 }
 
+// After an action is chosen: End Turn and Take Another Action get their own
+// centred line, with On Deck below on the right.
+.EndRow.EndRow {
+  flex: 1 0 100%;
+  align-items: center;
+}
+
+.EndRow ~ * {
+  margin-left: auto;
+}
+
 .TurnRow {
   display: flex;
   flex-direction: row;

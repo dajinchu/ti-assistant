@@ -1,51 +1,26 @@
 .LabeledLine {
-  position: relative;
-  border-radius: 0.3125rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
   width: 100%;
-  align-items: flex-start;
-  gap: 0;
+  min-height: 1.75rem;
   color: var(--color);
 }
 
 .LabeledLine hr {
-  width: 100%;
-  border: 1px solid var(--border-color);
-  margin: 0.5rem 0;
+  flex: 1 1 0;
+  min-width: 1rem;
+  margin: 0;
+  border: none;
+  border-top: 2px solid var(--border-color);
 }
 
 .label {
-  --side-spacing: 6px;
-
-  position: absolute;
-  font-size: 1rem;
-  white-space: nowrap;
-  background-color: var(--local-background);
-  border-radius: 0.3125rem;
-  padding: 0.125rem 0.25rem;
-}
-
-.label.left {
-  left: var(--side-spacing);
-}
-.label.center {
-  top: -0.125rem;
-}
-.label.right {
-  right: var(--side-spacing);
-}
-
-.hiddenLabel {
-  position: relative;
+  flex: none;
   display: flex;
-  flex-direction: row;
-  gap: 0.5rem;
-
-  padding: 0 0.5rem;
+  align-items: center;
   font-size: 1rem;
-
-  height: 0;
-  visibility: hidden;
-  z-index: -1;
-  gap: 0.5rem;
+  font-weight: 700;
   white-space: nowrap;
 }

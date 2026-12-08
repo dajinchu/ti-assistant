@@ -25,9 +25,10 @@ import { isStrategyCardAction } from "./SecondaryPrompt";
 import { useCurrentVoter, useTurnQueue } from "./turnOrder";
 
 export type StripState =
-  | { kind: "secondary"; action: StrategyCardId }
+  | { kind: "secondary"; action: StrategyCardId; under?: StripState }
   | {
       kind: "combat";
+      under?: StripState;
       opponent: FactionId;
       attacking: boolean;
     }
@@ -48,6 +49,22 @@ export function stripLeadsToTurn(state: StripState | undefined) {
     state?.kind === "influence" ||
     state?.kind === "score"
   );
+}
+
+// The strip actually shown. On the Turn tab the page already says what to do,
+// so a call to act gives way to the turn-order line it interrupted (or to
+// nothing, when it is your own turn).
+export function visibleStrip(
+  state: StripState | undefined,
+  onTurnTab: boolean,
+): StripState | undefined {
+  if (!onTurnTab || !stripLeadsToTurn(state)) {
+    return state;
+  }
+  if (state?.kind === "secondary" || state?.kind === "combat") {
+    return state.under;
+  }
+  return undefined;
 }
 
 export function useStripState(factionId: FactionId): StripState | undefined {
@@ -82,9 +99,14 @@ export function useStripState(factionId: FactionId): StripState | undefined {
     }
     return undefined;
   }
+  const base = baseStrip();
   if (activeFactionId && activeFactionId !== factionId) {
     if (isStrategyCardAction(action) && secondary === "PENDING") {
-      return { kind: "secondary", action: action as StrategyCardId };
+      return {
+        kind: "secondary",
+        action: action as StrategyCardId,
+        under: base,
+      };
     }
     if (
       combat &&
@@ -95,29 +117,34 @@ export function useStripState(factionId: FactionId): StripState | undefined {
         kind: "combat",
         attacking,
         opponent: attacking ? combat.defender : combat.attacker,
+        under: base,
       };
     }
   }
-  if (myTurn) {
-    return { kind: "turn" };
+  return base;
+
+  function baseStrip(): StripState | undefined {
+    if (myTurn) {
+      return { kind: "turn" };
+    }
+    if (queue === "PASSED") {
+      return {
+        kind: "passed",
+        active:
+          activeFactionId && activeFactionId !== factionId
+            ? activeFactionId
+            : undefined,
+      };
+    }
+    if (queue) {
+      return { kind: "waiting", queue };
+    }
+    // No turn left this phase (e.g. done picking): still show who is up.
+    if (activeFactionId && activeFactionId !== factionId) {
+      return { kind: "watching", active: activeFactionId, phase };
+    }
+    return undefined;
   }
-  if (queue === "PASSED") {
-    return {
-      kind: "passed",
-      active:
-        activeFactionId && activeFactionId !== factionId
-          ? activeFactionId
-          : undefined,
-    };
-  }
-  if (queue) {
-    return { kind: "waiting", queue };
-  }
-  // No turn left this phase (e.g. done picking): still show who is up.
-  if (activeFactionId && activeFactionId !== factionId) {
-    return { kind: "watching", active: activeFactionId, phase };
-  }
-  return undefined;
 }
 
 // Buzz when the turn arrives, on the change into "your turn" and not when the
@@ -181,7 +208,7 @@ function Segment({
 // a quiet row of the players ahead of you.
 export default function StatusStrip({
   factionId,
-  state,
+  state: fullState,
   goToTurn,
   onTurnTab,
 }: {
@@ -192,14 +219,10 @@ export default function StatusStrip({
 }) {
   const colors = useFactionColors(factionId);
   const strategyCards = useStrategyCards();
-  useVibrateOnTurn(state?.kind === "turn");
+  useVibrateOnTurn(fullState?.kind === "turn");
 
+  const state = visibleStrip(fullState, onTurnTab);
   if (!state) {
-    return null;
-  }
-  // These states point you to the Turn tab; once there, the tab itself
-  // shows what to do.
-  if (onTurnTab && stripLeadsToTurn(state)) {
     return null;
   }
 

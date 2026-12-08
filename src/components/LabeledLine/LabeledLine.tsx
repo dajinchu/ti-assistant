@@ -1,5 +1,4 @@
 import { CSSProperties, ReactNode } from "react";
-import { BLACK_LINE_GLOW, BLACK_TEXT_GLOW } from "../../util/borderGlow";
 import styles from "./LabeledLine.module.scss";
 
 interface LabeledLineProps {
@@ -31,29 +30,22 @@ export default function LabeledLine({
     "--color": color,
     ...style,
   };
+  // One row: label, rule, label. The rule fills the space between, so the
+  // labels need no backing colour to sit on it.
   return (
     <div
-      className={`flexColumn ${styles.LabeledLine} ${className}`}
+      className={`${styles.LabeledLine} ${className ?? ""}`}
       style={labeledLineStyle}
     >
+      {leftLabel ? <div className={styles.label}>{leftLabel}</div> : null}
       <hr />
-      {leftLabel ? (
-        <div className={`${styles.label} ${styles.left}`}>{leftLabel}</div>
-      ) : null}
-
       {label ? (
-        <div className="flexRow" style={{ width: "100%" }}>
-          <div className={`${styles.label} ${styles.center}`}>{label}</div>
-        </div>
+        <>
+          <div className={styles.label}>{label}</div>
+          <hr />
+        </>
       ) : null}
-      {rightLabel ? (
-        <div className={`${styles.label} ${styles.right}`}>{rightLabel}</div>
-      ) : null}
-      <div className={styles.hiddenLabel}>
-        {leftLabel ? <div>{leftLabel}</div> : null}
-        {label ? <div>{label}</div> : null}
-        {rightLabel ? <div>{rightLabel}</div> : null}
-      </div>
+      {rightLabel ? <div className={styles.label}>{rightLabel}</div> : null}
     </div>
   );
 }
