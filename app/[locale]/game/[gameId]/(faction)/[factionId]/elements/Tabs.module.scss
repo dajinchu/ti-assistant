@@ -606,6 +606,14 @@
   line-height: 1.2;
 }
 
+// The emblems keep one line, so every row has the same columns; a long tech
+// name wraps instead.
+.TechOwnerRow .EmblemRow {
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 0.125rem;
+}
+
 // ---- Player sheet ----
 
 .Tokens {
