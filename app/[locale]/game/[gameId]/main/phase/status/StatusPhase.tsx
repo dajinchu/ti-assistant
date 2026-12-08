@@ -355,6 +355,7 @@ function FactionRow({
 }
 
 function MiddleColumn({ embedded = false }: { embedded?: boolean }) {
+  const intl = useIntl();
   const actionLog = useActionLog();
   const dataUpdate = useDataUpdate();
   const factionColors = useAllFactionColors();
@@ -503,20 +504,32 @@ function MiddleColumn({ embedded = false }: { embedded?: boolean }) {
                   objective.phase === "STATUS"
                 );
               });
+              const noneLeft = intl.formatMessage({
+                id: "HQ3wv9",
+                description:
+                  "Message telling a player that they have scored all objectives.",
+                defaultMessage: "No unscored Public Objectives",
+              });
+              const cannotScore = intl.formatMessage({
+                id: "CoNZle",
+                description:
+                  "Message telling a player that they cannot score public objectives.",
+                defaultMessage: "Cannot score Public Objectives",
+              });
               const publicNode = !canScoreObjectives ? (
-                <div className="smallFont" style={{ textAlign: "center" }}>
+                <div className={`${styles.NoneSlot} smallFont`} title={cannotScore}>
                   <FormattedMessage
-                    id="CoNZle"
-                    description="Message telling a player that they cannot score public objectives."
-                    defaultMessage="Cannot score Public Objectives"
+                    id="aFq9Zr"
+                    description="Short label in place of the Public button when a player cannot score a public objective."
+                    defaultMessage="Cannot score"
                   />
                 </div>
               ) : !scoredPublics[0] && availableObjectives.length === 0 ? (
-                <div className="smallFont" style={{ textAlign: "center" }}>
+                <div className={`${styles.NoneSlot} smallFont`} title={noneLeft}>
                   <FormattedMessage
-                    id="HQ3wv9"
-                    description="Message telling a player that they have scored all objectives."
-                    defaultMessage="No unscored Public Objectives"
+                    id="u0Xw3N"
+                    description="Short label in place of the Public button when a player has no public objective left to score."
+                    defaultMessage="None left"
                   />
                 </div>
               ) : (
@@ -679,7 +692,7 @@ function MiddleColumn({ embedded = false }: { embedded?: boolean }) {
                     style={{
                       width: "100%",
                       position: "relative",
-                      gridColumn: "span 3",
+                      gridColumn: "span 2",
                     }}
                     innerStyle={{
                       display: "grid",

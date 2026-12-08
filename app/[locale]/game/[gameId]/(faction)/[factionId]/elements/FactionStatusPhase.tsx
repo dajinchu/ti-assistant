@@ -112,19 +112,25 @@ export default function FactionStatusPhase({
         {scoredPublic ? (
           <ScoredRow factionId={factionId} objectiveId={scoredPublic} />
         ) : blocked ? (
-          <div className={styles.Blocked}>
+          <div
+            className={styles.Blocked}
+            title="Cannot score Public Objectives"
+          >
             <FormattedMessage
-              id="CoNZle"
-              description="Message telling a player that they cannot score public objectives."
-              defaultMessage="Cannot score Public Objectives"
+              id="aFq9Zr"
+              description="Short label in place of the Public button when a player cannot score a public objective."
+              defaultMessage="Cannot score"
             />
           </div>
         ) : publics.length === 0 ? (
-          <div className={styles.Blocked}>
+          <div
+            className={styles.Blocked}
+            title="No unscored Public Objectives"
+          >
             <FormattedMessage
-              id="HQ3wv9"
-              description="Message telling a player that they have scored all objectives."
-              defaultMessage="No unscored Public Objectives"
+              id="u0Xw3N"
+              description="Short label in place of the Public button when a player has no public objective left to score."
+              defaultMessage="None left"
             />
           </div>
         ) : (

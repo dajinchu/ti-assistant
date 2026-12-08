@@ -11307,6 +11307,10 @@
     "defaultMessage": "+1 VP for controlling Mecatol Rex",
     "description": "Message telling a player that they get a victory point."
   },
+  "aFq9Zr": {
+    "defaultMessage": "Cannot score",
+    "description": "Short label in place of the Public button when a player cannot score a public objective."
+  },
   "aO0PYJ": {
     "defaultMessage": "Stats",
     "description": "A button that will open the statistics page."
@@ -11886,6 +11890,10 @@
   "tocXJ4": {
     "defaultMessage": "Reset",
     "description": "Text on a button that will reset selections."
+  },
+  "u0Xw3N": {
+    "defaultMessage": "None left",
+    "description": "Short label in place of the Public button when a player has no public objective left to score."
   },
   "uCcpFD": {
     "defaultMessage": "You abstained",
