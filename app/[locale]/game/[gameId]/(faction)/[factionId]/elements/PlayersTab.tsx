@@ -807,6 +807,7 @@ function PlayerDetail({
   const scored = useScoredFactionVPs(factionId);
   const { resources, influence } = useFactionPlanets(factionId);
   const intl = useIntl();
+  const names = useFactionDisplayNameObject(factionId);
 
   if (!faction) {
     return null;
@@ -821,7 +822,18 @@ function PlayerDetail({
       className={styles.Stack}
       style={{ "--fc": colors.color } as CSSProperties}
     >
-      {/* The chip above already names the player; this line is their state. */}
+      {/* The rest of the sheet is about the faction, so it leads. */}
+      <div className={styles.FactionHead}>
+        <h2 className={styles.FactionTitle}>{names.name}</h2>
+        <span className={`${styles.Tokens} ${styles.VP}`}>
+          <FormattedMessage
+            id="0qKFAQ"
+            description="Abbreviation for victory points, shown before a player's score."
+            defaultMessage="VP"
+          />
+          <b>{manual + scored}</b>
+        </span>
+      </div>
       <div className={styles.PlayerMeta}>
         {cards.map((card) => (
           <StrategyCardMini
@@ -862,14 +874,6 @@ function PlayerDetail({
         {options.hide?.includes("PLANETS") ? null : (
           <PlanetTotals resources={resources} influence={influence} />
         )}
-        <span className={`${styles.Tokens} ${styles.VP}`}>
-          <FormattedMessage
-            id="0qKFAQ"
-            description="Abbreviation for victory points, shown before a player's score."
-            defaultMessage="VP"
-          />
-          <b>{manual + scored}</b>
-        </span>
       </div>
       {viewer !== factionId ? (
         <BetweenUs factionId={factionId} viewer={viewer} />
