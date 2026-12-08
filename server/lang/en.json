@@ -363,6 +363,10 @@
     "defaultMessage": "Discard {count} {count, plural, one {Paradigm} other {Paradigms}}",
     "description": "Label for a section used to discard paradigms."
   },
+  "9bNtVq": {
+    "defaultMessage": "Still needed:",
+    "description": "Label before a list of what still has to be done before the game can start."
+  },
   "9eqKm5": {
     "defaultMessage": "Unique {count, plural, one {Unit} other {Units}}",
     "description": "Header for section listing out unique units."
@@ -11994,10 +11998,6 @@
   "xtgxwA": {
     "defaultMessage": "Draw Action Cards",
     "description": "Instruction telling players to draw action cards."
-  },
-  "xu0llf": {
-    "defaultMessage": "Select all Faction Choices",
-    "description": "Error message telling the user to select all faction choices."
   },
   "yBACfb": {
     "defaultMessage": "Main Screen",

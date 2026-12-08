@@ -43,6 +43,8 @@ import UpgradeSVG from "../../icons/twilightsfall/upgrade";
 interface StartingComponentsProps {
   factionId: FactionId;
   showFactionIcon?: boolean;
+  // Compact layout used inside the setup phase's faction cards.
+  variant?: "card";
 }
 
 const unitOrder = [
@@ -63,6 +65,7 @@ const techOrder: TechType[] = ["GREEN", "BLUE", "YELLOW", "RED", "UPGRADE"];
 export default function StartingComponents({
   factionId,
   showFactionIcon = false,
+  variant,
 }: StartingComponentsProps) {
   const dataUpdate = useDataUpdate();
   const faction = useFaction(factionId);
@@ -184,7 +187,9 @@ export default function StartingComponents({
   }
 
   return (
-    <div className={styles.StartingComponents}>
+    <div
+      className={`${styles.StartingComponents} ${variant === "card" ? styles.Card : ""}`}
+    >
       {options.expansions.includes("TWILIGHTS FALL") ? (
         <div className={styles.TFFactionSelectSection}>
           {options.hide?.includes("PLANETS") && !mapString ? null : (
@@ -246,7 +251,7 @@ export default function StartingComponents({
         </div>
       ) : null}
       {options.expansions.includes("TWILIGHTS FALL") ? null : (
-        <div>
+        <div className={styles.Techs}>
           {orderedTechs.length === 0 &&
           !startswith.choice &&
           !options.expansions.includes("TWILIGHTS FALL") ? (
@@ -288,7 +293,7 @@ export default function StartingComponents({
         </div>
       )}
       {numToChoose > 0 ? (
-        <div>
+        <div className={styles.Pending}>
           <Conditional
             appSection="TECHS"
             fallback={

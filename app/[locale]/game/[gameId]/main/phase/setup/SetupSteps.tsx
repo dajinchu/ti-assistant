@@ -44,17 +44,14 @@ export default function SetupSteps({ intl }: { intl: IntlShape }) {
 
   return (
     <div className={`largeFont ${styles.LeftColumn}`}>
-      <div className="flexRow" style={{ width: "100%" }}>
+      <div className={`flexRow ${styles.StepsTitle}`}>
         <FormattedMessage
           id="9DZz2w"
           description="Text identifying that this is the setup step."
           defaultMessage="Setup Game"
         />
       </div>
-      <ol
-        className={`flexColumn largeFont ${styles.SetupList}`}
-        style={{ gap: "0.5em" }}
-      >
+      <ol className={`flexColumn largeFont ${styles.SetupList}`}>
         <NumberedItem>
           <FormattedMessage
             id="+mUg6N"
@@ -64,7 +61,6 @@ export default function SetupSteps({ intl }: { intl: IntlShape }) {
           <div
             className="flexColumn mediumFont"
             style={{
-              fontFamily: "Source Sans",
               paddingTop: rem(8),
               alignItems: "flex-start",
               whiteSpace: "nowrap",
@@ -134,22 +130,22 @@ export default function SetupSteps({ intl }: { intl: IntlShape }) {
           />
         </NumberedItem>
         <NumberedItem>
-          <Conditional
-            appSection="OBJECTIVES"
-            fallback={
-              <FormattedMessage
-                id="lDBTCO"
-                description="Instruction telling the speaker to reveal objectives."
-                defaultMessage="Reveal {count, number} {type} {count, plural, one {objective} other {objectives}}"
-                values={{
-                  count: 2,
-                  type: objectiveTypeString("STAGE ONE", intl),
-                }}
-              />
-            }
-          >
-            <FactionCard
-              label={
+          {/* Wide screens reveal objectives in the centre column. */}
+          <span className={styles.WideOnly}>
+            <FormattedMessage
+              id="lDBTCO"
+              description="Instruction telling the speaker to reveal objectives."
+              defaultMessage="Reveal {count, number} {type} {count, plural, one {objective} other {objectives}}"
+              values={{
+                count: 2,
+                type: objectiveTypeString("STAGE ONE", intl),
+              }}
+            />
+          </span>
+          <div className={styles.Embedded}>
+            <Conditional
+              appSection="OBJECTIVES"
+              fallback={
                 <FormattedMessage
                   id="lDBTCO"
                   description="Instruction telling the speaker to reveal objectives."
@@ -160,56 +156,72 @@ export default function SetupSteps({ intl }: { intl: IntlShape }) {
                   }}
                 />
               }
-              factionId={speaker}
             >
-              <div
-                className="flexColumn"
-                style={{ width: "100%", gap: "0.25rem" }}
-              >
-                {revealedObjectives.length > 0 ? (
-                  <div
-                    className="flexColumn"
-                    style={{
-                      width: "100%",
-                      alignItems: "stretch",
-                      fontSize: "1rem",
+              <FactionCard
+                label={
+                  <FormattedMessage
+                    id="lDBTCO"
+                    description="Instruction telling the speaker to reveal objectives."
+                    defaultMessage="Reveal {count, number} {type} {count, plural, one {objective} other {objectives}}"
+                    values={{
+                      count: 2,
+                      type: objectiveTypeString("STAGE ONE", intl),
                     }}
-                  >
-                    {revealedObjectives.map((objectiveId) => {
-                      return (
-                        <ObjectiveCard
-                          key={objectiveId}
-                          objectiveId={objectiveId}
-                          removeObjective={() => {
-                            dataUpdate(Events.HideObjectiveEvent(objectiveId));
-                          }}
-                        />
-                      );
-                    })}
-                  </div>
-                ) : null}
-                {revealedObjectives.length < 2 ? (
-                  <ObjectiveSelectHoverMenu
-                    action={(objectiveId) =>
-                      dataUpdate(Events.RevealObjectiveEvent(objectiveId))
-                    }
-                    label={
-                      <FormattedMessage
-                        id="6L07nG"
-                        description="Text telling the user to reveal an objective."
-                        defaultMessage="Reveal Objective"
-                      />
-                    }
-                    objectives={Object.values(availableObjectives).filter(
-                      (objective) => {
-                        return objective.type === "STAGE ONE";
-                      },
-                    )}
                   />
-                ) : null}
-              </div>
-            </FactionCard>
-          </Conditional>
+                }
+                factionId={speaker}
+              >
+                <div
+                  className="flexColumn"
+                  style={{ width: "100%", gap: "0.25rem" }}
+                >
+                  {revealedObjectives.length > 0 ? (
+                    <div
+                      className="flexColumn"
+                      style={{
+                        width: "100%",
+                        alignItems: "stretch",
+                        fontSize: "1rem",
+                      }}
+                    >
+                      {revealedObjectives.map((objectiveId) => {
+                        return (
+                          <ObjectiveCard
+                            key={objectiveId}
+                            objectiveId={objectiveId}
+                            removeObjective={() => {
+                              dataUpdate(
+                                Events.HideObjectiveEvent(objectiveId),
+                              );
+                            }}
+                          />
+                        );
+                      })}
+                    </div>
+                  ) : null}
+                  {revealedObjectives.length < 2 ? (
+                    <ObjectiveSelectHoverMenu
+                      action={(objectiveId) =>
+                        dataUpdate(Events.RevealObjectiveEvent(objectiveId))
+                      }
+                      label={
+                        <FormattedMessage
+                          id="6L07nG"
+                          description="Text telling the user to reveal an objective."
+                          defaultMessage="Reveal Objective"
+                        />
+                      }
+                      objectives={Object.values(availableObjectives).filter(
+                        (objective) => {
+                          return objective.type === "STAGE ONE";
+                        },
+                      )}
+                    />
+                  ) : null}
+                </div>
+              </FactionCard>
+            </Conditional>
+          </div>
         </NumberedItem>
         {options.expansions.includes("TWILIGHTS FALL") ? (
           <NumberedItem>
