@@ -436,12 +436,12 @@ button.StartButton {
 
   .Board {
     display: grid;
-    grid-template-columns: minmax(13rem, 1fr) minmax(0, 16rem) minmax(13rem, 1fr);
+    grid-template-columns: minmax(0, 1fr) clamp(13rem, 18vw, 22rem) minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas:
-      ". top ."
+      "top top top"
       "left map right"
-      ". bottom .";
+      "bottom bottom bottom";
     align-items: center;
     justify-items: center;
     row-gap: 0.5rem;
@@ -458,7 +458,7 @@ button.StartButton {
   .SeatTop,
   .SeatBottom {
     width: 100%;
-    max-width: 16rem;
+    max-width: 22rem;
   }
 
   .SeatColumn {
@@ -490,11 +490,11 @@ button.StartButton {
   // Seat card: name on top, faction and colour below.
   .card {
     width: 100%;
-    max-width: 16rem;
+    max-width: 22rem;
     grid-template-columns: 1.375rem minmax(0, 1fr) 1.875rem;
     grid-template-areas:
-      "seat name name"
-      "seat faction swatch";
+      "seat name swatch"
+      "seat faction faction";
     row-gap: 0.3125rem;
   }
 
