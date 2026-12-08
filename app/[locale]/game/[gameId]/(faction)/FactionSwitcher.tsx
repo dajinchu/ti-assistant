@@ -59,7 +59,7 @@ function Switcher({ current }: { current: FactionId }) {
   return (
     <div ref={ref} className={styles.Switcher}>
       <button
-        className={`iconButton ${styles.Trigger}`}
+        className={styles.Trigger}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label="Play As"
@@ -68,14 +68,12 @@ function Switcher({ current }: { current: FactionId }) {
         <FactionCircle
           borderColor={getFactionBorder(currentFaction)}
           factionId={current}
-          size={30}
+          size={28}
         />
         <span className={styles.Name}>
           {names.playerName || names.shortName}
         </span>
-        <span className={styles.Chevron} aria-hidden>
-          &#9662;
-        </span>
+        <span className={styles.Chevron} aria-hidden />
       </button>
       {open ? (
         <div className={styles.Menu} role="listbox">
