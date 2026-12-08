@@ -20,7 +20,7 @@ export default async function Page({
         className="flexColumn"
         style={{
           alignItems: "stretch",
-          maxWidth: rem(500),
+          width: `min(calc(100vw - ${rem(48)}), ${rem(500)})`,
           gap: rem(16),
         }}
       >
@@ -28,7 +28,11 @@ export default async function Page({
           <Link
             href={`/game/${gameId}/main`}
             className="primary"
-            style={{ fontSize: rem(44), lineHeight: 1 }}
+            style={{
+              fontSize: `clamp(${rem(24)}, 7vw, ${rem(44)})`,
+              lineHeight: 1,
+              textAlign: "center",
+            }}
           >
             {intl.formatMessage({
               id: "yBACfb",

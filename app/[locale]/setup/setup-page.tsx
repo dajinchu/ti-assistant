@@ -22,6 +22,7 @@ import {
   ModalContext,
 } from "../../../src/context/contexts";
 import { ClientOnlyHoverMenu } from "../../../src/HoverMenu";
+import { PickerSheet } from "../../../src/components/PickerSheet/PickerSheet";
 import CodexSVG from "../../../src/icons/ui/Codex";
 import ProphecyofKingsSVG from "../../../src/icons/ui/ProphecyOfKings";
 import ThundersEdgeMenuSVG from "../../../src/icons/ui/ThundersEdgeMenu";
@@ -1168,6 +1169,42 @@ function FactionSelect({
                   />
                 )}
               </>
+            ) : mobile ? (
+              <PickerSheet
+                label={
+                  <FormattedMessage
+                    id="Cw3noi"
+                    description="Text on a hover menu for selecting a player's faction"
+                    defaultMessage="Pick Faction"
+                  />
+                }
+                items={filteredFactions.map((faction) => {
+                  const taken = selectedFactions.includes(faction.id);
+                  return {
+                    id: faction.id,
+                    searchText: faction.name,
+                    label: (
+                      <span style={taken ? { opacity: 0.45 } : undefined}>
+                        {faction.name}
+                      </span>
+                    ),
+                    icon: (
+                      <FactionComponents.Icon
+                        factionId={faction.id}
+                        size={24}
+                      />
+                    ),
+                    secondary:
+                      faction.expansion !== "BASE" ? (
+                        <ExpansionIcon
+                          expansion={faction.expansion}
+                          size={14}
+                        />
+                      ) : undefined,
+                  };
+                })}
+                onSelect={(id) => selectFaction(id)}
+              />
             ) : (
               <ClientOnlyHoverMenu
                 label={
