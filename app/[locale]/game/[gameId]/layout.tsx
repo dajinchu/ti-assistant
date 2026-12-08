@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ReactNode, Suspense } from "react";
 import InstallTakeover from "../../../../src/components/InstallPrompt/InstallTakeover";
 import "server-only";
@@ -45,6 +46,16 @@ async function fetchGameData(gameId: string, sessionId: Optional<string>) {
   }
 
   return storedData;
+}
+
+// Server-render the manifest link with this game in its start URL. iOS Safari
+// reads the manifest when the page loads, so swapping the link after
+// hydration (see RememberGame) is not reliable for Add to Home Screen.
+export async function generateMetadata({
+  params,
+}: LayoutProps<"/[locale]/game/[gameId]">): Promise<Metadata> {
+  const { gameId } = await params;
+  return { manifest: `/api/manifest?game=${encodeURIComponent(gameId)}` };
 }
 
 export default async function Layout({
