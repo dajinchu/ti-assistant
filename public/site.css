@@ -310,7 +310,7 @@ button {
   font-weight: 700;
   cursor: pointer;
 
-  transition: border-color 200ms, background-color 200ms, transform 80ms;
+  transition: border-color 200ms, background-color 200ms;
   line-height: 1.2em;
 }
 
@@ -318,9 +318,9 @@ button:not(:disabled):hover {
   background-color: var(--hovered-bg);
 }
 
+/* Pressed: darken in place, no movement. */
 button:not(:disabled):active {
-  transform: translateY(0.125rem);
-  box-shadow: 0 0.0625rem 0 var(--ledge-color);
+  filter: brightness(0.9);
 }
 
 button.faded {
@@ -428,8 +428,7 @@ a.outline:hover {
 }
 
 button.outline:not(:disabled):active {
-  transform: translateY(0.125rem);
-  box-shadow: 0 0.0625rem 0 var(--ledge-color);
+  filter: brightness(0.9);
 }
 
 button.outline:disabled {
@@ -643,21 +642,17 @@ input[type="textbox"]:invalid {
 
 .modal-enter {
   opacity: 0;
-  transform: scale(0.9);
 }
 .modal-enter-active {
   opacity: 1;
-  transform: scale(1);
-  transition: opacity 300ms, transform 500ms;
+  transition: opacity 200ms;
 }
 .modal-exit {
   opacity: 1;
-  transform: scale(1);
 }
 .modal-exit-active {
   opacity: 0;
-  transform: scale(0.9);
-  transition: opacity 300ms, transform 500ms;
+  transition: opacity 200ms;
 }
 
 .grow-enter {
