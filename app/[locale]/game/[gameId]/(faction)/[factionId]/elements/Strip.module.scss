@@ -15,8 +15,7 @@
   font-weight: 800;
 }
 
-// Phone: the phase line and the strip are pinned together just above the tab
-// bar, edge to edge.
+// Phone: the strip is pinned just above the tab bar, edge to edge.
 @media only screen and (max-width: 44rem) {
   .Dock {
     position: fixed;
@@ -42,8 +41,18 @@
     border-top: none;
   }
 
-  // You're next: the whole dock takes the tint, so the phase line and the strip
-  // read as one bar rather than two.
+  // Round, phase and clock: a bar across the full screen width, breaking out
+  // of the page's padding.
+  .TopBar {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding-bottom: 0.3125rem;
+    background-color: var(--panel-2);
+    border-top: 1px solid var(--panel-4);
+    border-bottom: 1px solid var(--panel-4);
+  }
+
+  // You're next: the whole dock takes the tint.
   .Dock:has(.next) {
     background-color: color-mix(in srgb, var(--dock-fc) 20%, var(--panel-2));
     border-top: 2px solid var(--dock-fc);
@@ -213,4 +222,10 @@ button.Strip:not(:disabled):active {
 .DockActions [class*="__NextRow"] > button:not(:first-child) {
   font-size: 1rem !important;
   padding-inline: 0.5rem !important;
+}
+
+@media only screen and (min-width: 44.01rem) {
+  .TopBar {
+    display: none;
+  }
 }

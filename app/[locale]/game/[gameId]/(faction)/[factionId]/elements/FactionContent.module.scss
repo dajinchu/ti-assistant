@@ -87,7 +87,7 @@
 
   // Room for the status strip above the tab bar.
   .Content.HasStrip {
-    padding-bottom: calc(9.75rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(8.25rem + env(safe-area-inset-bottom));
   }
 
   // A native-feeling tab bar: translucent, hairline top edge, plain items

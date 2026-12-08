@@ -14,3 +14,15 @@
     margin-top: 0;
   }
 }
+
+// Phones: clip at the page root instead, so full-width bars inside the page can
+// reach past the body's margin to the screen edges.
+@media only screen and (max-width: 44rem) {
+  .FactionLayout {
+    overflow-x: visible;
+  }
+
+  :global(html:has(.FactionLayout)) {
+    overflow-x: clip;
+  }
+}

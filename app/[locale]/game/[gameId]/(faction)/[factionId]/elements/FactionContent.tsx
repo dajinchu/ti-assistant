@@ -124,6 +124,10 @@ export default function FactionContent({
         navHeight ? ({ "--nav-h": `${navHeight}px` } as CSSProperties) : {}
       }
     >
+      {/* Phones: round, phase and game clock in a full-width bar on top. */}
+      <div className={strip.TopBar}>
+        <PhaseLine docked />
+      </div>
       <nav className={styles.Nav} ref={navRef}>
         <NavItem
           id="turn"
@@ -223,7 +227,6 @@ export default function FactionContent({
         className={strip.Dock}
         style={{ "--dock-fc": factionColors.color } as CSSProperties}
       >
-        <PhaseLine docked />
         <StatusStrip
           factionId={factionId}
           state={stripState}
