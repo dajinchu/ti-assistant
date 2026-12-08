@@ -62,7 +62,7 @@ export function useStripState(factionId: FactionId): StripState | undefined {
   const myTurn =
     activeFactionId === factionId &&
     (phase === "STRATEGY" || phase === "ACTION");
-  if (phase !== "ACTION" && !myTurn) {
+  if (phase !== "ACTION" && phase !== "STRATEGY" && !myTurn) {
     // Agenda and status phases: no secondary or combat to outrank these.
     if (needsInfluence) {
       return { kind: "influence" };

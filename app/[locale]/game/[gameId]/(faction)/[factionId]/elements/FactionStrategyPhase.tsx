@@ -1,5 +1,4 @@
 import { CSSProperties } from "react";
-import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
 import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import {
   StrategyCardMini,
@@ -11,11 +10,7 @@ import {
   useStrategyCards,
   useViewOnly,
 } from "../../../../../../../src/context/dataHooks";
-import { useFactionColors } from "../../../../../../../src/context/factionDataHooks";
-import {
-  useActiveFactionId,
-  useOrderedFactionIds,
-} from "../../../../../../../src/context/gameDataHooks";
+import { useActiveFactionId } from "../../../../../../../src/context/gameDataHooks";
 import TradeGoodSVG from "../../../../../../../src/icons/ui/TradeGood";
 import UndoSVG from "../../../../../../../src/icons/ui/Undo";
 import { useUndo } from "../../../../../../../src/util/api/undo";
@@ -25,6 +20,7 @@ import { StrategyCardSelectList } from "../../../main/phase/strategy/StrategyPha
 import styles from "./Strategy.module.scss";
 import TurnBanner from "./TurnBanner";
 import { useUndoLabel } from "./VoteCard";
+import WaitingCard from "./WaitingCard";
 
 export default function FactionStrategyPhase({
   factionId,
@@ -65,9 +61,8 @@ export default function FactionStrategyPhase({
   return (
     <div className={styles.Waiting}>
       {activeFactionId ? (
-        <TurnBanner factionId={activeFactionId} mine={false} />
+        <WaitingCard activeFactionId={activeFactionId} />
       ) : null}
-      <PickOrder factionId={factionId} />
       {myPick ? (
         <div className={styles.Settled}>
           <span className={styles.SettledCard}>
@@ -89,56 +84,6 @@ export default function FactionStrategyPhase({
       ) : null}
       <CardList factionId={factionId} />
     </div>
-  );
-}
-
-// Everyone's emblem in speaker order, which is pick order: picked players
-// dimmed, the one picking now ringed in their colour, and you outlined.
-function PickOrder({ factionId }: { factionId: FactionId }) {
-  const order = useOrderedFactionIds("SPEAKER");
-  const strategyCards = useStrategyCards();
-  const activeFactionId = useActiveFactionId();
-  const picked = new Set(
-    Object.values(strategyCards).flatMap((card) =>
-      card.faction ? [card.faction] : [],
-    ),
-  );
-  return (
-    <div className={styles.Order}>
-      {order.map((id) => (
-        <OrderChip
-          key={id}
-          factionId={id}
-          mine={id === factionId}
-          active={id === activeFactionId}
-          done={picked.has(id) && id !== activeFactionId && id !== factionId}
-        />
-      ))}
-    </div>
-  );
-}
-
-function OrderChip({
-  factionId,
-  mine,
-  active,
-  done,
-}: {
-  factionId: FactionId;
-  mine: boolean;
-  active: boolean;
-  done: boolean;
-}) {
-  const colors = useFactionColors(factionId);
-  return (
-    <span
-      className={`${styles.Chip} ${mine ? styles.mine : ""} ${
-        active ? styles.active : ""
-      } ${done ? styles.done : ""}`}
-      style={{ "--fc": colors.color } as CSSProperties}
-    >
-      <FactionIcon factionId={factionId} size={26} />
-    </span>
   );
 }
 

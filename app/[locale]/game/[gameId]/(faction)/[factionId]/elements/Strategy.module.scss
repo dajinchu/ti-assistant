@@ -102,40 +102,6 @@ button.Choice.on:not(:disabled):hover {
   width: 100%;
 }
 
-.Order {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.Chip {
-  --fc: var(--foreground-color);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  box-sizing: border-box;
-  background-color: var(--panel-2);
-  border-radius: 0.125rem;
-}
-
-.Chip.done {
-  opacity: 0.45;
-}
-
-.Chip.active {
-  background-color: var(--panel-4);
-  box-shadow: inset 0 0 0 2px var(--fc);
-}
-
-.Chip.mine {
-  outline: 2px solid var(--ivory);
-  outline-offset: 2px;
-}
-
 .SettledCard {
   display: inline-flex;
   align-items: center;
