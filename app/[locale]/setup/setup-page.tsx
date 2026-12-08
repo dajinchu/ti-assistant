@@ -2,7 +2,14 @@
 
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import React, { use, useEffect, useRef, useState } from "react";
+import {
+  CSSProperties,
+  PropsWithChildren,
+  use,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { getFactions } from "../../../server/data/factions";
 import Chip from "../../../src/components/Chip/Chip";
@@ -11,9 +18,7 @@ import FactionComponents from "../../../src/components/FactionComponents/Faction
 import FactionSelectRadialMenu from "../../../src/components/FactionSelectRadialMenu/FactionSelectRadialMenu";
 import FormattedDescription from "../../../src/components/FormattedDescription/FormattedDescription";
 import LabeledDiv from "../../../src/components/LabeledDiv/LabeledDiv";
-import LabeledLine from "../../../src/components/LabeledLine/LabeledLine";
 import GameMap from "../../../src/components/Map/GameMap";
-import NumberInput from "../../../src/components/NumberInput/NumberInput";
 import SiteLogo from "../../../src/components/SiteLogo/SiteLogo";
 import { Strings } from "../../../src/components/strings";
 import Toggle from "../../../src/components/Toggle/Toggle";
@@ -24,22 +29,16 @@ import {
 import { ClientOnlyHoverMenu } from "../../../src/HoverMenu";
 import { PickerSheet } from "../../../src/components/PickerSheet/PickerSheet";
 import CodexSVG from "../../../src/icons/ui/Codex";
-import ProphecyofKingsSVG from "../../../src/icons/ui/ProphecyOfKings";
-import ThundersEdgeMenuSVG from "../../../src/icons/ui/ThundersEdgeMenu";
-import TwilightsFallSVG from "../../../src/icons/ui/TwilightsFall";
 import { InfoRow } from "../../../src/InfoRow";
-import { SelectableRow } from "../../../src/SelectableRow";
 import { buildMergeFunction } from "../../../src/util/expansions";
-import {
-  convertToFactionBorder,
-  convertToFactionColor,
-} from "../../../src/util/factions";
+import { convertToFactionColor } from "../../../src/util/factions";
 import { extractFactionIds, processMapString } from "../../../src/util/map";
 import { mapStyleString } from "../../../src/util/strings";
 import { Optional } from "../../../src/util/types/types";
 import { objectEntries, rem } from "../../../src/util/util";
 import ColorPicker from "./components/ColorPicker";
 import PlayerNameInput from "./components/PlayerNameInput";
+import Stepper from "./components/Stepper";
 import styles from "./setup.module.scss";
 import ChipGroup from "../../../src/components/Chip/ChipGroup";
 import FactionIcon from "../../../src/components/FactionIcon/FactionIcon";
@@ -114,7 +113,127 @@ function getMapStyles(numFactions: number) {
   return mapStyles;
 }
 
-function MobileOptions({
+function getVariants(numFactions: number): GameVariant[] {
+  switch (numFactions) {
+    case 4:
+    case 6:
+    case 8:
+      return ["normal", "alliance-separate", "alliance-combined"];
+  }
+  return ["normal"];
+}
+
+function Label({ children }: PropsWithChildren) {
+  return <span className={styles.Key}>{children}</span>;
+}
+
+interface MapOptionsProps {
+  toggleOption: (value: any, name: string) => void;
+  options: SetupOptions;
+  numFactions: number;
+  // Set on the big screen, where the map string also picks the factions.
+  updateAllPlayerFactions?: (factions: Record<number, FactionId>) => void;
+}
+
+function MapOptions({
+  toggleOption,
+  options,
+  numFactions,
+  updateAllPlayerFactions,
+}: MapOptionsProps) {
+  const intl = useIntl();
+  const mapStringRef = useRef<HTMLInputElement>(null);
+  const mapString = options["map-string"];
+
+  useEffect(() => {
+    if (mapStringRef.current && mapString === "") {
+      mapStringRef.current.value = "";
+    }
+  }, [mapString]);
+
+  function updateMapString(value: string, style: MapStyle) {
+    toggleOption(value, "map-string");
+    toggleOption(
+      processMapString(
+        value,
+        style,
+        numFactions,
+        options.expansions.has("THUNDERS EDGE"),
+      ),
+      "processed-map-string",
+    );
+    if (updateAllPlayerFactions) {
+      const factionIds = extractFactionIds(
+        value,
+        style,
+        numFactions,
+        options.expansions.has("THUNDERS EDGE"),
+      );
+      if (factionIds) {
+        updateAllPlayerFactions(factionIds);
+      }
+    }
+  }
+
+  const mapStyles = getMapStyles(numFactions);
+
+  return (
+    <div className={styles.MapOptions}>
+      {mapStyles.length > 1 ? (
+        <div className={styles.Row}>
+          <Label>
+            <FormattedMessage
+              id="ZZ/Lhe"
+              description="A label for a selector for selecting which map style to use."
+              defaultMessage="Map Type"
+            />
+          </Label>
+          <ChipGroup>
+            {mapStyles.map((style) => (
+              <Chip
+                key={style}
+                selected={options["map-style"] === style}
+                toggleFn={() => updateMapString(options["map-string"], style)}
+                fontSize={15}
+              >
+                {mapStyleString(style, intl)}
+              </Chip>
+            ))}
+          </ChipGroup>
+        </div>
+      ) : null}
+      <input
+        ref={mapStringRef}
+        className={styles.MapString}
+        placeholder={intl.formatMessage({
+          id: "UJSVtn",
+          description: "Label for a textbox used to specify the map string.",
+          defaultMessage: "Map String",
+        })}
+        title={intl.formatMessage({
+          id: "zjv9Gr",
+          description: "Part of a label explaining what the map string does.",
+          defaultMessage: "(filters out non-claimable planets)",
+        })}
+        type="textbox"
+        pattern={"((([0-9]{1,4}((A|B)[0-5]?)?)|(P[1-8])|(-1))($|\\s))+"}
+        defaultValue={mapString}
+        onChange={(event) =>
+          updateMapString(event.currentTarget.value, options["map-style"])
+        }
+      />
+    </div>
+  );
+}
+
+interface GameOptionsProps extends OptionsProps {
+  // On the phone the map options live under "More options".
+  mapOptions?: MapOptionsProps;
+}
+
+// The "Game" panel: player count, victory points, expansions, and a button
+// that opens everything else.
+function GameOptions({
   updatePlayerCount,
   toggleOption,
   toggleExpansion,
@@ -122,44 +241,12 @@ function MobileOptions({
   options,
   numFactions,
   maxFactions,
-  reset,
   events,
-}: OptionsProps & { reset: () => void }) {
-  const mapStringRef = useRef<HTMLInputElement>(null);
-  const intl = useIntl();
+  mapOptions,
+}: GameOptionsProps) {
+  const [showMore, setShowMore] = useState(false);
 
-  const mapString = options["map-string"];
-
-  useEffect(() => {
-    if (!mapStringRef.current) {
-      return;
-    }
-    if (mapString === "") {
-      mapStringRef.current.value = "";
-    }
-  }, [mapString]);
-
-  let mapStyles: MapStyle[] = [];
-  switch (numFactions) {
-    case 3:
-      mapStyles = ["standard"];
-      break;
-    case 4:
-      mapStyles = ["standard", "warp", "skinny"];
-      break;
-    case 5:
-      mapStyles = ["standard", "warp", "skinny"];
-      break;
-    case 6:
-      mapStyles = ["standard", "large"];
-      break;
-    case 7:
-      mapStyles = ["standard", "warp"];
-      break;
-    case 8:
-      mapStyles = ["standard", "warp"];
-      break;
-  }
+  const variants = getVariants(numFactions);
 
   const filteredEvents = objectEntries(events ?? {})
     .filter(([_, event]) => {
@@ -175,50 +262,62 @@ function MobileOptions({
       return -1;
     });
 
+  const codices: [Expansion, string][] = [
+    ["CODEX ONE", "I"],
+    ["CODEX TWO", "II"],
+    ["CODEX THREE", "III"],
+    ["CODEX FOUR", "IV"],
+  ];
+
   return (
-    <div className="flexColumn" style={{ width: "100%" }}>
-      <label>
-        <FormattedMessage
-          id="Jh0WRk"
-          defaultMessage="Player Count"
-          description="Label for a selector to change the number of players"
-        />
-      </label>
-      <ChipGroup>
-        {[...Array(maxFactions - 2)].map((e, index) => {
-          const number = index + 3;
-          return (
-            <Chip
-              key={number}
-              selected={numFactions === number}
-              toggleFn={() => updatePlayerCount(number)}
-              fontSize={16}
-            >
-              {number}
-            </Chip>
-          );
-        })}
-      </ChipGroup>
-      <div className="flexRow">
-        <FormattedMessage
-          id="R06tnh"
-          description="A label for a selector specifying the number of victory points required."
-          defaultMessage="Victory Points"
-        />
-        :
-        <NumberInput
+    <div className={styles.GameOptions}>
+      <div className={styles.Row}>
+        <Label>
+          <FormattedMessage
+            id="Jh0WRk"
+            defaultMessage="Player Count"
+            description="Label for a selector to change the number of players"
+          />
+        </Label>
+        <ChipGroup>
+          {[...Array(maxFactions - 2)].map((e, index) => {
+            const number = index + 3;
+            return (
+              <Chip
+                key={number}
+                selected={numFactions === number}
+                toggleFn={() => updatePlayerCount(number)}
+                fontSize={15}
+              >
+                {number}
+              </Chip>
+            );
+          })}
+        </ChipGroup>
+      </div>
+      <div className={styles.Row}>
+        <Label>
+          <FormattedMessage
+            id="R06tnh"
+            description="A label for a selector specifying the number of victory points required."
+            defaultMessage="Victory Points"
+          />
+        </Label>
+        <Stepper
           value={options["victory-points"]}
           onChange={(newVal) => toggleOption(newVal, "victory-points")}
           minValue={0}
         />
         {options["game-variant"] === "alliance-separate" ? (
           <>
-            <FormattedMessage
-              id="+WkrHz"
-              description="Text between two fields linking them together."
-              defaultMessage="AND"
-            />
-            <NumberInput
+            <span className={styles.Key}>
+              <FormattedMessage
+                id="+WkrHz"
+                description="Text between two fields linking them together."
+                defaultMessage="AND"
+              />
+            </span>
+            <Stepper
               value={options["secondary-victory-points"]}
               onChange={(newVal) =>
                 toggleOption(newVal, "secondary-victory-points")
@@ -228,16 +327,15 @@ function MobileOptions({
           </>
         ) : null}
       </div>
-      <LabeledDiv
-        label={
+      <div className={styles.Stack}>
+        <Label>
           <FormattedMessage
             id="2jNcVD"
             description="A label for a selector specifying which expansions should be enabled."
             defaultMessage="Expansions:"
           />
-        }
-      >
-        <div className="flexRow" style={{ flexWrap: "wrap" }}>
+        </Label>
+        <div className={styles.Chips}>
           <Toggle
             selected={options.expansions.has("POK")}
             toggleFn={(prevValue) => {
@@ -249,9 +347,6 @@ function MobileOptions({
               description="Text on a button that will enable/disable the Prophecy of Kings expansion."
               defaultMessage="Prophecy of Kings"
             />
-            <div style={{ width: rem(12), marginLeft: rem(4) }}>
-              <ProphecyofKingsSVG />
-            </div>
           </Toggle>
           <Toggle
             selected={options.expansions.has("THUNDERS EDGE")}
@@ -264,56 +359,8 @@ function MobileOptions({
               description="Text on a button that will enable/disable the Thunder's Edge expansion."
               defaultMessage="Thunder's Edge"
             />
-            <div style={{ width: rem(14), marginLeft: rem(4) }}>
-              <ThundersEdgeMenuSVG />
-            </div>
           </Toggle>
-          {!options.expansions.has("THUNDERS EDGE") ? (
-            <div
-              className="flexRow"
-              style={{
-                justifyContent: "flex-start",
-                gap: rem(4),
-              }}
-            >
-              Codices{" "}
-              <div style={{ width: rem(12) }}>
-                <CodexSVG />
-              </div>
-              <Toggle
-                selected={options.expansions.has("CODEX ONE")}
-                toggleFn={(prevValue) => {
-                  toggleExpansion(!prevValue, "CODEX ONE");
-                }}
-              >
-                I
-              </Toggle>
-              <Toggle
-                selected={options.expansions.has("CODEX TWO")}
-                toggleFn={(prevValue) => {
-                  toggleExpansion(!prevValue, "CODEX TWO");
-                }}
-              >
-                II
-              </Toggle>
-              <Toggle
-                selected={options.expansions.has("CODEX THREE")}
-                toggleFn={(prevValue) => {
-                  toggleExpansion(!prevValue, "CODEX THREE");
-                }}
-              >
-                III
-              </Toggle>
-              <Toggle
-                selected={options.expansions.has("CODEX FOUR")}
-                toggleFn={(prevValue) => {
-                  toggleExpansion(!prevValue, "CODEX FOUR");
-                }}
-              >
-                IV
-              </Toggle>
-            </div>
-          ) : (
+          {options.expansions.has("THUNDERS EDGE") ? (
             <Toggle
               selected={options.expansions.has("TWILIGHTS FALL")}
               toggleFn={(prevValue) => {
@@ -325,540 +372,400 @@ function MobileOptions({
                 description="Text on a button that will enable/disable the Twilight's Fall gamemode."
                 defaultMessage="Twilight's Fall"
               />
-              <div style={{ width: rem(16), marginLeft: rem(4) }}>
-                <TwilightsFallSVG />
-              </div>
             </Toggle>
-          )}
+          ) : null}
         </div>
-      </LabeledDiv>
-      <div
-        className="flexRow"
-        style={{ width: "100%", justifyContent: "space-between" }}
+      </div>
+      <button
+        type="button"
+        className={`${styles.MoreButton} ${showMore ? styles.open : ""}`}
+        aria-expanded={showMore}
+        onClick={() => setShowMore(!showMore)}
       >
-        <ClientOnlyHoverMenu
-          label={
-            <FormattedMessage
-              id="d0uSBF"
-              defaultMessage="Options"
-              description="Label on a menu for changing game options"
-            />
-          }
-        >
-          <div style={{ width: "90vw", overflowX: "auto" }}>
-            <div
-              className="flexColumn"
-              style={{
-                alignItems: "flex-start",
-                padding: `${rem(8)} ${rem(16)} 0 ${rem(16)}`,
-              }}
-            >
-              <div className="flexColumn" style={{ alignItems: "flex-start" }}>
-                <FormattedMessage
-                  id="weIxIg"
-                  description="A label for a selector specifying expansions that are homemade."
-                  defaultMessage="Homebrew:"
-                />
-                <div
-                  className="flexRow"
-                  style={{
-                    justifyContent: "flex-start",
-                    padding: `0 ${rem(16)}`,
-                  }}
-                >
+        <FormattedMessage
+          id="vvpNJv"
+          description="Button on the new game setup page that shows the less common game options."
+          defaultMessage="More options"
+        />
+        <span className={styles.MoreChevron} aria-hidden="true" />
+      </button>
+      {showMore ? (
+        <div className={styles.More}>
+          {!options.expansions.has("THUNDERS EDGE") ? (
+            <div className={styles.Stack}>
+              <Label>
+                Codices
+                <span className={styles.CodexIcon}>
+                  <CodexSVG />
+                </span>
+              </Label>
+              <div className={styles.Chips}>
+                {codices.map(([codex, numeral]) => (
                   <Toggle
-                    selected={options.expansions.has("DISCORDANT STARS")}
+                    key={codex}
+                    selected={options.expansions.has(codex)}
                     toggleFn={(prevValue) => {
-                      toggleExpansion(!prevValue, "DISCORDANT STARS");
+                      toggleExpansion(!prevValue, codex);
                     }}
                   >
-                    <Strings.Expansion expansion="DISCORDANT STARS" />
+                    {numeral}
                   </Toggle>
-                </div>
-              </div>
-
-              {filteredEvents.length > 0 ? (
-                <div
-                  className="flexColumn"
-                  style={{ alignItems: "flex-start", maxWidth: "86vw" }}
-                >
-                  <FormattedMessage
-                    id="WVs5Hr"
-                    description="Event actions."
-                    defaultMessage="Events"
-                  />
-                  :
-                  <div
-                    style={{
-                      display: "grid",
-                      gridAutoFlow: "column",
-                      gridTemplateRows: "repeat(5, 1fr)",
-                      gridTemplateColumns: "repeat(5, 1fr)",
-                      justifyContent: "flex-start",
-                      alignContent: "flex-start",
-                      gap: rem(4),
-                      overflowX: "scroll",
-                      width: "100%",
-                    }}
-                  >
-                    {filteredEvents.map(([eventId, event]) => {
-                      return (
-                        <Toggle
-                          key={eventId}
-                          selected={options.events.has(eventId)}
-                          toggleFn={(prevValue) =>
-                            toggleEvent(!prevValue, eventId)
-                          }
-                          style={{ justifyContent: "space-between" }}
-                          info={{
-                            title: event.name,
-                            description: (
-                              <FormattedDescription
-                                description={event.description}
-                              />
-                            ),
-                          }}
-                        >
-                          {event.name}
-                        </Toggle>
-                      );
-                    })}
-                  </div>
-                </div>
-              ) : null}
-              <div>
-                <FormattedMessage
-                  id="46dzNs"
-                  description="A label for a section of options related to the map."
-                  defaultMessage="Map:"
-                />
-                <div
-                  className="flexColumn"
-                  style={{
-                    padding: `${rem(8)} ${rem(16)}`,
-                    alignItems: "flex-start",
-                    whiteSpace: "pre-wrap",
-                  }}
-                >
-                  {mapStyles.length > 1 ? (
-                    <React.Fragment>
-                      <FormattedMessage
-                        id="ZZ/Lhe"
-                        description="A label for a selector for selecting which map style to use."
-                        defaultMessage="Map Type"
-                      />
-                      :
-                      <ChipGroup>
-                        {mapStyles.map((style) => {
-                          return (
-                            <Chip
-                              key={style}
-                              selected={options["map-style"] === style}
-                              toggleFn={() => {
-                                toggleOption(style, "map-style");
-                                toggleOption(
-                                  processMapString(
-                                    options["map-string"],
-                                    style,
-                                    numFactions,
-                                    options.expansions.has("THUNDERS EDGE"),
-                                  ),
-                                  "processed-map-string",
-                                );
-                              }}
-                            >
-                              {mapStyleString(style, intl)}
-                            </Chip>
-                          );
-                        })}
-                      </ChipGroup>
-                    </React.Fragment>
-                  ) : null}
-                  <FormattedMessage
-                    id="UJSVtn"
-                    description="Label for a textbox used to specify the map string."
-                    defaultMessage="Map String"
-                  />
-                  :
-                  <span className="smallFont" style={{ paddingLeft: rem(4) }}>
-                    <FormattedMessage
-                      id="zjv9Gr"
-                      description="Part of a label explaining what the map string does."
-                      defaultMessage="(filters out non-claimable planets)"
-                    />
-                  </span>
-                  <input
-                    ref={mapStringRef}
-                    type="textbox"
-                    pattern={
-                      "((([0-9]{1,4}((A|B)[0-5]?)?)|(P[1-8])|(-1))($|\\s))+"
-                    }
-                    className="mediumFont"
-                    style={{ width: "75vw" }}
-                    onChange={(event) => {
-                      toggleOption(event.currentTarget.value, "map-string");
-                      toggleOption(
-                        processMapString(
-                          event.currentTarget.value,
-                          options["map-style"],
-                          numFactions,
-                          options.expansions.has("THUNDERS EDGE"),
-                        ),
-                        "processed-map-string",
-                      );
-                    }}
-                  ></input>
-                </div>
+                ))}
               </div>
             </div>
-          </div>
-        </ClientOnlyHoverMenu>
-        <button onClick={reset}>Reset</button>
-      </div>
-    </div>
-  );
-}
-
-function Options({
-  updatePlayerCount,
-  toggleOption,
-  toggleExpansion,
-  toggleEvent,
-  options,
-  numFactions,
-  maxFactions,
-  events,
-}: OptionsProps) {
-  const { openModal } = use(ModalContext);
-
-  let variants: GameVariant[] = [];
-  switch (numFactions) {
-    case 3:
-      variants = ["normal"];
-      break;
-    case 4:
-      variants = ["normal", "alliance-separate", "alliance-combined"];
-      break;
-    case 5:
-      variants = ["normal"];
-      break;
-    case 6:
-      variants = ["normal", "alliance-separate", "alliance-combined"];
-      break;
-    case 7:
-      variants = ["normal"];
-      break;
-    case 8:
-      variants = ["normal", "alliance-separate", "alliance-combined"];
-      break;
-  }
-
-  const filteredEvents = objectEntries(events ?? {})
-    .filter(([_, event]) => {
-      if (options.expansions.has("TWILIGHTS FALL")) {
-        return false;
-      }
-      return options.expansions.has(event.expansion);
-    })
-    .sort(([_, a], [__, b]) => {
-      if (a.name > b.name) {
-        return 1;
-      }
-      return -1;
-    });
-
-  return (
-    <div className="flexColumn" style={{ justifyContent: "flex-start" }}>
-      <label>
-        <FormattedMessage
-          id="Jh0WRk"
-          defaultMessage="Player Count"
-          description="Label for a selector to change the number of players"
-        />
-      </label>
-      <ChipGroup>
-        {[...Array(maxFactions - 2)].map((e, index) => {
-          const number = index + 3;
-          return (
-            <Chip
-              key={number}
-              selected={numFactions === number}
-              toggleFn={() => updatePlayerCount(number)}
-              fontSize={16}
-            >
-              {number}
-            </Chip>
-          );
-        })}
-      </ChipGroup>
-      <div className="flexRow">
-        <FormattedMessage
-          id="R06tnh"
-          description="A label for a selector specifying the number of victory points required."
-          defaultMessage="Victory Points"
-        />
-        :
-        <NumberInput
-          value={options["victory-points"]}
-          onChange={(newVal) => toggleOption(newVal, "victory-points")}
-          minValue={0}
-        />
-        {options["game-variant"] === "alliance-separate" ? (
-          <>
-            <FormattedMessage
-              id="+WkrHz"
-              description="Text between two fields linking them together."
-              defaultMessage="AND"
-            />
-            <NumberInput
-              value={options["secondary-victory-points"]}
-              onChange={(newVal) =>
-                toggleOption(newVal, "secondary-victory-points")
-              }
-              minValue={0}
-            />
-          </>
-        ) : null}
-      </div>
-      <LabeledDiv
-        label={
-          <FormattedMessage
-            id="2jNcVD"
-            description="A label for a selector specifying which expansions should be enabled."
-            defaultMessage="Expansions:"
-          />
-        }
-      >
-        <div className="flexColumn" style={{ alignItems: "center" }}>
-          <div className="flexRow">
-            <Toggle
-              selected={options.expansions.has("POK")}
-              toggleFn={(prevValue) => {
-                toggleExpansion(!prevValue, "POK");
-              }}
-            >
-              <FormattedMessage
-                id="p9XVGB"
-                description="Text on a button that will enable/disable the Prophecy of Kings expansion."
-                defaultMessage="Prophecy of Kings"
-              />
-              <div style={{ width: rem(12), marginLeft: rem(4) }}>
-                <ProphecyofKingsSVG />
-              </div>
-            </Toggle>
-            <Toggle
-              selected={options.expansions.has("THUNDERS EDGE")}
-              toggleFn={(prevValue) => {
-                toggleExpansion(!prevValue, "THUNDERS EDGE");
-              }}
-            >
-              <FormattedMessage
-                id="SpNTY7"
-                description="Text on a button that will enable/disable the Thunder's Edge expansion."
-                defaultMessage="Thunder's Edge"
-              />
-              <div style={{ width: rem(14), marginLeft: rem(4) }}>
-                <ThundersEdgeMenuSVG />
-              </div>
-            </Toggle>
-          </div>
-          {!options.expansions.has("THUNDERS EDGE") ? (
-            <div
-              className="flexRow"
-              style={{
-                justifyContent: "flex-start",
-                gap: rem(4),
-              }}
-            >
-              Codices{" "}
-              <div style={{ width: rem(12) }}>
-                <CodexSVG />
-              </div>
-              :
-              <Toggle
-                selected={options.expansions.has("CODEX ONE")}
-                toggleFn={(prevValue) => {
-                  toggleExpansion(!prevValue, "CODEX ONE");
-                }}
-              >
-                I
-              </Toggle>
-              <Toggle
-                selected={options.expansions.has("CODEX TWO")}
-                toggleFn={(prevValue) => {
-                  toggleExpansion(!prevValue, "CODEX TWO");
-                }}
-              >
-                II
-              </Toggle>
-              <Toggle
-                selected={options.expansions.has("CODEX THREE")}
-                toggleFn={(prevValue) => {
-                  toggleExpansion(!prevValue, "CODEX THREE");
-                }}
-              >
-                III
-              </Toggle>
-              <Toggle
-                selected={options.expansions.has("CODEX FOUR")}
-                toggleFn={(prevValue) => {
-                  toggleExpansion(!prevValue, "CODEX FOUR");
-                }}
-              >
-                IV
-              </Toggle>
-            </div>
-          ) : (
-            <Toggle
-              selected={options.expansions.has("TWILIGHTS FALL")}
-              toggleFn={(prevValue) => {
-                toggleExpansion(!prevValue, "TWILIGHTS FALL");
-              }}
-            >
-              <FormattedMessage
-                id="X+daca"
-                description="Text on a button that will enable/disable the Twilight's Fall gamemode."
-                defaultMessage="Twilight's Fall"
-              />
-              <div style={{ width: rem(16), marginLeft: rem(4) }}>
-                <TwilightsFallSVG />
-              </div>
-            </Toggle>
-          )}
-        </div>
-      </LabeledDiv>
-      <ClientOnlyHoverMenu
-        label={
-          <FormattedMessage
-            id="d0uSBF"
-            defaultMessage="Options"
-            description="Label on a menu for changing game options"
-          />
-        }
-      >
-        <div>
-          <div
-            className="flexColumn"
-            style={{
-              alignItems: "flex-start",
-              padding: `${rem(8)} ${rem(16)} 0 ${rem(16)}`,
-            }}
-          >
-            <div className="flexColumn" style={{ alignItems: "flex-start" }}>
+          ) : null}
+          <div className={styles.Stack}>
+            <Label>
               <FormattedMessage
                 id="weIxIg"
                 description="A label for a selector specifying expansions that are homemade."
                 defaultMessage="Homebrew:"
               />
-              <div
-                className="flexRow"
-                style={{
-                  justifyContent: "flex-start",
-                  padding: `0 ${rem(20)}`,
+            </Label>
+            <div className={styles.Chips}>
+              <Toggle
+                selected={options.expansions.has("DISCORDANT STARS")}
+                toggleFn={(prevValue) => {
+                  toggleExpansion(!prevValue, "DISCORDANT STARS");
                 }}
               >
-                <Toggle
-                  selected={options.expansions.has("DISCORDANT STARS")}
-                  toggleFn={(prevValue) => {
-                    toggleExpansion(!prevValue, "DISCORDANT STARS");
-                  }}
-                >
-                  <FormattedMessage
-                    id="ZlvDZB"
-                    description="Text on a button that will enable/disable the Discordant Stars expansion."
-                    defaultMessage="Discordant Stars"
-                  />
-                </Toggle>
-              </div>
+                <FormattedMessage
+                  id="ZlvDZB"
+                  description="Text on a button that will enable/disable the Discordant Stars expansion."
+                  defaultMessage="Discordant Stars"
+                />
+              </Toggle>
             </div>
-            {filteredEvents.length > 0 ? (
-              <div className="flexColumn" style={{ alignItems: "flex-start" }}>
+          </div>
+          {filteredEvents.length > 0 ? (
+            <div className={styles.Stack}>
+              <Label>
                 <FormattedMessage
                   id="WVs5Hr"
                   description="Event actions."
                   defaultMessage="Events"
                 />
                 :
-                <div
-                  style={{
-                    display: "grid",
-                    gridAutoFlow: "column",
-                    gridTemplateRows: "repeat(5, 1fr)",
-                    gridTemplateColumns: "repeat(5, 1fr)",
-                    justifyContent: "flex-start",
-                    alignContent: "flex-start",
-                    padding: `0 ${rem(20)}`,
-                    gap: rem(4),
-                  }}
-                >
-                  {filteredEvents.map(([eventId, event]) => {
-                    return (
-                      <Toggle
-                        key={eventId}
-                        selected={options.events.has(eventId)}
-                        toggleFn={(prevValue) =>
-                          toggleEvent(!prevValue, eventId)
-                        }
-                        style={{ justifyContent: "space-between" }}
-                        info={{
-                          title: event.name,
-                          description: (
-                            <FormattedDescription
-                              description={event.description}
-                            />
-                          ),
-                        }}
-                      >
-                        {event.name}
-                      </Toggle>
-                    );
-                  })}
-                </div>
+              </Label>
+              <div className={styles.Chips}>
+                {filteredEvents.map(([eventId, event]) => (
+                  <Toggle
+                    key={eventId}
+                    selected={options.events.has(eventId)}
+                    toggleFn={(prevValue) => toggleEvent(!prevValue, eventId)}
+                    info={{
+                      title: event.name,
+                      description: (
+                        <FormattedDescription description={event.description} />
+                      ),
+                    }}
+                  >
+                    {event.name}
+                  </Toggle>
+                ))}
               </div>
-            ) : null}
-            {variants.length > 1 ? (
-              <div
-                className="flexColumn"
-                style={{ alignItems: "flex-start", paddingBottom: rem(8) }}
-              >
-                Variants (WIP):
-                <ChipGroup>
-                  {variants.map((variant) => {
-                    let variantText = capitalizeFirstLetter(variant);
-                    let baseVPs = 10;
-                    switch (variant) {
-                      case "alliance-combined":
-                        variantText = "Alliance (combined VPs)";
-                        baseVPs = 22;
-                        break;
-                      case "alliance-separate":
-                        variantText = "Alliance (separate VPs)";
-                        baseVPs = 14;
-                        break;
-                    }
-                    return (
-                      <Chip
-                        key={variant}
-                        selected={options["game-variant"] === variant}
-                        toggleFn={() => {
-                          toggleOption(baseVPs, "victory-points");
-                          toggleOption(10, "secondary-victory-points");
-                          toggleOption(variant, "game-variant");
-                        }}
-                      >
-                        {variantText}
-                      </Chip>
-                    );
-                  })}
-                </ChipGroup>
-              </div>
-            ) : null}
-          </div>
+            </div>
+          ) : null}
+          {variants.length > 1 ? (
+            <div className={styles.Stack}>
+              <Label>Variants (WIP):</Label>
+              <ChipGroup>
+                {variants.map((variant) => {
+                  let variantText = capitalizeFirstLetter(variant);
+                  let baseVPs = 10;
+                  switch (variant) {
+                    case "alliance-combined":
+                      variantText = "Alliance (combined VPs)";
+                      baseVPs = 22;
+                      break;
+                    case "alliance-separate":
+                      variantText = "Alliance (separate VPs)";
+                      baseVPs = 14;
+                      break;
+                  }
+                  return (
+                    <Chip
+                      key={variant}
+                      selected={options["game-variant"] === variant}
+                      toggleFn={() => {
+                        toggleOption(baseVPs, "victory-points");
+                        toggleOption(10, "secondary-victory-points");
+                        toggleOption(variant, "game-variant");
+                      }}
+                      fontSize={14}
+                    >
+                      {variantText}
+                    </Chip>
+                  );
+                })}
+              </ChipGroup>
+            </div>
+          ) : null}
+          {mapOptions ? (
+            <div className={styles.Stack}>
+              <Label>
+                <FormattedMessage
+                  id="46dzNs"
+                  description="A label for a section of options related to the map."
+                  defaultMessage="Map:"
+                />
+              </Label>
+              <MapOptions {...mapOptions} />
+            </div>
+          ) : null}
         </div>
-      </ClientOnlyHoverMenu>
+      ) : null}
     </div>
   );
 }
+
+function TrackOptions({
+  options,
+  toggleHide,
+}: {
+  options: SetupOptions;
+  toggleHide: (value: boolean, hide: AppSection) => void;
+}) {
+  return (
+    <div className={styles.Chips}>
+      <Toggle
+        selected={!options.hide.has("TECHS")}
+        toggleFn={() => toggleHide(!options.hide.has("TECHS"), "TECHS")}
+      >
+        {options.expansions.has("TWILIGHTS FALL") ? (
+          <FormattedMessage
+            id="kGGZS+"
+            description="Cards."
+            defaultMessage="Cards"
+          />
+        ) : (
+          <FormattedMessage
+            id="ys7uwX"
+            description="Shortened version of technologies."
+            defaultMessage="Techs"
+          />
+        )}
+      </Toggle>
+      <Toggle
+        selected={!options.hide.has("PLANETS")}
+        toggleFn={() => toggleHide(!options.hide.has("PLANETS"), "PLANETS")}
+      >
+        <FormattedMessage
+          id="1fNqTf"
+          description="Planets."
+          defaultMessage="Planets"
+        />
+      </Toggle>
+      <Toggle
+        selected={!options.hide.has("OBJECTIVES")}
+        toggleFn={() =>
+          toggleHide(!options.hide.has("OBJECTIVES"), "OBJECTIVES")
+        }
+      >
+        <FormattedMessage
+          id="5Bl4Ek"
+          description="Cards that define how to score victory points."
+          defaultMessage="Objectives"
+        />
+      </Toggle>
+      <Toggle
+        selected={!options.hide.has("RELICS")}
+        toggleFn={() => toggleHide(!options.hide.has("RELICS"), "RELICS")}
+      >
+        <FormattedMessage
+          id="pPpzkR"
+          description="The title of relic cards."
+          defaultMessage="Relics"
+        />
+      </Toggle>
+      <Toggle
+        selected={!options.hide.has("COMMAND_COUNTERS")}
+        toggleFn={() =>
+          toggleHide(
+            !options.hide.has("COMMAND_COUNTERS"),
+            "COMMAND_COUNTERS",
+          )
+        }
+        info={{
+          title: (
+            <FormattedMessage
+              id="x+prCn"
+              description="Tokens used to perform tactical and strategic actions."
+              defaultMessage="Command Tokens"
+            />
+          ),
+          description: <CommandTokenDisclaimer />,
+        }}
+      >
+        <FormattedMessage
+          id="x+prCn"
+          description="Tokens used to perform tactical and strategic actions."
+          defaultMessage="Command Tokens"
+        />
+      </Toggle>
+    </div>
+  );
+}
+
+// Randomize and Reset buttons.
+function PlayerActions({
+  randomSpeaker,
+  randomFactions,
+  disableRandomizeFactions,
+  reset,
+  split,
+}: {
+  randomSpeaker: () => void;
+  randomFactions: () => void;
+  disableRandomizeFactions: boolean;
+  reset: () => void;
+  // Spell out "Randomize speaker" / "Randomize factions" (big screen).
+  split?: boolean;
+}) {
+  return (
+    <div className={styles.PlayerActions}>
+      {split ? null : (
+        <span className={styles.Key}>
+          <FormattedMessage
+            id="x42AMg"
+            description="Label for a section that involves randomly selecting things."
+            defaultMessage="Randomize"
+          />
+        </span>
+      )}
+      <button type="button" className={styles.Small} onClick={randomSpeaker}>
+        {split ? (
+          <>
+            <FormattedMessage
+              id="x42AMg"
+              description="Label for a section that involves randomly selecting things."
+              defaultMessage="Randomize"
+            />{" "}
+          </>
+        ) : null}
+        <Strings.Speaker />
+      </button>
+      <button
+        type="button"
+        className={styles.Small}
+        onClick={randomFactions}
+        disabled={disableRandomizeFactions}
+      >
+        {split ? (
+          <>
+            <FormattedMessage
+              id="x42AMg"
+              description="Label for a section that involves randomly selecting things."
+              defaultMessage="Randomize"
+            />{" "}
+            </>
+        ) : null}
+        <FormattedMessage
+          id="r2htpd"
+          description="Text on a button that will randomize factions."
+          defaultMessage="Factions"
+        />
+      </button>
+      <button
+        type="button"
+        className={`${styles.Small} ${styles.ResetButton}`}
+        onClick={reset}
+      >
+        <FormattedMessage
+          id="tocXJ4"
+          description="Text on a button that will reset selections."
+          defaultMessage="Reset"
+        />
+      </button>
+    </div>
+  );
+}
+
+interface StartSectionProps {
+  creatingGame: boolean;
+  disabled: boolean;
+  alliance: boolean;
+  compact?: boolean;
+  password: string;
+  setPassword: (password: string) => void;
+  startGame: () => void;
+}
+
+// What is left to do, the password and the START GAME button.
+function StartSection({
+  creatingGame,
+  disabled,
+  alliance,
+  compact,
+  password,
+  setPassword,
+  startGame,
+}: StartSectionProps) {
+  return (
+    <>
+      {!creatingGame && disabled ? (
+        <div className={styles.Status}>
+          <FormattedMessage
+            id="LYA+Dm"
+            description="Error message explaining that all factions and colors need to be selected."
+            defaultMessage="Select all factions and colors"
+          />
+          {alliance ? " and alliance partners" : ""}
+        </div>
+      ) : null}
+      <div className={styles.StartRow}>
+        <div className={styles.Password}>
+          <input
+            id="password"
+            type="textbox"
+            placeholder={compact ? "Password" : "Password (optional)"}
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+          />
+          <InfoRow
+            infoTitle="Password Protection"
+            infoContent={
+              <div>
+                Only users that have entered the password will be able to make
+                changes.
+                <br />
+                <br />
+                Once the game is started, it is not possible to change the
+                password.
+              </div>
+            }
+          >
+            <span className="popupIcon" aria-label="Password protection">
+              &#x24D8;
+            </span>
+          </InfoRow>
+        </div>
+        <button
+          className={`primary ${styles.StartButton}`}
+          style={{
+            color: creatingGame ? "var(--disabled-bg)" : undefined,
+          }}
+          onClick={startGame}
+          disabled={disabled}
+        >
+          <FormattedMessage
+            id="lYD2yu"
+            description="Text on a button that will start a game."
+            defaultMessage="Start Game"
+          />
+          {creatingGame ? (
+            <div className={styles.Spinner}>
+              <div>
+                <SiteLogo />
+              </div>
+            </div>
+          ) : null}
+        </button>
+      </div>
+    </>
+  );
+}
+
 
 function getFactionIndex(
   numFactions: number,
@@ -1071,255 +978,238 @@ function FactionSelect({
   }
 
   const factionColor = convertToFactionColor(faction.color);
-  const borderColor = faction.color
-    ? convertToFactionBorder(faction.color)
-    : undefined;
 
   const selectedColors = factions
     .map((faction) => faction.color)
     .filter((color) => !!color) as string[];
 
+  const pickerItems = filteredFactions.map((faction) => {
+    const taken = selectedFactions.includes(faction.id);
+    return {
+      id: faction.id,
+      searchText: faction.name,
+      label: (
+        <span style={taken ? { opacity: 0.45 } : undefined}>
+          {faction.name}
+        </span>
+      ),
+      icon: <FactionComponents.Icon factionId={faction.id} size={24} />,
+      secondary:
+        faction.expansion !== "BASE" ? (
+          <ExpansionIcon expansion={faction.expansion} size={14} />
+        ) : undefined,
+    };
+  });
+
+  const pickLabel = (
+    <FormattedMessage
+      id="Cw3noi"
+      description="Text on a hover menu for selecting a player's faction"
+      defaultMessage="Pick Faction"
+    />
+  );
+  const buttonLabel = faction.id ? (
+    <span className={styles.FactionLabel}>
+      <FactionIcon factionId={faction.id} size={22} />
+      <span className={styles.FactionName}>
+        {updatedFactions[faction.id]?.name ?? faction.id}
+      </span>
+    </span>
+  ) : (
+    <FormattedMessage
+      id="QKDXiB"
+      description="Text on the button that opens the faction picker for a player, before a faction is picked."
+      defaultMessage="Faction"
+    />
+  );
+
   return (
-    <LabeledDiv
-      label={
+    <div
+      className={`${styles.Player} ${mobile ? "" : styles.card}`}
+      style={
+        {
+          "--c": faction.color ? factionColor : undefined,
+        } as CSSProperties
+      }
+    >
+      {isSpeaker ? (
+        <span className={styles.SpeakerTag}>
+          <Strings.Speaker />
+        </span>
+      ) : null}
+      <button
+        type="button"
+        className={`${styles.Seat} ${isSpeaker ? styles.speaker : ""}`}
+        onClick={() => setSpeaker(factionIndex)}
+        aria-pressed={isSpeaker}
+        aria-label={intl.formatMessage({
+          id: "qq1ouV",
+          description:
+            "Label for the seat number button that makes that player the speaker.",
+          defaultMessage: "Make speaker",
+        })}
+        title={intl.formatMessage({
+          id: "qq1ouV",
+          description:
+            "Label for the seat number button that makes that player the speaker.",
+          defaultMessage: "Make speaker",
+        })}
+      >
+        {factionIndex + 1}
+      </button>
+      <div className={styles.Name}>
         <PlayerNameInput
-          color={!faction.color ? undefined : factionColor}
           playerName={faction.playerName}
           tabIndex={position + 1}
           updatePlayerName={savePlayerName}
         />
-      }
-      rightLabel={isSpeaker ? <Strings.Speaker /> : undefined}
-      color={factionColor}
-      borderColor={borderColor}
-      style={
-        mobile
-          ? // Room for the name field so it clears the slot above.
-            { width: "100%", minWidth: rem(260), marginTop: rem(10) }
-          : { width: "28vw", minWidth: rem(260) }
-      }
-      innerStyle={
-        mobile ? { padding: `${rem(14)} ${rem(8)} ${rem(8)}` } : undefined
-      }
-    >
-      {faction.id ? (
-        <div
-          className="flexColumn"
-          style={{
-            position: "absolute",
-            opacity: 0.5,
-            left: 0,
-            top: 0,
-            width: "100%",
-            height: "100%",
-            zIndex: -1,
-          }}
-        >
-          {/* <FactionComponents.Icon
-            factionId={faction.id}
-            size={mobile ? 52 : 48}
-          /> */}
-        </div>
-      ) : null}
-      <div
-        className="flexColumn"
-        style={{
-          width: "100%",
-          alignItems: "flex-start",
-          whiteSpace: "nowrap",
-          gap: rem(4),
-          padding: rem(4),
-          boxSizing: "border-box",
-        }}
-      >
-        <div
-          className={mobile ? "flexRow largeFont" : "flexColumn largeFont"}
-          style={{
-            whiteSpace: "pre-line",
-            alignItems: "center",
-            justifyContent: "center",
-            width: "100%",
-          }}
-        >
-          <div
-            className="flexRow"
-            style={{
-              width: "100%",
-              justifyContent:
-                !faction.id && !mobile ? "center" : "space-between",
-              alignItems: "center",
-            }}
-          >
-            {faction.id ? (
-              <>
-                <SelectableRow
-                  itemId={updatedFactions[faction.id].name}
-                  removeItem={() => selectFaction(undefined)}
-                  style={{ height: rem(32.67), gap: "0.25rem" }}
-                >
-                  <FactionIcon factionId={faction.id} size={24} />
-                  {updatedFactions[faction.id].name}
-                  <SetupFactionPanel
-                    faction={updatedFactions[faction.id]}
-                    options={createOptions(options)}
-                    altFaction={
-                      faction.id === "Firmament"
-                        ? updatedFactions["Obsidian"]
-                        : undefined
-                    }
-                  />
-                </SelectableRow>
-                {options.expansions.has("TWILIGHTS FALL") ? null : (
-                  <ColorPicker
-                    pickedColor={faction.color}
-                    selectedColors={selectedColors}
-                    updateColor={selectColor}
-                  />
-                )}
-              </>
-            ) : mobile ? (
-              <PickerSheet
-                label={
-                  <FormattedMessage
-                    id="Cw3noi"
-                    description="Text on a hover menu for selecting a player's faction"
-                    defaultMessage="Pick Faction"
-                  />
-                }
-                items={filteredFactions.map((faction) => {
-                  const taken = selectedFactions.includes(faction.id);
-                  return {
-                    id: faction.id,
-                    searchText: faction.name,
-                    label: (
-                      <span style={taken ? { opacity: 0.45 } : undefined}>
-                        {faction.name}
-                      </span>
-                    ),
-                    icon: (
+      </div>
+      <div className={styles.Faction}>
+        <div className={styles.FactionPicker}>
+          {mobile ? (
+            <PickerSheet
+              label={pickLabel}
+              triggerLabel={buttonLabel}
+              triggerClassName={styles.FactionButton}
+              items={pickerItems}
+              onSelect={(id) => selectFaction(id)}
+              compact
+            />
+          ) : (
+            <ClientOnlyHoverMenu label={buttonLabel} important={!faction.id}>
+              <div
+                style={{
+                  display: "grid",
+                  gridAutoFlow: "column",
+                  gridTemplateRows: `repeat(${Math.min(
+                    filteredFactions.length,
+                    10,
+                  )}, minmax(0, 1fr))`,
+                  gap: rem(4),
+                  padding: rem(8),
+                  maxWidth: `min(80vw, ${rem(700)})`,
+                  overflowX: "auto",
+                }}
+              >
+                {filteredFactions.map((faction) => {
+                  const faded = selectedFactions.includes(faction.id);
+                  return (
+                    <button
+                      key={faction.id}
+                      className={`flexRow ${faded ? "faded" : ""}`}
+                      style={{
+                        position: "relative",
+                        justifyContent: "flex-start",
+                        alignItems: "center",
+                        fontSize: rem(16),
+                      }}
+                      onClick={() => selectFaction(faction.id)}
+                    >
                       <FactionComponents.Icon
                         factionId={faction.id}
-                        size={24}
+                        size={20}
                       />
-                    ),
-                    secondary:
-                      faction.expansion !== "BASE" ? (
-                        <ExpansionIcon
-                          expansion={faction.expansion}
-                          size={14}
-                        />
-                      ) : undefined,
-                  };
+                      {faction.name}
+                      {faction.expansion !== "BASE" ? (
+                        <>
+                          <div style={{ width: rem(4) }}></div>
+                          <div
+                            style={{
+                              position: "absolute",
+                              bottom: rem(4),
+                              right: rem(4),
+                            }}
+                          >
+                            <ExpansionIcon
+                              expansion={faction.expansion}
+                              size={8}
+                              color={faded ? "var(--passed-text)" : undefined}
+                            />
+                          </div>
+                        </>
+                      ) : null}
+                    </button>
+                  );
                 })}
-                onSelect={(id) => selectFaction(id)}
-                compact
-              />
-            ) : (
-              <ClientOnlyHoverMenu
-                label={
-                  <FormattedMessage
-                    id="Cw3noi"
-                    description="Text on a hover menu for selecting a player's faction"
-                    defaultMessage="Pick Faction"
-                  />
-                }
-                important
-              >
-                <div
-                  style={{
-                    display: "grid",
-                    gridAutoFlow: "column",
-                    gridTemplateRows: `repeat(${Math.min(
-                      filteredFactions.length,
-                      10,
-                    )}, minmax(0, 1fr))`,
-                    gap: rem(4),
-                    padding: rem(8),
-                    maxWidth: `min(80vw, ${rem(700)})`,
-                    overflowX: "auto",
-                  }}
-                >
-                  {filteredFactions.map((faction) => {
-                    const faded = selectedFactions.includes(faction.id);
-                    return (
-                      <button
-                        key={faction.id}
-                        className={`flexRow ${faded ? "faded" : ""}`}
-                        style={{
-                          position: "relative",
-                          justifyContent: "flex-start",
-                          alignItems: "center",
-                          fontSize: rem(16),
-                        }}
-                        onClick={() => selectFaction(faction.id)}
-                      >
-                        <FactionComponents.Icon
-                          factionId={faction.id}
-                          size={20}
-                        />
-                        {faction.name}
-                        {faction.expansion !== "BASE" ? (
-                          <>
-                            <div style={{ width: rem(4) }}></div>
-                            <div
-                              style={{
-                                position: "absolute",
-                                bottom: rem(4),
-                                right: rem(4),
-                              }}
-                            >
-                              <ExpansionIcon
-                                expansion={faction.expansion}
-                                size={8}
-                                color={faded ? "var(--passed-text)" : undefined}
-                              />
-                            </div>
-                          </>
-                        ) : null}
-                      </button>
-                    );
-                  })}
-                </div>
-              </ClientOnlyHoverMenu>
-            )}
-            {options["game-variant"].startsWith("alliance") ? (
-              <div className="flexRow">
-                Partner:
-                <FactionSelectRadialMenu
-                  selectedFaction={
-                    faction.alliancePartner != undefined
-                      ? (factions[faction.alliancePartner]?.id as FactionId)
-                      : undefined
-                  }
-                  fadedFactions={factions
-                    .filter((faction) => faction.alliancePartner != undefined)
-                    .map((faction) => faction.id as FactionId)}
-                  factions={
-                    selectedFactions.filter(
-                      (factionName) => factionName !== faction.id,
-                    ) as FactionId[]
-                  }
-                  onSelect={(factionName) => {
-                    selectAlliancePartner(factionName);
-                  }}
-                  borderColor={
-                    faction.alliancePartner != undefined
-                      ? convertToFactionColor(
-                          factions[faction.alliancePartner]?.color,
-                        )
-                      : undefined
-                  }
-                  size={32}
-                />
               </div>
-            ) : null}
-          </div>
+            </ClientOnlyHoverMenu>
+          )}
         </div>
-        {/* </ClientOnlyHoverMenu> */}
+        {faction.id ? (
+          <>
+            <button
+              type="button"
+              className={`iconButton ${styles.Remove}`}
+              onClick={() => selectFaction(undefined)}
+              aria-label={intl.formatMessage({
+                id: "Dy8kZo",
+                description: "Label for the button that clears a player's faction.",
+                defaultMessage: "Remove faction",
+              })}
+            >
+              &#x2715;
+            </button>
+            <SetupFactionPanel
+              faction={updatedFactions[faction.id]}
+              options={createOptions(options)}
+              altFaction={
+                faction.id === "Firmament"
+                  ? updatedFactions["Obsidian"]
+                  : undefined
+              }
+            />
+          </>
+        ) : null}
       </div>
-    </LabeledDiv>
+      <div className={styles.Swatch}>
+        {options.expansions.has("TWILIGHTS FALL") ? null : (
+          <ColorPicker
+            pickedColor={faction.color}
+            selectedColors={selectedColors}
+            updateColor={selectColor}
+            label={
+              <span
+                className={`${styles.Dot} ${faction.color ? styles.set : ""}`}
+              />
+            }
+          />
+        )}
+      </div>
+      {options["game-variant"].startsWith("alliance") ? (
+        <div className={styles.Partner}>
+          Partner:
+          <FactionSelectRadialMenu
+            selectedFaction={
+              faction.alliancePartner != undefined
+                ? (factions[faction.alliancePartner]?.id as FactionId)
+                : undefined
+            }
+            fadedFactions={factions
+              .filter((faction) => faction.alliancePartner != undefined)
+              .map((faction) => faction.id as FactionId)}
+            factions={
+              selectedFactions.filter(
+                (factionName) => factionName !== faction.id,
+              ) as FactionId[]
+            }
+            onSelect={(factionName) => {
+              selectAlliancePartner(factionName);
+            }}
+            borderColor={
+              faction.alliancePartner != undefined
+                ? convertToFactionColor(
+                    factions[faction.alliancePartner]?.color,
+                  )
+                : undefined
+            }
+            size={32}
+          />
+        </div>
+      ) : null}
+    </div>
   );
 }
+
 
 const INITIAL_FACTIONS: SetupFaction[] = [{}, {}, {}, {}, {}, {}, {}, {}];
 
@@ -1813,93 +1703,97 @@ export default function SetupPage() {
   }
 
   const maxFactions = options.expansions.has("POK") ? 8 : 6;
+
+  const optionProps = {
+    updatePlayerCount,
+    toggleOption,
+    toggleExpansion,
+    toggleEvent,
+    options,
+    numFactions,
+    maxFactions,
+    events: baseEvents,
+  };
+  const seatProps = {
+    factions: setupFactions,
+    numFactions,
+    speaker,
+    setFaction: updatePlayerFaction,
+    setColor: updatePlayerColor,
+    setSpeaker,
+    setPlayerName: updatePlayerName,
+    setAlliancePartner: updateAlliancePartner,
+    options,
+  };
+  const startProps = {
+    creatingGame,
+    disabled: disableNextButton(),
+    alliance: options["game-variant"].startsWith("alliance"),
+    password,
+    setPassword,
+    startGame,
+  };
+  const gameLabel = (
+    <FormattedMessage
+      id="0ZdpT4"
+      description="Label for the section of the new game setup page with the game settings."
+      defaultMessage="Game"
+    />
+  );
+  const playersLabel = (
+    <FormattedMessage
+      id="HQmf72"
+      description="Label for the section of the new game setup page with the list of players."
+      defaultMessage="Players"
+    />
+  );
+  const trackLabel = (
+    <FormattedMessage
+      id="PXA3op"
+      description="Label for a section where users can decide what information to track."
+      defaultMessage="Track"
+    />
+  );
+  const title = (
+    <h1 className={styles.Title}>
+      <FormattedMessage
+        id="UjIySb"
+        description="Title at the top of the new game setup page."
+        defaultMessage="New Game"
+      />
+    </h1>
+  );
+
   return (
     <>
       {/* Large Screen */}
       <div className={styles.SetupGrid}>
-        <div
-          className="flexColumn"
-          style={{
-            height: "100%",
-            justifyContent: "flex-start",
-            paddingTop: rem(16),
-            gridArea: "opt",
-            minHeight: rem(114),
-          }}
-        >
-          <Options
-            updatePlayerCount={updatePlayerCount}
-            toggleOption={toggleOption}
-            toggleExpansion={toggleExpansion}
-            toggleEvent={toggleEvent}
-            options={options}
-            numFactions={numFactions}
-            maxFactions={maxFactions}
-            events={baseEvents}
-          />
-        </div>
-        <div
-          className="flexColumn"
-          style={{
-            gridArea: "left",
-            justifyContent: "space-around",
-            alignItems: "flex-end",
-            height: "100%",
-            width: "100%",
-          }}
-        >
-          <div style={{ gridArea: "left-top" }}>
-            <FactionSelect
-              factions={setupFactions}
-              position={7}
-              numFactions={numFactions}
-              speaker={speaker}
-              setFaction={updatePlayerFaction}
-              setColor={updatePlayerColor}
-              setSpeaker={setSpeaker}
-              setPlayerName={updatePlayerName}
-              setAlliancePartner={updateAlliancePartner}
+        <div className={styles.Side}>
+          {title}
+          <LabeledDiv label={gameLabel}>
+            <GameOptions {...optionProps} />
+          </LabeledDiv>
+          <LabeledDiv
+            label={
+              <FormattedMessage
+                id="uZ6UKw"
+                description="Label for the section of the new game setup page with the map options."
+                defaultMessage="Map"
+              />
+            }
+          >
+            <MapOptions
+              toggleOption={toggleOption}
               options={options}
+              numFactions={numFactions}
+              updateAllPlayerFactions={updateAllPlayerFactions}
             />
-          </div>
-          {numFactions > 3 &&
-          !(numFactions === 4 && options["map-style"] === "standard") ? (
-            <div style={{ gridArea: "left-mid" }}>
-              <FactionSelect
-                factions={setupFactions}
-                position={6}
-                numFactions={numFactions}
-                speaker={speaker}
-                setFaction={updatePlayerFaction}
-                setColor={updatePlayerColor}
-                setSpeaker={setSpeaker}
-                setPlayerName={updatePlayerName}
-                setAlliancePartner={updateAlliancePartner}
-                options={options}
-              />
-            </div>
-          ) : null}
-          {numFactions > 6 ? (
-            <div style={{ gridArea: "left-bot" }}>
-              <FactionSelect
-                factions={setupFactions}
-                position={5}
-                numFactions={numFactions}
-                speaker={speaker}
-                setFaction={updatePlayerFaction}
-                setColor={updatePlayerColor}
-                setSpeaker={setSpeaker}
-                setPlayerName={updatePlayerName}
-                setAlliancePartner={updateAlliancePartner}
-                options={options}
-              />
-            </div>
-          ) : null}
+          </LabeledDiv>
         </div>
-        <div className="flexColumn" style={{ height: "100%", gridArea: "mid" }}>
+        <div className={styles.Board}>
           <div
+            className={styles.SeatTop}
             style={{
-              gridArea: "top",
               visibility:
                 numFactions > 3 &&
                 !(numFactions === 4 && options["map-style"] !== "standard") &&
@@ -1908,148 +1802,43 @@ export default function SetupPage() {
                   : "hidden",
             }}
           >
-            <FactionSelect
-              factions={setupFactions}
-              position={0}
-              numFactions={numFactions}
-              speaker={speaker}
-              setFaction={updatePlayerFaction}
-              setColor={updatePlayerColor}
-              setSpeaker={setSpeaker}
-              setPlayerName={updatePlayerName}
-              setAlliancePartner={updateAlliancePartner}
-              options={options}
+            <FactionSelect {...seatProps} position={0} />
+          </div>
+          <div className={`${styles.SeatColumn} ${styles.SeatLeft}`}>
+            <FactionSelect {...seatProps} position={7} />
+            {numFactions > 3 &&
+            !(numFactions === 4 && options["map-style"] === "standard") ? (
+              <FactionSelect {...seatProps} position={6} />
+            ) : null}
+            {numFactions > 6 ? (
+              <FactionSelect {...seatProps} position={5} />
+            ) : null}
+          </div>
+          <div className={styles.MapBox}>
+            <GameMap
+              mapStyle={options["map-style"]}
+              mapString={options["processed-map-string"] ?? ""}
+              wormholeNexus={options["expansions"].has("POK") ? "A" : undefined}
+              factions={activeFactions}
+              hideLegend
+              hideFracture
+              expansions={Array.from(options.expansions)}
             />
           </div>
-          {/* Map Section */}
-          <div
-            className="flexColumn"
-            style={{
-              flexShrink: 0,
-              flexGrow: 0,
-              position: "relative",
-              gridArea: "map",
-            }}
-          >
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "min-content 1fr",
-                gridAutoFlow: "row",
-                fontSize: rem(12),
-                width: "100%",
-                whiteSpace: "nowrap",
-                columnGap: rem(8),
-                rowGap: rem(4),
-                justifyContent: "flex-start",
-              }}
-            >
-              {getMapStyles(numFactions).length > 1 ? (
-                <>
-                  <div>
-                    <FormattedMessage
-                      id="ZZ/Lhe"
-                      description="A label for a selector for selecting which map style to use."
-                      defaultMessage="Map Type"
-                    />
-                    :
-                  </div>
-                  <ChipGroup>
-                    {getMapStyles(numFactions).map((style) => {
-                      return (
-                        <Chip
-                          key={style}
-                          selected={options["map-style"] === style}
-                          toggleFn={() => {
-                            toggleOption(style, "map-style");
-                            toggleOption(
-                              processMapString(
-                                options["map-string"],
-                                style,
-                                numFactions,
-                                options.expansions.has("THUNDERS EDGE"),
-                              ),
-                              "processed-map-string",
-                            );
-                            const factionIds = extractFactionIds(
-                              options["map-string"],
-                              style,
-                              numFactions,
-                              options.expansions.has("THUNDERS EDGE"),
-                            );
-                            if (factionIds) {
-                              updateAllPlayerFactions(factionIds);
-                            }
-                          }}
-                        >
-                          {mapStyleString(style, intl)}
-                        </Chip>
-                      );
-                    })}
-                  </ChipGroup>
-                </>
-              ) : (
-                <div style={{ height: rem(20), gridColumn: "1 / 3" }}></div>
-              )}
-              <div>
-                <FormattedMessage
-                  id="UJSVtn"
-                  description="Label for a textbox used to specify the map string."
-                  defaultMessage="Map String"
-                />
-                :
-              </div>
-              <input
-                placeholder="Map String"
-                type="textbox"
-                pattern={"((([0-9]{1,4}((A|B)[0-5]?)?)|(P[1-8])|(-1))($|\\s))+"}
-                style={{
-                  width: "100%",
-                  fontSize: rem(12),
-                }}
-                value={options["map-string"]}
-                onChange={(event) => {
-                  toggleOption(event.currentTarget.value, "map-string");
-                  toggleOption(
-                    processMapString(
-                      event.currentTarget.value,
-                      options["map-style"],
-                      numFactions,
-                      options.expansions.has("THUNDERS EDGE"),
-                    ),
-                    "processed-map-string",
-                  );
-                  const factionIds = extractFactionIds(
-                    event.currentTarget.value,
-                    options["map-style"],
-                    numFactions,
-                    options.expansions.has("THUNDERS EDGE"),
-                  );
-                  if (factionIds) {
-                    updateAllPlayerFactions(factionIds);
-                  }
-                }}
-              ></input>
-            </div>
-            <div
-              style={{ position: "relative", width: rem(420), aspectRatio: 1 }}
-            >
-              <GameMap
-                mapStyle={options["map-style"]}
-                mapString={options["processed-map-string"] ?? ""}
-                wormholeNexus={
-                  options["expansions"].has("POK") ? "A" : undefined
-                }
-                factions={activeFactions}
-                hideLegend
-                hideFracture
-                expansions={Array.from(options.expansions)}
-              />
-            </div>
+          <div className={`${styles.SeatColumn} ${styles.SeatRight}`}>
+            <FactionSelect {...seatProps} position={1} />
+            {numFactions > 3 &&
+            !(numFactions === 4 && options["map-style"] === "standard") ? (
+              <FactionSelect {...seatProps} position={2} />
+            ) : null}
+            {(numFactions > 6 && options["map-style"] === "standard") ||
+            numFactions > 7 ? (
+              <FactionSelect {...seatProps} position={3} />
+            ) : null}
           </div>
           <div
+            className={styles.SeatBottom}
             style={{
-              gridArea: "bot",
               visibility:
                 !(numFactions === 4 && options["map-style"] !== "standard") &&
                 !(numFactions === 5 && options["map-style"] === "warp") &&
@@ -2058,665 +1847,70 @@ export default function SetupPage() {
                   : "hidden",
             }}
           >
-            <FactionSelect
-              factions={setupFactions}
-              position={4}
-              numFactions={numFactions}
-              speaker={speaker}
-              setFaction={updatePlayerFaction}
-              setColor={updatePlayerColor}
-              setSpeaker={setSpeaker}
-              setPlayerName={updatePlayerName}
-              setAlliancePartner={updateAlliancePartner}
-              options={options}
-            />
+            <FactionSelect {...seatProps} position={4} />
           </div>
         </div>
-        {/* Randomize Section */}
-        <div
-          className="flexColumn"
-          style={{
-            gridArea: "rand",
-            justifyContent: "flex-start",
-            height: "100%",
-            paddingTop: rem(16),
-            minHeight: rem(114),
-          }}
-        >
-          <LabeledDiv
-            label={
-              <FormattedMessage
-                id="x42AMg"
-                description="Label for a section that involves randomly selecting things."
-                defaultMessage="Randomize"
-              />
-            }
-          >
-            <div
-              className="flexRow"
-              style={{ whiteSpace: "nowrap", minWidth: rem(200) }}
-            >
-              <button
-                className="outline"
-                style={{ textAlign: "center" }}
-                onClick={randomSpeaker}
-              >
-                <Strings.Speaker />
-              </button>
-              <button
-                className="outline"
-                style={{ textAlign: "center" }}
-                onClick={randomFactions}
-                disabled={disableRandomizeFactionButton()}
-              >
-                <FormattedMessage
-                  id="r2htpd"
-                  description="Text on a button that will randomize factions."
-                  defaultMessage="Factions"
-                />
-              </button>
-            </div>
+        <div className={styles.Side}>
+          <LabeledDiv label={playersLabel}>
+            <PlayerActions
+              split
+              randomSpeaker={randomSpeaker}
+              randomFactions={randomFactions}
+              disableRandomizeFactions={disableRandomizeFactionButton()}
+              reset={reset}
+            />
           </LabeledDiv>
-          <button className="outline" onClick={reset}>
-            <FormattedMessage
-              id="tocXJ4"
-              description="Text on a button that will reset selections."
-              defaultMessage="Reset"
-            />
-          </button>
-        </div>
-        <div
-          className="flexColumn"
-          style={{
-            gridArea: "right",
-            justifyContent: "space-around",
-            height: "100%",
-            width: "100%",
-            alignItems: "flex-start",
-          }}
-        >
-          <div style={{ gridArea: "right-top" }}>
-            <FactionSelect
-              factions={setupFactions}
-              position={1}
-              numFactions={numFactions}
-              speaker={speaker}
-              setFaction={updatePlayerFaction}
-              setColor={updatePlayerColor}
-              setSpeaker={setSpeaker}
-              setPlayerName={updatePlayerName}
-              setAlliancePartner={updateAlliancePartner}
-              options={options}
-            />
-          </div>
-          {numFactions > 3 &&
-          !(numFactions === 4 && options["map-style"] === "standard") ? (
-            <div style={{ gridArea: "right-mid" }}>
-              <FactionSelect
-                factions={setupFactions}
-                position={2}
-                numFactions={numFactions}
-                speaker={speaker}
-                setFaction={updatePlayerFaction}
-                setColor={updatePlayerColor}
-                setSpeaker={setSpeaker}
-                setPlayerName={updatePlayerName}
-                setAlliancePartner={updateAlliancePartner}
-                options={options}
-              />
-            </div>
-          ) : null}
-          {(numFactions > 6 && options["map-style"] === "standard") ||
-          numFactions > 7 ? (
-            <div style={{ gridArea: "right-bot" }}>
-              <FactionSelect
-                factions={setupFactions}
-                position={3}
-                numFactions={numFactions}
-                speaker={speaker}
-                setFaction={updatePlayerFaction}
-                setColor={updatePlayerColor}
-                setSpeaker={setSpeaker}
-                setPlayerName={updatePlayerName}
-                setAlliancePartner={updateAlliancePartner}
-                options={options}
-              />
-            </div>
-          ) : null}
-        </div>
-        {/* Custom UI Section */}
-        <div className="flexRow" style={{ gridArea: "trac", flexWrap: "wrap" }}>
-          <LabeledDiv
-            label={
-              <FormattedMessage
-                id="PXA3op"
-                description="Label for a section where users can decide what information to track."
-                defaultMessage="Track"
-              />
-            }
-          >
-            <div
-              className="flexRow"
-              style={{
-                flexWrap: "wrap",
-                justifyContent: "flex-start",
-                gap: rem(4),
-              }}
-            >
-              <Toggle
-                selected={!options.hide.has("TECHS")}
-                toggleFn={() => toggleHide(!options.hide.has("TECHS"), "TECHS")}
-              >
-                {options.expansions.has("TWILIGHTS FALL") ? (
-                  <FormattedMessage
-                    id="kGGZS+"
-                    description="Cards."
-                    defaultMessage="Cards"
-                  />
-                ) : (
-                  <FormattedMessage
-                    id="ys7uwX"
-                    description="Shortened version of technologies."
-                    defaultMessage="Techs"
-                  />
-                )}
-              </Toggle>
-              <Toggle
-                selected={!options.hide.has("PLANETS")}
-                toggleFn={() =>
-                  toggleHide(!options.hide.has("PLANETS"), "PLANETS")
-                }
-              >
-                <FormattedMessage
-                  id="1fNqTf"
-                  description="Planets."
-                  defaultMessage="Planets"
-                />
-              </Toggle>
-              <Toggle
-                selected={!options.hide.has("OBJECTIVES")}
-                toggleFn={() =>
-                  toggleHide(!options.hide.has("OBJECTIVES"), "OBJECTIVES")
-                }
-              >
-                <FormattedMessage
-                  id="5Bl4Ek"
-                  description="Cards that define how to score victory points."
-                  defaultMessage="Objectives"
-                />
-              </Toggle>
-              <Toggle
-                selected={!options.hide.has("RELICS")}
-                toggleFn={() =>
-                  toggleHide(!options.hide.has("RELICS"), "RELICS")
-                }
-              >
-                <FormattedMessage
-                  id="pPpzkR"
-                  description="The title of relic cards."
-                  defaultMessage="Relics"
-                />
-              </Toggle>
-            </div>
-            <LabeledLine
-              leftLabel={
-                <InfoRow
-                  infoTitle={
-                    <FormattedMessage
-                      id="eGQScU"
-                      defaultMessage="Advanced Tracking"
-                      description="Tracking options that are not recommended for most users."
-                    />
-                  }
-                  infoContent={
-                    <FormattedMessage
-                      id="KuClgv"
-                      defaultMessage="The goal of TI Assistant is to provide as much information as possible while requiring minimal manual input.{br}The following options require significant manual input and are not recommended for most groups."
-                      description="Disclaimer about advanced tracking options."
-                      values={{ br: "\n\n" }}
-                    />
-                  }
-                >
-                  <FormattedMessage
-                    id="eGQScU"
-                    defaultMessage="Advanced Tracking"
-                    description="Tracking options that are not recommended for most users."
-                  />
-                </InfoRow>
-              }
-            />
-            <div
-              className="flexRow"
-              style={{
-                flexWrap: "wrap",
-                justifyContent: "flex-start",
-                gap: rem(4),
-              }}
-            >
-              <Toggle
-                selected={!options.hide.has("COMMAND_COUNTERS")}
-                toggleFn={() =>
-                  toggleHide(
-                    !options.hide.has("COMMAND_COUNTERS"),
-                    "COMMAND_COUNTERS",
-                  )
-                }
-                info={{
-                  title: (
-                    <FormattedMessage
-                      id="x+prCn"
-                      description="Tokens used to perform tactical and strategic actions."
-                      defaultMessage="Command Tokens"
-                    />
-                  ),
-                  description: <CommandTokenDisclaimer />,
-                }}
-              >
-                <FormattedMessage
-                  id="x+prCn"
-                  description="Tokens used to perform tactical and strategic actions."
-                  defaultMessage="Command Tokens"
-                />
-              </Toggle>
-            </div>
+          <LabeledDiv label={trackLabel}>
+            <TrackOptions options={options} toggleHide={toggleHide} />
           </LabeledDiv>
-        </div>
-        {/* Start Game Section */}
-        <div
-          className="flexColumn"
-          style={{ width: "100%", gridArea: "start", minHeight: rem(114) }}
-        >
-          <div className="flexRow">
-            <Strings.Speaker />:
-            <FactionSelectRadialMenu
-              selectedFaction={setupFactions[speaker]?.id}
-              borderColor={convertToFactionBorder(
-                setupFactions[speaker]?.color,
-              )}
-              size={36}
-              invalidFactions={
-                setupFactions[speaker]?.id ? [setupFactions[speaker].id] : []
-              }
-              factions={setupFactions
-                .filter((faction) => !!faction.id)
-                .map((faction) => faction.id as FactionId)}
-              onSelect={(factionId) => {
-                const index = setupFactions.findIndex(
-                  (faction) => faction.id === factionId,
-                );
-                setSpeaker(index);
-              }}
-            />
+          <div className={styles.StartSection}>
+            <StartSection {...startProps} />
           </div>
-          <div className="flexRow">
-            <InfoRow
-              infoTitle="Password Protection"
-              infoContent={
-                <div>
-                  Only users that have entered the password will be able to make
-                  changes.
-                  <br />
-                  <br />
-                  Once the game is started, it is not possible to change the
-                  password.
-                </div>
-              }
-            >
-              <input
-                id="password"
-                type="textbox"
-                placeholder="Password (optional)"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-              />
-            </InfoRow>
-          </div>
-          <button
-            className="primary"
-            style={{
-              fontSize: rem(40),
-              fontFamily: "var(--main-font)",
-
-              color: creatingGame ? "var(--disabled-bg)" : undefined,
-              position: "relative",
-            }}
-            onClick={startGame}
-            disabled={disableNextButton()}
-          >
-            <FormattedMessage
-              id="lYD2yu"
-              description="Text on a button that will start a game."
-              defaultMessage="Start Game"
-            />
-            {creatingGame ? (
-              <div
-                className="flexColumn"
-                style={{
-                  height: "100%",
-                  width: "100%",
-                  position: "absolute",
-                  left: 0,
-                  top: 0,
-                }}
-              >
-                <div
-                  style={{
-                    position: "relative",
-                    aspectRatio: 1,
-                    height: "80%",
-                    opacity: 0.5,
-                    animation: "spin 2s linear infinite",
-                  }}
-                >
-                  <SiteLogo />
-                </div>
-              </div>
-            ) : null}
-          </button>
-          {!creatingGame && disableNextButton() ? (
-            <div
-              className="flexColumn centered"
-              style={{
-                color: "firebrick",
-                maxWidth: rem(240),
-              }}
-            >
-              <FormattedMessage
-                id="LYA+Dm"
-                description="Error message explaining that all factions and colors need to be selected."
-                defaultMessage="Select all factions and colors"
-              />
-              {options["game-variant"].startsWith("alliance")
-                ? " and alliance partners"
-                : ""}
-            </div>
-          ) : null}
         </div>
       </div>
       {/* Mobile Screen */}
-      <div
-        className="flexColumn mobileOnly"
-        style={{
-          width: "100%",
-          boxSizing: "border-box",
-        }}
-      >
-        <div
-          className="flexColumn"
-          style={{
-            alignItems: "flex-start",
-            gap: rem(8),
-            width: "100%",
-            justifyContent: "flex-start",
-            paddingBottom: rem(8),
-          }}
-        >
-          <MobileOptions
-            updatePlayerCount={updatePlayerCount}
-            toggleOption={toggleOption}
-            toggleExpansion={toggleExpansion}
-            toggleEvent={toggleEvent}
-            options={options}
-            numFactions={numFactions}
-            maxFactions={maxFactions}
-            reset={reset}
-            events={baseEvents}
-          />
-          {setupFactions.map((_, index) => {
-            if (index >= numFactions) {
-              return null;
-            }
-            return (
-              <FactionSelect
-                key={index}
-                factions={setupFactions}
-                position={index}
-                numFactions={numFactions}
-                mobile={true}
-                speaker={speaker}
-                setFaction={updatePlayerFaction}
-                setColor={updatePlayerColor}
-                setSpeaker={setSpeaker}
-                setPlayerName={updatePlayerName}
-                setAlliancePartner={updateAlliancePartner}
-                options={options}
-              />
-            );
-          })}
-          <div className="flexColumn" style={{ width: "fit-content" }}>
-            <LabeledDiv label="Randomize">
-              <div
-                className="flexRow"
-                style={{ whiteSpace: "nowrap", width: "100%" }}
-              >
-                <button
-                  className="outline"
-                  style={{ textAlign: "center" }}
-                  onClick={randomSpeaker}
-                >
-                  <Strings.Speaker />
-                </button>
-                <button
-                  className="outline"
-                  style={{ textAlign: "center" }}
-                  onClick={randomFactions}
-                  disabled={disableRandomizeFactionButton()}
-                >
-                  Factions
-                </button>
-              </div>
-            </LabeledDiv>
-          </div>
-          <LabeledDiv
-            label={
-              <FormattedMessage
-                id="PXA3op"
-                description="Label for a section where users can decide what information to track."
-                defaultMessage="Track"
-              />
-            }
-          >
-            <div
-              className="flexRow"
-              style={{ gridArea: "trac", flexWrap: "wrap" }}
-            >
-              <Toggle
-                selected={!options.hide.has("TECHS")}
-                toggleFn={() => toggleHide(!options.hide.has("TECHS"), "TECHS")}
-              >
-                {options.expansions.has("TWILIGHTS FALL") ? "Cards" : "Techs"}
-              </Toggle>
-              <Toggle
-                selected={!options.hide.has("PLANETS")}
-                toggleFn={() =>
-                  toggleHide(!options.hide.has("PLANETS"), "PLANETS")
-                }
-              >
-                Planets
-              </Toggle>
-              <Toggle
-                selected={!options.hide.has("OBJECTIVES")}
-                toggleFn={() =>
-                  toggleHide(!options.hide.has("OBJECTIVES"), "OBJECTIVES")
-                }
-              >
-                Objectives
-              </Toggle>
-              <Toggle
-                selected={!options.hide.has("RELICS")}
-                toggleFn={() =>
-                  toggleHide(!options.hide.has("RELICS"), "RELICS")
-                }
-              >
-                <FormattedMessage
-                  id="pPpzkR"
-                  description="The title of relic cards."
-                  defaultMessage="Relics"
-                />
-              </Toggle>
-            </div>
-            <LabeledLine
-              leftLabel={
-                <InfoRow
-                  infoTitle={
-                    <FormattedMessage
-                      id="eGQScU"
-                      defaultMessage="Advanced Tracking"
-                      description="Tracking options that are not recommended for most users."
-                    />
-                  }
-                  infoContent={
-                    <FormattedMessage
-                      id="KuClgv"
-                      defaultMessage="The goal of TI Assistant is to provide as much information as possible while requiring minimal manual input.{br}The following options require significant manual input and are not recommended for most groups."
-                      description="Disclaimer about advanced tracking options."
-                      values={{ br: "\n\n" }}
-                    />
-                  }
-                >
-                  <FormattedMessage
-                    id="eGQScU"
-                    defaultMessage="Advanced Tracking"
-                    description="Tracking options that are not recommended for most users."
-                  />
-                </InfoRow>
-              }
+      <div className={`mobileOnly ${styles.Phone}`}>
+        {title}
+        <div className={styles.Panels}>
+          <LabeledDiv label={gameLabel}>
+            <GameOptions
+              {...optionProps}
+              mapOptions={{
+                toggleOption,
+                options,
+                numFactions,
+              }}
             />
-            <div
-              className="flexRow"
-              style={{
-                flexWrap: "wrap",
-                justifyContent: "flex-start",
-                gap: rem(4),
-              }}
-            >
-              <Toggle
-                selected={!options.hide.has("COMMAND_COUNTERS")}
-                toggleFn={() =>
-                  toggleHide(
-                    !options.hide.has("COMMAND_COUNTERS"),
-                    "COMMAND_COUNTERS",
-                  )
-                }
-                info={{
-                  title: (
-                    <FormattedMessage
-                      id="x+prCn"
-                      description="Tokens used to perform tactical and strategic actions."
-                      defaultMessage="Command Tokens"
-                    />
-                  ),
-                  description: <CommandTokenDisclaimer />,
-                }}
-              >
-                <FormattedMessage
-                  id="x+prCn"
-                  description="Tokens used to perform tactical and strategic actions."
-                  defaultMessage="Command Tokens"
-                />
-              </Toggle>
-            </div>
           </LabeledDiv>
-          <div className="flexColumn" style={{ width: "100%" }}>
-            <div className="flexRow">
-              <Strings.Speaker />:
-              <FactionSelectRadialMenu
-                selectedFaction={setupFactions[speaker]?.id}
-                borderColor={convertToFactionBorder(
-                  setupFactions[speaker]?.color,
-                )}
-                size={36}
-                invalidFactions={
-                  setupFactions[speaker]?.id ? [setupFactions[speaker].id] : []
+          <LabeledDiv label={playersLabel}>
+            <div className={styles.Players}>
+              {setupFactions.map((_, index) => {
+                if (index >= numFactions) {
+                  return null;
                 }
-                factions={setupFactions
-                  .filter((faction) => !!faction.id)
-                  .map((faction) => faction.id as FactionId)}
-                onSelect={(factionId) => {
-                  const index = setupFactions.findIndex(
-                    (faction) => faction.id === factionId,
-                  );
-                  setSpeaker(index);
-                }}
-              />
+                return (
+                  <FactionSelect
+                    key={index}
+                    {...seatProps}
+                    position={index}
+                    mobile={true}
+                  />
+                );
+              })}
             </div>
-            <div className="flexRow">
-              <InfoRow
-                infoTitle="Password Protection"
-                infoContent={
-                  <div>
-                    Only users that have entered the password will be able to
-                    make changes.
-                    <br />
-                    <br />
-                    Once the game is started, it is not possible to change the
-                    password.
-                  </div>
-                }
-              >
-                <input
-                  id="password"
-                  type="textbox"
-                  placeholder="Password (optional)"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                />
-              </InfoRow>
-            </div>
-            <button
-              className="primary"
-              style={{
-                fontSize: rem(40),
-                fontFamily: "var(--main-font)",
-
-                color: creatingGame ? "var(--disabled-bg)" : undefined,
-                position: "relative",
-              }}
-              onClick={startGame}
-              disabled={disableNextButton()}
-            >
-              <FormattedMessage
-                id="lYD2yu"
-                description="Text on a button that will start a game."
-                defaultMessage="Start Game"
-              />
-              {creatingGame ? (
-                <div
-                  className="flexColumn"
-                  style={{
-                    height: "100%",
-                    width: "100%",
-                    position: "absolute",
-                    left: 0,
-                    top: 0,
-                  }}
-                >
-                  <div
-                    style={{
-                      position: "relative",
-                      aspectRatio: 1,
-                      height: "80%",
-                      opacity: 0.5,
-                      animation: "spin 2s linear infinite",
-                    }}
-                  >
-                    <SiteLogo />
-                  </div>
-                </div>
-              ) : null}
-            </button>
-            {!creatingGame && disableNextButton() ? (
-              <div
-                className="flexColumn centered"
-                style={{ color: "firebrick", maxWidth: rem(240) }}
-              >
-                Select all factions and colors
-                {options["game-variant"].startsWith("alliance")
-                  ? " and alliance partners"
-                  : ""}
-              </div>
-            ) : null}
-          </div>
+            <PlayerActions
+              randomSpeaker={randomSpeaker}
+              randomFactions={randomFactions}
+              disableRandomizeFactions={disableRandomizeFactionButton()}
+              reset={reset}
+            />
+          </LabeledDiv>
+          <LabeledDiv label={trackLabel}>
+            <TrackOptions options={options} toggleHide={toggleHide} />
+          </LabeledDiv>
+        </div>
+        <div className={styles.Foot}>
+          <StartSection {...startProps} compact />
         </div>
       </div>
     </>

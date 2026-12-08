@@ -1,6 +1,17 @@
 .PlayerNameInput {
-  font-size: 0.833rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 2.125rem;
+  padding: 0 0.5rem;
+  font-size: 0.9375rem;
   font-family: var(--primary-font);
   font-variant: normal;
   letter-spacing: 0;
+  background-color: var(--panel-3);
+  border-color: var(--panel-4);
+}
+
+.PlayerNameInput::placeholder {
+  color: var(--passed-text);
 }

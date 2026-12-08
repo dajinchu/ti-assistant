@@ -36,9 +36,9 @@ export default function PlayerNameInput({
       type="textbox"
       spellCheck={false}
       placeholder={intl.formatMessage({
-        id: "4n1LQO",
+        id: "rZgh0U",
         description: "Initial text in a textbox used to input a player's name",
-        defaultMessage: "Enter Player Name...",
+        defaultMessage: "Player name",
       })}
       className={styles.PlayerNameInput}
       style={{

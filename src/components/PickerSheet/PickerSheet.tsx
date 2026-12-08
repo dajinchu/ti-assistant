@@ -60,6 +60,11 @@ interface PickerSheetProps<T extends string = string> {
   disabled?: boolean;
   // A shorter trigger, for pickers that sit inside a small frame.
   compact?: boolean;
+  // What the trigger shows, when that should differ from the sheet's title
+  // (for instance the current choice).
+  triggerLabel?: ReactNode;
+  // Extra class for the trigger, to restyle it for a tight layout.
+  triggerClassName?: string;
 }
 
 export function PickerSheet<T extends string>({
@@ -68,6 +73,8 @@ export function PickerSheet<T extends string>({
   onSelect,
   disabled,
   compact,
+  triggerLabel,
+  triggerClassName,
 }: PickerSheetProps<T>) {
   const [open, setOpen] = useState(false);
 
@@ -75,12 +82,12 @@ export function PickerSheet<T extends string>({
     <>
       <button
         type="button"
-        className={`${styles.Trigger} ${compact ? styles.compact : ""}`}
+        className={`${styles.Trigger} ${compact ? styles.compact : ""} ${triggerClassName ?? ""}`}
         onClick={() => setOpen(true)}
         disabled={disabled}
         aria-haspopup="dialog"
       >
-        <span>{label}</span>
+        <span>{triggerLabel ?? label}</span>
         <span className={styles.Chevron} aria-hidden="true" />
       </button>
       {open ? (

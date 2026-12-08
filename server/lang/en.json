@@ -107,6 +107,10 @@
     "defaultMessage": "Commit Ground Forces",
     "description": "Name of the Commit Ground Forces step of an invasion."
   },
+  "0ZdpT4": {
+    "defaultMessage": "Game",
+    "description": "Label for the section of the new game setup page with the game settings."
+  },
   "0pQtUL": {
     "defaultMessage": "Polish (pl) Translation: {name}",
     "description": "Credit for the polish translation of TI Assistant."
@@ -222,10 +226,6 @@
   "4Z//RZ": {
     "defaultMessage": "Supporters",
     "description": "A button that will open the supporters page."
-  },
-  "4n1LQO": {
-    "defaultMessage": "Enter Player Name...",
-    "description": "Initial text in a textbox used to input a player's name"
   },
   "4wSR75": {
     "defaultMessage": "Standard",
@@ -3647,6 +3647,10 @@
     "defaultMessage": "Update Planets",
     "description": "Text shown on a button that opens the update planets panel."
   },
+  "Dy8kZo": {
+    "defaultMessage": "Remove faction",
+    "description": "Label for the button that clears a player's faction."
+  },
   "E9UhAA": {
     "defaultMessage": "Newly Controlled {count, plural, one {Planet} other {Planets}}",
     "description": "Label for section of newly controlled planets."
@@ -4607,6 +4611,10 @@
     "defaultMessage": "No unscored Public Objectives",
     "description": "Message telling a player that they have scored all objectives."
   },
+  "HQmf72": {
+    "defaultMessage": "Players",
+    "description": "Label for the section of the new game setup page with the list of players."
+  },
   "HW1UF8": {
     "defaultMessage": "Action Cards",
     "description": "Cards that are used to make actions."
@@ -4766,10 +4774,6 @@
   "Kqms7v": {
     "defaultMessage": "Attach",
     "description": "Text on a button that displays the attachment menu for a planet."
-  },
-  "KuClgv": {
-    "defaultMessage": "The goal of TI Assistant is to provide as much information as possible while requiring minimal manual input.{br}The following options require significant manual input and are not recommended for most groups.",
-    "description": "Disclaimer about advanced tracking options."
   },
   "KzTGw5": {
     "defaultMessage": "Veto or Quash or Political Favor",
@@ -7454,6 +7458,10 @@
   "QFhw/l": {
     "defaultMessage": "Join Game",
     "description": "A button that will join the game with a specified ID."
+  },
+  "QKDXiB": {
+    "defaultMessage": "Faction",
+    "description": "Text on the button that opens the faction picker for a player, before a faction is picked."
   },
   "QO5aTl": {
     "defaultMessage": "Camera unavailable",
@@ -10307,6 +10315,10 @@
     "defaultMessage": "Skipped",
     "description": "Shows the viewing player's strategy card secondary was skipped."
   },
+  "UjIySb": {
+    "defaultMessage": "New Game",
+    "description": "Title at the top of the new game setup page."
+  },
   "Unit.Stats.Capacity": {
     "defaultMessage": "CAPACITY",
     "description": "Label for unit stat block - capacity value of the unit."
@@ -11367,10 +11379,6 @@
     "defaultMessage": "Reveal Genome",
     "description": "Text on a button that will reveal a Genome card"
   },
-  "d0uSBF": {
-    "defaultMessage": "Options",
-    "description": "Label on a menu for changing game options"
-  },
   "d3OfLj": {
     "defaultMessage": "Factions",
     "description": "Label for the tab that shows each faction in the game."
@@ -11414,10 +11422,6 @@
   "eGEjSH": {
     "defaultMessage": "Imperial Points",
     "description": "The title of points granted from using Imperial."
-  },
-  "eGQScU": {
-    "defaultMessage": "Advanced Tracking",
-    "description": "Tracking options that are not recommended for most users."
   },
   "eO0b2t": {
     "defaultMessage": "Agent",
@@ -11735,6 +11739,10 @@
     "defaultMessage": "Defending against {faction}",
     "description": "Shows the viewing player is the defender in the current combat."
   },
+  "oq4y6q": {
+    "defaultMessage": "Play as",
+    "description": "Small heading above the list of players on a game's landing page, where you pick which player you are."
+  },
   "p4V2Yv": {
     "defaultMessage": "Draw 5 stage I objectives",
     "description": "A step in the setup phase: Draw 5 stage I objectives."
@@ -11771,6 +11779,10 @@
     "defaultMessage": "Retreat",
     "description": "Name of the Retreat step of a space combat."
   },
+  "qq1ouV": {
+    "defaultMessage": "Make speaker",
+    "description": "Label for the seat number button that makes that player the speaker."
+  },
   "qvYmsr": {
     "defaultMessage": "Confirm {influence}",
     "description": "Button confirming the shown influence is correct. Includes the number."
@@ -11786,6 +11798,10 @@
   "rEazHY": {
     "defaultMessage": "{count} {count, plural, one {War Sun} other {War Suns}}",
     "description": "A number of War Sun units."
+  },
+  "rZgh0U": {
+    "defaultMessage": "Player name",
+    "description": "Initial text in a textbox used to input a player's name"
   },
   "rlGbdz": {
     "defaultMessage": "Starting Components",
@@ -11879,6 +11895,10 @@
     "defaultMessage": "{count, plural, one {Cast # vote} other {Cast # votes}}",
     "description": "Button that casts the chosen number of votes."
   },
+  "uZ6UKw": {
+    "defaultMessage": "Map",
+    "description": "Label for the section of the new game setup page with the map options."
+  },
   "umQLdD": {
     "defaultMessage": "Promissory note that either player might hold",
     "description": "Tooltip explaining that it is unknown which player holds these promissory notes."
@@ -11902,6 +11922,10 @@
   "vsuOf1": {
     "defaultMessage": "End Game",
     "description": "Text shown on a button that will end the game."
+  },
+  "vvpNJv": {
+    "defaultMessage": "More options",
+    "description": "Button on the new game setup page that shows the less common game options."
   },
   "w1ETdx": {
     "defaultMessage": "Not now",

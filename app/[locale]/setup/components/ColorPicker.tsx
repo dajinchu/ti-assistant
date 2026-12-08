@@ -1,4 +1,4 @@
-import { use } from "react";
+import { ReactNode, use } from "react";
 import { FormattedMessage } from "react-intl";
 import { DatabaseFnsContext } from "../../../../src/context/contexts";
 import { ClientOnlyHoverMenu } from "../../../../src/HoverMenu";
@@ -9,12 +9,15 @@ export interface ColorPickerParams {
   pickedColor?: string;
   selectedColors: string[];
   updateColor: (color: FactionColor) => void;
+  // What the closed menu shows. Defaults to the word Color.
+  label?: ReactNode;
 }
 
 export default function ColorPicker({
   pickedColor,
   selectedColors,
   updateColor,
+  label,
 }: ColorPickerParams) {
   const databaseFns = use(DatabaseFnsContext);
   const colors: FactionColor[] = databaseFns.getBaseValue("colors") ?? [];
@@ -22,11 +25,13 @@ export default function ColorPicker({
   return (
     <ClientOnlyHoverMenu
       label={
+        label ?? (
         <FormattedMessage
           id="Lm8L7/"
           description="Text on a hover menu for picking a player's color."
           defaultMessage="Color"
         />
+        )
       }
       renderProps={(closeFn) => {
         return (
