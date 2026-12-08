@@ -39,6 +39,8 @@ import GameMap from "./Map/GameMap";
 import ObjectiveCard from "./ObjectiveRow/ObjectiveCard";
 import ScoreObjectiveRow from "./ObjectiveRow/ScoreObjectiveRow";
 import ObjectiveSelectHoverMenu from "./ObjectiveSelectHoverMenu/ObjectiveSelectHoverMenu";
+import { usePhonePicker } from "./PickerSheet/PickerSheet";
+import PlanetMenuSVG from "../icons/ui/PlanetMenu";
 import styles from "./TacticalAction.module.scss";
 import TechResearchSection from "./TechResearchSection/TechResearchSection";
 
@@ -106,17 +108,116 @@ export function TacticalAction({
   const relic = gainedRelic ? relics[gainedRelic] : undefined;
 
   const canExploreFrontier = canExploreFrontierTokens(faction, techs);
+  // Phone: the steps of the turn as one list of rows, in rule order (combat,
+  // then taking planets, then scoring at the end of the turn).
+  const rows = usePhonePicker();
+
+  const combat = <CombatSection activeFactionId={activeFactionId} />;
+  const planets = (
+    <ClaimPlanetsSection
+      availablePlanets={claimablePlanets}
+      factionId={activeFactionId}
+    />
+  );
+
+  const objectivesCard = (
+    <Card
+      icon={
+        <div style={{ width: "1.25em", height: "1.25em" }}>
+          <ObjectivesMenuSVG
+            color="var(--muted-text)"
+            borderColor="var(--muted-text)"
+          />
+        </div>
+      }
+      label="Action Phase Objectives"
+    >
+      <div className="flexColumn" style={{ alignItems: "flex-start" }}>
+        {scoredObjectives.length > 0 ? (
+          <div
+            className="flexColumn"
+            style={{
+              alignItems: "stretch",
+              paddingLeft: rem(4),
+              fontSize: "1rem",
+              textWrap: "balance",
+            }}
+          >
+            {scoredObjectives.map((objectiveId) => {
+              if (
+                objectiveId === "Custodians Token" ||
+                objectiveId === "Support for the Throne"
+              ) {
+                return null;
+              }
+              return (
+                <ObjectiveCard
+                  key={objectiveId}
+                  objectiveId={objectiveId}
+                  removeObjective={() =>
+                    dataUpdate(
+                      Events.UnscoreObjectiveEvent(
+                        activeFactionId,
+                        objectiveId,
+                      ),
+                    )
+                  }
+                />
+              );
+            })}
+          </div>
+        ) : null}
+        {scorableObjectives.length > 0 && scoredObjectives.length < 4 ? (
+          <ObjectiveSelectHoverMenu
+            action={(objectiveId) => {
+              dataUpdate(
+                Events.ScoreObjectiveEvent(activeFactionId, objectiveId),
+              );
+            }}
+            label={
+              <FormattedMessage
+                id="fCdj3q"
+                description="Text on a hover menu allowing a player to score an action phase objective."
+                defaultMessage="Score Action Phase Objective"
+              />
+            }
+            objectives={scorableObjectives}
+          />
+        ) : null}
+      </div>
+    </Card>
+  );
 
   return (
     <div
       className={`flexColumn largeFont ${styles.TacticalAction}`}
       style={{ ...style }}
     >
-      <CombatSection activeFactionId={activeFactionId} />
-      <ClaimPlanetsSection
-        availablePlanets={claimablePlanets}
-        factionId={activeFactionId}
-      />
+      {rows ? (
+        <div className={styles.Rows}>
+          <TacticalRow icon={<CombatIcon />}>{combat}</TacticalRow>
+          <TacticalRow icon={<PlanetMenuSVG color="currentColor" />}>
+            {planets}
+          </TacticalRow>
+          <Conditional appSection="OBJECTIVES">
+            <TacticalRow
+              icon={
+                <ObjectivesMenuSVG
+                  color="currentColor"
+                  borderColor="currentColor"
+                />
+              }
+            >
+              {objectivesCard}
+            </TacticalRow>
+          </Conditional>
+        </div>
+      ) : (
+        <>
+          {combat}
+          {planets}
+        </>
+      )}
       {hasCustodiansPoint ? (
         <FormattedMessage
           id="64NLXu"
@@ -124,73 +225,9 @@ export function TacticalAction({
           defaultMessage="+1 VP for Custodians Token"
         />
       ) : null}
-      <Conditional appSection="OBJECTIVES">
-        <Card
-          icon={
-            <div style={{ width: "1.25em", height: "1.25em" }}>
-              <ObjectivesMenuSVG
-                color="var(--muted-text)"
-                borderColor="var(--muted-text)"
-              />
-            </div>
-          }
-          label="Action Phase Objectives"
-        >
-          <div className="flexColumn" style={{ alignItems: "flex-start" }}>
-            {scoredObjectives.length > 0 ? (
-              <div
-                className="flexColumn"
-                style={{
-                  alignItems: "stretch",
-                  paddingLeft: rem(4),
-                  fontSize: "1rem",
-                  textWrap: "balance",
-                }}
-              >
-                {scoredObjectives.map((objectiveId) => {
-                  if (
-                    objectiveId === "Custodians Token" ||
-                    objectiveId === "Support for the Throne"
-                  ) {
-                    return null;
-                  }
-                  return (
-                    <ObjectiveCard
-                      key={objectiveId}
-                      objectiveId={objectiveId}
-                      removeObjective={() =>
-                        dataUpdate(
-                          Events.UnscoreObjectiveEvent(
-                            activeFactionId,
-                            objectiveId,
-                          ),
-                        )
-                      }
-                    />
-                  );
-                })}
-              </div>
-            ) : null}
-            {scorableObjectives.length > 0 && scoredObjectives.length < 4 ? (
-              <ObjectiveSelectHoverMenu
-                action={(objectiveId) => {
-                  dataUpdate(
-                    Events.ScoreObjectiveEvent(activeFactionId, objectiveId),
-                  );
-                }}
-                label={
-                  <FormattedMessage
-                    id="fCdj3q"
-                    description="Text on a hover menu allowing a player to score an action phase objective."
-                    defaultMessage="Score Action Phase Objective"
-                  />
-                }
-                objectives={scorableObjectives}
-              />
-            ) : null}
-          </div>
-        </Card>
-      </Conditional>
+      {rows ? null : (
+        <Conditional appSection="OBJECTIVES">{objectivesCard}</Conditional>
+      )}
       {relic && frontier && conqueredPlanets.length === 0 ? (
         <GainRelic factionId={activeFactionId} blur />
       ) : null}
@@ -250,6 +287,36 @@ export function TacticalAction({
         <BecomeAMartyr conqueredPlanets={conqueredPlanets} />
       </OtherFactionsSection>
     </div>
+  );
+}
+
+// One step of the turn: an icon, then the section's button and what it did.
+export function TacticalRow({
+  icon,
+  children,
+}: PropsWithChildren<{ icon: React.ReactNode }>) {
+  return (
+    <div className={styles.Row}>
+      <span className={styles.RowIcon} aria-hidden="true">
+        {icon}
+      </span>
+      <div className={styles.RowBody}>{children}</div>
+    </div>
+  );
+}
+
+export function CombatIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 4l9 9M4 4v4M4 4h4M20 4l-9 9M20 4v4M20 4h-4M7 17l-3 3M17 17l3 3M9 15l-2 2 2 2M15 15l2 2-2 2" />
+    </svg>
   );
 }
 

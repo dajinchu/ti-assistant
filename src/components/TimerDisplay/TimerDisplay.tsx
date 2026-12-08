@@ -40,8 +40,10 @@ export default function TimerDisplay({
     fontFeatureSettings: '"tnum" 1, "lnum" 1',
   };
 
+  // Running clocks move on between the server render and hydration (devices
+  // count from the shared game clock anchor), so the text is expected to differ.
   return (
-    <div style={timerStyle}>
+    <div style={timerStyle} suppressHydrationWarning>
       {label ? (
         <div
           style={{
