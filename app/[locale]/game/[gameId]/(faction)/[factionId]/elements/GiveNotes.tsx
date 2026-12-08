@@ -10,7 +10,8 @@ import { useAllFactionAlliances } from "../../../../../../../src/context/faction
 import { useCompleteOrderedFactionIds } from "../../../../../../../src/context/gameDataHooks";
 import { useObjective } from "../../../../../../../src/context/objectiveDataHooks";
 import { useDataUpdate } from "../../../../../../../src/util/api/dataUpdate";
-import FactionChoices from "./FactionChoices";
+import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
+import { PickerSheet } from "../../../../../../../src/components/PickerSheet/PickerSheet";
 import styles from "./Give.module.scss";
 import {
   SUPPORT,
@@ -24,7 +25,7 @@ type Note = "support" | "alliance";
 
 // On your turn: hand your Support for the Throne and Alliance to another
 // player. A card like the other turn sections; each note is a button that
-// opens a faction picker. Giving Support scores it for them, as on the main
+// opens the same faction sheet as Begin Combat. Giving Support scores it for them, as on the main
 // screen.
 export default function GiveNotes({ factionId }: { factionId: FactionId }) {
   const dataUpdate = useDataUpdate();
@@ -33,8 +34,8 @@ export default function GiveNotes({ factionId }: { factionId: FactionId }) {
   const support = useObjective(SUPPORT);
   const alliances = useAllFactionAlliances();
   const order = useCompleteOrderedFactionIds("SPEAKER");
-  const [open, setOpen] = useState<Note>();
-  const [picked, setPicked] = useState<FactionId>();
+  // A pick that could be a give or a swap waits here for the choice.
+  const [pending, setPending] = useState<FactionId>();
 
   const canGiveSupport = !!support && !supportReceiver(support, factionId);
   // Mahact's Alliance works differently and is handled on the main screen.
@@ -48,52 +49,60 @@ export default function GiveNotes({ factionId }: { factionId: FactionId }) {
   }
 
   const others = order.filter((id) => id !== factionId);
-  const receivers =
-    (open ?? (canGiveSupport ? "support" : "alliance")) === "alliance"
-      ? others.filter((id) => id !== "Mahact Gene-Sorcerers")
-      : others;
 
-  function toggle(note: Note) {
-    setPicked(undefined);
-    setOpen(open === note ? undefined : note);
+  function items(note: Note) {
+    const receivers =
+      note === "alliance"
+        ? others.filter((id) => id !== "Mahact Gene-Sorcerers")
+        : others;
+    return receivers.map((id) => ({
+      id,
+      label: <FactionLabel factionId={id} iconSize={32} layout="stacked" />,
+    }));
   }
-
-  function close() {
-    setOpen(undefined);
-    setPicked(undefined);
-  }
-
-  // Both players still hold their Support for the Throne.
-  const canSwapWith = (id: FactionId) =>
-    open === "support" && !supportReceiver(support, id);
 
   // Two gives; each scores for its receiver. Undo takes them back one at a time.
   function swap() {
-    if (!picked) {
+    if (!pending) {
       return;
     }
-    setSupportGiven(dataUpdate, support, factionId, picked);
-    setSupportGiven(dataUpdate, support, picked, factionId);
-    close();
+    setSupportGiven(dataUpdate, support, factionId, pending);
+    setSupportGiven(dataUpdate, support, pending, factionId);
+    setPending(undefined);
   }
 
-  function give(receiver: FactionId) {
-    if (open === "support") {
-      setSupportGiven(dataUpdate, support, factionId, receiver);
-    } else {
-      setAllianceGiven(dataUpdate, alliances, factionId, receiver);
-    }
-    close();
+  function giveSupport(receiver: FactionId) {
+    setSupportGiven(dataUpdate, support, factionId, receiver);
+    setPending(undefined);
   }
 
-  // A plain give is one tap. When a swap is possible the pick waits for a choice.
-  function pick(id: FactionId) {
-    if (canSwapWith(id)) {
-      setPicked(picked === id ? undefined : id);
+  // A plain give is one tap. When both still hold their Support for the
+  // Throne, the pick waits for Give or Swap.
+  function pickSupport(id: FactionId) {
+    if (!supportReceiver(support, id)) {
+      setPending(id);
     } else {
-      give(id);
+      giveSupport(id);
     }
   }
+
+  const noteName = {
+    support: (
+      <FormattedMessage
+        id="Objectives.Support for the Throne.Title"
+        description="Title of Objective: Support for the Throne"
+        defaultMessage="Support for the Throne"
+      />
+    ),
+    alliance: (
+      <FormattedMessage
+        id="Promissories.Alliance.Title"
+        defaultMessage="{count, plural, one {Alliance} other {Alliances}}"
+        description="Title of Promissory: Alliance"
+        values={{ count: 1 }}
+      />
+    ),
+  };
 
   return (
     <Card
@@ -114,69 +123,50 @@ export default function GiveNotes({ factionId }: { factionId: FactionId }) {
       <div className={styles.GivePanel}>
         <div className={styles.NoteTabs}>
           {canGiveSupport ? (
-            <button
-              className={`${styles.NoteTab} ${open === "support" ? styles.open : ""}`}
-              aria-expanded={open === "support"}
+            <PickerSheet
+              label={noteName.support}
+              items={items("support")}
+              onSelect={pickSupport}
               disabled={viewOnly}
-              onClick={() => toggle("support")}
-            >
-              <FormattedMessage
-                id="Objectives.Support for the Throne.Title"
-                description="Title of Objective: Support for the Throne"
-                defaultMessage="Support for the Throne"
-              />
-            </button>
+            />
           ) : null}
           {canGiveAlliance ? (
-            <button
-              className={`${styles.NoteTab} ${open === "alliance" ? styles.open : ""}`}
-              aria-expanded={open === "alliance"}
+            <PickerSheet
+              label={noteName.alliance}
+              items={items("alliance")}
+              onSelect={(id) =>
+                setAllianceGiven(dataUpdate, alliances, factionId, id)
+              }
               disabled={viewOnly}
-              onClick={() => toggle("alliance")}
-            >
-              <FormattedMessage
-                id="Promissories.Alliance.Title"
-                defaultMessage="{count, plural, one {Alliance} other {Alliances}}"
-                description="Title of Promissory: Alliance"
-                values={{ count: 1 }}
-              />
-            </button>
+            />
           ) : null}
         </div>
-        {open ? (
-          <>
-            <FactionChoices
-              factions={receivers}
-              picked={picked}
-              onPick={pick}
-            />
-            {picked ? (
-              <div className={styles.ConfirmRow}>
-                <button
-                  className={styles.Confirm}
-                  disabled={viewOnly}
-                  onClick={() => give(picked)}
-                >
-                  <FormattedMessage
-                    id="SqrJ9W"
-                    description="Label on a button that hands a promissory note to the selected player."
-                    defaultMessage="Give"
-                  />
-                </button>
-                <button
-                  className={styles.Confirm}
-                  disabled={viewOnly}
-                  onClick={swap}
-                >
-                  <FormattedMessage
-                    id="wvc728"
-                    defaultMessage="Swap"
-                    description="Label on a button that trades promissory notes with the selected player."
-                  />
-                </button>
-              </div>
-            ) : null}
-          </>
+        {pending ? (
+          <div className={styles.ConfirmRow}>
+            <FactionLabel factionId={pending} iconSize={24} />
+            <button
+              className={styles.Confirm}
+              disabled={viewOnly}
+              onClick={() => giveSupport(pending)}
+            >
+              <FormattedMessage
+                id="SqrJ9W"
+                description="Label on a button that hands a promissory note to the selected player."
+                defaultMessage="Give"
+              />
+            </button>
+            <button
+              className={styles.Confirm}
+              disabled={viewOnly}
+              onClick={swap}
+            >
+              <FormattedMessage
+                id="wvc728"
+                defaultMessage="Swap"
+                description="Label on a button that trades promissory notes with the selected player."
+              />
+            </button>
+          </div>
         ) : null}
       </div>
     </Card>
