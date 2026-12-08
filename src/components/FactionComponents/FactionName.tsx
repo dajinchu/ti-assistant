@@ -1,7 +1,19 @@
-import { useFactionDisplayName } from "../../context/factionDataHooks";
+import { useFactionDisplayNameObject } from "../../context/factionDataHooks";
+import styles from "./FactionName.module.scss";
 
+// "Player - Faction". When space runs out the player name is shortened with an
+// ellipsis and the faction stays whole.
 export default function FactionName({ factionId }: { factionId: FactionId }) {
-  const factionName = useFactionDisplayName(factionId);
+  const names = useFactionDisplayNameObject(factionId);
 
-  return <>{factionName}</>;
+  if (!names.playerName) {
+    return <>{names.name}</>;
+  }
+
+  return (
+    <span className={styles.FactionName}>
+      <span className={styles.Player}>{names.playerName}</span>
+      <span className={styles.Faction}>&nbsp;- {names.shortName}</span>
+    </span>
+  );
 }

@@ -53,7 +53,13 @@
   color: var(--color);
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  // Uppercase heavy type reads larger than the old labels; scale it back.
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  // Stay within the frame, so a faction name inside can shorten itself. Not
+  // overflow: hidden, which would clip menus that open from a label.
+  max-width: calc(100% - 2 * var(--side-spacing));
+  box-sizing: border-box;
 }
 
 // Nested frames step up one panel so they stay distinct from their parent.

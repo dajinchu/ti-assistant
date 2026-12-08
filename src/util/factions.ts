@@ -32,12 +32,8 @@ export function getFactionName(faction: Optional<Faction>) {
     return "Loading Faction...";
   }
   if (faction.playerName) {
-    let clipped = faction.playerName;
-    if (clipped.length > 12) {
-      clipped = `${clipped.substring(0, 12).trim()}...`;
-    }
-
-    return `${clipped} - ${faction.shortname}`;
+    // Not clipped here: where space is short, CSS adds the ellipsis.
+    return `${faction.playerName} - ${faction.shortname}`;
   }
   return faction.name;
 }

@@ -52,7 +52,11 @@ export default function FinishPhaseButton({
             onClick: () => {
               dataUpdate(Events.AdvancePhaseEvent());
             },
-            style: { fontSize: rem(40) },
+            // Shrinks on phones so it stays on one line.
+            style: {
+              fontSize: `clamp(${rem(24)}, 7vw, ${rem(40)})`,
+              whiteSpace: "nowrap",
+            },
             primary: true,
           },
         ]}
