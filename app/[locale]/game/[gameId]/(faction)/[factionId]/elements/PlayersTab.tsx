@@ -850,7 +850,7 @@ function PlayerDetail({
           <StrategyCardMini
             key={card.id}
             number={strategyCardNumber(card)}
-            faded={card.used}
+            played={card.used}
             height={30}
             label={card.name}
           />

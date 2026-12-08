@@ -5,7 +5,7 @@ import Card from "../../../../../../../src/components/Card/Card";
 import Conditional from "../../../../../../../src/components/Conditional/Conditional";
 import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import {
-  StrategyCardNumber,
+  StrategyCardMini,
   strategyCardNumber,
 } from "../../../../../../../src/components/StrategyCardMark/StrategyCardMark";
 import TechResearchSection from "../../../../../../../src/components/TechResearchSection/TechResearchSection";
@@ -258,7 +258,7 @@ export default function StrategyPanels({
 
   const head = (message: ReactNode) => (
     <span className={styles.Head}>
-      {card ? <StrategyCardNumber number={strategyCardNumber(card)} /> : null}
+      {card ? <StrategyCardMini number={strategyCardNumber(card)} height={32} /> : null}
       {message}
     </span>
   );

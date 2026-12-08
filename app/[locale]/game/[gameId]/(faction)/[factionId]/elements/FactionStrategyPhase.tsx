@@ -2,7 +2,7 @@ import { CSSProperties } from "react";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
 import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import {
-  StrategyCardNumber,
+  StrategyCardMini,
   strategyCardNumber,
 } from "../../../../../../../src/components/StrategyCardMark/StrategyCardMark";
 import {
@@ -71,7 +71,7 @@ export default function FactionStrategyPhase({
       {myPick ? (
         <div className={styles.Settled}>
           <span className={styles.SettledCard}>
-            <StrategyCardNumber number={strategyCardNumber(myPick)} />
+            <StrategyCardMini number={strategyCardNumber(myPick)} height={32} />
             {myPick.name}
           </span>
           <button

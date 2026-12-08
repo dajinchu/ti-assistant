@@ -1892,11 +1892,10 @@ function InitiativeBlock({
             >
               <StrategyCardMini
                 number={strategyCardNumber(card)}
-                height={compact ? 20 : 24}
-                faded={used}
+                height={compact ? 26 : 34}
+                played={used}
               />
               <span className={styles.CardName}>{card.name}</span>
-              {used ? <span className={styles.Check}>&#x2713;</span> : null}
             </div>
           );
         })}

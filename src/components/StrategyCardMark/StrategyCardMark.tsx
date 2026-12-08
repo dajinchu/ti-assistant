@@ -1,4 +1,4 @@
-import { CSSProperties, ReactNode } from "react";
+import { CSSProperties } from "react";
 import styles from "./StrategyCardMark.module.scss";
 
 // Strategy card colours are keyed by initiative number (1-8).
@@ -37,21 +37,28 @@ function colorVars(n: number): CSSProperties {
   } as CSSProperties;
 }
 
-// The printed card's silhouette, small: for lists and headers.
+// The printed card's silhouette, small: for lists and headers. The front is
+// the card still to be played; the back (`played`) is its mirror, muted, for a
+// card whose primary has been used this round.
 export function StrategyCardMini({
   number,
   height = 36,
   faded = false,
+  played = false,
   label,
 }: {
   number: number;
   height?: number;
   faded?: boolean;
+  played?: boolean;
   label?: string;
 }) {
+  const ring = height >= 32;
   return (
     <svg
-      className={`${styles.Mini} ${faded ? styles.faded : ""}`}
+      className={`${styles.Mini} ${faded ? styles.faded : ""} ${
+        played ? styles.played : ""
+      }`}
       style={colorVars(number)}
       width={Math.round(height * 0.8)}
       height={height}
@@ -60,141 +67,61 @@ export function StrategyCardMini({
       aria-label={label}
       aria-hidden={label ? undefined : true}
     >
-      <path d="M0 0H40V25L31 50H0Z" fill="var(--bd)" />
-      <path d="M3.2 3.2H36.8V24.4L28.7 46.8H3.2Z" fill="var(--panel-1)" />
-      <path
-        d="M3 10.5H8.5L13 6"
-        stroke="var(--bd)"
-        strokeWidth="2.2"
-        fill="none"
-      />
-      <path d="M6 28.5H32.1L27 43H6Z" fill="var(--panel-3)" />
-      <path d="M13 0H40V25H19L13 19Z" fill="var(--bd)" />
-      <text
-        x="27.3"
-        y="12.8"
-        textAnchor="middle"
-        dominantBaseline="central"
-        className={styles.MiniNumber}
-      >
-        {number}
-      </text>
+      {played ? (
+        <>
+          <path
+            className={styles.Outline}
+            d="M38.6 1.4H3.9L1.4 3.9L17.3 48.6H38.6Z"
+            fill="var(--panel-1)"
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          {ring ? (
+            <circle
+              className={styles.Outline}
+              cx="24.5"
+              cy="19"
+              r="10"
+              fill="none"
+              strokeWidth="1.6"
+            />
+          ) : null}
+          <text
+            x="24.5"
+            y="19.5"
+            textAnchor="middle"
+            dominantBaseline="central"
+            className={styles.BackNumber}
+            fontSize={ring ? 15 : 21}
+          >
+            {number}
+          </text>
+        </>
+      ) : (
+        <>
+          <path
+            className={styles.Outline}
+            d="M1.4 1.4H36.1L38.6 3.9L22.7 48.6H1.4Z"
+            fill="var(--panel-1)"
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <path
+            className={styles.Corner}
+            d="M14 0H36.5L40 3.5L33.3 22.5H19.5L14 17Z"
+          />
+          <text
+            x="26"
+            y="11.5"
+            textAnchor="middle"
+            dominantBaseline="central"
+            className={styles.MiniNumber}
+          >
+            {number}
+          </text>
+        </>
+      )}
     </svg>
-  );
-}
-
-// XR gives the x of the card's slanted right edge at height y.
-function xr(y: number, inset: number) {
-  return (400 - inset * 1.0308 - (y - 100) / 4).toFixed(1);
-}
-
-// The large card: name tab, number box, and two inner panels that hold
-// whatever the caller passes (trade goods, the holder).
-export function StrategyCardBig({
-  number,
-  name,
-  faded = false,
-  upper,
-  lower,
-  onClick,
-  disabled,
-  extra = 0,
-}: {
-  number: number;
-  name: string;
-  faded?: boolean;
-  upper?: ReactNode;
-  lower?: ReactNode;
-  onClick?: () => void;
-  disabled?: boolean;
-  // Extra height in viewBox units (the card is 400 wide, 500 tall at 0),
-  // shared between the two inner panels.
-  extra?: number;
-}) {
-  const nameSize = name.length > 10 ? 29 : 34;
-  const h = 500 + extra;
-  const half = extra / 2;
-  const pct = (n: number) => `${((n / h) * 100).toFixed(3)}%`;
-  const body = (
-    <>
-      <svg className={styles.Svg} viewBox={`0 0 400 ${h}`} aria-hidden="true">
-        <path d={`M0 0H400V100L${xr(h, 0)} ${h}H0Z`} fill="var(--bd)" />
-        <path
-          d={`M12 12H388V98.4L${xr(h - 12, 12)} ${h - 12}H12Z`}
-          fill="var(--panel-1)"
-        />
-        <path
-          d={`M12 ${270 + half}L22 ${280 + half}V${300 + half}L12 ${310 + half}Z`}
-          fill="var(--bd)"
-        />
-        <path
-          d="M12 60H262L290 32"
-          fill="none"
-          stroke="var(--bd)"
-          strokeWidth="6"
-        />
-        <path d="M284 0H400V100H310L284 74Z" fill="var(--bd)" />
-        <path d="M296 12H388V88H315L296 69Z" fill="var(--panel-1)" />
-        <text
-          x="343"
-          y="52"
-          textAnchor="middle"
-          dominantBaseline="central"
-          className={styles.BigNumber}
-        >
-          {number}
-        </text>
-        <text x="28" y="47" className={styles.BigName} fontSize={nameSize}>
-          {name.toUpperCase()}
-        </text>
-        <path
-          d={`M26 88L42 72H268L308 112H${xr(112, 24)}L${xr(286 + half, 24)} ${286 + half}H42L26 ${270 + half}Z`}
-          fill="var(--panel-2)"
-        />
-        <path
-          d={`M42 ${302 + half}H${xr(302 + half, 24)}L${xr(476 + extra, 24)} ${476 + extra}H26V${318 + half}Z`}
-          fill="var(--panel-2)"
-        />
-      </svg>
-      <div
-        className={styles.Upper}
-        style={extra ? { top: pct(112), height: pct(174 + half) } : undefined}
-      >
-        {upper}
-      </div>
-      <div
-        className={styles.Lower}
-        style={
-          extra ? { top: pct(302 + half), height: pct(174 + half) } : undefined
-        }
-      >
-        {lower}
-      </div>
-    </>
-  );
-  const className = `${styles.Big} ${faded ? styles.faded : ""} ${
-    onClick ? styles.clickable : ""
-  }`;
-  const style = {
-    ...colorVars(number),
-    ...(extra ? { aspectRatio: `400 / ${h}` } : null),
-  };
-  if (onClick) {
-    return (
-      <button
-        className={className}
-        style={style}
-        onClick={onClick}
-        disabled={disabled}
-      >
-        {body}
-      </button>
-    );
-  }
-  return (
-    <div className={className} style={style}>
-      {body}
-    </div>
   );
 }
 

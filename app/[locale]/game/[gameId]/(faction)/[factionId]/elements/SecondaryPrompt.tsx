@@ -1,7 +1,7 @@
 import { FormattedMessage, useIntl } from "react-intl";
 import UndoSVG from "../../../../../../../src/icons/ui/Undo";
 import {
-  StrategyCardNumber,
+  StrategyCardMini,
   strategyCardNumber,
 } from "../../../../../../../src/components/StrategyCardMark/StrategyCardMark";
 import {
@@ -79,7 +79,7 @@ export default function SecondaryPrompt({
   return (
     <div className={`${styles.Prompt} ${pending ? "" : styles.settled}`}>
       <div className={styles.PromptHead}>
-        {card ? <StrategyCardNumber number={strategyCardNumber(card)} /> : null}
+        {card ? <StrategyCardMini number={strategyCardNumber(card)} height={32} /> : null}
         <FormattedMessage
           id="RnB2IL"
           description="The secondary ability for a strategy card, including the card name."
