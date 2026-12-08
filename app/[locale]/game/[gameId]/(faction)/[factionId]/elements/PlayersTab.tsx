@@ -41,6 +41,7 @@ import { leaderTypeString } from "../../../../../../../src/util/strings";
 import { useFactionPlanets } from "./FactionPlanets";
 import PlanetTotals from "./PlanetTotals";
 import CommandTokensSVG from "../../../../../../../src/icons/ui/CommandTokens";
+import UnitStats from "../../../../../../../src/components/UnitStats/UnitStats";
 import styles from "./Tabs.module.scss";
 
 // The last player looked at, so the choice survives tab switches.
@@ -511,40 +512,14 @@ function RelicLines({ factionId }: { factionId: FactionId }) {
   );
 }
 
-function StatLine({ stats }: { stats: UnitStats }) {
-  const dash = "–";
+// The faction sheet's stat boxes: value over label, cost to capacity.
+function StatLine({ stats, type }: { stats: UnitStats; type?: UnitType }) {
+  if (!type) {
+    return null;
+  }
   return (
     <div className={styles.StatLine}>
-      <span>
-        <i>
-          <FormattedMessage
-            id="KigTRK"
-            description="Column header for a unit's combat value."
-            defaultMessage="Combat"
-          />
-        </i>
-        <b>{stats.combat ?? dash}</b>
-      </span>
-      <span>
-        <i>
-          <FormattedMessage
-            id="RSEqwu"
-            description="Column header for a unit's move value."
-            defaultMessage="Move"
-          />
-        </i>
-        <b>{stats.move ?? dash}</b>
-      </span>
-      <span>
-        <i>
-          <FormattedMessage
-            id="Jo5jjG"
-            description="Short column header for a unit's capacity."
-            defaultMessage="Cap."
-          />
-        </i>
-        <b>{stats.capacity ?? dash}</b>
-      </span>
+      <UnitStats stats={stats} type={type} />
     </div>
   );
 }
@@ -618,7 +593,7 @@ function UniqueUnits({ faction }: { faction: Faction }) {
       muted={dim ? undefined : unit.type}
       tag={dim ? <NotResearched /> : undefined}
       dim={dim}
-      stats={<StatLine stats={unit.stats} />}
+      stats={<StatLine stats={unit.stats} type={unit.type} />}
       text={unitText(unit)}
       body={unitBody(unit)}
     />
@@ -700,7 +675,7 @@ function techBody(tech: Tech) {
     <>
       {tech.type === "UPGRADE" ? (
         <>
-          <StatLine stats={tech.stats} />
+          <StatLine stats={tech.stats} type={tech.unitType} />
           {tech.abilities.length > 0 ? (
             <div className={styles.UnitAbilities}>
               {tech.abilities.join(", ")}

@@ -722,28 +722,32 @@
 }
 
 .StatLine {
+  // UnitStats sizes from font-size: boxes are 1em wide.
+  font-size: 3.25rem;
+  line-height: 1.15;
+}
+
+// Left-aligned like the text around it.
+.StatLine > div {
+  justify-content: flex-start !important;
+}
+
+// Square-ish boxes, all one height.
+.StatLine [class$="__UnitStat"] {
+  border-radius: 0.25rem;
+}
+
+.StatLine [class$="__UnitStat"] > div:first-child {
   display: flex;
-  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  height: 1.3em;
 }
 
-.StatLine span {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.375rem;
-}
-
-.StatLine i {
-  font-style: normal;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--muted-text);
-}
-
-.StatLine b {
-  font-family: var(--numeral-font);
-  font-size: 1rem;
+// Hit marks stack tight beside the value.
+.StatLine [class$="__UnitStat"] span {
+  display: block;
+  line-height: 0;
 }
 
 .ModalBody {
