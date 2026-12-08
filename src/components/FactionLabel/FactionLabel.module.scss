@@ -52,11 +52,13 @@
   opacity: 0.55;
 }
 
-// Only the player name gives way; the faction short name never ellipsizes.
-.inline .Faction {
+// The faction name gives way first; the player name keeps its width unless it
+// alone would take most of the row.
+.inline .Player {
   flex: none;
+  max-width: 70%;
 }
 
-.inline .Player {
+.inline .Faction {
   min-width: 0;
 }

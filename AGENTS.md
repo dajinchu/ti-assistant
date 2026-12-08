@@ -8,10 +8,12 @@ Always in this order: **faction emblem · player name · faction name**.
 
 - **One line** (default, use almost everywhere): `[emblem] Ann · Winnu`.
   Player name in the normal text colour, faction short name in the faction
-  colour. Only the player name ellipsizes (CSS `text-overflow: ellipsis` with
-  `min-width: 0`); the faction short name never does. Use the `FactionName`
-  component / `useFactionDisplayNameObject` (`shortName`) rather than
-  truncating strings in JS.
+  colour. When space runs out the faction name ellipsizes first (CSS
+  `text-overflow: ellipsis` with `min-width: 0`); the player name keeps its
+  width, capped at about 70% of the row so a very long name still leaves room
+  for some of the faction. Use the `FactionName` / `FactionLabel` components
+  and `useFactionDisplayNameObject` (`shortName`) rather than truncating
+  strings in JS.
 - **Two lines** (only where the faction is the headline, e.g. the big
   current-player `ActiveFrame`): faction name large in the faction colour on
   the first line, player name smaller underneath. The emblem sits to the left
