@@ -99,9 +99,9 @@
 .InitiativeBlock {
   --fc: var(--foreground-color);
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.625rem;
   width: calc(100% - 0.75rem);
   padding: 0.375rem 0.5rem 0.375rem 0.875rem;
   background-color: var(--light-bg);
@@ -127,12 +127,16 @@
   opacity: 0.5;
 }
 
-.InitiativeNumber {
-  font-family: var(--numeral-font);
-  font-weight: 700;
-  font-size: 2.5rem;
-  line-height: 1;
-  text-align: center;
+.InitiativeIcons {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.InitiativeNames {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.625rem;
+  min-width: 0;
 }
 
 .InitiativeBody {
@@ -159,13 +163,6 @@
   text-overflow: ellipsis;
 }
 
-.InitiativeCard {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-width: 0;
-}
-
 .CardName {
   font-weight: 700;
   font-size: 1rem;
@@ -173,17 +170,12 @@
   white-space: nowrap;
 }
 
-.used .CardName {
+.CardName.used {
   color: #565b64;
 }
 
 .InitiativeBlock.compact {
-  grid-template-columns: 2.25rem minmax(0, 1fr);
   padding-block: 0.25rem;
-}
-
-.InitiativeBlock.compact .InitiativeNumber {
-  font-size: 1.875rem;
 }
 
 .InitiativeBlock.compact .InitiativeFaction {
