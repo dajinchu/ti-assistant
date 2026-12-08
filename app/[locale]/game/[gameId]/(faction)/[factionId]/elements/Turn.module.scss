@@ -61,13 +61,18 @@
   overflow-x: clip;
 }
 
+// A full-width row like the rest of the Turn tab: label left, stepper right.
 .Tokens {
   display: flex;
   flex-direction: row;
   align-items: center;
+  justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.25rem 0.625rem 0.25rem 0.875rem;
+  width: 95%;
+  box-sizing: border-box;
+  padding: 0.125rem 0.5rem 0.125rem 0.875rem;
   background-color: var(--panel-2);
   border-radius: 0.125rem;
+  font-size: 1rem;
   font-weight: 700;
 }

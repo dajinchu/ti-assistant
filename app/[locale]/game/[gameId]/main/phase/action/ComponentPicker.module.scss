@@ -350,4 +350,11 @@
     font-size: 0.9375rem;
     line-height: 1.3;
   }
+
+  // What the component asks for next sits straight under the card.
+  .Followup {
+    padding: 0;
+    background-color: transparent;
+    border: none;
+  }
 }

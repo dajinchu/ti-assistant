@@ -3,7 +3,6 @@ import { FormattedMessage, useIntl } from "react-intl";
 import GainCommandTokens from "../../../../../../../src/components/Actions/GainCCs";
 import Card from "../../../../../../../src/components/Card/Card";
 import Conditional from "../../../../../../../src/components/Conditional/Conditional";
-import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import {
   StrategyCardMini,
   strategyCardNumber,
@@ -14,7 +13,11 @@ import {
   useStrategyCards,
   useViewOnly,
 } from "../../../../../../../src/context/dataHooks";
-import { useFactionSecondary } from "../../../../../../../src/context/factionDataHooks";
+import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
+import {
+  useFactionDisplayNameObject,
+  useFactionSecondary,
+} from "../../../../../../../src/context/factionDataHooks";
 import { useOrderedFactionIds } from "../../../../../../../src/context/gameDataHooks";
 import UndoSVG from "../../../../../../../src/icons/ui/Undo";
 import { FactionSecondaryTimer } from "../../../../../../../src/Timer";
@@ -88,42 +91,6 @@ function PrimaryBody({
   return null;
 }
 
-// The card's own controls for one non-active player.
-function SecondaryBody({
-  action,
-  factionId,
-}: {
-  action: Action;
-  factionId: FactionId;
-}): ReactNode {
-  switch (action) {
-    case "Leadership":
-    case "Lux":
-      return (
-        <Conditional appSection="COMMAND_COUNTERS">
-          <GainCommandTokens factionId={factionId} stepper caption={false} />
-        </Conditional>
-      );
-    case "Technology":
-      if (factionId === "Nekro Virus") {
-        return null;
-      }
-      return (
-        <Conditional appSection="TECHS">
-          <TechResearchSection
-            factionId={factionId}
-            numTechs={factionId === "Universities of Jol-Nar" ? 2 : 1}
-            hideWrapper
-            phone
-          />
-        </Conditional>
-      );
-    case "Diplomacy":
-      return <StrategicActions.Diplomacy.Secondary factionId={factionId} />;
-  }
-  return null;
-}
-
 function Done({
   done,
   onDone,
@@ -172,66 +139,49 @@ function Done({
   );
 }
 
-function SecondaryRow({
-  action,
+function SecondaryStatus({
   factionId,
   primaryCompleted,
 }: {
-  action: Action;
   factionId: FactionId;
   primaryCompleted: boolean;
 }) {
-  const dataUpdate = useDataUpdate();
-  const viewOnly = useViewOnly();
   const state = useFactionSecondary(factionId);
-  const set = (next: Secondary) =>
-    dataUpdate(Events.MarkSecondaryEvent(factionId, next));
-
+  const intl = useIntl();
+  const names = useFactionDisplayNameObject(factionId);
+  const stateLabel =
+    state === "DONE"
+      ? intl.formatMessage({
+          id: "YaZIe9",
+          description:
+            "Shows the viewing player's strategy card secondary is completed.",
+          defaultMessage: "Completed",
+        })
+      : state === "SKIPPED"
+        ? intl.formatMessage({
+            id: "+elobu",
+            description:
+              "Text on a button that skips the viewing player's strategy card secondary.",
+            defaultMessage: "Skip",
+          })
+        : "";
   return (
-    <div className={styles.Row}>
-      <div className={styles.RowHead}>
-        <FactionLabel factionId={factionId} iconSize={30} layout="stacked" />
-      </div>
-      <SecondaryBody action={action} factionId={factionId} />
-      <div className={styles.Choices}>
+    <span
+      className={`${styles.StatusChip} ${state === "DONE" ? styles.done : state === "SKIPPED" ? styles.skipped : ""}`}
+      title={`${names.name}${stateLabel ? ` · ${stateLabel}` : ""}`}
+    >
+      <FactionIcon factionId={factionId} size={24} />
+      <span className={styles.StatusMark} aria-hidden="true">
+        {state === "DONE" ? "\u2713" : state === "SKIPPED" ? "\u2013" : ""}
+      </span>
+      {/* Not shown; keeps this device counting their secondary time. */}
+      <span hidden>
         <FactionSecondaryTimer
           factionId={factionId}
           active={primaryCompleted && state === "PENDING"}
-          style={{
-            width: "auto",
-            fontSize: "1rem",
-            color:
-              primaryCompleted && state === "PENDING"
-                ? "var(--foreground-color)"
-                : "var(--passed-text)",
-          }}
         />
-        <button
-          className={`${styles.Choice} ${state === "DONE" ? styles.on : ""}`}
-          aria-pressed={state === "DONE"}
-          disabled={viewOnly}
-          onClick={() => set(state === "DONE" ? "PENDING" : "DONE")}
-        >
-          <FormattedMessage
-            id="9F+GVy"
-            description="Text on a button for marking something completed."
-            defaultMessage="Done"
-          />
-        </button>
-        <button
-          className={`${styles.Choice} ${state === "SKIPPED" ? styles.on : ""}`}
-          aria-pressed={state === "SKIPPED"}
-          disabled={viewOnly}
-          onClick={() => set(state === "SKIPPED" ? "PENDING" : "SKIPPED")}
-        >
-          <FormattedMessage
-            id="+elobu"
-            description="Text on a button that skips the viewing player's strategy card secondary."
-            defaultMessage="Skip"
-          />
-        </button>
-      </div>
-    </div>
+      </span>
+    </span>
   );
 }
 
@@ -258,7 +208,9 @@ export default function StrategyPanels({
 
   const head = (message: ReactNode) => (
     <span className={styles.Head}>
-      {card ? <StrategyCardMini number={strategyCardNumber(card)} height={32} /> : null}
+      {card ? (
+        <StrategyCardMini number={strategyCardNumber(card)} height={32} />
+      ) : null}
       {message}
     </span>
   );
@@ -296,14 +248,17 @@ export default function StrategyPanels({
           )}
           innerStyle={{ gap: "0.5rem", padding: "0.25rem" }}
         >
-          {others.map((id) => (
-            <SecondaryRow
-              key={id}
-              action={action}
-              factionId={id}
-              primaryCompleted={primaryCompleted}
-            />
-          ))}
+          {/* Each player marks their own secondary on their phone (or the
+              TV), so here it is only who has done it. */}
+          <div className={styles.SecondaryStatus}>
+            {others.map((id) => (
+              <SecondaryStatus
+                key={id}
+                factionId={id}
+                primaryCompleted={primaryCompleted}
+              />
+            ))}
+          </div>
         </Card>
       ) : null}
     </>
