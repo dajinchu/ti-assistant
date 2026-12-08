@@ -4,6 +4,10 @@ import TradeGoodSVG from "../../icons/ui/TradeGood";
 import { rem } from "../../util/util";
 import FactionCircle from "../FactionCircle/FactionCircle";
 import FactionTile from "../FactionTile/FactionTile";
+import {
+  StrategyCardMini,
+  strategyCardNumber,
+} from "../StrategyCardMark/StrategyCardMark";
 import styles from "./StrategyCardElement.module.scss";
 
 interface StrategyCardProps {
@@ -41,13 +45,12 @@ export function StrategyCardElement({
 
   const innerContent = (
     <>
-      <div
-        className={styles.Number}
-        style={{
-          fontSize: rem(fontSize + 8),
-        }}
-      >
-        {card.order}
+      <div className={styles.Number}>
+        <StrategyCardMini
+          number={strategyCardNumber(card)}
+          height={Math.round(fontSize * 1.75)}
+          faded={!active}
+        />
       </div>
       <div style={{ color: textColor }}>{card.name}</div>
       {card.faction ? (
