@@ -393,10 +393,13 @@ export function ComponentPicker({
   components,
   selectComponent,
   factionId,
+  inSheet,
 }: {
   components: Component[];
   selectComponent: (componentName: string) => void;
   factionId: FactionId;
+  // Rendered inside the phone bottom sheet, which does the scrolling.
+  inSheet?: boolean;
 }) {
   const allActionCards = useActionCards();
   const factions = useFactions();
@@ -630,7 +633,7 @@ export function ComponentPicker({
     .filter((section) => section.items.length > 0);
 
   return (
-    <div className={styles.Picker}>
+    <div className={`${styles.Picker} ${inSheet ? styles.inSheet : ""}`}>
       <input
         type="search"
         className={styles.Search}

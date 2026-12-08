@@ -66,6 +66,18 @@ button.Trigger.compact {
   animation: rise 0.2s ease-out;
 }
 
+.Sheet.tall {
+  height: min(85dvh, 100%);
+}
+
+// Holds arbitrary content in the sheet, and scrolls it.
+.Body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 .Header {
   flex: none;
   display: flex;

@@ -43,6 +43,10 @@ import {
   useComponentKind,
 } from "./ComponentPicker";
 import pickerStyles from "./ComponentPicker.module.scss";
+import {
+  SheetTrigger,
+  usePhonePicker,
+} from "../../../../../../../src/components/PickerSheet/PickerSheet";
 import StrategicActions from "./StrategicActions/StrategicActions";
 import { Strings } from "../../../../../../../src/components/strings";
 import DiscardTFCard from "../../../../../../../src/components/Actions/DiscardSplicedCard";
@@ -612,6 +616,7 @@ export function ComponentAction({
   const planets = usePlanets();
   const relics = useRelics();
   const techs = useTechs();
+  const phone = usePhonePicker();
   const viewOnly = useViewOnly();
 
   const playComponent = usePlayComponent();
@@ -772,11 +777,35 @@ export function ComponentAction({
 
     return (
       <div style={{ ...style, width: "100%" }}>
-        <ComponentPicker
-          components={filteredComponents}
-          selectComponent={selectComponent}
-          factionId={factionId}
-        />
+        {phone ? (
+          <SheetTrigger
+            label={
+              <FormattedMessage
+                id="58aPlD"
+                description="Label for the button that opens the list of components on the phone."
+                defaultMessage="Choose Component"
+              />
+            }
+          >
+            {(close) => (
+              <ComponentPicker
+                components={filteredComponents}
+                selectComponent={(name) => {
+                  close();
+                  selectComponent(name);
+                }}
+                factionId={factionId}
+                inSheet
+              />
+            )}
+          </SheetTrigger>
+        ) : (
+          <ComponentPicker
+            components={filteredComponents}
+            selectComponent={selectComponent}
+            factionId={factionId}
+          />
+        )}
       </div>
     );
   }

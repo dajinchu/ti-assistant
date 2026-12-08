@@ -235,6 +235,10 @@
     "defaultMessage": "Law",
     "description": "Agenda type that has an ongoing effect if passed."
   },
+  "58aPlD": {
+    "defaultMessage": "Choose Component",
+    "description": "Label for the button that opens the list of components on the phone."
+  },
   "5Bl4Ek": {
     "defaultMessage": "Objectives",
     "description": "Cards that define how to score victory points."

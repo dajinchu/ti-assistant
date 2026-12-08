@@ -105,23 +105,20 @@ export function PickerSheet<T extends string>({
   );
 }
 
-function Sheet<T extends string>({
+export function SheetFrame({
   title,
-  items,
   onClose,
-  onSelect,
-}: {
+  tall,
+  children,
+}: PropsWithChildren<{
   title: ReactNode;
-  items: PickerItem<T>[];
   onClose: () => void;
-  onSelect: (id: T) => void;
-}) {
+  // Fill most of the screen instead of fitting the content.
+  tall?: boolean;
+}>) {
   const intl = useIntl();
-  const [query, setQuery] = useState("");
   const [mounted, setMounted] = useState(false);
-  const searchRef = useRef<HTMLInputElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
-  const searchable = items.length > SEARCH_THRESHOLD;
 
   useEscapeToClose(true, onClose);
 
@@ -135,10 +132,6 @@ function Sheet<T extends string>({
     }
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    // Don't raise the keyboard on touch screens.
-    if (!window.matchMedia("(pointer: coarse)").matches) {
-      searchRef.current?.focus();
-    }
     // iOS Safari does not shrink the layout viewport for the keyboard, so fit
     // the overlay to the visual viewport instead.
     const viewport = window.visualViewport;
@@ -164,20 +157,10 @@ function Sheet<T extends string>({
     return null;
   }
 
-  const needle = query.trim().toLowerCase();
-  const visible = needle
-    ? items.filter((item) => {
-        const text =
-          item.searchText ??
-          (typeof item.label === "string" ? item.label : item.id);
-        return text.toLowerCase().includes(needle);
-      })
-    : items;
-
   return createPortal(
     <div ref={overlayRef} className={styles.Overlay} onClick={onClose}>
       <div
-        className={styles.Sheet}
+        className={`${styles.Sheet} ${tall ? styles.tall : ""}`}
         role="dialog"
         aria-modal="true"
         onClick={(e) => e.stopPropagation()}
@@ -197,47 +180,135 @@ function Sheet<T extends string>({
             &#x2715;
           </button>
         </div>
-        {searchable ? (
-          <input
-            ref={searchRef}
-            className={styles.Search}
-            type="search"
-            enterKeyHint="search"
-            autoComplete="off"
-            autoCorrect="off"
-            spellCheck={false}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={intl.formatMessage({
-              id: "yJZeNG",
-              description:
-                "Placeholder for the search field in a picker sheet.",
-              defaultMessage: "Search",
-            })}
-          />
-        ) : null}
-        <div className={styles.List}>
-          {visible.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={styles.Row}
-              onClick={() => onSelect(item.id)}
-            >
-              {item.icon ? (
-                <span className={styles.Icon}>{item.icon}</span>
-              ) : null}
-              <span className={styles.Text}>
-                <span className={styles.Name}>{item.label}</span>
-                {item.secondary ? (
-                  <span className={styles.Secondary}>{item.secondary}</span>
-                ) : null}
-              </span>
-            </button>
-          ))}
-        </div>
+        {children}
       </div>
     </div>,
     document.body,
+  );
+}
+
+// A trigger that opens arbitrary content in the bottom sheet.
+export function SheetTrigger({
+  label,
+  disabled,
+  children,
+}: {
+  label: ReactNode;
+  disabled?: boolean;
+  // Receives a function that closes the sheet.
+  children: (close: () => void) => ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  return (
+    <>
+      <button
+        type="button"
+        className={styles.Trigger}
+        onClick={() => setOpen(true)}
+        disabled={disabled}
+        aria-haspopup="dialog"
+      >
+        <span>{label}</span>
+        <span className={styles.Chevron} aria-hidden="true" />
+      </button>
+      {open ? (
+        <SheetFrame title={label} onClose={close} tall>
+          <div className={styles.Body}>{children(close)}</div>
+        </SheetFrame>
+      ) : null}
+    </>
+  );
+}
+
+function Sheet<T extends string>({
+  title,
+  items,
+  onClose,
+  onSelect,
+}: {
+  title: ReactNode;
+  items: PickerItem<T>[];
+  onClose: () => void;
+  onSelect: (id: T) => void;
+}) {
+  return (
+    <SheetFrame title={title} onClose={onClose}>
+      <SheetList items={items} onSelect={onSelect} />
+    </SheetFrame>
+  );
+}
+
+function SheetList<T extends string>({
+  items,
+  onSelect,
+}: {
+  items: PickerItem<T>[];
+  onSelect: (id: T) => void;
+}) {
+  const intl = useIntl();
+  const [query, setQuery] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
+  const searchable = items.length > SEARCH_THRESHOLD;
+
+  useEffect(() => {
+    // Don't raise the keyboard on touch screens.
+    if (!window.matchMedia("(pointer: coarse)").matches) {
+      searchRef.current?.focus();
+    }
+  }, []);
+
+  const needle = query.trim().toLowerCase();
+  const visible = needle
+    ? items.filter((item) => {
+        const text =
+          item.searchText ??
+          (typeof item.label === "string" ? item.label : item.id);
+        return text.toLowerCase().includes(needle);
+      })
+    : items;
+
+  return (
+    <>
+      {searchable ? (
+        <input
+          ref={searchRef}
+          className={styles.Search}
+          type="search"
+          enterKeyHint="search"
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={intl.formatMessage({
+            id: "yJZeNG",
+            description: "Placeholder for the search field in a picker sheet.",
+            defaultMessage: "Search",
+          })}
+        />
+      ) : null}
+      <div className={styles.List}>
+        {visible.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={styles.Row}
+            onClick={() => onSelect(item.id)}
+          >
+            {item.icon ? (
+              <span className={styles.Icon}>{item.icon}</span>
+            ) : null}
+            <span className={styles.Text}>
+              <span className={styles.Name}>{item.label}</span>
+              {item.secondary ? (
+                <span className={styles.Secondary}>{item.secondary}</span>
+              ) : null}
+            </span>
+          </button>
+        ))}
+      </div>
+    </>
   );
 }
