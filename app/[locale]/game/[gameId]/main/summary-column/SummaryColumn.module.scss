@@ -145,3 +145,22 @@
     display: none;
   }
 }
+
+// Seven or eight players: tighter rows so the column fits a 900px-tall screen.
+.dense .Row {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.dense .Main {
+  gap: 0.125rem;
+}
+
+.dense .Label {
+  font-size: 0.9375rem;
+  line-height: 1;
+}
+
+.dense .Heading {
+  margin-bottom: 0;
+}
