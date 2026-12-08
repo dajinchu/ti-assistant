@@ -12,10 +12,13 @@ export default function ObjectiveCard({
   objectiveId,
   removeObjective,
   hideZoomButton,
+  descriptionLines,
 }: {
   objectiveId: ObjectiveId;
   removeObjective?: (objectiveId: ObjectiveId) => void;
   hideZoomButton?: boolean;
+  // Clamp the description to this many lines; the full text is in the zoom modal.
+  descriptionLines?: number;
 }) {
   const objective = useObjective(objectiveId);
   const { openModal } = use(ModalContext);
@@ -76,6 +79,14 @@ export default function ObjectiveCard({
             lineHeight: "1.25em",
             whiteSpace: "normal",
             textAlign: "left",
+            ...(descriptionLines
+              ? {
+                  display: "-webkit-box",
+                  WebkitBoxOrient: "vertical",
+                  WebkitLineClamp: descriptionLines,
+                  overflow: "hidden",
+                }
+              : {}),
           }}
         >
           <FormattedDescription description={objective.description} />

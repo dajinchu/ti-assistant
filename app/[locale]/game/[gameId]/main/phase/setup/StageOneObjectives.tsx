@@ -49,6 +49,7 @@ export default function StageOneObjectives() {
               <div key={objectiveId} className={styles.ObjectiveSlotFilled}>
                 <ObjectiveCard
                   objectiveId={objectiveId}
+                  descriptionLines={1}
                   removeObjective={() => {
                     dataUpdate(Events.HideObjectiveEvent(objectiveId));
                   }}
