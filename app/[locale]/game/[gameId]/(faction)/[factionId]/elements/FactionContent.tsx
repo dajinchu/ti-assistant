@@ -15,6 +15,8 @@ import PlanetsTab from "./PlanetsTab";
 import TechsTab from "./TechsTab";
 import StatusStrip, { stripLeadsToTurn, useStripState } from "./StatusStrip";
 import { useWakeLock } from "../../../../../../../src/util/useWakeLock";
+import PhaseLine from "../../../../../../../src/components/PhaseLine/PhaseLine";
+import strip from "./Strip.module.scss";
 
 function NavItem({
   id,
@@ -199,12 +201,15 @@ export default function FactionContent({
           <PlayersTab factionId={factionId} />
         </div>
       ) : null}
-      <StatusStrip
-        factionId={factionId}
-        state={stripState}
-        goToTurn={() => setTabShown("turn")}
-        onTurnTab={tabShown === "turn"}
-      />
+      <div className={strip.Dock}>
+        <PhaseLine docked />
+        <StatusStrip
+          factionId={factionId}
+          state={stripState}
+          goToTurn={() => setTabShown("turn")}
+          onTurnTab={tabShown === "turn"}
+        />
+      </div>
     </div>
   );
 }

@@ -19,7 +19,6 @@ import { StrategyCardSelectList } from "../../../main/phase/strategy/StrategyPha
 import styles from "./Strategy.module.scss";
 import TurnBanner from "./TurnBanner";
 import { useUndoLabel } from "./VoteCard";
-import WaitingCard from "./WaitingCard";
 
 export default function FactionStrategyPhase({
   factionId,
@@ -59,9 +58,6 @@ export default function FactionStrategyPhase({
 
   return (
     <div className={styles.Waiting}>
-      {activeFactionId ? (
-        <WaitingCard activeFactionId={activeFactionId} />
-      ) : null}
       {myPick ? (
         <div className={styles.Settled}>
           <span className={styles.SettledCard}>

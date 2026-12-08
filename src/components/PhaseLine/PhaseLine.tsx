@@ -9,8 +9,9 @@ import TimerDisplay from "../TimerDisplay/TimerDisplay";
 import styles from "./PhaseLine.module.scss";
 
 // Compact "Round 3 · Action 0:34:12" line for the pages that have no top bar
-// of their own (faction and objectives pages).
-export default function PhaseLine() {
+// of their own (faction and objectives pages). `docked` is the smaller version
+// that sits in the phone faction page's bottom strip.
+export default function PhaseLine({ docked = false }: { docked?: boolean }) {
   const actionLog = useActionLog();
   const intl = useIntl();
   const phase = usePhase();
@@ -25,7 +26,10 @@ export default function PhaseLine() {
   );
 
   return (
-    <div className={styles.PhaseLine}>
+    <div
+      className={`${styles.PhaseLine} ${docked ? styles.docked : ""}`}
+      data-phase-docked={docked ? "" : undefined}
+    >
       {phase !== "SETUP" ? (
         <span>
           <FormattedMessage
@@ -41,8 +45,12 @@ export default function PhaseLine() {
       {showTimer ? (
         <TimerDisplay
           time={phaseSeconds}
-          width={72}
-          style={{ fontSize: "1rem", color: "var(--muted-text)" }}
+          width={docked ? 60 : 72}
+          style={{
+            fontSize: docked ? "0.8125rem" : "1rem",
+            color: "var(--muted-text)",
+            marginLeft: docked ? "auto" : undefined,
+          }}
         />
       ) : null}
     </div>

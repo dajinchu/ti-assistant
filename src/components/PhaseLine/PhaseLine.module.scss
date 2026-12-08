@@ -25,3 +25,32 @@
 :global(body:has([data-phase-bar])) .PhaseLine {
   display: none;
 }
+
+// Docked in the phone faction page's bottom strip: small, left-aligned, timer
+// on the right.
+.PhaseLine.docked {
+  justify-content: flex-start;
+  box-sizing: border-box;
+  padding: 0.3125rem 0.875rem 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dimmed-text);
+}
+
+.PhaseLine.docked .Phase {
+  color: var(--foreground-color);
+}
+
+// On phones the docked copy replaces the one at the top of the page.
+@media only screen and (max-width: 44rem) {
+  :global(body:has([data-phase-docked])) .PhaseLine:not(.docked) {
+    display: none;
+  }
+}
+
+@media only screen and (min-width: 44.01rem) {
+  .PhaseLine.docked {
+    display: none;
+  }
+}

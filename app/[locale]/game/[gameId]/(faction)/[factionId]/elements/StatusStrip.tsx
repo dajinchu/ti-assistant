@@ -35,6 +35,7 @@ export type StripState =
   | { kind: "score" }
   | { kind: "turn" }
   | { kind: "waiting"; queue: FactionId[] }
+  | { kind: "watching"; active: FactionId }
   | { kind: "passed" };
 
 // What the status strip says, most urgent first. The first two and "your turn"
@@ -77,7 +78,7 @@ export function useStripState(factionId: FactionId): StripState | undefined {
       }
       return queue && queue !== "PASSED"
         ? { kind: "waiting", queue }
-        : undefined;
+        : { kind: "watching", active: currentVoter };
     }
     return undefined;
   }
@@ -106,6 +107,10 @@ export function useStripState(factionId: FactionId): StripState | undefined {
   if (queue) {
     return { kind: "waiting", queue };
   }
+  // No turn left this phase (e.g. done picking): still show who is up.
+  if (activeFactionId && activeFactionId !== factionId) {
+    return { kind: "watching", active: activeFactionId };
+  }
   return undefined;
 }
 
@@ -132,14 +137,22 @@ function OpponentName({ factionId }: { factionId: FactionId }) {
 function Segment({
   factionId,
   mine,
+  now = false,
   showName,
 }: {
   factionId: FactionId;
   mine: boolean;
+  now?: boolean;
   showName: boolean;
 }) {
+  const colors = useFactionColors(factionId);
   return (
-    <span className={`${styles.Segment} ${mine ? styles.mine : ""}`}>
+    <span
+      className={`${styles.Segment} ${mine ? styles.mine : ""} ${
+        now ? styles.now : ""
+      }`}
+      style={now ? ({ "--fc": colors.color } as CSSProperties) : undefined}
+    >
       {showName && !mine ? (
         <FactionLabel factionId={factionId} iconSize={20} colored={false} />
       ) : (
@@ -308,6 +321,17 @@ export default function StatusStrip({
           </span>
         </div>
       );
+    case "watching":
+      return (
+        <div
+          data-strip={state.kind}
+          className={`${styles.Strip} ${styles.quiet}`}
+        >
+          <span className={styles.Segments}>
+            <Segment factionId={state.active} mine={false} now showName />
+          </span>
+        </div>
+      );
     case "waiting": {
       const turns = state.queue.length - 1;
       const next = turns === 1;
@@ -323,6 +347,7 @@ export default function StatusStrip({
                 key={id}
                 factionId={id}
                 mine={index === turns}
+                now={index === 0}
                 showName={
                   index === 0 || (state.queue.length <= 3 && index === turns)
                 }
