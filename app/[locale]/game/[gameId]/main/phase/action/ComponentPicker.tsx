@@ -521,32 +521,32 @@ function Row({
               kind.icon
             )}
           </span>
-          {item.component.name}
+          <span className={styles.NameText}>{item.component.name}</span>
           {item.showKind ? (
             <span className={styles.Kind}>{kind.label}</span>
           ) : null}
+          {stateLabel || followUp || section.unknownHolder ? (
+            <span className={styles.Meta}>
+              {section.unknownHolder ? (
+                <span
+                  className={combatStyles.UnknownBadge}
+                  title={intl.formatMessage(M.unknownHolder)}
+                >
+                  ?
+                </span>
+              ) : null}
+              {stateLabel ? (
+                <span className={styles.State}>{stateLabel}</span>
+              ) : null}
+              {followUp ? (
+                <span className={styles.Badge}>
+                  {intl.formatMessage(M[followUp])} &rsaquo;
+                </span>
+              ) : null}
+            </span>
+          ) : null}
         </span>
         <span className={styles.Desc}>{description}</span>
-        {stateLabel || followUp || section.unknownHolder ? (
-          <span className={styles.Meta}>
-            {section.unknownHolder ? (
-              <span
-                className={combatStyles.UnknownBadge}
-                title={intl.formatMessage(M.unknownHolder)}
-              >
-                ?
-              </span>
-            ) : null}
-            {stateLabel ? (
-              <span className={styles.State}>{stateLabel}</span>
-            ) : null}
-            {followUp ? (
-              <span className={styles.Badge}>
-                {intl.formatMessage(M[followUp])} &rsaquo;
-              </span>
-            ) : null}
-          </span>
-        ) : null}
       </button>
       <InfoButton component={item.component} />
     </div>
