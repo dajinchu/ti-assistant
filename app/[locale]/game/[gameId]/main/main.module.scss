@@ -47,3 +47,11 @@
     padding-bottom: 0.5rem;
   }
 }
+
+// An open hover menu can spill over the next column; lift the column it lives
+// in above its siblings while it is open. (Main is a flex container, so
+// z-index works on its children without positioning them.)
+.Main > :has(:global(.hoverParent):hover),
+.Main > :has(:global(.hoverParent.hover)) {
+  z-index: 2;
+}
