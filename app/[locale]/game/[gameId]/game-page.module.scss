@@ -47,6 +47,18 @@ a.ObjectiveView {
   gap: 0.5rem;
 }
 
+// Only on phones, where picking your seat is the point of the page.
+.SeatsLabel {
+  display: none;
+  font-family: var(--main-font);
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  margin-left: 0.125rem;
+}
+
 a.Seat {
   display: flex;
   align-items: center;
@@ -129,6 +141,10 @@ a.Seat {
 
   a.ObjectiveView {
     font-size: 1rem;
+  }
+
+  .SeatsLabel {
+    display: block;
   }
 }
 

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { CSSProperties } from "react";
+import { FormattedMessage } from "react-intl";
 import FactionIcon from "../../../../src/components/FactionIcon/FactionIcon";
 import { useGameId } from "../../../../src/context/dataHooks";
 import {
@@ -15,6 +16,13 @@ export default function FactionLinks() {
   const orderedFactionIds = useOrderedFactionIds("MAP");
   return (
     <div className={styles.Seats}>
+      <div className={styles.SeatsLabel}>
+        <FormattedMessage
+          id="oq4y6q"
+          description="Small heading above the list of players on a game's landing page, where you pick which player you are."
+          defaultMessage="Play as"
+        />
+      </div>
       {orderedFactionIds.map((factionId) => {
         return <FactionLink key={factionId} factionId={factionId} />;
       })}
