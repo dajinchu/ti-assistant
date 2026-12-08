@@ -35,7 +35,7 @@ export type StripState =
   | { kind: "score" }
   | { kind: "turn" }
   | { kind: "waiting"; queue: FactionId[] }
-  | { kind: "watching"; active: FactionId }
+  | { kind: "watching"; active: FactionId; phase: Phase }
   | { kind: "passed" };
 
 // What the status strip says, most urgent first. The first two and "your turn"
@@ -78,7 +78,7 @@ export function useStripState(factionId: FactionId): StripState | undefined {
       }
       return queue && queue !== "PASSED"
         ? { kind: "waiting", queue }
-        : { kind: "watching", active: currentVoter };
+        : { kind: "watching", active: currentVoter, phase };
     }
     return undefined;
   }
@@ -109,7 +109,7 @@ export function useStripState(factionId: FactionId): StripState | undefined {
   }
   // No turn left this phase (e.g. done picking): still show who is up.
   if (activeFactionId && activeFactionId !== factionId) {
-    return { kind: "watching", active: activeFactionId };
+    return { kind: "watching", active: activeFactionId, phase };
   }
   return undefined;
 }
@@ -330,6 +330,23 @@ export default function StatusStrip({
           <span className={styles.Segments}>
             <Segment factionId={state.active} mine={false} now showName />
           </span>
+          {state.phase === "STRATEGY" || state.phase === "AGENDA" ? (
+            <span className={`${styles.Label} ${styles.Done}`}>
+              {state.phase === "STRATEGY" ? (
+                <FormattedMessage
+                  id="VNy2ze"
+                  description="Phone status strip: the player has picked all their strategy cards this round."
+                  defaultMessage="Done picking"
+                />
+              ) : (
+                <FormattedMessage
+                  id="IJp26X"
+                  description="Phone status strip: the player has cast their votes on the current agenda."
+                  defaultMessage="Voted"
+                />
+              )}
+            </span>
+          ) : null}
         </div>
       );
     case "waiting": {

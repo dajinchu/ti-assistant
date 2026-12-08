@@ -4639,6 +4639,10 @@
     "defaultMessage": "{count} {count, plural, one {Space Dock} other {Space Docks}}",
     "description": "A number of Space Dock units."
   },
+  "IJp26X": {
+    "defaultMessage": "Voted",
+    "description": "Phone status strip: the player has cast their votes on the current agenda."
+  },
   "IfyaDZ": {
     "defaultMessage": "Revealed {type} {count, plural, one {Objective} other {Objectives}}",
     "description": "A label for revealed objectives."
@@ -10531,6 +10535,10 @@
     "defaultMessage": "Votes",
     "description": "Header for column listing how many votes players have cast."
   },
+  "VNy2ze": {
+    "defaultMessage": "Done picking",
+    "description": "Phone status strip: the player has picked all their strategy cards this round."
+  },
   "VZ+RJH": {
     "defaultMessage": "Programming: {name}",
     "description": "Credit for helping to program TI Assistant."
@@ -11406,6 +11414,10 @@
   "dCu+X7": {
     "defaultMessage": "+{count} from Zeal",
     "description": "Shows how many votes Argent Flight gets from its Zeal ability."
+  },
+  "dDe9l8": {
+    "defaultMessage": "{count, plural, one {Your Strategy Card} other {Your Strategy Cards}}",
+    "description": "Phone, strategy phase: heading above the strategy cards the player has picked."
   },
   "dENKlQ": {
     "defaultMessage": "Supporters",

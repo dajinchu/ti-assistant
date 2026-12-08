@@ -17,6 +17,8 @@ import styles from "./Strategy.module.scss";
 import TurnBanner from "./TurnBanner";
 import { useUndoLabel } from "./VoteCard";
 import WaitingCard from "./WaitingCard";
+import tabs from "./Tabs.module.scss";
+import { FormattedMessage } from "react-intl";
 import { sortStrategyCards } from "../../../../../../../src/util/strategyCards";
 
 export default function FactionStrategyPhase({
@@ -63,6 +65,16 @@ export default function FactionStrategyPhase({
     <div className={styles.Waiting}>
       {activeFactionId ? (
         <WaitingCard activeFactionId={activeFactionId} />
+      ) : null}
+      {myCards.length > 0 ? (
+        <h3 className={tabs.GroupTitle}>
+          <FormattedMessage
+            id="dDe9l8"
+            description="Phone, strategy phase: heading above the strategy cards the player has picked."
+            defaultMessage="{count, plural, one {Your Strategy Card} other {Your Strategy Cards}}"
+            values={{ count: myCards.length }}
+          />
+        </h3>
       ) : null}
       {myCards.map((card) => (
         <div key={card.id} className={styles.Settled}>
