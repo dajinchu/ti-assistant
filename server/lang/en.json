@@ -263,10 +263,6 @@
     "defaultMessage": "Edit",
     "description": "Label on a button that opens the controls for changing where a promissory note went."
   },
-  "5pNBPv": {
-    "defaultMessage": "Gain relic",
-    "description": "Badge on a component action: gain a relic next."
-  },
   "5rR4S2": {
     "defaultMessage": "View Details",
     "description": "Label for a section that includes map details."
@@ -294,10 +290,6 @@
   "6k8RrD": {
     "defaultMessage": "Your planets",
     "description": "Heading of a collapsible list of the planets controlled by the faction being viewed."
-  },
-  "6l64bZ": {
-    "defaultMessage": "Choose faction",
-    "description": "Badge on a component action: choose a faction next."
   },
   "6yQxgE": {
     "defaultMessage": "Remove one victory point",
@@ -2667,10 +2659,6 @@
     "defaultMessage": "Imperial Points per game: {perc}% ({count} of {games})",
     "description": "Text for a stat about the average number of imperial points per game."
   },
-  "ChGB5W": {
-    "defaultMessage": "Explore",
-    "description": "Badge on a component action: explore next."
-  },
   "ChW/ih": {
     "defaultMessage": "Draw 5 stage II objectives",
     "description": "A step in the setup phase: Draw 5 stage I objectives."
@@ -3643,10 +3631,6 @@
     "defaultMessage": "Eanautic",
     "description": "Title of Faction Unit: Eanautic"
   },
-  "Dg3QhI": {
-    "defaultMessage": "Gain tech",
-    "description": "Badge on a component action: gain a technology next."
-  },
   "Dw1fzR": {
     "defaultMessage": "Update Planets",
     "description": "Text shown on a button that opens the update planets panel."
@@ -3666,10 +3650,6 @@
   "EYPr+f": {
     "defaultMessage": "Extra votes",
     "description": "Button that opens extra vote sources such as action cards."
-  },
-  "EcnFw7": {
-    "defaultMessage": "Attach",
-    "description": "Badge on a component action: attach a token to a planet next."
   },
   "Ecx237": {
     "defaultMessage": "Skinny",
@@ -5082,10 +5062,6 @@
   "M9w8hd": {
     "defaultMessage": "Researched by winner in {perc}% of games ({wins} of {games})",
     "description": "Statistic about how frequently a tech was researched by the winner."
-  },
-  "MQuDvz": {
-    "defaultMessage": "Splice",
-    "description": "Badge on a component action: run a splice next."
   },
   "MS3JUZ": {
     "defaultMessage": "Decrease",
@@ -6723,10 +6699,6 @@
     "defaultMessage": "Gain Faction Tech",
     "description": "Message shown when a faction can gain a faction tech."
   },
-  "P9svkV": {
-    "defaultMessage": "Swap tech",
-    "description": "Badge on a component action: return a technology and research another."
-  },
   "PBW6vs": {
     "defaultMessage": "Secondary",
     "description": "The alternate ability for a strategy card."
@@ -6746,10 +6718,6 @@
   "PXvHO0": {
     "defaultMessage": "Gain {count} {count, plural, one {Unit Upgrade} other {Unit Upgrades}}",
     "description": "Label for a section used to gain unit upgrades."
-  },
-  "PfSmxM": {
-    "defaultMessage": "Pick agent",
-    "description": "Badge on a component action: pick an agent next."
   },
   "PgY67X": {
     "defaultMessage": "Locked",
@@ -10979,10 +10947,6 @@
     "defaultMessage": "Loncara Ssodu",
     "description": "Title of Faction Unit: Loncara Ssodu"
   },
-  "Y0tEHP": {
-    "defaultMessage": "Pick card",
-    "description": "Badge on a component action: pick a spliced card next."
-  },
   "YKYdmA": {
     "defaultMessage": "{count} {count, plural, one {Infantry} other {Infantry}}",
     "description": "A number of Infantry units."
@@ -11307,10 +11271,6 @@
     "defaultMessage": "Filters",
     "description": "Label for a section containing filters that filter out specific games."
   },
-  "Zl2gkK": {
-    "defaultMessage": "Choose planet",
-    "description": "Badge on a component action: choose a planet next."
-  },
   "Zl3hXL": {
     "defaultMessage": "Planet",
     "description": "Type label for a planet component."
@@ -11355,10 +11315,6 @@
     "defaultMessage": "Purge Planet",
     "description": "Label for a selector for choosing a planet to purge."
   },
-  "c0MuGt": {
-    "defaultMessage": "Add system",
-    "description": "Badge on a component action: add a system to the map next."
-  },
   "c4GmZu": {
     "defaultMessage": "{count, plural, one {Winner} other {Winners}}",
     "description": "Heading on the phone when the game is over, above the winners."
@@ -11382,14 +11338,6 @@
   "cKaLW8": {
     "defaultMessage": "Reveal Eligible Outcomes",
     "description": "Text on a hover menu for revealing eligible outcomes."
-  },
-  "cQ+Pn8": {
-    "defaultMessage": "Purge tech",
-    "description": "Badge on a component action: purge a technology next."
-  },
-  "cWIy2G": {
-    "defaultMessage": "Purge planet",
-    "description": "Badge on a component action: purge a planet next."
   },
   "cj8wka": {
     "defaultMessage": "Anti-Fighter Barrage",
@@ -11567,10 +11515,6 @@
     "defaultMessage": "Search component actions",
     "description": "Placeholder text in a field used to search component actions."
   },
-  "hd/TFs": {
-    "defaultMessage": "New speaker",
-    "description": "Badge on a component action: choose a new speaker next."
-  },
   "hhm3kX": {
     "defaultMessage": "Round {value}",
     "description": "The current round of the game."
@@ -11618,10 +11562,6 @@
   "ifN0t/": {
     "defaultMessage": "Outcome",
     "description": "Header for column listing what voting outcome players have selected."
-  },
-  "ifozvJ": {
-    "defaultMessage": "Choose",
-    "description": "Badge on a component action: make a choice next."
   },
   "j0v49B": {
     "defaultMessage": "Close",
@@ -11707,17 +11647,9 @@
     "defaultMessage": "Purged {count, plural, one {Relic} other {Relics}}",
     "description": "Relics which have been purged."
   },
-  "m5JrqU": {
-    "defaultMessage": "Research",
-    "description": "Badge on a component action: research a technology next."
-  },
   "m6nb4H": {
     "defaultMessage": "The best way to play Twilight Imperium",
     "description": "Tag line on the home page for TI Assistant."
-  },
-  "mBtxx5": {
-    "defaultMessage": "Purge relic",
-    "description": "Badge on a component action: purge a relic next."
   },
   "mMtYWF": {
     "defaultMessage": "Defender",

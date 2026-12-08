@@ -160,171 +160,11 @@ const M = defineMessages({
     defaultMessage: "Component",
   },
   // Follow-up badges: what the player does next once the component is picked.
-  fuResearch: {
-    id: "m5JrqU",
-    description: "Badge on a component action: research a technology next.",
-    defaultMessage: "Research",
-  },
-  fuGainTech: {
-    id: "Dg3QhI",
-    description: "Badge on a component action: gain a technology next.",
-    defaultMessage: "Gain tech",
-  },
-  fuSwapTech: {
-    id: "P9svkV",
-    description:
-      "Badge on a component action: return a technology and research another.",
-    defaultMessage: "Swap tech",
-  },
-  fuPurgeTech: {
-    id: "cQ+Pn8",
-    description: "Badge on a component action: purge a technology next.",
-    defaultMessage: "Purge tech",
-  },
-  fuGainRelic: {
-    id: "5pNBPv",
-    description: "Badge on a component action: gain a relic next.",
-    defaultMessage: "Gain relic",
-  },
-  fuPurgeRelic: {
-    id: "mBtxx5",
-    description: "Badge on a component action: purge a relic next.",
-    defaultMessage: "Purge relic",
-  },
-  fuExplore: {
-    id: "ChGB5W",
-    description: "Badge on a component action: explore next.",
-    defaultMessage: "Explore",
-  },
-  fuPurgePlanet: {
-    id: "cWIy2G",
-    description: "Badge on a component action: purge a planet next.",
-    defaultMessage: "Purge planet",
-  },
-  fuAttach: {
-    id: "EcnFw7",
-    description:
-      "Badge on a component action: attach a token to a planet next.",
-    defaultMessage: "Attach",
-  },
-  fuAddSystem: {
-    id: "c0MuGt",
-    description: "Badge on a component action: add a system to the map next.",
-    defaultMessage: "Add system",
-  },
-  fuPickCard: {
-    id: "Y0tEHP",
-    description: "Badge on a component action: pick a spliced card next.",
-    defaultMessage: "Pick card",
-  },
-  fuSplice: {
-    id: "MQuDvz",
-    description: "Badge on a component action: run a splice next.",
-    defaultMessage: "Splice",
-  },
-  fuChoosePlanet: {
-    id: "Zl2gkK",
-    description: "Badge on a component action: choose a planet next.",
-    defaultMessage: "Choose planet",
-  },
-  fuChooseFaction: {
-    id: "6l64bZ",
-    description: "Badge on a component action: choose a faction next.",
-    defaultMessage: "Choose faction",
-  },
-  fuNewSpeaker: {
-    id: "hd/TFs",
-    description: "Badge on a component action: choose a new speaker next.",
-    defaultMessage: "New speaker",
-  },
-  fuPickAgent: {
-    id: "PfSmxM",
-    description: "Badge on a component action: pick an agent next.",
-    defaultMessage: "Pick agent",
-  },
-  fuChoose: {
-    id: "ifozvJ",
-    description: "Badge on a component action: make a choice next.",
-    defaultMessage: "Choose",
-  },
 });
-
-type FollowUp = keyof typeof FOLLOW_UPS;
-
-// Mirrors the cases of the switch in ComponentDetails (ComponentAction.tsx):
-// every component that shows a follow-up input after being chosen. Components
-// whose case only displays text (Total War) are left out.
-const FOLLOW_UPS = {
-  fuResearch: ["Enigmatic Device", "Focused Research"],
-  fuGainTech: [
-    "Share Knowledge",
-    "Plagiarize",
-    "Visionaria Select",
-    "UNITDSGNFLAYESH",
-  ],
-  fuSwapTech: ["Divert Funding"],
-  fuPurgeTech: ["Ta Zern (Deepwrought)", "Vaults of the Heir"],
-  fuGainRelic: [
-    "Gain Relic",
-    "Black Market Forgery",
-    "Hesh and Prit",
-    "Create",
-    "Fabrication",
-    "Forge Legend",
-  ],
-  fuPurgeRelic: ["Unravel"],
-  fuExplore: ["Exploration Probe", "Circlet of the Void"],
-  fuPurgePlanet: ["Stellar Converter", "Conventions of War Abandoned"],
-  fuAttach: ["Nano-Forge", "Terraform"],
-  fuAddSystem: ["Age of Exploration", "Star Chart", "Azdel's Key"],
-  fuPickCard: [
-    "Coerce",
-    "Elevate",
-    "Eternity's End",
-    "Evolve",
-    "Genophage",
-    "Irradiate",
-    "Mutate",
-    "Brillance of the Hylar",
-    "Devour World",
-  ],
-  fuSplice: ["Helix"],
-  fuChoosePlanet: [
-    "Planetary Rigs",
-    "Industrial Initiative",
-    "Mining Initiative",
-  ],
-  fuChooseFaction: ["Z'eu", "Transpose", "Witching Hour"],
-  fuNewSpeaker: ["Book of Latvinia"],
-  fuPickAgent: ["Ssruu"],
-  fuChoose: [
-    "Dynamis Core",
-    "Blessing of the Yin",
-    "Dannel of the Tenth",
-    "Changing the Ways",
-    "Riftwalker Meian",
-    "Mathis Mathinus",
-    "Sins of the Father",
-    "Overrule",
-    "Strategize",
-    "The Silver Flame",
-    "Executive Order",
-  ],
-} as const;
 
 // Same cleanup the app applies to a component name before playing it.
 export function playedName(name: string) {
   return name.replace(/\./g, "").replace(/,/g, "").replace(/ Ω/g, "");
-}
-
-function followUpFor(id: string): Optional<FollowUp> {
-  const name = playedName(id);
-  for (const [key, names] of Object.entries(FOLLOW_UPS)) {
-    if ((names as readonly string[]).includes(name)) {
-      return key as FollowUp;
-    }
-  }
-  return undefined;
 }
 
 export type AnyComponent = ActionCard | Component | Relic;
@@ -494,7 +334,6 @@ function Row({
 }) {
   const intl = useIntl();
   const kind = useComponentKind(item.component);
-  const followUp = followUpFor(item.id);
   const description = plainText(item.component.description ?? "");
   const stateLabel =
     item.state === "exhausted"
@@ -525,7 +364,7 @@ function Row({
           {item.showKind ? (
             <span className={styles.Kind}>{kind.label}</span>
           ) : null}
-          {stateLabel || followUp || section.unknownHolder ? (
+          {stateLabel || section.unknownHolder ? (
             <span className={styles.Meta}>
               {section.unknownHolder ? (
                 <span
@@ -537,11 +376,6 @@ function Row({
               ) : null}
               {stateLabel ? (
                 <span className={styles.State}>{stateLabel}</span>
-              ) : null}
-              {followUp ? (
-                <span className={styles.Badge}>
-                  {intl.formatMessage(M[followUp])} &rsaquo;
-                </span>
               ) : null}
             </span>
           ) : null}
