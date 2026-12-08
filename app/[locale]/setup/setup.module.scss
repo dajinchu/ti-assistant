@@ -445,6 +445,13 @@ button.StartButton {
     align-items: center;
     justify-items: center;
     row-gap: 0.5rem;
+    // Room for the SPEAKER tag on the top seat.
+    padding-top: 0.75rem;
+  }
+
+  .Side .Row {
+    flex-wrap: wrap;
+    row-gap: 0.375rem;
   }
 
   .SeatTop {
