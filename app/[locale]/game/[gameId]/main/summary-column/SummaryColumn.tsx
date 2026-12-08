@@ -59,6 +59,12 @@ export default function SummaryColumn() {
 
   const orderedFactionIds = useCompleteOrderedFactionIds(order, tieBreak);
 
+  // During setup the starting-component cards are in speaker order and carry
+  // the speaker token, so the column would only repeat them.
+  if (phase === "SETUP") {
+    return null;
+  }
+
   let title = (
     <FormattedMessage
       id="L4UH+0"

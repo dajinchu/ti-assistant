@@ -1,6 +1,8 @@
 import { PropsWithChildren } from "react";
 import { FormattedMessage } from "react-intl";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
+import SpeakerToken from "../../../../../../../src/components/SpeakerToken/SpeakerToken";
+import { useSpeaker } from "../../../../../../../src/context/stateDataHooks";
 import { useOptions } from "../../../../../../../src/context/dataHooks";
 import {
   useFaction,
@@ -19,6 +21,7 @@ export default function SetupFactionCard({
   const options = useOptions();
   const colors = useFactionColors(factionId);
   const names = useFactionDisplayNameObject(factionId);
+  const isSpeaker = useSpeaker() === factionId;
 
   const ready =
     showReady && !!faction && !factionHasPendingChoices(faction, options);
@@ -50,6 +53,11 @@ export default function SetupFactionCard({
             ) : null}
           </div>
         </div>
+        {isSpeaker ? (
+          <span className={styles.Speaker}>
+            <SpeakerToken height={20} />
+          </span>
+        ) : null}
       </div>
       {children}
     </div>
