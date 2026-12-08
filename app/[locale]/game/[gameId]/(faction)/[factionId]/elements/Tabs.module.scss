@@ -46,6 +46,21 @@
   min-width: 0;
 }
 
+// Collapsible per-player blocks (Planets tab): same layout, less height.
+.Block.tight {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.Block.tight > button {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.Block.tight .BlockTitle.stacked {
+  line-height: 1.05;
+}
+
 .Block.you {
   box-shadow: inset 0.25rem 0 0 var(--fc);
   padding-left: 0.875rem;

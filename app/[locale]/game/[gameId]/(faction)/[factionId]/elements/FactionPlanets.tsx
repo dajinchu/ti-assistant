@@ -67,7 +67,7 @@ export function FactionPlanetsBlock({
 
   return (
     <section
-      className={styles.Block}
+      className={`${styles.Block} ${styles.tight}`}
       style={{ "--fc": colors.color } as CSSProperties}
     >
       <button
