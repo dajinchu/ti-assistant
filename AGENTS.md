@@ -14,10 +14,10 @@ Always in this order: **faction emblem · player name · faction name**.
   for some of the faction. Use the `FactionName` / `FactionLabel` components
   and `useFactionDisplayNameObject` (`shortName`) rather than truncating
   strings in JS.
-- **Two lines** (only where the faction is the headline, e.g. the big
-  current-player `ActiveFrame`): faction name large in the faction colour on
-  the first line, player name smaller underneath. The emblem sits to the left
-  of both lines.
+- **Two lines** (where the faction is the headline and there is room: the big
+  current-player `ActiveFrame` and the TV Speaker Order column): faction name
+  large in the faction colour on the first line, player name smaller
+  underneath. The emblem sits to the left of both lines.
 - With no player name, show the faction short name alone.
 - Never show a faction name without its emblem.
 
