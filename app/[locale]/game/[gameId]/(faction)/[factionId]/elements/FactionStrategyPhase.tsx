@@ -1,4 +1,3 @@
-import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import {
   StrategyCardMini,
   strategyCardNumber,
@@ -10,10 +9,8 @@ import {
   useViewOnly,
 } from "../../../../../../../src/context/dataHooks";
 import { useActiveFactionId } from "../../../../../../../src/context/gameDataHooks";
-import TradeGoodSVG from "../../../../../../../src/icons/ui/TradeGood";
 import UndoSVG from "../../../../../../../src/icons/ui/Undo";
 import { useUndo } from "../../../../../../../src/util/api/undo";
-import { sortStrategyCards } from "../../../../../../../src/util/strategyCards";
 import { rem } from "../../../../../../../src/util/util";
 import { StrategyCardSelectList } from "../../../main/phase/strategy/StrategyPhase";
 import styles from "./Strategy.module.scss";
@@ -77,50 +74,6 @@ export default function FactionStrategyPhase({
           </button>
         </div>
       ) : null}
-      <CardList factionId={factionId} />
-    </div>
-  );
-}
-
-// The eight cards, read-only: who has each one, or what it is worth.
-function CardList({ factionId }: { factionId: FactionId }) {
-  const strategyCards = useStrategyCards();
-  const cards = sortStrategyCards(Object.values(strategyCards), true);
-  return (
-    <div className={styles.Cards}>
-      {cards.map((card) => {
-        const number = strategyCardNumber(card);
-        const tradeGoods = card.tradeGoods ?? 0;
-        const taken = !!card.faction || !!card.invalid;
-        return (
-          <div
-            key={card.id}
-            className={`${styles.Card} ${taken ? styles.taken : ""} ${
-              card.faction === factionId ? styles.mine : ""
-            }`}
-          >
-            <span className={styles.CardNumber}>
-              <StrategyCardMini number={number} height={34} faded={taken} />
-            </span>
-            <span className={styles.CardName}>{card.name}</span>
-            {card.faction ? (
-              <FactionLabel
-                factionId={card.faction}
-                layout="stacked"
-                iconSize={24}
-                className={styles.Holder}
-              />
-            ) : tradeGoods > 0 ? (
-              <span className={styles.Goods}>
-                {tradeGoods}
-                <span className={styles.GoodsIcon}>
-                  <TradeGoodSVG />
-                </span>
-              </span>
-            ) : null}
-          </div>
-        );
-      })}
     </div>
   );
 }
