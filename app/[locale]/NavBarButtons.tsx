@@ -8,9 +8,9 @@ import SettingsButton from "../../src/components/SettingsModal/SettingsButton";
 export default function NavBarButtons() {
   return (
     <div className="flexRow" style={{ gap: "0.25rem" }}>
-      <FactionQRButton />
       <UndoButtonWrapper />
       <MapButton />
+      <FactionQRButton />
       <SettingsButton />
     </div>
   );
