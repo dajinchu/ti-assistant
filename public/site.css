@@ -25,6 +25,7 @@
 
   /* Primary action (End Turn etc.): ivory, kept for the one thing to press. */
   --ivory: #f1e9d4;
+  --speaker-color: #d8343b;
   --primary-bg: var(--ivory);
   --primary-fg: #08090b;
   --primary-edge: #b9a97e;

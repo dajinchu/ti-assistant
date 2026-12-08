@@ -4,6 +4,8 @@ import AgendaTimer from "../../../../../../../src/components/AgendaTimer/AgendaT
 import Conditional from "../../../../../../../src/components/Conditional/Conditional";
 import FactionComponents from "../../../../../../../src/components/FactionComponents/FactionComponents";
 import FactionSelectRadialMenu from "../../../../../../../src/components/FactionSelectRadialMenu/FactionSelectRadialMenu";
+import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
+import SpeakerToken from "../../../../../../../src/components/SpeakerToken/SpeakerToken";
 import LabeledDiv from "../../../../../../../src/components/LabeledDiv/LabeledDiv";
 import MawOfWorlds from "../../../../../../../src/components/MawOfWorlds/MawOfWorlds";
 import ObjectiveRow from "../../../../../../../src/components/ObjectiveRow/ObjectiveRow";
@@ -266,7 +268,18 @@ function AgendaSteps() {
             style={{ justifyContent: "flex-start", whiteSpace: "nowrap" }}
           >
             <LabeledDiv
-              label={<FactionComponents.Name factionId={state.speaker} />}
+              label={
+                <span
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: rem(8),
+                  }}
+                >
+                  <SpeakerToken height={22} />
+                  <FactionLabel factionId={state.speaker} iconSize={22} />
+                </span>
+              }
               color={convertToFactionColor(factions[state.speaker]?.color)}
               borderColor={convertToFactionBorder(
                 factions[state.speaker]?.color,
