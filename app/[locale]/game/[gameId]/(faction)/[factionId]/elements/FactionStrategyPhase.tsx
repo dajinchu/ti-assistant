@@ -1,4 +1,3 @@
-import { CSSProperties } from "react";
 import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import {
   StrategyCardMini,
@@ -103,9 +102,10 @@ function CardList({ factionId }: { factionId: FactionId }) {
             className={`${styles.Card} ${taken ? styles.taken : ""} ${
               card.faction === factionId ? styles.mine : ""
             }`}
-            style={{ "--cc": `var(--sc-${number})` } as CSSProperties}
           >
-            <span className={styles.CardNumber}>{number}</span>
+            <span className={styles.CardNumber}>
+              <StrategyCardMini number={number} height={34} faded={taken} />
+            </span>
             <span className={styles.CardName}>{card.name}</span>
             {card.faction ? (
               <FactionLabel
