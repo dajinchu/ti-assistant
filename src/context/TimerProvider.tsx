@@ -1,6 +1,6 @@
 "use client";
 
-import { PropsWithChildren, use, useEffect } from "react";
+import { PropsWithChildren, use, useEffect, useRef } from "react";
 import {
   getKnownServerTimers,
   getUnsavedSeconds,
@@ -23,31 +23,40 @@ export default function TimerProvider({ children }: PropsWithChildren) {
 
   // Counted, so two components can run the same timer (e.g. the game clock)
   // without the first to unmount stopping it for the other.
-  const activeTimers: Map<string, number> = new Map();
-  let lastIncrease: number = Date.now();
-
-  function updateTimers(storedData: StoredGameData) {
-    const updatedTimers = structuredClone(storedData.timers ?? {});
-
-    for (const timer of activeTimers.keys()) {
-      const prevTimer = updatedTimers[timer] ?? 0;
-      updatedTimers[timer] = prevTimer + 1;
-    }
-    storedData.timers = updatedTimers;
-    return storedData;
-  }
+  // Refs, so a re-render can't hand out a new map that tick never reads.
+  const activeTimersRef = useRef<Map<string, number>>(new Map());
+  const activeTimers = activeTimersRef.current;
+  const lastIncreaseRef = useRef(Date.now());
 
   function tick() {
     const timers = databaseFns.getValue<Timers>("timers");
-    if (!timers || timers.paused) {
+    const now = Date.now();
+    if (!timers || timers.paused || activeTimers.size === 0) {
+      lastIncreaseRef.current = now;
       return;
     }
 
-    const timeDiffMillis = Date.now() - lastIncrease;
-    if (timeDiffMillis / 1000 > 1 && activeTimers.size > 0) {
-      lastIncrease = Date.now();
-      databaseFns.update(updateTimers, "CLIENT");
+    // Count whole elapsed seconds and carry the remainder, so the clock runs
+    // at real speed however late the interval fires. After a long gap (phone
+    // asleep, tab hidden) count nothing; the game clock catches up from the
+    // server's anchor instead.
+    const seconds = Math.floor((now - lastIncreaseRef.current) / 1000);
+    if (seconds < 1) {
+      return;
     }
+    if (seconds > 5) {
+      lastIncreaseRef.current = now;
+      return;
+    }
+    lastIncreaseRef.current += seconds * 1000;
+    databaseFns.update((storedData) => {
+      const updatedTimers = structuredClone(storedData.timers ?? {});
+      for (const timer of activeTimers.keys()) {
+        updatedTimers[timer] = (updatedTimers[timer] ?? 0) + seconds;
+      }
+      storedData.timers = updatedTimers;
+      return storedData;
+    }, "CLIENT");
   }
 
   function activateTimer(timer: string) {
@@ -66,7 +75,7 @@ export default function TimerProvider({ children }: PropsWithChildren) {
 
   function saveTimers(force: boolean) {
     // Don't update if we haven't updated the timers in over 10 seconds.
-    const timeDiffMillis = Date.now() - lastIncrease;
+    const timeDiffMillis = Date.now() - lastIncreaseRef.current;
     if (timeDiffMillis / 1000 > 10) {
       return;
     }

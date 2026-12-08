@@ -9,7 +9,7 @@
 export type TimerValues = Record<string, number>;
 
 // Keys in the timers document that are not timers.
-const NON_TIMER_KEYS = new Set(["paused", "deleteAt"]);
+const NON_TIMER_KEYS = new Set(["paused", "deleteAt", "gameSavedAt"]);
 
 export function getTimerValues(timers: Partial<Timers> | undefined) {
   const values: TimerValues = {};
@@ -22,6 +22,36 @@ export function getTimerValues(timers: Partial<Timers> | undefined) {
   return values;
 }
 
+// Longest gap between game clock saves while any device is counting (save
+// interval plus jitter), with room to spare. An older anchor means nobody was
+// counting, so the clock does not run on from it.
+const MAX_ANCHOR_AGE_MILLIS = 120 * 1000;
+
+/**
+ * The game clock as every device should show it: the last saved value plus the
+ * whole seconds since it was saved. Undefined when paused or when there is no
+ * recent save to count from.
+ */
+export function projectGameTime(
+  timers: Partial<Timers> | undefined,
+  nowMillis: number,
+): number | undefined {
+  const savedAt = timers?.gameSavedAt;
+  const game = timers?.game;
+  if (
+    timers?.paused ||
+    typeof savedAt !== "number" ||
+    typeof game !== "number"
+  ) {
+    return undefined;
+  }
+  const elapsed = nowMillis - savedAt;
+  if (elapsed > MAX_ANCHOR_AGE_MILLIS) {
+    return undefined;
+  }
+  return game + Math.max(0, Math.floor(elapsed / 1000));
+}
+
 /**
  * Merge a timers snapshot from the server into the local timers.
  *
@@ -29,6 +59,7 @@ export function getTimerValues(timers: Partial<Timers> | undefined) {
  * - Timers only known locally are kept (they have not been saved yet), unless
  *   the previous server snapshot had them, which means they were deleted.
  * - Non-timer fields (e.g. paused) come from the server.
+ * - The game clock is projected from the server's anchor when it has one.
  */
 export function mergeServerTimers(
   local: Partial<Timers> | undefined,
@@ -44,6 +75,12 @@ export function mergeServerTimers(
     } else if (!(key in prevServer)) {
       merged[key] = localValue;
     }
+  }
+  // The game clock follows the shared anchor rather than whichever device
+  // counted furthest, so devices that connected at different times agree.
+  const projected = projectGameTime(server, Date.now());
+  if (projected !== undefined) {
+    merged.game = projected;
   }
   return merged;
 }

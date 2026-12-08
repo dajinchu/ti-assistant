@@ -1,3 +1,4 @@
+import { projectGameTime } from "../../../../src/util/timerSync";
 import {
   DocumentData,
   DocumentReference,
@@ -197,9 +198,18 @@ export async function POST(
     gameTime: number;
   };
 
+  // While the game clock is running, the anchor gives the time every device
+  // is showing, so the action is stamped with that. Without an anchor, use the
+  // later time unless the passed in time is implausibly far ahead (devices save
+  // only about once a minute).
+  const projectedGameTime = projectGameTime(
+    timers as Partial<Timers>,
+    Date.now(),
+  );
   let gameTime = data.gameTime;
-  // Use the later time, unless the passed in time is more than 20 seconds after the server time.
-  if (gameTime < serverGameTime || gameTime - 20 > serverGameTime) {
+  if (projectedGameTime !== undefined) {
+    gameTime = projectedGameTime;
+  } else if (gameTime < serverGameTime || gameTime - 90 > serverGameTime) {
     gameTime = serverGameTime;
   }
 
@@ -772,6 +782,12 @@ function updateInTransaction(
     const timerUpdates: Record<string, any> = {
       paused: "DELETE",
     };
+    // Any action unpauses. Start the shared game clock from this action's time
+    // if it was paused or has no anchor yet.
+    if (projectGameTime(timers, Date.now()) === undefined) {
+      timerUpdates.game = gameTime;
+      timerUpdates.gameSavedAt = Date.now();
+    }
     if (
       data.action === "PLAY_COMPONENT" &&
       data.event.name === "Puppets of the Blade"

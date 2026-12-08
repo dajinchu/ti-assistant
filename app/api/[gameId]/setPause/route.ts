@@ -5,6 +5,7 @@ import {
   getTimersInTransaction,
 } from "../../../../server/util/fetch";
 import { getFirestoreAdmin } from "../../../../src/util/server";
+import { projectGameTime } from "../../../../src/util/timerSync";
 
 interface SetPauseData {
   paused: boolean;
@@ -29,12 +30,21 @@ export async function POST(
   try {
     await db.runTransaction(async (t) => {
       // Ensure that game exists.
-      await getTimersInTransaction(timerRef, t);
+      const timers = (await getTimersInTransaction(timerRef, t)) as Timers;
 
       const data = (await req.json()) as SetPauseData;
 
+      // Pausing fixes the game clock where it stands; unpausing starts counting
+      // again from now, not from when it was last saved.
+      const now = Date.now();
+      const game = data.paused
+        ? (projectGameTime(timers, now) ?? timers.game ?? 0)
+        : (timers.game ?? 0);
+
       t.update(timerRef, {
         paused: data.paused ?? FieldValue.delete(),
+        game,
+        gameSavedAt: now,
       });
     });
   } catch (e) {

@@ -45,7 +45,13 @@ export async function POST(
         return;
       }
 
-      t.update(timersRef, updates);
+      // Moving the game clock moves the anchor every device counts from.
+      t.update(
+        timersRef,
+        updates.game !== undefined
+          ? { ...updates, gameSavedAt: Date.now() }
+          : updates,
+      );
     });
   } catch (e) {
     console.log("Transaction failed", e);
