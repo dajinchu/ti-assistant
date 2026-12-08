@@ -302,7 +302,8 @@ button {
   box-sizing: border-box;
   background-color: var(--interactive-bg);
   color: var(--foreground-color);
-  padding: 0.25rem 0.5rem;
+  /* The original padding: pages built around it stay as dense as before. */
+  padding: 0.1875rem 0.3125rem;
   border-radius: 0.1875rem;
   box-shadow: 0 0.1875rem 0 var(--ledge-color);
   font-weight: 700;

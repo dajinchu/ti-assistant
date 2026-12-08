@@ -58,6 +58,8 @@ interface PickerSheetProps<T extends string = string> {
   items: PickerItem<T>[];
   onSelect: (id: T) => void;
   disabled?: boolean;
+  // A shorter trigger, for pickers that sit inside a small frame.
+  compact?: boolean;
 }
 
 export function PickerSheet<T extends string>({
@@ -65,6 +67,7 @@ export function PickerSheet<T extends string>({
   items,
   onSelect,
   disabled,
+  compact,
 }: PickerSheetProps<T>) {
   const [open, setOpen] = useState(false);
 
@@ -72,7 +75,7 @@ export function PickerSheet<T extends string>({
     <>
       <button
         type="button"
-        className={styles.Trigger}
+        className={`${styles.Trigger} ${compact ? styles.compact : ""}`}
         onClick={() => setOpen(true)}
         disabled={disabled}
         aria-haspopup="dialog"

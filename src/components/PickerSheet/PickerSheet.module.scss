@@ -17,6 +17,12 @@ button.Trigger {
   box-shadow: inset 0 0 0 1px var(--panel-4);
 }
 
+button.Trigger.compact {
+  min-height: 2.25rem;
+  padding: 0.1875rem 0.625rem;
+  font-size: 1rem;
+}
+
 .Chevron {
   flex: none;
   width: 0.5rem;

@@ -1092,7 +1092,15 @@ function FactionSelect({
       rightLabel={isSpeaker ? <Strings.Speaker /> : undefined}
       color={factionColor}
       borderColor={borderColor}
-      style={{ width: mobile ? "100%" : "28vw", minWidth: rem(260) }}
+      style={
+        mobile
+          ? // Room for the name field so it clears the slot above.
+            { width: "100%", minWidth: rem(260), marginTop: rem(10) }
+          : { width: "28vw", minWidth: rem(260) }
+      }
+      innerStyle={
+        mobile ? { padding: `${rem(14)} ${rem(8)} ${rem(8)}` } : undefined
+      }
     >
       {faction.id ? (
         <div
@@ -1204,6 +1212,7 @@ function FactionSelect({
                   };
                 })}
                 onSelect={(id) => selectFaction(id)}
+                compact
               />
             ) : (
               <ClientOnlyHoverMenu
