@@ -181,3 +181,36 @@ button.Strip:not(:disabled):active {
   margin-right: 0.375rem;
   color: #5fd38d;
 }
+
+// End Turn and Take Another Action, pinned in the dock on your own turn.
+.DockActions {
+  padding: 0.5rem 0.875rem;
+}
+
+.DockActions:empty {
+  display: none;
+}
+
+.DockActions [class*="__NextRow"] {
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
+.DockActions [class*="__NextRow"] > button {
+  min-height: 3rem;
+  white-space: nowrap;
+}
+
+.DockActions [class*="__NextRow"] > button:first-child {
+  flex: 3 1 0;
+}
+
+.DockActions [class*="__NextRow"] > button:not(:first-child) {
+  flex: 2 1 0;
+}
+
+// Overrides the inline size the main screen uses, so both fit a narrow phone.
+.DockActions [class*="__NextRow"] > button:not(:first-child) {
+  font-size: 1rem !important;
+  padding-inline: 0.5rem !important;
+}

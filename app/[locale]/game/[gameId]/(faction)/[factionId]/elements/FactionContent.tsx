@@ -19,6 +19,9 @@ import { useWakeLock } from "../../../../../../../src/util/useWakeLock";
 import PhaseLine from "../../../../../../../src/components/PhaseLine/PhaseLine";
 import strip from "./Strip.module.scss";
 import { useGameClock } from "../../../../../../../src/components/GameTimer/GameTimer";
+import { usePhase } from "../../../../../../../src/context/stateDataHooks";
+import { useSelectedAction } from "../../../../../../../src/context/actionLogDataHooks";
+import { NextPlayerButtons } from "../../../main/phase/action/ActionPhase";
 
 function NavItem({
   id,
@@ -65,6 +68,8 @@ export default function FactionContent({
   const options = useOptions();
   const stripState = useStripState(factionId);
   const factionColors = useFactionColors(factionId);
+  const phase = usePhase();
+  const selectedAction = useSelectedAction();
   // Phones sit on the table between turns; don't let them lock.
   useWakeLock();
   // Keep this device's clocks running, not just jumping on the TV's saves.
@@ -100,10 +105,20 @@ export default function FactionContent({
     setTabState(tab);
   }
 
+  // On your own turn the Turn tab's strip is empty: End Turn takes its place,
+  // so it is always in reach however long the page is.
+  const dockTurnActions =
+    tabShown === "turn" &&
+    stripState?.kind === "turn" &&
+    phase === "ACTION" &&
+    !!selectedAction;
+
   return (
     <div
       className={`${styles.Content} ${
-        visibleStrip(stripState, tabShown === "turn") ? styles.HasStrip : ""
+        visibleStrip(stripState, tabShown === "turn") || dockTurnActions
+          ? styles.HasStrip
+          : ""
       }`}
       style={
         navHeight ? ({ "--nav-h": `${navHeight}px` } as CSSProperties) : {}
@@ -215,6 +230,11 @@ export default function FactionContent({
           goToTurn={() => setTabShown("turn")}
           onTurnTab={tabShown === "turn"}
         />
+        {dockTurnActions ? (
+          <div className={strip.DockActions}>
+            <NextPlayerButtons activeFactionId={factionId} />
+          </div>
+        ) : null}
       </div>
     </div>
   );

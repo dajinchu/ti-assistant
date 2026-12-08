@@ -12,7 +12,6 @@ import { useCombatHelperAutoOpen } from "../../../../../../../src/components/Com
 import {
   AdditionalActions,
   FactionActionButtons,
-  NextPlayerButtons,
 } from "../../../main/phase/action/ActionPhase";
 
 export default function FactionActionPhase({
@@ -65,11 +64,7 @@ export default function FactionActionPhase({
         )}
         <GiveNotes factionId={factionId} />
       </div>
-      {selectedAction ? (
-        <div className="flexRow" style={{ width: "100%" }}>
-          <NextPlayerButtons activeFactionId={factionId} />
-        </div>
-      ) : null}
+      {/* End Turn lives in the bottom dock (FactionContent). */}
     </>
   );
 }
