@@ -1,18 +1,7 @@
-import React, {
-  PropsWithChildren,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
-import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
+import React, { PropsWithChildren, useState } from "react";
 import ActiveFrame from "../../../../../../../src/components/ActiveFrame/ActiveFrame";
-import {
-  StrategyCardBig,
-  strategyCardNumber,
-} from "../../../../../../../src/components/StrategyCardMark/StrategyCardMark";
 import TimerDisplay from "../../../../../../../src/components/TimerDisplay/TimerDisplay";
 import { useDisplayedTurnTime } from "../../../../../../../src/components/TurnTimer/TurnTimer";
-import TradeGoodSVG from "../../../../../../../src/icons/ui/TradeGood";
 import { FormattedMessage, useIntl } from "react-intl";
 import FancyFactionDiv from "../../../../../../../src/components/FactionCard/FactionCard";
 import FactionComponents from "../../../../../../../src/components/FactionComponents/FactionComponents";
@@ -30,7 +19,6 @@ import {
 import {
   useAllFactionColors,
   useFactionColors,
-  useFactionDisplayNameObject,
   useFactionHasTech,
 } from "../../../../../../../src/context/factionDataHooks";
 import {
@@ -447,182 +435,6 @@ function InfoContent({ children }: PropsWithChildren) {
 }
 
 export function StrategyCardSelectList({ mobile }: { mobile: boolean }) {
-  if (!mobile) {
-    return <StrategyCardPicker />;
-  }
-  return <CompactStrategyCardSelectList mobile={mobile} />;
-}
-
-function HolderTag({ factionId }: { factionId: FactionId }) {
-  const colors = useFactionColors(factionId);
-  const names = useFactionDisplayNameObject(factionId);
-  return (
-    <div
-      className={styles.Holder}
-      style={{ "--fb": colors.color } as React.CSSProperties}
-    >
-      <span className={styles.HolderIcon}>
-        <FactionIcon factionId={factionId} size={22} />
-      </span>
-      <div className={styles.HolderText}>
-        <div className={styles.HolderFaction} style={{ color: colors.color }}>
-          {names.shortName}
-        </div>
-        {names.playerName ? (
-          <div className={styles.HolderPlayer}>{names.playerName}</div>
-        ) : null}
-      </div>
-    </div>
-  );
-}
-
-// On wide screens the grid is limited by width, not height, so the cards are
-// drawn taller to fill the rest of the screen: the extra height (in card
-// viewBox units) that makes two rows reach the bottom of the viewport.
-const CARD_GRID_GAP = 12;
-const CARD_GRID_BOTTOM = 24;
-const MAX_CARD_ASPECT = 2.3;
-
-function useCardExtraHeight() {
-  const gridRef = useRef<HTMLDivElement>(null);
-  const [extra, setExtra] = useState(0);
-
-  useLayoutEffect(() => {
-    const grid = gridRef.current;
-    if (!grid) {
-      return;
-    }
-    const measure = () => {
-      // Below the two-column breakpoint the cards keep their own shape.
-      if (window.innerWidth <= 900) {
-        setExtra(0);
-        return;
-      }
-      const top = grid.getBoundingClientRect().top + window.scrollY;
-      const rowHeight =
-        (window.innerHeight - top - CARD_GRID_BOTTOM - CARD_GRID_GAP) / 2;
-      const colWidth = (grid.clientWidth - 3 * CARD_GRID_GAP) / 4;
-      if (colWidth <= 0) {
-        return;
-      }
-      const aspect = Math.min(
-        Math.max(rowHeight / colWidth, 1.25),
-        MAX_CARD_ASPECT,
-      );
-      setExtra(Math.round(400 * aspect - 500));
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(grid);
-    window.addEventListener("resize", measure);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, []);
-
-  return { gridRef, extra };
-}
-
-// The eight strategy cards, as the printed cards: trade goods on the ones
-// still available, the holder on the ones taken.
-function StrategyCardPicker() {
-  const dataUpdate = useDataUpdate();
-  const checksAndBalancesAgenda = useAgenda("Checks and Balances");
-  const activeFactionId = useActiveFactionId();
-  const strategyCards = useStrategyCards();
-  const viewOnly = useViewOnly();
-
-  const orderedStrategyCards = sortStrategyCards(
-    Object.values(strategyCards),
-    /* ignoreZero */ true,
-  );
-
-  const checksAndBalances =
-    !!checksAndBalancesAgenda && !!checksAndBalancesAgenda.passed;
-
-  const { gridRef, extra } = useCardExtraHeight();
-
-  return (
-    <div className={styles.CardGrid} ref={gridRef}>
-      {orderedStrategyCards.map((card) => {
-        const taken = !!card.faction || !!card.invalid;
-        const canPick =
-          !checksAndBalances &&
-          !card.faction &&
-          !!activeFactionId &&
-          !card.invalid &&
-          !viewOnly;
-        const tradeGoods = card.tradeGoods ?? 0;
-        return (
-          <StrategyCardBig
-            key={card.id}
-            number={strategyCardNumber(card)}
-            name={card.name}
-            faded={taken}
-            extra={extra}
-            onClick={
-              canPick && activeFactionId
-                ? () =>
-                    dataUpdate(
-                      Events.AssignStrategyCardEvent(
-                        activeFactionId,
-                        card.id,
-                        activeFactionId,
-                      ),
-                    )
-                : undefined
-            }
-            upper={
-              !card.faction && tradeGoods > 0 ? (
-                <div className={styles.TradeGoods}>
-                  {tradeGoods <= 4 ? (
-                    Array.from({ length: tradeGoods }).map((_, i) => (
-                      <div key={i} className={styles.TradeGood}>
-                        <TradeGoodSVG />
-                      </div>
-                    ))
-                  ) : (
-                    <>
-                      <span>{tradeGoods}</span>
-                      <div className={styles.TradeGood}>
-                        <TradeGoodSVG />
-                      </div>
-                    </>
-                  )}
-                </div>
-              ) : null
-            }
-            lower={
-              card.faction ? (
-                <HolderTag factionId={card.faction} />
-              ) : (
-                <ChecksAndBalancesMenu
-                  factionId={activeFactionId}
-                  strategyCards={orderedStrategyCards}
-                  onSelect={(factionId) => {
-                    if (!activeFactionId) {
-                      return;
-                    }
-                    dataUpdate(
-                      Events.AssignStrategyCardEvent(
-                        factionId,
-                        card.id,
-                        activeFactionId,
-                      ),
-                    );
-                  }}
-                />
-              )
-            }
-          />
-        );
-      })}
-    </div>
-  );
-}
-
-function CompactStrategyCardSelectList({ mobile }: { mobile: boolean }) {
   const dataUpdate = useDataUpdate();
   const checksAndBalancesAgenda = useAgenda("Checks and Balances");
   const activeFactionId = useActiveFactionId();
