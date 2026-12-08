@@ -11835,10 +11835,6 @@
     "defaultMessage": "{count, plural, one {Directive} other {Directives}}",
     "description": "Agenda cards that do not have an ongoing effect."
   },
-  "tKww3Z": {
-    "defaultMessage": "Tap again to undo",
-    "description": "Label on the undo button after the first tap; tapping again undoes the last action."
-  },
   "tRSmnH": {
     "defaultMessage": "By tech",
     "description": "Switch that lists every owned tech with the players who own it."

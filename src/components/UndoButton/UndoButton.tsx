@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect } from "react";
 import { useIntl } from "react-intl";
 import { useActionLog } from "../../context/dataHooks";
 import UndoSVG from "../../icons/ui/Undo";
@@ -21,13 +21,6 @@ export default function UndoButton({ gameId }: { gameId: string }) {
   const newestTimestamp = newest?.timestampMillis;
   const newestAction = newest?.data.action;
   const logLength = actionLog?.length ?? 0;
-  // Two taps: the first arms the button, the second undoes. It disarms itself
-  // after a few seconds.
-  const [armed, setArmed] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-
-  useEffect(() => () => clearTimeout(timer.current), []);
-
   // Drop the redo stack when the game changes or someone else acts.
   useEffect(() => {
     syncRedoWithLog(
@@ -96,39 +89,13 @@ export default function UndoButton({ gameId }: { gameId: string }) {
         width: rem(32),
         height: rem(32),
         fontSize: "1rem",
-        ...(armed
-          ? {
-              backgroundColor: "var(--ivory)",
-              "--foreground-color": "var(--primary-fg)",
-              boxShadow: "0 0 0 2px var(--ivory)",
-            }
-          : {}),
       }}
-      aria-pressed={armed}
-      aria-label={
-        armed
-          ? intl.formatMessage({
-              id: "tKww3Z",
-              description:
-                "Label on the undo button after the first tap; tapping again undoes the last action.",
-              defaultMessage: "Tap again to undo",
-            })
-          : intl.formatMessage({
-              id: "MT9r3I",
-              description: "Label on a button that undoes the last action.",
-              defaultMessage: "Undo",
-            })
-      }
-      onClick={() => {
-        clearTimeout(timer.current);
-        if (armed) {
-          setArmed(false);
-          undo(gameId);
-          return;
-        }
-        setArmed(true);
-        timer.current = setTimeout(() => setArmed(false), 3000);
-      }}
+      aria-label={intl.formatMessage({
+        id: "MT9r3I",
+        description: "Label on a button that undoes the last action.",
+        defaultMessage: "Undo",
+      })}
+      onClick={() => undo(gameId)}
     >
       <div className="flexRow" style={{ width: rem(24), height: rem(24) }}>
         <UndoSVG />
