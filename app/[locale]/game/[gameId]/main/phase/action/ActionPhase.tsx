@@ -216,6 +216,18 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
     }
   }
 
+  // Narrow screens lay these out on a six-column grid: unused strategy cards
+  // share the top row, the other actions share the row below.
+  const unusedCards = getStrategyCardsForFaction(
+    strategyCards,
+    factionId,
+  ).filter((card) => !card.used);
+  const canPass = canFactionPass(factionId);
+  const cardSpan = {
+    "--span": unusedCards.length === 1 ? 6 : unusedCards.length === 2 ? 3 : 2,
+  } as CSSProperties;
+  const restSpan = { "--span": canPass ? 2 : 3 } as CSSProperties;
+
   return (
     // Wrap rather than make narrow screens scroll sideways.
     <ChipGroup
@@ -233,6 +245,7 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
             fontSize={18}
             toggleFn={() => toggleAction(card.id)}
             disabled={viewOnly}
+            style={cardSpan}
           >
             <span className={styles.CardChip}>
               <StrategyCardNumber number={strategyCardNumber(card)} />
@@ -246,6 +259,7 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
         fontSize={18}
         toggleFn={() => toggleAction("Tactical")}
         disabled={viewOnly}
+        style={restSpan}
       >
         <FormattedMessage
           id="/KXhGz"
@@ -258,6 +272,7 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
         fontSize={18}
         toggleFn={() => toggleAction("Component")}
         disabled={viewOnly}
+        style={restSpan}
       >
         <FormattedMessage
           id="43UU69"
@@ -265,12 +280,13 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
           defaultMessage="Component"
         />
       </Chip>
-      {canFactionPass(factionId) ? (
+      {canPass ? (
         <Chip
           selected={selectedAction === "Pass"}
           fontSize={18}
           toggleFn={() => toggleAction("Pass")}
           disabled={viewOnly}
+          style={restSpan}
         >
           <FormattedMessage
             id="7ECd6J"

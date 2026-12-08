@@ -253,16 +253,19 @@
   }
 }
 
-// Narrow screens: the action options form an even two-column grid.
+// Narrow screens: strategy cards on top, the other actions on the row below,
+// each row splitting its width evenly. Spans come from the component.
 @media only screen and (max-width: 60rem) {
   .ActionPicker.ActionPicker {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: minmax(2.75rem, auto);
     gap: 0.125rem;
     width: 100%;
   }
 
   .ActionPicker > * {
+    grid-column: span var(--span, 3);
     justify-content: center;
     min-width: 0;
   }
