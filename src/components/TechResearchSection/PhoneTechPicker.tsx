@@ -34,7 +34,12 @@ export default function PhoneTechPicker({
   label,
   techs,
   selectTech,
+  compact,
+  triggerClassName,
 }: {
+  // A small trigger, for a header.
+  compact?: boolean;
+  triggerClassName?: string;
   factionId: FactionId;
   ignorePrereqs?: boolean;
   label: string;
@@ -115,6 +120,8 @@ export default function PhoneTechPicker({
       label={label}
       items={items}
       disabled={viewOnly}
+      compact={compact}
+      triggerClassName={triggerClassName}
       onSelect={(id) => {
         const tech = byId.get(id);
         if (tech) {

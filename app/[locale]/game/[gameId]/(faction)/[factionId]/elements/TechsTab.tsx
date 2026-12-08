@@ -3,7 +3,6 @@ import { FormattedMessage, useIntl } from "react-intl";
 import { AddTechList } from "../../../../../../../src/AddTechList";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
 import { ModalContent } from "../../../../../../../src/components/Modal/Modal";
-import TechIcon from "../../../../../../../src/components/TechIcon/TechIcon";
 import { ModalContext } from "../../../../../../../src/context/contexts";
 import {
   useTechs,
@@ -129,11 +128,6 @@ export function FactionTechBlock({
     .map((id) => techs[id])
     .filter((tech): tech is Tech => !!tech);
 
-  const counts: Record<string, number> = {};
-  for (const tech of owned) {
-    counts[tech.type] = (counts[tech.type] ?? 0) + 1;
-  }
-
   const byName = (a: Tech, b: Tech) => a.name.localeCompare(b.name);
   const sections: Tech[][] = [
     ...COLOURS.map((type) =>
@@ -210,34 +204,25 @@ export function FactionTechBlock({
             </span>
           ) : null}
         </div>
-        <div className={styles.Counts}>
-          {COLOURS.map((type) => (
-            <span key={type} className={counts[type] ? "" : styles.zero}>
-              <TechIcon type={type} size={14} />
-              {counts[type] ?? 0}
-            </span>
-          ))}
-          <span className={counts.UPGRADE ? "" : styles.zero}>
-            <TechIcon type="UPGRADE" size={14} />
-            {counts.UPGRADE ?? 0}
-          </span>
-        </div>
+        {isYou && phone ? (
+          // Opens the research sheet: every tech, grouped by colour.
+          <PhoneTechPicker
+            factionId={factionId}
+            label={intl.formatMessage({
+              id: "3qIvsL",
+              description: "Label on a hover menu used to research tech.",
+              defaultMessage: "Research Tech",
+            })}
+            techs={Object.values(researchable())}
+            compact
+            triggerClassName={styles.HeadResearch}
+            selectTech={(tech) =>
+              dataUpdate(Events.AddTechEvent(factionId, tech.id))
+            }
+          />
+        ) : null}
       </header>
-      {isYou && phone ? (
-        // Every tech one tap away, grouped by colour, unmet prereqs dimmed.
-        <PhoneTechPicker
-          factionId={factionId}
-          label={intl.formatMessage({
-            id: "3qIvsL",
-            description: "Label on a hover menu used to research tech.",
-            defaultMessage: "Research Tech",
-          })}
-          techs={Object.values(researchable())}
-          selectTech={(tech) =>
-            dataUpdate(Events.AddTechEvent(factionId, tech.id))
-          }
-        />
-      ) : isYou ? (
+      {isYou && !phone ? (
         <div className={styles.BlockAction}>
           <button onClick={openResearch} disabled={viewOnly}>
             <FormattedMessage
