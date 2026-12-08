@@ -20,7 +20,6 @@ import {
 import {
   useFinalPhase,
   usePhase,
-  useSpeaker,
 } from "../../../../../../src/context/stateDataHooks";
 import Conditional from "../../../../../../src/components/Conditional/Conditional";
 import {
@@ -33,7 +32,6 @@ import { StaticFactionTimer } from "../../../../../../src/Timer";
 import { SummaryLabel } from "../../../../../../src/util/settings";
 import { rem } from "../../../../../../src/util/util";
 import styles from "./SummaryColumn.module.scss";
-import SpeakerToken from "../../../../../../src/components/SpeakerToken/SpeakerToken";
 import FactionLabel from "../../../../../../src/components/FactionLabel/FactionLabel";
 
 const FactionPanel = dynamic(
@@ -106,7 +104,6 @@ function FactionDiv({ factionId }: { factionId: FactionId }) {
   const activeFactionId = useActiveFactionId();
   const { settings } = use(SettingsContext);
   const showsObjectives = useShowsObjectiveSummary();
-  const isSpeaker = useSpeaker() === factionId;
 
   const fadeFaction = phase !== "END" && isPassed;
   const isActive = phase !== "END" && activeFactionId === factionId;
@@ -127,10 +124,7 @@ function FactionDiv({ factionId }: { factionId: FactionId }) {
             label={settings["fs-left-label"]}
           />
           {/* The list is in speaker order, so the first row is the speaker. */}
-          <span
-            className={`${styles.RowRight} ${isSpeaker ? styles.Speaker : ""}`}
-          >
-            {isSpeaker ? <SpeakerToken height={24} /> : null}
+          <span className={styles.RowRight}>
             <FactionSummaryLabel
               factionId={factionId}
               options={options}

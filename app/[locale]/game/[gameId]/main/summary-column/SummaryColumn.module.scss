@@ -83,14 +83,6 @@
   color: var(--muted-text);
 }
 
-// The speaker token sits above the timer.
-.RowRight.Speaker {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.5rem;
-}
-
 .Tag {
   display: inline-flex;
   align-items: center;
