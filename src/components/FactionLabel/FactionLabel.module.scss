@@ -51,3 +51,12 @@
   color: currentColor;
   opacity: 0.55;
 }
+
+// Only the player name gives way; the faction short name never ellipsizes.
+.inline .Faction {
+  flex: none;
+}
+
+.inline .Player {
+  min-width: 0;
+}

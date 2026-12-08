@@ -5,7 +5,9 @@ import GiveNotes from "./GiveNotes";
 import SecondaryPrompt, { isStrategyCardAction } from "./SecondaryPrompt";
 import StrategyPanels, { hasPhoneStrategyPanels } from "./StrategyPanels";
 import TurnBanner from "./TurnBanner";
+import InitiativeList from "./InitiativeList";
 import WaitingCard from "./WaitingCard";
+import { useIsFactionPassed } from "../../../../../../../src/context/factionDataHooks";
 import { useCombatHelperAutoOpen } from "../../../../../../../src/components/CombatHelper/useCombatHelperAutoOpen";
 import {
   AdditionalActions,
@@ -21,6 +23,7 @@ export default function FactionActionPhase({
   useCombatHelperAutoOpen(factionId);
   const activeFactionId = useActiveFactionId();
   const selectedAction = useSelectedAction();
+  const passed = useIsFactionPassed(factionId);
 
   if (!activeFactionId) {
     return null;
@@ -34,7 +37,11 @@ export default function FactionActionPhase({
           <SecondaryPrompt factionId={factionId} action={selectedAction} />
         ) : null}
         <CombatBanner factionId={factionId} />
-        <WaitingCard activeFactionId={activeFactionId} />
+        {passed ? (
+          <InitiativeList activeFactionId={activeFactionId} />
+        ) : (
+          <WaitingCard activeFactionId={activeFactionId} />
+        )}
       </>
     );
   }
