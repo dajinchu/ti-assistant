@@ -52,7 +52,9 @@ export function StrategyCardElement({
           faded={!active}
         />
       </div>
-      <div style={{ color: textColor }}>{card.name}</div>
+      <div className={styles.Name} style={{ color: textColor }}>
+        {card.name}
+      </div>
       {card.faction ? (
         <>
           <div
