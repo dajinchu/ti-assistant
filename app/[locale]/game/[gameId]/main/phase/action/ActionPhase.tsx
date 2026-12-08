@@ -1876,32 +1876,27 @@ function InitiativeBlock({
       } ${compact ? styles.compact : ""}`}
       style={{ "--fc": colors.color } as CSSProperties}
     >
-      {/* The card stands in for the initiative number. */}
-      <div className={styles.InitiativeIcons}>
-        {cards.map((card) => (
-          <StrategyCardMini
-            key={card.id}
-            number={strategyCardNumber(card)}
-            height={compact ? 34 : 44}
-            played={!!card.used}
-          />
-        ))}
-      </div>
       <div className={styles.InitiativeBody}>
         <div className={styles.InitiativeFaction}>
           <FactionIcon factionId={factionId} size={compact ? 16 : 18} />
           <FactionLabel factionId={factionId} />
         </div>
-        <div className={styles.InitiativeNames}>
-          {cards.map((card) => (
-            <span
+        {cards.map((card) => {
+          const used = !!card.used;
+          return (
+            <div
               key={card.id}
-              className={`${styles.CardName} ${card.used ? styles.used : ""}`}
+              className={`${styles.InitiativeCard} ${used ? styles.used : ""}`}
             >
-              {card.name}
-            </span>
-          ))}
-        </div>
+              <StrategyCardMini
+                number={strategyCardNumber(card)}
+                height={compact ? 26 : 34}
+                played={used}
+              />
+              <span className={styles.CardName}>{card.name}</span>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
