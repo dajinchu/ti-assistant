@@ -613,36 +613,22 @@ function PlayerActions({
   randomFactions,
   disableRandomizeFactions,
   reset,
-  split,
 }: {
   randomSpeaker: () => void;
   randomFactions: () => void;
   disableRandomizeFactions: boolean;
   reset: () => void;
-  // Spell out "Randomize speaker" / "Randomize factions" (big screen).
-  split?: boolean;
 }) {
   return (
     <div className={styles.PlayerActions}>
-      {split ? null : (
-        <span className={styles.Key}>
-          <FormattedMessage
-            id="x42AMg"
-            description="Label for a section that involves randomly selecting things."
-            defaultMessage="Randomize"
-          />
-        </span>
-      )}
+      <span className={styles.Key}>
+        <FormattedMessage
+          id="x42AMg"
+          description="Label for a section that involves randomly selecting things."
+          defaultMessage="Randomize"
+        />
+      </span>
       <button type="button" className={styles.Small} onClick={randomSpeaker}>
-        {split ? (
-          <>
-            <FormattedMessage
-              id="x42AMg"
-              description="Label for a section that involves randomly selecting things."
-              defaultMessage="Randomize"
-            />{" "}
-          </>
-        ) : null}
         <Strings.Speaker />
       </button>
       <button
@@ -651,15 +637,6 @@ function PlayerActions({
         onClick={randomFactions}
         disabled={disableRandomizeFactions}
       >
-        {split ? (
-          <>
-            <FormattedMessage
-              id="x42AMg"
-              description="Label for a section that involves randomly selecting things."
-              defaultMessage="Randomize"
-            />{" "}
-            </>
-        ) : null}
         <FormattedMessage
           id="r2htpd"
           description="Text on a button that will randomize factions."
@@ -1770,7 +1747,6 @@ export default function SetupPage() {
       <div className={styles.SetupGrid}>
         <div className={styles.Side}>
           <div className={styles.SideTop}>
-            {title}
             <LabeledDiv label={gameLabel}>
               <GameOptions {...optionProps} />
             </LabeledDiv>
@@ -1847,7 +1823,6 @@ export default function SetupPage() {
           <div className={styles.SideTop}>
           <LabeledDiv label={playersLabel}>
             <PlayerActions
-              split
               randomSpeaker={randomSpeaker}
               randomFactions={randomFactions}
               disableRandomizeFactions={disableRandomizeFactionButton()}

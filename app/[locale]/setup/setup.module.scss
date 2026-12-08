@@ -481,6 +481,18 @@ button.StartButton {
     row-gap: 0.375rem;
   }
 
+  // Expansions label inline with its toggles, to keep the Game panel short.
+  .Side .Stack {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.5rem;
+
+    .Chips {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+
   .SeatTop,
   .SeatBottom {
     width: 22rem;
