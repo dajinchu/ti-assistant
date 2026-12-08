@@ -190,30 +190,28 @@ export default function PlanetRow({
             flexDirection: "row",
             flexBasis: "50%",
             alignItems: "center",
-            isolation: "isolate",
+            gap: rem(6),
+            minWidth: 0,
           }}
         >
           <div
             style={{
               fontFamily: "var(--main-font)",
+              minWidth: 0,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
             }}
           >
             {planet.name}
           </div>
-          <div
-            style={{
-              position: "relative",
-              top: rem(-4),
-              marginLeft: rem(-12),
-              opacity: "60%",
-              height: rem(28),
-              zIndex: -1,
-            }}
-          >
+          {/* Beside the name, not tucked under it: overlapping hid the end of
+              the name behind faction emblems. */}
+          <div style={{ display: "flex", flex: "none", opacity: "80%" }}>
             <PlanetIcon
               types={planet.types}
               factionId={planet.faction}
-              size={28}
+              size={22}
               relic={planet.id === "The Triad"}
             />
           </div>
