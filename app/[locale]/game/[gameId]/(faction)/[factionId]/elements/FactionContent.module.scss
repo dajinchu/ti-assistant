@@ -134,15 +134,22 @@
     background-color: transparent;
   }
 
+  // Selected: a bar along the top edge, a lifted background, full-strength
+  // icon and bolder label; the rest stay dim.
   .NavItem.selected,
   .NavItem.selected:not(:disabled):hover {
-    background-color: transparent;
-    box-shadow: none;
+    background-color: var(--panel-3);
+    box-shadow: inset 0 0.1875rem 0 var(--ivory, var(--foreground-color));
     color: var(--ivory, var(--foreground-color));
+    font-weight: 800;
   }
 
   .NavItem.selected .NavIcon {
     opacity: 1;
+  }
+
+  .NavItem:not(.selected) .NavIcon {
+    opacity: 0.45;
   }
 
   // In a Safari tab, use a solid colour: Safari tints the area around its
