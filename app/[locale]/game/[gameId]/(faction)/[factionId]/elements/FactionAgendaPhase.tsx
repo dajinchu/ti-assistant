@@ -41,6 +41,8 @@ import { rem } from "../../../../../../../src/util/util";
 import { computeVotes } from "../../../main/phase/agenda/AgendaPhase";
 import InfluenceCard, { useNeedsInfluence } from "./InfluenceCard";
 import { AgendaCard, VoteCard } from "./VoteCard";
+import { useCurrentVoter } from "./turnOrder";
+import WaitingCard from "./WaitingCard";
 import WhensAfters from "./WhensAfters";
 
 function AgendaBody({ factionId }: { factionId: FactionId }) {
@@ -378,8 +380,12 @@ export default function FactionAgendaPhase({
   // The confirm prompt stays on top until answered, with the agenda below it.
   // Otherwise, once an agenda is up, influence lives inside the vote card.
   const standalone = needsInfluence || !hasAgenda;
+  const currentVoter = useCurrentVoter();
   return (
     <>
+      {currentVoter && currentVoter !== factionId ? (
+        <WaitingCard activeFactionId={currentVoter} showTime={false} />
+      ) : null}
       {standalone ? <InfluenceCard factionId={factionId} /> : null}
       <AgendaBody factionId={factionId} />
     </>

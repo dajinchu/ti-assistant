@@ -115,8 +115,10 @@ function ActionLabel({ action }: { action: Action }) {
 // are doing, and how long they have had.
 export default function WaitingCard({
   activeFactionId,
+  showTime = true,
 }: {
   activeFactionId: FactionId;
+  showTime?: boolean;
 }) {
   const turnTime = useDisplayedTurnTime();
   const colors = useFactionColors(activeFactionId);
@@ -128,7 +130,7 @@ export default function WaitingCard({
     >
       <FactionLabel factionId={activeFactionId} iconSize={26} />
       <Doing activeFactionId={activeFactionId} />
-      {turnTime ? (
+      {showTime && turnTime ? (
         <TimerDisplay
           time={turnTime.time}
           hideHours

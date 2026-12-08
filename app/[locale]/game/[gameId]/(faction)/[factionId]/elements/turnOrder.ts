@@ -1,4 +1,6 @@
 import { useMemoizedGameDataValue } from "../../../../../../../src/context/dataHooks";
+import { getCurrentTurnLogEntries } from "../../../../../../../src/util/api/actionLog";
+import { getFactionVotes } from "../../../../../../../src/util/actionLog";
 import { sortStrategyCards } from "../../../../../../../src/util/strategyCards";
 import { Optional } from "../../../../../../../src/util/types/types";
 
@@ -7,7 +9,8 @@ import { Optional } from "../../../../../../../src/util/types/types";
 // players who have passed; "PASSED" when this faction has passed. Strategy
 // phase: speaker (pick) order, wrapping for the second pick at three or four
 // players. Undefined when there is no active player or this faction has no
-// turn left.
+// turn left. Agenda phase, once voting starts: voting order, starting with
+// the first player who has not voted yet.
 export function useTurnQueue(factionId: FactionId) {
   return useMemoizedGameDataValue<GameData, Optional<FactionId[] | "PASSED">>(
     "",
@@ -15,6 +18,9 @@ export function useTurnQueue(factionId: FactionId) {
     (data) => {
       if (data.state.phase === "STRATEGY") {
         return strategyQueue(data, factionId);
+      }
+      if (data.state.phase === "AGENDA") {
+        return votingQueue(data, factionId);
       }
       if (data.factions[factionId]?.passed) {
         return "PASSED";
@@ -87,4 +93,66 @@ function strategyQueue(
     }
   }
   return undefined;
+}
+
+// Voting order: Argent Flight first, then clockwise from the speaker's left,
+// with the speaker last. Same order as the main screen's voting column.
+function votingOrder(data: GameData): FactionId[] {
+  const speakerOrder = data.factions[data.state.speaker]?.order ?? 1;
+  return Object.values(data.factions)
+    .flatMap((faction) => (faction ? [faction] : []))
+    .sort((a, b) => {
+      if (a.id === "Argent Flight") {
+        return -1;
+      }
+      if (b.id === "Argent Flight") {
+        return 1;
+      }
+      if (a.order === speakerOrder) {
+        return 1;
+      }
+      if (b.order === speakerOrder) {
+        return -1;
+      }
+      if (a.order > speakerOrder && b.order < speakerOrder) {
+        return -1;
+      }
+      if (a.order < speakerOrder && b.order > speakerOrder) {
+        return 1;
+      }
+      return a.order - b.order;
+    })
+    .map((faction) => faction.id);
+}
+
+// Voters from the one voting now up to this faction, skipping anyone who has
+// already voted.
+function pendingVoters(data: GameData): FactionId[] {
+  if (!data.state.votingStarted) {
+    return [];
+  }
+  const currentTurn = getCurrentTurnLogEntries(data.actionLog ?? []);
+  return votingOrder(data).filter((id) => !getFactionVotes(currentTurn, id));
+}
+
+function votingQueue(
+  data: GameData,
+  factionId: FactionId,
+): Optional<FactionId[]> {
+  const pending = pendingVoters(data);
+  const index = pending.indexOf(factionId);
+  if (index < 1) {
+    return undefined;
+  }
+  return pending.slice(0, index + 1);
+}
+
+// Whoever should vote now, once voting has started.
+export function useCurrentVoter() {
+  return useMemoizedGameDataValue<GameData, Optional<FactionId>>(
+    "",
+    undefined,
+    (data) =>
+      data.state.phase === "AGENDA" ? pendingVoters(data)[0] : undefined,
+  );
 }

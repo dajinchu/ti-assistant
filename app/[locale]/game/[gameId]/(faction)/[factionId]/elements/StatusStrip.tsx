@@ -22,7 +22,7 @@ import { useNeedsInfluence } from "./InfluenceCard";
 import { useNeedsScoring } from "./scoring";
 import styles from "./Strip.module.scss";
 import { isStrategyCardAction } from "./SecondaryPrompt";
-import { useTurnQueue } from "./turnOrder";
+import { useCurrentVoter, useTurnQueue } from "./turnOrder";
 
 export type StripState =
   | { kind: "secondary"; action: StrategyCardId }
@@ -58,6 +58,7 @@ export function useStripState(factionId: FactionId): StripState | undefined {
   const queue = useTurnQueue(factionId);
   const needsInfluence = useNeedsInfluence(factionId);
   const needsScoring = useNeedsScoring(factionId);
+  const currentVoter = useCurrentVoter();
 
   const myTurn =
     activeFactionId === factionId &&
@@ -67,7 +68,18 @@ export function useStripState(factionId: FactionId): StripState | undefined {
     if (needsInfluence) {
       return { kind: "influence" };
     }
-    return needsScoring ? { kind: "score" } : undefined;
+    if (needsScoring) {
+      return { kind: "score" };
+    }
+    if (phase === "AGENDA" && currentVoter) {
+      if (currentVoter === factionId) {
+        return { kind: "turn" };
+      }
+      return queue && queue !== "PASSED"
+        ? { kind: "waiting", queue }
+        : undefined;
+    }
+    return undefined;
   }
   if (activeFactionId && activeFactionId !== factionId) {
     if (isStrategyCardAction(action) && secondary === "PENDING") {
