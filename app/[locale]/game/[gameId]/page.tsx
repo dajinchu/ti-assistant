@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Conditional from "../../../../src/components/Conditional/Conditional";
 import { getIntl } from "../../../../src/util/server";
-import { rem } from "../../../../src/util/util";
 import ControlButtons from "./ControlButtons";
 import FactionLinks from "./FactionLinks";
 import styles from "./game-page.module.scss";
@@ -16,23 +15,12 @@ export default async function Page({
   return (
     <div className={styles.GamePage}>
       <ControlButtons />
-      <div
-        className="flexColumn"
-        style={{
-          alignItems: "stretch",
-          width: `min(calc(100vw - ${rem(48)}), ${rem(500)})`,
-          gap: rem(16),
-        }}
-      >
-        <div className="flexColumn" style={{ alignItems: "stretch" }}>
+      <div className={styles.Column}>
+        <FactionLinks />
+        <div className={styles.Views}>
           <Link
             href={`/game/${gameId}/main`}
-            className="primary"
-            style={{
-              fontSize: `clamp(${rem(24)}, 7vw, ${rem(44)})`,
-              lineHeight: 1,
-              textAlign: "center",
-            }}
+            className={`primary ${styles.MainScreen}`}
           >
             {intl.formatMessage({
               id: "yBACfb",
@@ -44,8 +32,7 @@ export default async function Page({
           <Conditional appSection="OBJECTIVES">
             <Link
               href={`/game/${gameId}/objectives`}
-              className="outline"
-              style={{ fontSize: rem(32) }}
+              className={`outline ${styles.ObjectiveView}`}
             >
               {intl.formatMessage({
                 id: "9m91nk",
@@ -56,7 +43,6 @@ export default async function Page({
             </Link>
           </Conditional>
         </div>
-        <FactionLinks />
       </div>
     </div>
   );

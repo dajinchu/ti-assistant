@@ -5,7 +5,131 @@
   align-items: center;
   gap: 0.5rem;
   min-height: calc(100dvh - 6.5rem);
-  // height: 100dvh;
+}
+
+// Players first on phones (that's what a phone is here to pick); on larger
+// screens Main Screen leads.
+.Column {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1.5rem;
+  width: min(100% - 2rem, 30rem);
+}
+
+.Views {
+  display: flex;
+  gap: 0.5rem;
+
+  > * {
+    flex: 1 1 0;
+  }
+}
+
+a.MainScreen {
+  flex: 2 1 0;
+  font-size: 1.75rem;
+  padding-block: 0.45em;
+  white-space: nowrap;
+}
+
+a.ObjectiveView {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.Seats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+a.Seat {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem 0.5rem 0.625rem;
+  background-color: var(--panel-2);
+  border: 1px solid var(--hidden-border);
+  border-left: 0.25rem solid var(--fc);
+  border-radius: 0.1875rem;
+  box-shadow: 0 0.1875rem 0 var(--ledge-color);
+  color: var(--foreground-color);
+  text-decoration: none;
+
+  &:hover {
+    background-color: var(--panel-3);
+  }
+}
+
+.SeatIcon {
+  position: relative;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.SeatNames {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.SeatFaction,
+.SeatPlayer {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.SeatFaction {
+  color: var(--fc);
+  font-family: var(--main-font);
+  font-weight: 800;
+  font-size: 1.125rem;
+  line-height: 1.15;
+}
+
+.SeatPlayer {
+  color: var(--dimmed-text);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.SeatChevron {
+  flex: none;
+  margin-left: auto;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border-right: 2px solid var(--passed-text);
+  border-top: 2px solid var(--passed-text);
+  transform: rotate(45deg);
+}
+
+@media only screen and (max-width: 44rem) {
+  .GamePage {
+    justify-content: flex-start;
+    padding-top: 0.75rem;
+  }
+
+  .Column {
+    flex-direction: column;
+    width: calc(100% - 2rem);
+    gap: 1.25rem;
+  }
+
+  a.MainScreen {
+    flex: 1 1 0;
+    font-size: 1.125rem;
+    padding-block: 0.6em;
+  }
+
+  a.ObjectiveView {
+    font-size: 1rem;
+  }
 }
 
 .ControlButtons {

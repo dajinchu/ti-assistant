@@ -2,16 +2,19 @@
 
 import Link from "next/link";
 import { CSSProperties } from "react";
-import FactionComponents from "../../../../src/components/FactionComponents/FactionComponents";
+import FactionIcon from "../../../../src/components/FactionIcon/FactionIcon";
 import { useGameId } from "../../../../src/context/dataHooks";
-import { useFactionColors } from "../../../../src/context/factionDataHooks";
+import {
+  useFactionColors,
+  useFactionDisplayNameObject,
+} from "../../../../src/context/factionDataHooks";
 import { useOrderedFactionIds } from "../../../../src/context/gameDataHooks";
-import { rem } from "../../../../src/util/util";
+import styles from "./game-page.module.scss";
 
 export default function FactionLinks() {
   const orderedFactionIds = useOrderedFactionIds("MAP");
   return (
-    <div className="flexColumn" style={{ alignItems: "stretch" }}>
+    <div className={styles.Seats}>
       {orderedFactionIds.map((factionId) => {
         return <FactionLink key={factionId} factionId={factionId} />;
       })}
@@ -19,36 +22,28 @@ export default function FactionLinks() {
   );
 }
 
+// One row per seat: emblem, faction name in its colour, player name below.
 function FactionLink({ factionId }: { factionId: FactionId }) {
   const gameId = useGameId();
   const colors = useFactionColors(factionId);
+  const names = useFactionDisplayNameObject(factionId);
 
   return (
     <Link
-      className="outline"
+      className={styles.Seat}
       href={`/game/${gameId}/${factionId}`}
-      style={
-        {
-          "--border-color": colors.border,
-          "--hover-color": colors.color,
-          position: "relative",
-        } as CSSProperties
-      }
+      style={{ "--fc": colors.color } as CSSProperties}
     >
-      <div
-        className="flexRow"
-        style={{
-          height: "5vh",
-          fontSize: rem(20),
-          width: "100%",
-        }}
-      >
-        <FactionComponents.Icon factionId={factionId} size={28} />
-        <div style={{ marginInline: "auto" }}>
-          <FactionComponents.Name factionId={factionId} />
-        </div>
-        <FactionComponents.Icon factionId={factionId} size={28} />
-      </div>
+      <span className={styles.SeatIcon}>
+        <FactionIcon factionId={factionId} size="100%" />
+      </span>
+      <span className={styles.SeatNames}>
+        <span className={styles.SeatFaction}>{names.name}</span>
+        {names.playerName ? (
+          <span className={styles.SeatPlayer}>{names.playerName}</span>
+        ) : null}
+      </span>
+      <span className={styles.SeatChevron} aria-hidden="true" />
     </Link>
   );
 }
