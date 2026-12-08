@@ -310,3 +310,44 @@
     padding-right: 0;
   }
 }
+
+// Phone: the chosen component is read up close, so it can be much smaller
+// than on the TV.
+@media only screen and (max-width: 44rem) {
+  .Chosen {
+    gap: 0.375rem;
+    padding: 0.5rem 0.625rem;
+    border-left-width: 0.25rem;
+  }
+
+  .ChosenHead {
+    gap: 0.5rem;
+  }
+
+  .ChosenHead > button {
+    min-height: 2.25rem;
+    padding: 0 0.625rem;
+    font-size: 0.9375rem;
+  }
+
+  .ChosenIcon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .ChosenName {
+    font-size: 1.0625rem;
+    letter-spacing: 0.01em;
+  }
+
+  .ChosenKind {
+    margin-top: 0.125rem;
+    font-size: 0.6875rem;
+  }
+
+  .ChosenText {
+    gap: 0.375rem;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+}

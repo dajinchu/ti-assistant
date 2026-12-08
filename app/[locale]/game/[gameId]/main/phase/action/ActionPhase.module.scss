@@ -259,7 +259,7 @@
   .ActionPicker.ActionPicker {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-auto-rows: minmax(2.75rem, auto);
+    grid-auto-rows: minmax(2.5rem, auto);
     gap: 0.125rem;
     width: 100%;
   }

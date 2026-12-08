@@ -1,3 +1,4 @@
+import { usePhonePicker } from "../../../../../../../src/components/PickerSheet/PickerSheet";
 import React, { CSSProperties, useRef } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { CSSTransition, SwitchTransition } from "react-transition-group";
@@ -193,6 +194,8 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
   const dataUpdate = useDataUpdate();
   const strategyCards = useStrategyCards();
   const viewOnly = useViewOnly();
+  // Big on the TV for the whole table; a phone is read up close.
+  const chipFont = usePhonePicker() ? 15 : 18;
 
   function canFactionPass(factionId: FactionId) {
     if (isFactionPassed) {
@@ -242,7 +245,7 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
           <Chip
             key={card.id}
             selected={selectedAction === card.id}
-            fontSize={18}
+            fontSize={chipFont}
             toggleFn={() => toggleAction(card.id)}
             disabled={viewOnly}
             style={cardSpan}
@@ -256,7 +259,7 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
       })}
       <Chip
         selected={selectedAction === "Tactical"}
-        fontSize={18}
+        fontSize={chipFont}
         toggleFn={() => toggleAction("Tactical")}
         disabled={viewOnly}
         style={restSpan}
@@ -269,7 +272,7 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
       </Chip>
       <Chip
         selected={selectedAction === "Component"}
-        fontSize={18}
+        fontSize={chipFont}
         toggleFn={() => toggleAction("Component")}
         disabled={viewOnly}
         style={restSpan}
@@ -283,7 +286,7 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
       {canPass ? (
         <Chip
           selected={selectedAction === "Pass"}
-          fontSize={18}
+          fontSize={chipFont}
           toggleFn={() => toggleAction("Pass")}
           disabled={viewOnly}
           style={restSpan}
