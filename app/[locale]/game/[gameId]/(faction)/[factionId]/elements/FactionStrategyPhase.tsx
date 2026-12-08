@@ -16,6 +16,8 @@ import { StrategyCardSelectList } from "../../../main/phase/strategy/StrategyPha
 import styles from "./Strategy.module.scss";
 import TurnBanner from "./TurnBanner";
 import { useUndoLabel } from "./VoteCard";
+import WaitingCard from "./WaitingCard";
+import { sortStrategyCards } from "../../../../../../../src/util/strategyCards";
 
 export default function FactionStrategyPhase({
   factionId,
@@ -33,11 +35,15 @@ export default function FactionStrategyPhase({
   // ASSIGN_STRATEGY_CARD ends the turn, so the pick is the top of the log
   // rather than part of the current turn.
   const lastData = actionLog[0]?.data;
-  const myPick =
+  const lastPickId =
     lastData?.action === "ASSIGN_STRATEGY_CARD" &&
     lastData.event.pickedBy === factionId
-      ? strategyCards[lastData.event.id]
+      ? lastData.event.id
       : undefined;
+  // Every card you hold; only the pick just made can be undone from here.
+  const myCards = sortStrategyCards(
+    Object.values(strategyCards).filter((card) => card.faction === factionId),
+  );
 
   if (factionId === activeFactionId) {
     return (
@@ -55,25 +61,30 @@ export default function FactionStrategyPhase({
 
   return (
     <div className={styles.Waiting}>
-      {myPick ? (
-        <div className={styles.Settled}>
-          <span className={styles.SettledCard}>
-            <StrategyCardMini number={strategyCardNumber(myPick)} height={32} />
-            {myPick.name}
-          </span>
-          <button
-            className={styles.UndoButton}
-            disabled={viewOnly}
-            aria-label={undoLabel}
-            title={undoLabel}
-            onClick={() => {
-              undo(gameId);
-            }}
-          >
-            <UndoSVG />
-          </button>
-        </div>
+      {activeFactionId ? (
+        <WaitingCard activeFactionId={activeFactionId} />
       ) : null}
+      {myCards.map((card) => (
+        <div key={card.id} className={styles.Settled}>
+          <span className={styles.SettledCard}>
+            <StrategyCardMini number={strategyCardNumber(card)} height={32} />
+            {card.name}
+          </span>
+          {card.id === lastPickId ? (
+            <button
+              className={styles.UndoButton}
+              disabled={viewOnly}
+              aria-label={undoLabel}
+              title={undoLabel}
+              onClick={() => {
+                undo(gameId);
+              }}
+            >
+              <UndoSVG />
+            </button>
+          ) : null}
+        </div>
+      ))}
     </div>
   );
 }

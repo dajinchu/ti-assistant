@@ -5343,6 +5343,10 @@
     "defaultMessage": "Assign Hits",
     "description": "Name of the Assign Hits step of a combat."
   },
+  "NWZv0J": {
+    "defaultMessage": "Voting",
+    "description": "Phone, someone else's turn to vote in the agenda phase: what they are doing."
+  },
   "Naalu Collective.Abilities.Foresight.Description": {
     "defaultMessage": "After another player moves ships into a system that contains 1 or more of your ships, you may place 1 token from your strategy pool in an adjacent system that does not contain another player's ships; move your ships from the active system into that system.",
     "description": "Description for Faction Ability: Foresight"
@@ -10295,6 +10299,10 @@
     "defaultMessage": "Saturn Engine I",
     "description": "Title of Faction Unit: Saturn Engine I"
   },
+  "Tll7rg": {
+    "defaultMessage": "Picking a strategy card",
+    "description": "Phone, someone else's turn in the strategy phase: what they are doing."
+  },
   "Twilight's Fall.Techs.Antimatter.Description": {
     "defaultMessage": "Your ships can retreat into adjacent systems that do not contain other players' units, even if you do not have units or control planets in that system.{br}After you perform a tactical action in a system that contains a frontier token, if you have 1 or more ships in that system, explore that token.",
     "description": "Description for Tech: Antimatter"
@@ -11934,6 +11942,10 @@
   "vHExhS": {
     "defaultMessage": "Tyrant",
     "description": "The title of the player that has the Benediction token."
+  },
+  "vUeCpa": {
+    "defaultMessage": "Taking their turn",
+    "description": "Phone, someone else's turn in the action phase before they have picked an action."
   },
   "vi7bc7": {
     "defaultMessage": "{count, plural, one {Genome} other {Genomes}}",

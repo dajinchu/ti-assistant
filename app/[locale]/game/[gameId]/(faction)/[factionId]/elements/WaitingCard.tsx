@@ -17,6 +17,7 @@ import {
   useFactionColors,
   useFactionDisplayNameObject,
 } from "../../../../../../../src/context/factionDataHooks";
+import { usePhase } from "../../../../../../../src/context/stateDataHooks";
 import styles from "./OffTurn.module.scss";
 
 function FactionWith({ factionId }: { factionId: FactionId }) {
@@ -26,15 +27,31 @@ function FactionWith({ factionId }: { factionId: FactionId }) {
 function Doing({ activeFactionId }: { activeFactionId: FactionId }) {
   const combat = useActiveCombat();
   const action = useSelectedAction();
+  const phase = usePhase();
 
+  if (phase === "STRATEGY") {
+    return (
+      <FormattedMessage
+        id="Tll7rg"
+        description="Phone, someone else's turn in the strategy phase: what they are doing."
+        defaultMessage="Picking a strategy card"
+      />
+    );
+  }
+  if (phase === "AGENDA") {
+    return (
+      <FormattedMessage
+        id="NWZv0J"
+        description="Phone, someone else's turn to vote in the agenda phase: what they are doing."
+        defaultMessage="Voting"
+      />
+    );
+  }
   if (combat) {
     const opponent =
       combat.attacker === activeFactionId ? combat.defender : combat.attacker;
     return (
-      <span className={styles.Doing}>
-        <span aria-hidden className={styles.Muted}>
-          &middot;
-        </span>
+      <>
         {action ? (
           <>
             <ActionLabel action={action} />
@@ -49,20 +66,19 @@ function Doing({ activeFactionId }: { activeFactionId: FactionId }) {
           defaultMessage="In combat with {faction}"
           values={{ faction: <FactionWith factionId={opponent} /> }}
         />
-      </span>
+      </>
     );
   }
   if (!action) {
-    return null;
+    return (
+      <FormattedMessage
+        id="vUeCpa"
+        description="Phone, someone else's turn in the action phase before they have picked an action."
+        defaultMessage="Taking their turn"
+      />
+    );
   }
-  return (
-    <span className={styles.Doing}>
-      <span aria-hidden className={styles.Muted}>
-        &middot;
-      </span>
-      <ActionLabel action={action} />
-    </span>
-  );
+  return <ActionLabel action={action} />;
 }
 
 function ActionLabel({ action }: { action: Action }) {
@@ -111,8 +127,8 @@ function ActionLabel({ action }: { action: Action }) {
   return <span className={styles.With}>{label}</span>;
 }
 
-// One line under the action cards while someone else is up: who, what they
-// are doing, and how long they have had.
+// Turn tab while someone else is up: whose turn it is, large and in their
+// colour, what they are doing, and how long they have had.
 export default function WaitingCard({
   activeFactionId,
 }: {
@@ -120,22 +136,27 @@ export default function WaitingCard({
 }) {
   const turnTime = useDisplayedTurnTime();
   const colors = useFactionColors(activeFactionId);
+  const phase = usePhase();
 
   return (
     <div
       className={styles.Waiting}
       style={{ "--fc": colors.color } as CSSProperties}
     >
-      <FactionLabel factionId={activeFactionId} iconSize={26} />
-      <Doing activeFactionId={activeFactionId} />
-      {turnTime ? (
+      <div className={styles.WaitingWho}>
+        <FactionLabel factionId={activeFactionId} iconSize={36} />
+      </div>
+      <div className={styles.Doing}>
+        <Doing activeFactionId={activeFactionId} />
+      </div>
+      {turnTime && phase !== "AGENDA" ? (
         <TimerDisplay
           time={turnTime.time}
           hideHours
           style={{
-            marginLeft: "auto",
-            fontSize: "1rem",
-            fontWeight: 700,
+            fontSize: "2.5rem",
+            fontWeight: 800,
+            lineHeight: 1,
             color: turnTime.color,
             transition: "color 300ms",
           }}

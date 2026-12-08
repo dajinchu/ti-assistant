@@ -7,7 +7,6 @@ import StrategyPanels, { hasPhoneStrategyPanels } from "./StrategyPanels";
 import TurnBanner from "./TurnBanner";
 import InitiativeList from "./InitiativeList";
 import WaitingCard from "./WaitingCard";
-import { useActiveCombat } from "../../../../../../../src/context/dataHooks";
 import { useIsFactionPassed } from "../../../../../../../src/context/factionDataHooks";
 import { useCombatHelperAutoOpen } from "../../../../../../../src/components/CombatHelper/useCombatHelperAutoOpen";
 import {
@@ -25,7 +24,6 @@ export default function FactionActionPhase({
   const activeFactionId = useActiveFactionId();
   const selectedAction = useSelectedAction();
   const passed = useIsFactionPassed(factionId);
-  const combat = useActiveCombat();
 
   if (!activeFactionId) {
     return null;
@@ -39,13 +37,11 @@ export default function FactionActionPhase({
           <SecondaryPrompt factionId={factionId} action={selectedAction} />
         ) : null}
         <CombatBanner factionId={factionId} />
-        {/* The bottom strip already shows whose turn it is; this only adds
-            what they are doing. */}
         {passed ? (
           <InitiativeList activeFactionId={activeFactionId} />
-        ) : selectedAction || combat ? (
+        ) : (
           <WaitingCard activeFactionId={activeFactionId} />
-        ) : null}
+        )}
       </>
     );
   }
