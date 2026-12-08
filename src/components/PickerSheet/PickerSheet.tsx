@@ -191,22 +191,70 @@ export function SheetFrame({
 export function SheetTrigger({
   label,
   disabled,
+  focusSearch,
   children,
 }: {
   label: ReactNode;
   disabled?: boolean;
+  // Open with the keyboard up in the sheet's search field, for long lists.
+  focusSearch?: boolean;
   // Receives a function that closes the sheet.
   children: (close: () => void) => ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const standIn = useRef<HTMLInputElement>(null);
+
+  // iOS only raises the keyboard for a focus made during the tap, and the
+  // sheet's search field doesn't exist yet then. Focus a hidden stand-in in
+  // the tap, then hand focus to the real field once the sheet is up; the
+  // keyboard stays open across the handover.
+  function openSheet() {
+    if (focusSearch) {
+      const input = document.createElement("input");
+      input.setAttribute("aria-hidden", "true");
+      input.style.cssText =
+        "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0;";
+      document.body.appendChild(input);
+      input.focus();
+      standIn.current = input;
+    }
+    setOpen(true);
+  }
+
+  useEffect(() => {
+    if (!open || !focusSearch) {
+      return;
+    }
+    let frame = 0;
+    let tries = 0;
+    const handOver = () => {
+      const search = document.querySelector<HTMLInputElement>(
+        '[role="dialog"] input[type="search"]',
+      );
+      if (search || tries > 60) {
+        search?.focus();
+        standIn.current?.remove();
+        standIn.current = null;
+        return;
+      }
+      tries++;
+      frame = requestAnimationFrame(handOver);
+    };
+    frame = requestAnimationFrame(handOver);
+    return () => {
+      cancelAnimationFrame(frame);
+      standIn.current?.remove();
+      standIn.current = null;
+    };
+  }, [open, focusSearch]);
 
   return (
     <>
       <button
         type="button"
         className={styles.Trigger}
-        onClick={() => setOpen(true)}
+        onClick={openSheet}
         disabled={disabled}
         aria-haspopup="dialog"
       >

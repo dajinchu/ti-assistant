@@ -779,6 +779,7 @@ export function ComponentAction({
       <div style={{ ...style, width: "100%" }}>
         {phone ? (
           <SheetTrigger
+            focusSearch
             label={
               <FormattedMessage
                 id="58aPlD"
