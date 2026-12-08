@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useState } from "react";
 import { useIntl } from "react-intl";
+import ScanQRSVG from "../../src/icons/ui/ScanQR";
 import { gamePath, parseGameInput } from "../../src/util/lastGame";
 import { gameIdString } from "../../src/util/strings";
 import styles from "./home-page.module.scss";
@@ -33,6 +34,13 @@ export default function JoinGame() {
     description: "A button that will join the game with a specified ID.",
   });
 
+  const scanLabel = intl.formatMessage({
+    id: "gEQ0re",
+    defaultMessage: "Scan QR Code",
+    description:
+      "Button on the home page that opens the camera to scan a game's QR code.",
+  });
+
   return (
     <div className={styles.JoinRow}>
       <input
@@ -45,33 +53,26 @@ export default function JoinGame() {
         autoCorrect="off"
         spellCheck={false}
       />
-      <div className={styles.JoinButtons}>
-        {parsed ? (
-          <Link
-            className="outline"
-            href={gamePath(parsed.gameId, parsed.factionId)}
-            style={{ fontSize: "1.25rem" }}
-          >
-            {joinLabel}
-          </Link>
-        ) : (
-          <button className="outline" disabled style={{ fontSize: "1.25rem" }}>
-            {joinLabel}
-          </button>
-        )}
-        <button
+      {parsed ? (
+        <Link
           className="outline"
-          style={{ fontSize: "1.25rem" }}
-          onClick={() => setScanning(true)}
+          href={gamePath(parsed.gameId, parsed.factionId)}
         >
-          {intl.formatMessage({
-            id: "gEQ0re",
-            defaultMessage: "Scan QR Code",
-            description:
-              "Button on the home page that opens the camera to scan a game's QR code.",
-          })}
+          {joinLabel}
+        </Link>
+      ) : (
+        <button className="outline" disabled>
+          {joinLabel}
         </button>
-      </div>
+      )}
+      <button
+        className={`outline ${styles.ScanButton}`}
+        aria-label={scanLabel}
+        title={scanLabel}
+        onClick={() => setScanning(true)}
+      >
+        <ScanQRSVG />
+      </button>
       {scanning ? <QRScannerModal onClose={() => setScanning(false)} /> : null}
     </div>
   );

@@ -14,6 +14,8 @@ export interface LastGame {
   gameId: string;
   factionId?: string;
   factionName?: string;
+  // CSS colour value (a var(--*-faction-color) token) for the faction.
+  factionColor?: string;
   timestamp: number;
 }
 

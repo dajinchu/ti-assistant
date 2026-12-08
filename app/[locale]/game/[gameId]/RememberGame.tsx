@@ -4,7 +4,10 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { Optional } from "../../../../src/util/types/types";
 import { useGameId } from "../../../../src/context/dataHooks";
-import { useFactionDisplayNameObject } from "../../../../src/context/factionDataHooks";
+import {
+  useFactionColors,
+  useFactionDisplayNameObject,
+} from "../../../../src/context/factionDataHooks";
 import {
   factionFromPathname,
   markLaunched,
@@ -45,6 +48,7 @@ function RememberFaction({
   factionId: string;
 }) {
   const { name } = useFactionDisplayNameObject(factionId as FactionId);
+  const { color } = useFactionColors(factionId as FactionId);
   const loaded = name !== "Loading Faction...";
   useEffect(() => {
     markLaunched();
@@ -52,8 +56,9 @@ function RememberFaction({
       gameId,
       factionId,
       factionName: loaded ? name : undefined,
+      factionColor: loaded ? color : undefined,
     });
-  }, [gameId, factionId, name, loaded]);
+  }, [gameId, factionId, name, color, loaded]);
   return null;
 }
 

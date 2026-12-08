@@ -53,23 +53,41 @@ export default function ResumeGame({ prevGameId }: { prevGameId?: string }) {
     return (
       <Link
         href={gamePath(last.gameId, last.factionId)}
-        className={`outline ${styles.Resume}`}
+        className={styles.Resume}
+        style={
+          {
+            "--resume-color": last.factionColor ?? "var(--muted-text)",
+          } as React.CSSProperties
+        }
       >
-        <span className={styles.ResumeLabel}>
-          {intl.formatMessage({
-            id: "B4pfzo",
-            defaultMessage: "Resume",
-            description:
-              "Button on the home page that returns to the most recently opened game.",
-          })}
-        </span>
-        <span className={styles.ResumeGame}>{last.gameId}</span>
         {last.factionId ? (
-          <span className={styles.ResumeFaction}>
-            <FactionIcon factionId={last.factionId as FactionId} size={24} />
-            {last.factionName ?? last.factionId}
-          </span>
+          <FactionIcon factionId={last.factionId as FactionId} size={40} />
         ) : null}
+        <span className={styles.ResumeText}>
+          <span className={styles.ResumeLabel}>
+            {intl.formatMessage({
+              id: "B4pfzo",
+              defaultMessage: "Resume",
+              description:
+                "Button on the home page that returns to the most recently opened game.",
+            })}
+          </span>
+          <span className={styles.ResumeGame}>{last.gameId}</span>
+          {last.factionId ? (
+            <span className={styles.ResumeFaction}>
+              {last.factionName ?? last.factionId}
+            </span>
+          ) : null}
+        </span>
+        <span className={styles.ResumeOpen}>
+          {intl.formatMessage({
+            id: "ZHR13w",
+            defaultMessage: "Open",
+            description:
+              "Right-hand text on the home page's resume card, opening the last game.",
+          })}
+          <span className={styles.Chevron} aria-hidden />
+        </span>
       </Link>
     );
   }
