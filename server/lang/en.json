@@ -79,10 +79,6 @@
     "defaultMessage": "Dark",
     "description": "Option to use the dark theme."
   },
-  "/hdylX": {
-    "defaultMessage": "Give {note}",
-    "description": "Button that opens a list of players to give a promissory note to. {note} is the note's name."
-  },
   "/lAAq/": {
     "defaultMessage": "Score Crown of Emphidia?",
     "description": "Message asking if a specific player scored the Crown of Emphidia relic."
@@ -7918,10 +7914,6 @@
   "Riders.Warfare Rider.Title": {
     "defaultMessage": "Warfare Rider",
     "description": "Title of Rider: Warfare Rider"
-  },
-  "RjqqnF": {
-    "defaultMessage": "Give Promissory Note",
-    "description": "Title of a section for handing a promissory note to another player."
   },
   "RlIQB2": {
     "defaultMessage": "Sub-Faction",

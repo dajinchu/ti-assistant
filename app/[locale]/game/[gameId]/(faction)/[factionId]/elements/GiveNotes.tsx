@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { FormattedMessage } from "react-intl";
-import Card from "../../../../../../../src/components/Card/Card";
 import PromissoryMenuSVG from "../../../../../../../src/icons/ui/PromissoryMenu";
 import {
   useOptions,
@@ -12,8 +11,6 @@ import { useObjective } from "../../../../../../../src/context/objectiveDataHook
 import { useDataUpdate } from "../../../../../../../src/util/api/dataUpdate";
 import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import { PickerSheet } from "../../../../../../../src/components/PickerSheet/PickerSheet";
-import { TacticalRow } from "../../../../../../../src/components/TacticalAction";
-import tactical from "../../../../../../../src/components/TacticalAction.module.scss";
 import styles from "./Give.module.scss";
 import {
   SUPPORT,
@@ -106,87 +103,65 @@ export default function GiveNotes({ factionId }: { factionId: FactionId }) {
     ),
   };
 
-  const giveLabel = (note: Note) => (
-    <FormattedMessage
-      id="/hdylX"
-      description="Button that opens a list of players to give a promissory note to. {note} is the note's name."
-      defaultMessage="Give {note}"
-      values={{ note: noteName[note] }}
-    />
-  );
-
-  // Its own panel of rows: notes can change hands at any point in the turn.
+  // A quiet reminder at the foot of the turn, not a step: notes can change
+  // hands at any point and giving one is optional.
   return (
-    <div className={tactical.Rows}>
-      <TacticalRow icon={<PromissoryMenuSVG color="currentColor" />}>
-        <Card
-          label={
+    <div className={styles.NotesLine}>
+      <div className={styles.NotesRow}>
+        <span className={styles.NotesLabel}>
+          <PromissoryMenuSVG color="currentColor" />
+          <FormattedMessage
+            id="SqrJ9W"
+            description="Label on a button that hands a promissory note to the selected player."
+            defaultMessage="Give"
+          />
+        </span>
+        {canGiveSupport ? (
+          <PickerSheet
+            label={noteName.support}
+            items={items("support")}
+            onSelect={pickSupport}
+            disabled={viewOnly}
+            compact
+            triggerClassName={styles.NoteChip}
+          />
+        ) : null}
+        {canGiveAlliance ? (
+          <PickerSheet
+            label={noteName.alliance}
+            items={items("alliance")}
+            onSelect={(id) =>
+              setAllianceGiven(dataUpdate, alliances, factionId, id)
+            }
+            disabled={viewOnly}
+            compact
+            triggerClassName={styles.NoteChip}
+          />
+        ) : null}
+      </div>
+      {pending ? (
+        <div className={styles.ConfirmRow}>
+          <FactionLabel factionId={pending} iconSize={24} />
+          <button
+            className={styles.Confirm}
+            disabled={viewOnly}
+            onClick={() => giveSupport(pending)}
+          >
             <FormattedMessage
-              id="RjqqnF"
-              description="Title of a section for handing a promissory note to another player."
-              defaultMessage="Give Promissory Note"
+              id="SqrJ9W"
+              description="Label on a button that hands a promissory note to the selected player."
+              defaultMessage="Give"
             />
-          }
-          icon={
-            <span className={styles.CardIcon}>
-              <PromissoryMenuSVG color="currentColor" />
-            </span>
-          }
-          style={{ width: "100%" }}
-        >
-          <div className={styles.GivePanel}>
-            <div className={styles.NoteTabs}>
-              {canGiveSupport ? (
-                <PickerSheet
-                  label={noteName.support}
-                  triggerLabel={giveLabel("support")}
-                  items={items("support")}
-                  onSelect={pickSupport}
-                  disabled={viewOnly}
-                />
-              ) : null}
-              {canGiveAlliance ? (
-                <PickerSheet
-                  label={noteName.alliance}
-                  triggerLabel={giveLabel("alliance")}
-                  items={items("alliance")}
-                  onSelect={(id) =>
-                    setAllianceGiven(dataUpdate, alliances, factionId, id)
-                  }
-                  disabled={viewOnly}
-                />
-              ) : null}
-            </div>
-            {pending ? (
-              <div className={styles.ConfirmRow}>
-                <FactionLabel factionId={pending} iconSize={24} />
-                <button
-                  className={styles.Confirm}
-                  disabled={viewOnly}
-                  onClick={() => giveSupport(pending)}
-                >
-                  <FormattedMessage
-                    id="SqrJ9W"
-                    description="Label on a button that hands a promissory note to the selected player."
-                    defaultMessage="Give"
-                  />
-                </button>
-                <button
-                  className={styles.Confirm}
-                  disabled={viewOnly}
-                  onClick={swap}
-                >
-                  <FormattedMessage
-                    id="wvc728"
-                    defaultMessage="Swap"
-                    description="Label on a button that trades promissory notes with the selected player."
-                  />
-                </button>
-              </div>
-            ) : null}
-          </div>
-        </Card>
-      </TacticalRow>
+          </button>
+          <button className={styles.Confirm} disabled={viewOnly} onClick={swap}>
+            <FormattedMessage
+              id="wvc728"
+              defaultMessage="Swap"
+              description="Label on a button that trades promissory notes with the selected player."
+            />
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
