@@ -6,6 +6,7 @@ import TechSkipIcon from "../../../../../../../src/components/TechSkipIcon/TechS
 import PlanetMenuSVG from "../../../../../../../src/icons/ui/PlanetMenu";
 import ObjectivesMenuSVG from "../../../../../../../src/icons/ui/ObjectivesMenu";
 import { useOptions } from "../../../../../../../src/context/dataHooks";
+import { useFactionColors } from "../../../../../../../src/context/factionDataHooks";
 import styles from "./FactionContent.module.scss";
 import ObjectivesTab from "./ObjectivesTab";
 import PlayersTab from "./PlayersTab";
@@ -63,6 +64,7 @@ export default function FactionContent({
 }) {
   const options = useOptions();
   const stripState = useStripState(factionId);
+  const factionColors = useFactionColors(factionId);
   // Phones sit on the table between turns; don't let them lock.
   useWakeLock();
   // Keep this device's clocks running, not just jumping on the TV's saves.
@@ -204,7 +206,10 @@ export default function FactionContent({
           <PlayersTab factionId={factionId} />
         </div>
       ) : null}
-      <div className={strip.Dock}>
+      <div
+        className={strip.Dock}
+        style={{ "--dock-fc": factionColors.color } as CSSProperties}
+      >
         <PhaseLine docked />
         <StatusStrip
           factionId={factionId}

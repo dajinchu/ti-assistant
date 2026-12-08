@@ -36,7 +36,7 @@ export type StripState =
   | { kind: "turn" }
   | { kind: "waiting"; queue: FactionId[] }
   | { kind: "watching"; active: FactionId; phase: Phase }
-  | { kind: "passed" };
+  | { kind: "passed"; active?: FactionId };
 
 // What the status strip says, most urgent first. The first two and "your turn"
 // are things to do now; the rest is turn-order information.
@@ -102,7 +102,13 @@ export function useStripState(factionId: FactionId): StripState | undefined {
     return { kind: "turn" };
   }
   if (queue === "PASSED") {
-    return { kind: "passed" };
+    return {
+      kind: "passed",
+      active:
+        activeFactionId && activeFactionId !== factionId
+          ? activeFactionId
+          : undefined,
+    };
   }
   if (queue) {
     return { kind: "waiting", queue };
@@ -312,7 +318,12 @@ export default function StatusStrip({
           data-strip={state.kind}
           className={`${styles.Strip} ${styles.quiet}`}
         >
-          <span className={styles.Label}>
+          {state.active ? (
+            <span className={styles.Segments}>
+              <Segment factionId={state.active} mine={false} now showName />
+            </span>
+          ) : null}
+          <span className={`${styles.Label} ${styles.Done}`}>
             <FormattedMessage
               id="1FJW5b"
               description="Shows that the viewing player has passed and takes no more turns this round."

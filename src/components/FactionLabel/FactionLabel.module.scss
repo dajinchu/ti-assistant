@@ -44,11 +44,11 @@
 
 .stacked .Player {
   font-size: 0.85em;
-  color: var(--dimmed-text);
+  color: var(--fc, var(--dimmed-text));
 }
 
 .Dot {
-  color: currentColor;
+  color: var(--fc, currentColor);
   opacity: 0.55;
 }
 
@@ -56,6 +56,8 @@
 // alone would take most of the row.
 .inline .Player {
   flex: none;
+  // Same colour as the faction: one name, one colour.
+  color: var(--fc, inherit);
   max-width: 70%;
 }
 

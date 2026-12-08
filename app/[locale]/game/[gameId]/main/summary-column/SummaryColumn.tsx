@@ -165,8 +165,7 @@ function FactionRowName({
     <div className={styles.Name}>
       <FactionLabel
         factionId={factionId}
-        layout="stacked"
-        iconSize={24}
+        iconSize={22}
         className={styles.Label}
       />
       <FactionPanel factionId={factionId} options={options} />

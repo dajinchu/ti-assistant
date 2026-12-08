@@ -162,7 +162,7 @@
 
 .CardName {
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.875rem;
   line-height: 1.05;
   white-space: nowrap;
 }
@@ -175,12 +175,12 @@
   padding-block: 0.25rem;
 }
 
-.InitiativeBlock.compact .InitiativeFaction {
-  font-size: 0.8125rem;
+.InitiativeBlock.compact .InitiativeBody {
+  gap: 0.0625rem;
 }
 
 .InitiativeBlock.compact .CardName {
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
 }
 
 .CardChip {

@@ -1878,7 +1878,7 @@ function InitiativeBlock({
     >
       <div className={styles.InitiativeBody}>
         <div className={styles.InitiativeFaction}>
-          <FactionIcon factionId={factionId} size={compact ? 16 : 18} />
+          <FactionIcon factionId={factionId} size={compact ? 20 : 22} />
           <FactionLabel factionId={factionId} />
         </div>
         {cards.map((card) => {
@@ -1890,7 +1890,7 @@ function InitiativeBlock({
             >
               <StrategyCardMini
                 number={strategyCardNumber(card)}
-                height={compact ? 26 : 34}
+                height={compact ? 24 : 28}
                 played={used}
               />
               <span className={styles.CardName}>{card.name}</span>
