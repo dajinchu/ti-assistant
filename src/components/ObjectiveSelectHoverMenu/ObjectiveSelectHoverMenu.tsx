@@ -21,6 +21,16 @@ interface ObjectiveSelectHoverMenuProps {
   buttonStyle?: CSSProperties;
 }
 
+// The order objective pickers list their choices in, on desktop and phone.
+export function sortObjectivesByName(objectives: Objective[]) {
+  return [...objectives].sort((a, b) => {
+    if (a.name > b.name) {
+      return 1;
+    }
+    return -1;
+  });
+}
+
 export default function ObjectiveSelectHoverMenu({
   action,
   fontSize = "1rem",
@@ -37,12 +47,7 @@ export default function ObjectiveSelectHoverMenu({
     "--per-column": perColumn,
   };
 
-  const sortedObjectives = [...objectives].sort((a, b) => {
-    if (a.name > b.name) {
-      return 1;
-    }
-    return -1;
-  });
+  const sortedObjectives = sortObjectivesByName(objectives);
 
   return (
     <PickerOrMenu

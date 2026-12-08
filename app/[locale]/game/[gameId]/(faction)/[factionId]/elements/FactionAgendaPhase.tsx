@@ -24,6 +24,7 @@ import {
   useGameState,
   useSpeaker,
 } from "../../../../../../../src/context/stateDataHooks";
+import { outcomeString } from "../../../../../../../src/util/strings";
 import { PickerSheet } from "../../../../../../../src/components/PickerSheet/PickerSheet";
 import { SelectableRow } from "../../../../../../../src/SelectableRow";
 import {
@@ -253,7 +254,7 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
               }
               items={Array.from(outcomes).map((outcome) => ({
                 id: outcome,
-                label: outcome,
+                label: outcomeString(outcome, intl),
               }))}
               onSelect={(id) =>
                 dataUpdate(Events.SelectEligibleOutcomesEvent(id))

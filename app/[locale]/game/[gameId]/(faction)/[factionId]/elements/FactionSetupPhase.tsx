@@ -1,6 +1,7 @@
 import { FormattedMessage } from "react-intl";
 import LabeledDiv from "../../../../../../../src/components/LabeledDiv/LabeledDiv";
 import ObjectiveRow from "../../../../../../../src/components/ObjectiveRow/ObjectiveRow";
+import { sortObjectivesByName } from "../../../../../../../src/components/ObjectiveSelectHoverMenu/ObjectiveSelectHoverMenu";
 import { PickerSheet } from "../../../../../../../src/components/PickerSheet/PickerSheet";
 import StartingComponents from "../../../../../../../src/components/StartingComponents/StartingComponents";
 import {
@@ -93,7 +94,7 @@ export default function FactionSetupPhase({
                 defaultMessage="Reveal Objective"
               />
             }
-            items={availableObjectives.map((objective) => ({
+            items={sortObjectivesByName(availableObjectives).map((objective) => ({
               id: objective.id,
               label: objective.name,
             }))}
