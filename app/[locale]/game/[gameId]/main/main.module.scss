@@ -5,7 +5,16 @@
   gap: 1.5rem;
   justify-content: space-between;
   width: 100%;
-  padding: 0.25rem 0.25rem 11rem;
+  padding: 0.25rem;
+}
+
+// Desktop: the fixed Update panel sits under the left column, so only that
+// column needs room to scroll past it. Padding the whole page made every
+// game page scroll a little.
+@media only screen and (min-width: 68.76rem) {
+  .Main [class*="__LeftColumn"] {
+    padding-bottom: 10rem;
+  }
 }
 
 @media only screen and (max-width: 68.75rem) {
