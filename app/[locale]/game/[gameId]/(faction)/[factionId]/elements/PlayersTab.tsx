@@ -403,8 +403,8 @@ function InfoItem({
               {tag ? <span className={styles.Tag}>{tag}</span> : null}
             </div>
           ) : null}
-          {stats}
           {body}
+          {stats}
         </div>
       </ModalContent>,
     );
@@ -432,8 +432,8 @@ function InfoItem({
           &rsaquo;
         </span>
       </div>
-      {stats}
       {text ? <div className={styles.Clamp}>{text}</div> : null}
+      {stats}
     </div>
   );
 }

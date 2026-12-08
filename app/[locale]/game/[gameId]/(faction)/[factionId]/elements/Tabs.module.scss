@@ -725,7 +725,7 @@
   // UnitStats sizes from font-size: boxes are 1em wide.
   font-size: 3.25rem;
   line-height: 1.15;
-  margin-bottom: 0.25rem;
+  margin-top: 0.375rem;
 }
 
 // Left-aligned like the text around it.
@@ -737,7 +737,7 @@
 // rule with its label inside the bottom of the cell. The edge is the
 // cell's own fill showing around an inset copy of the same octagon.
 .StatLine [class*="__UnitStatsGrid"] {
-  gap: 0.125rem;
+  gap: 0;
 }
 
 .StatLine [class$="__UnitStat"] {
@@ -786,7 +786,6 @@
   align-items: center;
   justify-content: center;
   height: 2.125rem;
-  margin: 0 0.25rem;
   font-size: 1.5rem !important;
   font-weight: 700;
   border-bottom: 1px solid var(--edge) !important;
