@@ -26,6 +26,8 @@ import {
   filterToUnownedTechs,
   getTechColor,
 } from "../../../../../../../src/util/techs";
+import PhoneTechPicker from "../../../../../../../src/components/TechResearchSection/PhoneTechPicker";
+import { usePhonePicker } from "../../../../../../../src/components/PickerSheet/PickerSheet";
 import styles from "./Tabs.module.scss";
 
 const COLOURS = ["BLUE", "GREEN", "YELLOW", "RED"] as const;
@@ -116,6 +118,8 @@ export function FactionTechBlock({
   const viewOnly = useViewOnly();
   const dataUpdate = useDataUpdate();
   const { openModal } = use(ModalContext);
+  const phone = usePhonePicker();
+  const intl = useIntl();
 
   if (!faction) {
     return null;
@@ -142,8 +146,8 @@ export function FactionTechBlock({
   ];
   const ordered = sections.flat();
 
-  function openResearch() {
-    // Same list and event as the Techs tab always had.
+  // Same list and event as the Techs tab always had.
+  function researchable() {
     const techsObj: Partial<Record<TechId, Tech>> = {};
     Object.values(techs).forEach((tech) => {
       if (tech.faction) {
@@ -162,7 +166,11 @@ export function FactionTechBlock({
         }
       });
     }
-    const remaining = filterToUnownedTechs(techsObj, faction as Faction);
+    return filterToUnownedTechs(techsObj, faction as Faction);
+  }
+
+  function openResearch() {
+    const remaining = researchable();
     openModal(
       <ModalContent
         title={
@@ -215,7 +223,21 @@ export function FactionTechBlock({
           </span>
         </div>
       </header>
-      {isYou ? (
+      {isYou && phone ? (
+        // Every tech one tap away, grouped by colour, unmet prereqs dimmed.
+        <PhoneTechPicker
+          factionId={factionId}
+          label={intl.formatMessage({
+            id: "3qIvsL",
+            description: "Label on a hover menu used to research tech.",
+            defaultMessage: "Research Tech",
+          })}
+          techs={Object.values(researchable())}
+          selectTech={(tech) =>
+            dataUpdate(Events.AddTechEvent(factionId, tech.id))
+          }
+        />
+      ) : isYou ? (
         <div className={styles.BlockAction}>
           <button onClick={openResearch} disabled={viewOnly}>
             <FormattedMessage
