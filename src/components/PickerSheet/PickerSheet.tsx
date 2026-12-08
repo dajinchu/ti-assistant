@@ -120,22 +120,45 @@ function Sheet<T extends string>({
   const [query, setQuery] = useState("");
   const [mounted, setMounted] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
   const searchable = items.length > SEARCH_THRESHOLD;
 
   useEscapeToClose(true, onClose);
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) {
+      return;
+    }
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     // Don't raise the keyboard on touch screens.
     if (!window.matchMedia("(pointer: coarse)").matches) {
       searchRef.current?.focus();
     }
+    // iOS Safari does not shrink the layout viewport for the keyboard, so fit
+    // the overlay to the visual viewport instead.
+    const viewport = window.visualViewport;
+    const fit = () => {
+      const overlay = overlayRef.current;
+      if (!viewport || !overlay) {
+        return;
+      }
+      overlay.style.setProperty("--vv-top", `${viewport.offsetTop}px`);
+      overlay.style.setProperty("--vv-height", `${viewport.height}px`);
+    };
+    fit();
+    viewport?.addEventListener("resize", fit);
+    viewport?.addEventListener("scroll", fit);
     return () => {
+      viewport?.removeEventListener("resize", fit);
+      viewport?.removeEventListener("scroll", fit);
       document.body.style.overflow = previous;
     };
-  }, []);
+  }, [mounted]);
 
   if (!mounted) {
     return null;
@@ -152,7 +175,7 @@ function Sheet<T extends string>({
     : items;
 
   return createPortal(
-    <div className={styles.Overlay} onClick={onClose}>
+    <div ref={overlayRef} className={styles.Overlay} onClick={onClose}>
       <div
         className={styles.Sheet}
         role="dialog"
