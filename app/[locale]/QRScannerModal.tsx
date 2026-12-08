@@ -22,7 +22,20 @@ export default function QRScannerModal({ onClose }: { onClose: () => void }) {
   const noCamera = intl.formatMessage({
     id: "QO5aTl",
     defaultMessage: "Camera unavailable",
-    description: "Error shown when the camera cannot be opened to scan a QR code.",
+    description:
+      "Error shown when the camera cannot be opened to scan a QR code.",
+  });
+  const needsHttps = intl.formatMessage({
+    id: "fSiTjr",
+    defaultMessage: "Camera needs an https connection",
+    description:
+      "Error shown when the QR scanner is opened on an insecure (http) page, where browsers block the camera.",
+  });
+  const cameraDenied = intl.formatMessage({
+    id: "M2QZpl",
+    defaultMessage: "Camera access denied",
+    description:
+      "Error shown when the user or browser settings refused camera permission for the QR scanner.",
   });
 
   useEffect(() => {
@@ -43,6 +56,11 @@ export default function QRScannerModal({ onClose }: { onClose: () => void }) {
     async function start() {
       const video = videoRef.current;
       if (!video) {
+        return;
+      }
+      // Browsers only expose the camera on secure (https or localhost) pages.
+      if (!window.isSecureContext || !navigator.mediaDevices) {
+        setError(needsHttps);
         return;
       }
       try {
@@ -74,9 +92,15 @@ export default function QRScannerModal({ onClose }: { onClose: () => void }) {
         );
         scanner = instance;
         await instance.start();
-      } catch {
+      } catch (err) {
+        console.error("QR scanner failed to start", err);
         if (!cancelled) {
-          setError(noCamera);
+          const name = err instanceof Error ? err.name : "";
+          setError(
+            name === "NotAllowedError" || name === "SecurityError"
+              ? cameraDenied
+              : noCamera,
+          );
         }
       }
     }

@@ -5067,6 +5067,10 @@
     "defaultMessage": "Gain {count} Trade {count, plural, =0 {Goods} one {Good} other {Goods}}",
     "description": "Text telling a player how many Trade Goods to gain."
   },
+  "M2QZpl": {
+    "defaultMessage": "Camera access denied",
+    "description": "Error shown when the user or browser settings refused camera permission for the QR scanner."
+  },
   "M4uqrI": {
     "defaultMessage": "After combat",
     "description": "Label for combat steps that happen after a combat ends."
@@ -11466,6 +11470,10 @@
   "fNTzDH": {
     "defaultMessage": "Open this page in Safari to install",
     "description": "Shown on iPhone browsers other than Safari, which cannot install the app."
+  },
+  "fSiTjr": {
+    "defaultMessage": "Camera needs an https connection",
+    "description": "Error shown when the QR scanner is opened on an insecure (http) page, where browsers block the camera."
   },
   "fVAave": {
     "defaultMessage": "Details",
