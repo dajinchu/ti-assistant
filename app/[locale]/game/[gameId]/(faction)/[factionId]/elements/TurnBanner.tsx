@@ -16,7 +16,8 @@ import { FactionTimer } from "../../../../../../../src/Timer";
 import styles from "./Turn.module.scss";
 
 // Top of the Turn tab when a player is up: one row, whose turn on the left and
-// the turn time on the right (their total for the game under it). Same time the main screen's active frame shows.
+// the turn time on the right. With the turn timer turned off, their game total
+// takes its place. Same time the main screen's active frame shows.
 export default function TurnBanner({
   factionId,
   mine,
@@ -80,7 +81,9 @@ export default function TurnBanner({
                 transition: "color 300ms",
               }}
             />
-            {factionTimer}
+            {/* The game total isn't shown on the phone, but stays mounted so
+                this device keeps counting it. */}
+            <span hidden>{factionTimer}</span>
           </>
         ) : (
           factionTimer
