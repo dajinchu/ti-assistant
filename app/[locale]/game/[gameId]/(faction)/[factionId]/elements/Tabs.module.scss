@@ -625,6 +625,15 @@
   color: var(--foreground-color);
 }
 
+// Score sits apart, at the right of the stat line.
+.VP {
+  margin-left: auto;
+}
+
+.VP b {
+  font-size: 1.375rem;
+}
+
 .TokenIcon {
   display: inline-flex;
   width: 2rem;

@@ -823,14 +823,6 @@ function PlayerDetail({
     >
       {/* The chip above already names the player; this line is their state. */}
       <div className={styles.PlayerMeta}>
-        <span className={styles.Tokens}>
-          <FormattedMessage
-            id="0qKFAQ"
-            description="Abbreviation for victory points, shown before a player's score."
-            defaultMessage="VP"
-          />
-          <b>{manual + scored}</b>
-        </span>
         {cards.map((card) => (
           <StrategyCardMini
             key={card.id}
@@ -870,6 +862,14 @@ function PlayerDetail({
         {options.hide?.includes("PLANETS") ? null : (
           <PlanetTotals resources={resources} influence={influence} />
         )}
+        <span className={`${styles.Tokens} ${styles.VP}`}>
+          <FormattedMessage
+            id="0qKFAQ"
+            description="Abbreviation for victory points, shown before a player's score."
+            defaultMessage="VP"
+          />
+          <b>{manual + scored}</b>
+        </span>
       </div>
       {viewer !== factionId ? (
         <BetweenUs factionId={factionId} viewer={viewer} />
