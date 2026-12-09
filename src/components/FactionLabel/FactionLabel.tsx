@@ -17,19 +17,22 @@ export default function FactionLabel({
   layout = "inline",
   iconSize,
   colored = true,
+  short = false,
   className,
 }: {
   factionId: FactionId;
   layout?: "inline" | "stacked";
   iconSize?: number;
   colored?: boolean;
+  // Always use the short faction name, e.g. "Muaat" for Embers of Muaat.
+  short?: boolean;
   className?: string;
 }) {
   const names = useFactionDisplayNameObject(factionId);
   const colors = useFactionColors(factionId);
   const player = names.playerName;
   const faction =
-    player || names.name.length > 16 ? names.shortName : names.name;
+    short || player || names.name.length > 16 ? names.shortName : names.name;
   const style = colored ? ({ "--fc": colors.color } as CSSProperties) : {};
 
   return (

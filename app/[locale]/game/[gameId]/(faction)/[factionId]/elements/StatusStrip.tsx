@@ -187,7 +187,12 @@ function Segment({
       style={now ? ({ "--fc": colors.color } as CSSProperties) : undefined}
     >
       {showName && !mine ? (
-        <FactionLabel factionId={factionId} iconSize={20} colored={false} />
+        <FactionLabel
+          factionId={factionId}
+          iconSize={20}
+          colored={false}
+          short
+        />
       ) : (
         <FactionIcon factionId={factionId} size={20} />
       )}
