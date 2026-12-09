@@ -1,11 +1,11 @@
-import { FormattedMessage } from "react-intl";
 import GainCommandTokens from "../../../../../../../../src/components/Actions/GainCCs";
 import Conditional from "../../../../../../../../src/components/Conditional/Conditional";
 import FactionComponents from "../../../../../../../../src/components/FactionComponents/FactionComponents";
 import LabeledDiv from "../../../../../../../../src/components/LabeledDiv/LabeledDiv";
 import { useFactionColors } from "../../../../../../../../src/context/factionDataHooks";
 import { useOrderedFactionIds } from "../../../../../../../../src/context/gameDataHooks";
-import { rem } from "../../../../../../../../src/util/util";
+import FactionLabel from "../../../../../../../../src/components/FactionLabel/FactionLabel";
+import styles from "./Leadership.module.scss";
 
 const Leadership = {
   Primary,
@@ -18,15 +18,7 @@ export default Leadership;
 function Primary({ factionId }: { factionId: FactionId }) {
   return (
     <Conditional appSection="COMMAND_COUNTERS">
-      <div className="flexColumn">
-        <FormattedMessage
-          id="t5fXQR"
-          description="Text telling a player how many command tokens to gain."
-          defaultMessage="Gain {count} command {count, plural, one {token} other {tokens}}"
-          values={{ count: 3 }}
-        />
-        <GainCommandTokens factionId={factionId} />
-      </div>
+      <GainCommandTokens factionId={factionId} stepper compact />
     </Conditional>
   );
 }
@@ -61,26 +53,26 @@ function Secondary({
   );
 }
 
+// TV: every other player in a grid, name and a token stepper each.
 function AllSecondaries({ activeFactionId }: { activeFactionId: FactionId }) {
   const orderedFactionIds = useOrderedFactionIds("MAP");
 
   return (
     <Conditional appSection="COMMAND_COUNTERS">
-      <div
-        className="flexRow mediumFont"
-        style={{
-          paddingTop: rem(4),
-          width: "100%",
-          flexWrap: "wrap",
-        }}
-      >
+      <div className={styles.Secondaries}>
         {orderedFactionIds.map((factionId) => {
           if (factionId === activeFactionId) {
             return null;
           }
           return (
-            <div key={factionId} style={{ width: "48%" }}>
-              <Secondary factionId={factionId} />
+            <div key={factionId} className={styles.SecondaryRow}>
+              <FactionLabel factionId={factionId} short iconSize={24} />
+              <GainCommandTokens
+                factionId={factionId}
+                stepper
+                compact
+                caption={false}
+              />
             </div>
           );
         })}

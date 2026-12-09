@@ -14,11 +14,14 @@ import styles from "./GainCCs.module.scss";
 export default function GainCommandTokens({
   factionId,
   stepper = false,
+  compact = false,
   caption = true,
 }: {
   factionId: FactionId;
   // A minus / plus stepper with a big number, for the phone.
   stepper?: boolean;
+  // Smaller stepper, for rows of players on the TV.
+  compact?: boolean;
   caption?: boolean;
 }) {
   const currentTurn = useCurrentTurn();
@@ -41,7 +44,7 @@ export default function GainCommandTokens({
     const change = (value: number) =>
       dataUpdate(Events.ManualCCUpdateEvent(factionId, value - gainedCCs));
     return (
-      <div className={styles.Stepper}>
+      <div className={`${styles.Stepper} ${compact ? styles.compact : ""}`}>
         <button
           aria-label="-1"
           disabled={viewOnly || gainedCCs <= 0}

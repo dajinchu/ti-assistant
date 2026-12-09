@@ -35,3 +35,18 @@
   font-weight: 700;
   color: var(--muted-text);
 }
+
+.Stepper.compact {
+  gap: 0.375rem;
+}
+
+.Stepper.compact button {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  font-size: 1.25rem;
+}
+
+.Stepper.compact .Count {
+  min-width: 2rem;
+  font-size: 1.75rem;
+}
