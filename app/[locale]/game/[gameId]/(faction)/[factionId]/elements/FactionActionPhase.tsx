@@ -29,17 +29,25 @@ export default function FactionActionPhase({
   }
 
   if (factionId !== activeFactionId) {
-    const secondary = isStrategyCardAction(selectedAction);
+    const prompt =
+      isStrategyCardAction(selectedAction) && selectedAction ? (
+        <SecondaryPrompt factionId={factionId} action={selectedAction} />
+      ) : null;
+    // The secondary sits under the active player's card. Once passed, the
+    // long initiative list replaces that card, so the prompt goes first.
     return (
       <>
-        {secondary && selectedAction ? (
-          <SecondaryPrompt factionId={factionId} action={selectedAction} />
-        ) : null}
         <CombatBanner factionId={factionId} />
         {passed ? (
-          <InitiativeList activeFactionId={activeFactionId} />
+          <>
+            {prompt}
+            <InitiativeList activeFactionId={activeFactionId} />
+          </>
         ) : (
-          <WaitingCard activeFactionId={activeFactionId} />
+          <>
+            <WaitingCard activeFactionId={activeFactionId} />
+            {prompt}
+          </>
         )}
       </>
     );
