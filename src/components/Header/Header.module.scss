@@ -12,7 +12,7 @@
 .TopBar {
   position: fixed;
   top: 0.35rem;
-  left: 11rem;
+  left: 13.5rem; // clear of the game code and language flag
   right: 13rem;
   height: 2.9rem;
   z-index: 51; // above the sticky nav bar (50)

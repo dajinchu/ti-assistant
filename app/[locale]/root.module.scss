@@ -70,3 +70,16 @@
   width: 4rem;
   height: 4rem;
 }
+
+// Theme and language sit in the nav bar on desktop; phones reach them through
+// Settings.
+.DesktopOnly {
+  display: flex;
+  align-items: center;
+}
+
+@media only screen and (max-width: 44rem) {
+  .DesktopOnly {
+    display: none;
+  }
+}
