@@ -134,7 +134,14 @@ button.Strip:not(:disabled):active {
   flex-direction: row;
   align-items: center;
   gap: 0.25rem;
-  overflow: hidden;
+  // A long queue scrolls sideways; the turn count beside it stays put.
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .Segment {
