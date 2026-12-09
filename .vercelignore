@@ -1,0 +1,6 @@
+build
+.vercel
+.env
+.env*.local
+tsconfig.tsbuildinfo
+firestore-debug.log
