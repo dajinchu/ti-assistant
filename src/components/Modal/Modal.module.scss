@@ -139,6 +139,31 @@
   }
 }
 
+// Larger screens: the modal stays inside the viewport. The body fills the
+// remaining height so its content can scroll while a footer stays put.
+@media (min-width: 701px) {
+  .ModalContent.FullScreenOnMobile {
+    padding: 1.5rem;
+  }
+
+  .ModalContent.FullScreenOnMobile .Content {
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+    margin-block: auto;
+  }
+
+  .ModalContent.FullScreenOnMobile .Header {
+    flex: none;
+  }
+
+  .ModalContent.FullScreenOnMobile .Body {
+    flex: 1 1 auto;
+    min-height: 0;
+    align-items: stretch;
+  }
+}
+
 // Uses the whole screen on phones, for modals with a lot of content.
 @media (max-width: 700px) {
   .ModalContent.FullScreenOnMobile {

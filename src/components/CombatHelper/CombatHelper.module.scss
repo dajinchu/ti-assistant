@@ -237,3 +237,46 @@
 .UnitStats {
   font-size: 5.125rem;
 }
+
+// Wraps the steps / units. Only scrolls on larger screens, where the modal is
+// capped to the viewport; on phones the whole view scrolls instead.
+.Scroll {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 701px) {
+  .CombatHelper {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .Scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .Footer {
+    flex: none;
+  }
+}
+
+// Wide screens (the TV): two columns of steps so all of them fit without
+// scrolling.
+@media (min-width: 1100px) {
+  .CombatHelper {
+    width: min(72rem, 80vw);
+  }
+
+  .Steps {
+    display: block;
+    column-count: 2;
+    column-gap: 1.5rem;
+  }
+
+  .Steps > * {
+    break-inside: avoid;
+    margin-bottom: 0.5rem;
+  }
+}

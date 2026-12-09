@@ -188,65 +188,69 @@ export default function CombatHelper() {
             </Chip>
           </ChipGroup>
         </div>
-        {tab === "STEPS" ? (
-          <>
-            <div className={styles.Steps}>
-              {stepGroups.map((group, groupIndex) => (
-                <Fragment key={groupIndex}>
-                  {group.label ? (
-                    <div className={styles.RoundLabel}>{group.label}</div>
-                  ) : null}
-                  {group.steps.map((step) => {
-                    stepNumber++;
-                    const forAttacker = attackerHints[step] ?? [];
-                    const forDefender = defenderHints[step] ?? [];
-                    const notes = promissories[step] ?? [];
-                    const empty =
-                      forAttacker.length === 0 &&
-                      forDefender.length === 0 &&
-                      notes.length === 0;
-                    return (
-                      <div key={step} className={styles.Step}>
-                        <span className={styles.StepNumber}>{stepNumber}</span>
-                        <span className={styles.StepName}>
-                          <StepName step={step} />
-                        </span>
-                        {!empty ? (
-                          <div className={styles.StepHints}>
-                            <FactionHints
-                              factionId={activeCombat.attacker}
-                              hints={forAttacker}
-                            />
-                            <FactionHints
-                              factionId={activeCombat.defender}
-                              hints={forDefender}
-                            />
-                            <PromissoryHints hints={notes} />
-                          </div>
-                        ) : null}
-                      </div>
-                    );
-                  })}
-                </Fragment>
+        <div className={styles.Scroll}>
+          {tab === "STEPS" ? (
+            <>
+              <div className={styles.Steps}>
+                {stepGroups.map((group, groupIndex) => (
+                  <Fragment key={groupIndex}>
+                    {group.label ? (
+                      <div className={styles.RoundLabel}>{group.label}</div>
+                    ) : null}
+                    {group.steps.map((step) => {
+                      stepNumber++;
+                      const forAttacker = attackerHints[step] ?? [];
+                      const forDefender = defenderHints[step] ?? [];
+                      const notes = promissories[step] ?? [];
+                      const empty =
+                        forAttacker.length === 0 &&
+                        forDefender.length === 0 &&
+                        notes.length === 0;
+                      return (
+                        <div key={step} className={styles.Step}>
+                          <span className={styles.StepNumber}>
+                            {stepNumber}
+                          </span>
+                          <span className={styles.StepName}>
+                            <StepName step={step} />
+                          </span>
+                          {!empty ? (
+                            <div className={styles.StepHints}>
+                              <FactionHints
+                                factionId={activeCombat.attacker}
+                                hints={forAttacker}
+                              />
+                              <FactionHints
+                                factionId={activeCombat.defender}
+                                hints={forDefender}
+                              />
+                              <PromissoryHints hints={notes} />
+                            </div>
+                          ) : null}
+                        </div>
+                      );
+                    })}
+                  </Fragment>
+                ))}
+              </div>
+            </>
+          ) : (
+            <div className={styles.Units}>
+              {[attacker, defender].map((faction) => (
+                <div key={faction.id}>
+                  <UnitTable
+                    faction={faction}
+                    types={
+                      activeCombat.type === "SPACE"
+                        ? SPACE_UNIT_TYPES
+                        : GROUND_UNIT_TYPES
+                    }
+                  />
+                </div>
               ))}
             </div>
-          </>
-        ) : (
-          <div className={styles.Units}>
-            {[attacker, defender].map((faction) => (
-              <div key={faction.id}>
-                <UnitTable
-                  faction={faction}
-                  types={
-                    activeCombat.type === "SPACE"
-                      ? SPACE_UNIT_TYPES
-                      : GROUND_UNIT_TYPES
-                  }
-                />
-              </div>
-            ))}
-          </div>
-        )}
+          )}
+        </div>
         <div className={styles.Footer}>
           <CombatDuration combat={activeCombat} />
           <button
