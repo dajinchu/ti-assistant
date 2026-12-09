@@ -480,7 +480,7 @@ export default function Footer({
                   style={{
                     width: "calc(1.875rem / 2)",
                     height: "100%",
-                    gridColumn: "2 / 4",
+                    gridColumn: "2 / 3",
                   }}
                 >
                   <RelicMenuSVG />
