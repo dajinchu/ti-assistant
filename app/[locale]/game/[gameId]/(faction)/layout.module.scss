@@ -22,7 +22,7 @@
     overflow-x: visible;
   }
 
-  :global(html:has(.FactionLayout)) {
+  :global(html):has(.FactionLayout) {
     overflow-x: clip;
   }
 }
