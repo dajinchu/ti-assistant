@@ -188,14 +188,11 @@
     display: none;
   }
 
+  // In the page flow, above the phase content, rather than pinned over it.
   .GameTimer {
-    position: fixed;
-    top: 4.5rem;
-    left: 0.5rem;
-    background-color: var(--background-color);
-    padding: 0.25rem;
-    z-index: 1;
-    backdrop-filter: blur(0.5rem);
-    border: 0.25rem solid var(--background-color);
+    position: static;
+    align-items: center;
+    width: 100%;
+    padding: 0.25rem 0;
   }
 }
