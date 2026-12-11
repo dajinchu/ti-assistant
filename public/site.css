@@ -40,6 +40,10 @@
 
   --relic-color: #efe383;
 
+  /* Amber and gold used as text: "still needed", influence, trade goods. */
+  --amber-text: #ffb81c;
+  --gold-text: #fad54d;
+
   --passed-text: #6f747e;
   --muted-text: #aab0bb;
   --between-text: #bcc1cb;
@@ -107,45 +111,54 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --background-color: oklch(0.975 0 0);
+
+  /* ===== Codex Day =====
+     The page is light grey; cards are near white and buttons step back down
+     to grey so they still read as pressable. "Ivory" is the emphasis colour
+     (End Turn, selected tabs, the turn strip), so in light it becomes ink. */
+  --background-color: oklch(0.945 0.003 260);
   --local-background: var(--background-color);
-  
-  --darker-bg: oklch(0.95 0 0);
 
-  --disabled-bg: oklch(0.95 0 0);
-  
-  --light-bg: oklch(0.925 0 0);
-  --dark-hover-bg: oklch(0.925 0 0);
-  --interactive-bg: oklch(0.88 0 0);
-  --hovered-bg: oklch(0.84 0 0);
-  --selected-bg: oklch(0.84 0 0);
-  
-  --disabled-fg: oklch(0.75 0 0);
+  --panel-1: oklch(0.965 0.003 260);
+  --panel-2: oklch(0.99 0.002 260);
+  --panel-3: oklch(0.905 0.004 260);
+  --panel-4: oklch(0.83 0.005 260);
 
-  --panel-1: oklch(0.95 0 0);
-  --panel-2: oklch(0.925 0 0);
-  --panel-3: oklch(0.90 0 0);
-  --panel-4: oklch(0.86 0 0);
-  --accent-color: oklch(0.25 0 0);
-  --primary-bg: oklch(0.25 0 0);
+  --darker-bg: oklch(0.92 0.003 260);
+  --disabled-bg: oklch(0.93 0.003 260);
+
+  --light-bg: var(--panel-2);
+  --dark-hover-bg: var(--panel-3);
+  --interactive-bg: oklch(0.88 0.004 260);
+  --hovered-bg: oklch(0.85 0.005 260);
+  --selected-bg: oklch(0.85 0.005 260);
+
+  --ivory: oklch(0.24 0.01 260);
+  --speaker-color: #c4262d;
+  --primary-bg: var(--ivory);
   --primary-fg: #ffffff;
-  --primary-edge: oklch(0.5 0 0);
-  --on-bg: oklch(0.3 0 0);
+  --primary-edge: oklch(0.45 0.01 260);
+  --accent-color: var(--ivory);
+
+  --on-bg: oklch(0.28 0.01 260);
   --on-fg: #ffffff;
-  --ledge-color: oklch(0.8 0 0);
 
-  --relic-color: #b3a302;
+  --ledge-color: oklch(0.76 0.005 260);
 
+  --relic-color: #8a7d00;
+  --amber-text: oklch(0.56 0.14 65);
+  --gold-text: oklch(0.55 0.12 85);
 
-  --passed-text: oklch(0.80 0 0);
-  --neutral-border: oklch(0.25 0 0);
-  --muted-text: oklch(0.7 0 0);
-  --between-text: oklch(0.65 0 0);
-  --dimmed-text: oklch(0.6 0 0);
-  --foreground-color: oklch(0.3 0 0);
+  /* Text steps, dimmest first. All but --passed-text clear 4.5:1 on panels. */
+  --passed-text: oklch(0.64 0 0);
+  --muted-text: oklch(0.5 0.005 260);
+  --between-text: oklch(0.44 0.005 260);
+  --dimmed-text: oklch(0.38 0.005 260);
+  --foreground-color: oklch(0.2 0.01 260);
+  --disabled-fg: oklch(0.6 0 0);
 
-
-  --hidden-border: oklch(0.925 0 0);
+  --neutral-border: oklch(0.3 0 0);
+  --hidden-border: oklch(0.85 0.005 260);
 
   --red-faction-color:  oklch(0.5 0.134 29);
   --orange-faction-color: oklch(0.5 0.14 70);
@@ -155,7 +168,6 @@
   --purple-faction-color:  oklch(0.5 0.20 297);
   --magenta-faction-color:  oklch(0.5 0.24 352);
   --black-faction-color: oklch(0.5 0 0);
-
 
   --red-faction-border: oklch(0.80 0.10 29);
   --orange-faction-border: oklch(0.80 0.10 70);

@@ -182,7 +182,7 @@ function RelicsSection() {
           style={{ justifyContent: "center", gap: rem(6) }}
         >
           <div className="flexRow" style={{ width: rem(18) }}>
-            <RelicMenuSVG color="#efe383" />
+            <RelicMenuSVG color="var(--relic-color)" />
           </div>
           <FormattedMessage
             id="pPpzkR"
@@ -190,7 +190,7 @@ function RelicsSection() {
             defaultMessage="Relics"
           />
           <div className="flexRow" style={{ width: rem(18) }}>
-            <RelicMenuSVG color="#efe383" />
+            <RelicMenuSVG color="var(--relic-color)" />
           </div>
         </div>
       }

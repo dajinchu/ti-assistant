@@ -95,7 +95,7 @@ export function StrategyCardElement({
               style={{
                 justifyContent: "flex-end",
                 padding: `0 ${rem(16)}`,
-                color: "#efe383",
+                color: "var(--relic-color)",
                 gap: rem(4),
               }}
             >

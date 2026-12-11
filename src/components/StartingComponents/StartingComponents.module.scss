@@ -87,9 +87,9 @@
 
   .Pending > div > [class*="hoverLabel"] {
     background-color: var(--panel-3);
-    color: var(--needs-color, #f5b82e);
+    color: var(--needs-color, var(--amber-text));
     box-shadow:
-      inset 0 0 0 0.125rem var(--needs-color, #f5b82e),
+      inset 0 0 0 0.125rem var(--needs-color, var(--amber-text)),
       0 0.1875rem 0 var(--ledge-color);
   }
 }

@@ -41,7 +41,7 @@ export default function PlanetIcon({
     const width = typeof size === "string" ? size : rem(size);
     return (
       <div style={{ width: width, height: width }}>
-        <RelicMenuSVG color="#efe383" />
+        <RelicMenuSVG color="var(--relic-color)" />
       </div>
     );
   }
