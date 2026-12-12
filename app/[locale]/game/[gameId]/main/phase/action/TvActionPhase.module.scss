@@ -442,6 +442,10 @@
     0 0 2rem color-mix(in srgb, var(--neon-cyan) 30%, transparent);
 }
 
+.EndTurn:not(:disabled):hover {
+  background-color: var(--hovered-bg);
+}
+
 .EndTurn.Skip {
   // A live control, one step below End Turn: plain ink, base glow, smaller.
   font-size: 2rem;

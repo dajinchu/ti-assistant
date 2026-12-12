@@ -1,0 +1,209 @@
+/* ===== Cascade order =====
+   Global CSS is layered so it always loses to component modules (which are
+   unlayered): a component never needs extra specificity or !important to
+   beat a global rule.
+     tokens  custom properties only (this file)
+     base    element defaults and utilities: site.css (pre-neon) then
+             neon.css. One layer, so the two still cascade by specificity
+             and order between themselves.
+   See DESIGN.md "Cascade". */
+@layer tokens, base;
+
+/* The single source of design tokens. Define a custom property here and
+   nowhere else; components may only set local knobs (--wc, --row-pl...). */
+@layer tokens {
+  :root {
+    color-scheme: dark;
+
+    --neon-pink: #ff4f7a;
+    --neon-orange: #ff8a52;
+    --neon-violet: #b48cff;
+    --neon-blue: #5a86ff;
+    --neon-cyan: #3fe6d6;
+    --neon-gold: #ffd166;
+    --neon-red: #ff5a6a;
+
+    /* Window roles. Panels use two hues so faction colour and the active
+       turn stand out: structure (frames, headers, lists) and interaction
+       (things you press). Other hues are for factions and alerts only. */
+    --hue-frame: var(--neon-violet);
+    --hue-act: var(--neon-cyan);
+
+    /* Phosphor glow: three levels, nothing in between. 1 is the faint bloom
+       all lit text has; 2 marks names, numbers and selections; 3 is for hero
+       numerals and titles. Coloured glows use the same blur and strength
+       (see neon.glow in _neon.scss). */
+    --glow-1: 0 0 4.8px color-mix(in srgb, currentColor 65%, transparent);
+    --glow-2: 0 0 4.8px color-mix(in srgb, currentColor 75%, transparent);
+    --glow-3:
+      0 0 0.8rem color-mix(in srgb, currentColor 70%, transparent),
+      0 0 2rem color-mix(in srgb, currentColor 30%, transparent);
+
+    /* Text is blue-white phosphor (a monochrome vector tube's white), never
+       neutral grey; the dimmer tones are the same phosphor at lower beam. */
+    --neon-ink: #c4eaff;
+    --neon-dim: #8a84b8;
+    --neon-line: #2e2a52;
+    --neon-faint: #1e1a3a;
+
+    --background-color: #07060d;
+    --local-background: var(--background-color);
+    --darker-bg: #040309;
+
+    /* Panels are almost the page colour; the frame carries the shape. */
+    --panel-1: #0b0a16;
+    --panel-2: #0d0c1a;
+    --panel-3: #14122a;
+    --panel-4: #1c1938;
+
+    --light-bg: var(--panel-2);
+    --dark-hover-bg: var(--panel-3);
+    --disabled-bg: transparent;
+    --interactive-bg: transparent;
+    --hovered-bg: rgba(63, 230, 214, 0.08);
+    --selected-bg: rgba(63, 230, 214, 0.1);
+
+    --ivory: var(--neon-cyan);
+    --primary-bg: transparent;
+    --primary-fg: var(--neon-cyan);
+    --primary-edge: var(--neon-cyan);
+    --accent-color: var(--neon-cyan);
+
+    --on-bg: transparent;
+    --on-fg: var(--neon-cyan);
+
+    --ledge-color: transparent;
+
+    --amber-text: var(--neon-orange);
+    --gold-text: var(--neon-gold);
+
+    --passed-text: #2d5a78;
+    --muted-text: #5a93bb;
+    --between-text: #75afd8;
+    --dimmed-text: #91c8f0;
+    --foreground-color: var(--neon-ink);
+    --disabled-fg: #2d5a78;
+
+    --border-size: 0.0625rem;
+    --thick-border-size: 0.125rem;
+    --neutral-border: var(--neon-violet);
+    --hidden-border: var(--neon-line);
+
+    --glow: 0 0 0.45rem;
+
+    /* Beam widths (DESIGN.md §3): hairline for idle edges, standard for
+       frames and line art, heavy for the one or two things that matter now. */
+    --beam-hair: 1px;
+    --beam: 2px;
+    --beam-heavy: 3.5px;
+    /* TV header windows (Session, Update, Sys) share one height. */
+    --tv-band-window-h: 5.875rem;
+
+    /* ----- Game colours (not part of the neon palette) ----- */
+    --speaker-color: #d8343b;
+
+    --relic-color: #efe383;
+
+    --base-faction-color: oklch(0.66 0.37 0);
+
+    --red-hue: 29;
+    --orange-hue: 70;
+    --yellow-hue: 95;
+    --green-hue: 142;
+    --blue-hue: 260;
+    --purple-hue: 297;
+    --magenta-hue: 352;
+
+    /* Faction colours match the physical plastic: keep them exactly as in the
+       original app. Don't brighten or re-hue them for the neon look. */
+    --red-faction-color: oklch(0.66 0.22 29);
+    --orange-faction-color: oklch(0.66 0.14 70);
+    --yellow-faction-color: oklch(0.66 0.13 90);
+    --green-faction-color: oklch(0.66 0.22 142);
+    --blue-faction-color: oklch(0.66 0.18 260);
+    --purple-faction-color: oklch(0.66 0.2 297);
+    --magenta-faction-color: oklch(0.66 0.24 352);
+    --black-faction-color: oklch(0.66 0 0);
+
+    --red-faction-border: oklch(0.3 0.12 29);
+    --orange-faction-border: oklch(0.3 0.06 70);
+    --yellow-faction-border: oklch(0.3 0.06 90);
+    --green-faction-border: oklch(0.3 0.1 142);
+    --blue-faction-border: oklch(0.3 0.12 260);
+    --purple-faction-border: oklch(0.3 0.16 297);
+    --magenta-faction-border: oklch(0.3 0.12 352);
+    --black-faction-border: oklch(0.3 0 0);
+
+    /* Saturated like the physical cards, but light enough to read as text on
+       the dark panels. */
+    --blue-tech-color: oklch(0.68 0.16 250);
+    --yellow-tech-color: oklch(0.84 0.16 92);
+    --red-tech-color: oklch(0.64 0.2 27);
+    --green-tech-color: oklch(0.7 0.17 145);
+
+    /* Strategy card colours by initiative number, and the text colour that
+       sits on top of each. */
+    --sc-1: #d8262e;
+    --sc-1-fg: #ffffff;
+    --sc-2: #f07f13;
+    --sc-2-fg: #111111;
+    --sc-3: #f2c80f;
+    --sc-3-fg: #111111;
+    --sc-4: #2e9e48;
+    --sc-4-fg: #ffffff;
+    --sc-5: #12a596;
+    --sc-5-fg: #111111;
+    --sc-6: #4fb0ee;
+    --sc-6-fg: #111111;
+    --sc-7: #2453c2;
+    --sc-7-fg: #ffffff;
+    --sc-8: #8a3fbf;
+    --sc-8-fg: #ffffff;
+  }
+
+  body {
+    /* One monoline family (Jura) for everything: the strokes read as beam lines. */
+    --main-font: var(--font-jura), "Arial Narrow", sans-serif;
+    --primary-font: var(--font-jura), "Helvetica Neue", Arial, sans-serif;
+    /* Timers, counts, VP: tabular figures keep readouts steady. */
+    --numeral-font: var(--font-jura), ui-monospace, monospace;
+    /* Window tabs and small status labels: bold, small, widely spaced. */
+    --tab-font: var(--font-jura), ui-monospace, monospace;
+  }
+}
+
+@font-face {
+  font-family: "Slider";
+  src: url("Slider_Updated.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Russo One";
+  src: url("RussoOne-Regular.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Myriad Pro";
+  font-style: normal;
+  font-weight: normal;
+  src:
+    local("Myriad Pro"),
+    url("MYRIADPRO-REGULAR.woff") format("woff");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans";
+  font-style: normal;
+  font-weight: normal;
+  src:
+    local("Source Sans"),
+    url("SourceSans3-Regular.ttf") format("truetype");
+  font-display: swap;
+}

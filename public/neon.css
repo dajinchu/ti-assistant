@@ -1,489 +1,378 @@
-/* ===== Neon HUD =====
+@layer base {
+  /* ===== Neon HUD =====
    Loaded after site.css. Dark field, hairline double-line windows with a
    coloured glow, outlined buttons (no fills), and the selected state drawn as
    a cyan outline with an inner line and a ▶ marker.
    Five window hues; each surface picks one with --wc. */
-:root {
-  color-scheme: dark;
 
-  --neon-pink: #ff4f7a;
-  --neon-orange: #ff8a52;
-  --neon-violet: #b48cff;
-  --neon-blue: #5a86ff;
-  --neon-cyan: #3fe6d6;
-  --neon-gold: #ffd166;
-  --neon-red: #ff5a6a;
+  body {
+    background-color: var(--background-color);
+    /* Every lit stroke blooms a little, in its own colour. */
+    text-shadow: var(--glow-1);
+  }
 
-  /* Window roles. Panels use two hues so faction colour and the active
-     turn stand out: structure (frames, headers, lists) and interaction
-     (things you press). Other hues are for factions and alerts only. */
-  --hue-frame: var(--neon-violet);
-  --hue-act: var(--neon-cyan);
+  button:disabled,
+  input:disabled,
+  select:disabled {
+    filter: none;
+  }
 
-  /* Phosphor glow: three levels, nothing in between. 1 is the faint bloom
-     all lit text has; 2 marks names, numbers and selections; 3 is for hero
-     numerals and titles. Coloured glows use the same blur and strength
-     (see neon.glow in _neon.scss). */
-  --glow-1: 0 0 4.8px color-mix(in srgb, currentColor 65%, transparent);
-  --glow-2: 0 0 4.8px color-mix(in srgb, currentColor 75%, transparent);
-  --glow-3:
-    0 0 0.8rem color-mix(in srgb, currentColor 70%, transparent),
-    0 0 2rem color-mix(in srgb, currentColor 30%, transparent);
+  /* Uppercase micro-label used for tabs and statuses. */
+  .neonTab {
+    font-family: var(--tab-font);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
 
-  /* Text is blue-white phosphor (a monochrome vector tube's white), never
-     neutral grey; the dimmer tones are the same phosphor at lower beam. */
-  --neon-ink: #c4eaff;
-  --neon-dim: #8a84b8;
-  --neon-line: #2e2a52;
-  --neon-faint: #1e1a3a;
+  .neonGlow {
+    text-shadow: var(--glow-2);
+  }
 
-  --background-color: #07060d;
-  --local-background: var(--background-color);
-  --darker-bg: #040309;
+  /* ===== Buttons: outlined, never filled ===== */
+  button {
+    all: unset;
+    box-sizing: border-box;
+    padding: 0.1875rem 0.3125rem;
+    cursor: pointer;
+    line-height: 1.2em;
+    background-color: transparent;
+    color: var(--neon-ink);
+    /* Unselected: a standard beam at half intensity in the window's hue. */
+    border: var(--beam) solid
+      color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
+    border-radius: 0;
+    box-shadow: none;
+    font-family: var(--main-font);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition:
+      border-color 150ms,
+      color 150ms,
+      box-shadow 150ms,
+      background-color 150ms;
+  }
 
-  /* Panels are almost the page colour; the frame carries the shape. */
-  --panel-1: #0b0a16;
-  --panel-2: #0d0c1a;
-  --panel-3: #14122a;
-  --panel-4: #1c1938;
-
-  --light-bg: var(--panel-2);
-  --dark-hover-bg: var(--panel-3);
-  --disabled-bg: transparent;
-  --interactive-bg: transparent;
-  --hovered-bg: rgba(63, 230, 214, 0.08);
-  --selected-bg: rgba(63, 230, 214, 0.1);
-
-  --ivory: var(--neon-cyan);
-  --primary-bg: transparent;
-  --primary-fg: var(--neon-cyan);
-  --primary-edge: var(--neon-cyan);
-  --accent-color: var(--neon-cyan);
-
-  --on-bg: transparent;
-  --on-fg: var(--neon-cyan);
-
-  --ledge-color: transparent;
-
-  --amber-text: var(--neon-orange);
-  --gold-text: var(--neon-gold);
-
-  --passed-text: #2d5a78;
-  --muted-text: #5a93bb;
-  --between-text: #75afd8;
-  --dimmed-text: #91c8f0;
-  --foreground-color: var(--neon-ink);
-  --disabled-fg: #2d5a78;
-
-  --border-size: 0.0625rem;
-  --thick-border-size: 0.125rem;
-  --neutral-border: var(--neon-violet);
-  --hidden-border: var(--neon-line);
-
-  --glow: 0 0 0.45rem;
-
-  /* Beam widths (DESIGN.md §3): hairline for idle edges, standard for
-     frames and line art, heavy for the one or two things that matter now. */
-  --beam-hair: 1px;
-  --beam: 2px;
-  --beam-heavy: 3.5px;
-  /* TV header windows (Session, Update, Sys) share one height. */
-  --tv-band-window-h: 5.875rem;
-}
-
-body {
-  /* One monoline family (Jura) for everything: the strokes read as beam lines. */
-  --main-font: var(--font-jura), "Arial Narrow", sans-serif;
-  --primary-font: var(--font-jura), "Helvetica Neue", Arial, sans-serif;
-  /* Timers, counts, VP: tabular figures keep readouts steady. */
-  --numeral-font: var(--font-jura), ui-monospace, monospace;
-  /* Window tabs and small status labels: bold, small, widely spaced. */
-  --tab-font: var(--font-jura), ui-monospace, monospace;
-  background-color: var(--background-color);
-  /* Every lit stroke blooms a little, in its own colour. */
-  text-shadow: var(--glow-1);
-}
-
-/* Controls bloom as a whole (outline, icon and label) through the SVG
+  /* Controls bloom as a whole (outline, icon and label) through the SVG
    phosphor filter in the root layout, so every stroke glows in its own
    colour. Their text drops the inherited text glow to avoid doubling. */
-button,
-a.primary,
-a.outline,
-input,
-select,
-textarea {
-  filter: url(#phosphor);
-  text-shadow: none;
-}
+  button,
+  a.primary,
+  a.outline,
+  input,
+  select,
+  textarea {
+    filter: url(#phosphor);
+    text-shadow: none;
+  }
 
-button:disabled,
-input:disabled,
-select:disabled {
-  filter: none;
-}
+  button.selected {
+    position: relative;
+    background-color: transparent;
+    color: var(--neon-cyan);
+    border-color: var(--neon-cyan);
+    text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
+    /* Heavy beam: 1px border + inset line = --beam-heavy. */
+    box-shadow:
+      0 0 0.6rem rgba(63, 230, 214, 0.45),
+      inset 0 0 0 calc(var(--beam-heavy) - var(--beam)) var(--neon-cyan);
+  }
 
-/* Uppercase micro-label used for tabs and statuses. */
-.neonTab {
-  font-family: var(--tab-font);
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
+  button:disabled {
+    cursor: default;
+    background-color: transparent;
+    color: var(--disabled-fg);
+    border-color: color-mix(
+      in srgb,
+      var(--wc, var(--neon-cyan)) 22%,
+      transparent
+    );
+    box-shadow: none;
+  }
 
-.neonGlow {
-  text-shadow: var(--glow-2);
-}
+  button:disabled.selected {
+    cursor: default;
+    background-color: transparent;
+    color: var(--neon-dim);
+    border-color: var(--neon-dim);
+    box-shadow: none;
+    text-shadow: none;
+  }
 
-/* ===== Buttons: outlined, never filled ===== */
-button {
-  background-color: transparent;
-  color: var(--neon-ink);
-  /* Unselected: a standard beam at half intensity in the window's hue. */
-  border: var(--beam) solid
-    color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
-  border-radius: 0;
-  box-shadow: none;
-  font-family: var(--main-font);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  transition:
-    border-color 150ms,
-    color 150ms,
-    box-shadow 150ms,
-    background-color 150ms;
-}
+  button.faded {
+    color: var(--passed-text);
+    filter: none;
+  }
 
-button:not(:disabled):hover {
-  background-color: var(--hovered-bg);
-  border-color: var(--wc, var(--neon-cyan));
-}
+  button.iconButton {
+    background: none;
+    border: none;
+    padding: 0.125em;
+    border-radius: 100%;
+    box-shadow: none;
+    border-color: transparent;
+  }
 
-button:not(:disabled):active {
-  filter: brightness(1.25);
-}
+  /* Primary (End Turn, Cast, Pick): big glowing cyan type in a double frame. */
+  button.primary,
+  a.primary {
+    text-transform: uppercase;
+    line-height: 1em;
+    text-align: center;
+    --edge-color: var(--neon-cyan);
+    font-family: var(--main-font);
+    font-weight: 700;
+    font-stretch: normal;
+    letter-spacing: 0.16em;
+    -webkit-text-stroke: 1px currentColor;
+    background-color: transparent;
+    color: var(--neon-cyan);
+    border: var(--border-size) solid var(--neon-cyan);
+    border-radius: 0;
+    padding: 0.35em 0.9em;
+    text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
+    box-shadow:
+      0 0 0.7rem rgba(63, 230, 214, 0.45),
+      inset 0 0 0 calc(var(--beam-heavy) - 1px) var(--neon-cyan);
+  }
 
-button.selected,
-button.selected:not(:disabled):hover {
-  position: relative;
-  background-color: transparent;
-  color: var(--neon-cyan);
-  border-color: var(--neon-cyan);
-  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
-  /* Heavy beam: 1px border + inset line = --beam-heavy. */
-  box-shadow:
-    0 0 0.6rem rgba(63, 230, 214, 0.45),
-    inset 0 0 0 calc(var(--beam-heavy) - var(--beam)) var(--neon-cyan);
-}
+  button.primary:disabled {
+    background-color: transparent;
+    color: var(--disabled-fg);
+    border-color: color-mix(in srgb, var(--neon-cyan) 22%, transparent);
+    text-shadow: none;
+    box-shadow: none;
+  }
 
-button:disabled {
-  background-color: transparent;
-  color: var(--disabled-fg);
-  border-color: color-mix(
-    in srgb,
-    var(--wc, var(--neon-cyan)) 22%,
-    transparent
-  );
-  box-shadow: none;
-}
+  button.outline,
+  a.outline {
+    color: var(--foreground-color);
+    padding: 0.25rem 0.75rem;
+    text-align: center;
+    background-color: transparent;
+    border: var(--beam) solid
+      color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
+    border-radius: 0;
+    box-shadow: none;
+  }
 
-button:disabled.selected {
-  background-color: transparent;
-  color: var(--neon-dim);
-  border-color: var(--neon-dim);
-  box-shadow: none;
-  text-shadow: none;
-}
+  input[type="text"],
+  input[type="textbox"],
+  input[type="number"],
+  select,
+  textarea {
+    background-color: transparent;
+    color: var(--neon-ink);
+    border: var(--beam) solid
+      color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
+    border-radius: 0;
+  }
 
-button.faded {
-  color: var(--passed-text);
-  filter: none;
-}
+  ::selection {
+    background: rgba(255, 79, 122, 0.35);
+  }
 
-button.iconButton {
-  border-color: transparent;
-}
-
-button.iconButton:not(:disabled):hover {
-  background-color: var(--hovered-bg);
-}
-
-/* Primary (End Turn, Cast, Pick): big glowing cyan type in a double frame. */
-button.primary,
-a.primary {
-  --edge-color: var(--neon-cyan);
-  font-family: var(--main-font);
-  font-weight: 700;
-  font-stretch: normal;
-  letter-spacing: 0.16em;
-  -webkit-text-stroke: 1px currentColor;
-  background-color: transparent;
-  color: var(--neon-cyan);
-  border: var(--border-size) solid var(--neon-cyan);
-  border-radius: 0;
-  padding: 0.35em 0.9em;
-  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
-  box-shadow:
-    0 0 0.7rem rgba(63, 230, 214, 0.45),
-    inset 0 0 0 calc(var(--beam-heavy) - 1px) var(--neon-cyan);
-}
-
-button.primary:not(:disabled):hover,
-a.primary:hover {
-  background-color: rgba(63, 230, 214, 0.08);
-  filter: none;
-}
-
-button.primary:disabled {
-  background-color: transparent;
-  color: var(--disabled-fg);
-  border-color: color-mix(in srgb, var(--neon-cyan) 22%, transparent);
-  text-shadow: none;
-  box-shadow: none;
-}
-
-button.outline,
-a.outline {
-  background-color: transparent;
-  border: var(--beam) solid
-    color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
-  border-radius: 0;
-  box-shadow: none;
-}
-
-button.outline:not(:disabled):hover,
-a.outline:hover {
-  background-color: var(--hovered-bg);
-}
-
-input[type="text"],
-input[type="textbox"],
-input[type="number"],
-select,
-textarea {
-  background-color: transparent;
-  color: var(--neon-ink);
-  border: var(--beam) solid
-    color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
-  border-radius: 0;
-}
-
-input[type="textbox"]:focus-visible,
-input[type="text"]:focus-visible {
-  border-color: var(--neon-cyan);
-  box-shadow: 0 0 0.5rem rgba(63, 230, 214, 0.4);
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: var(--border-size) solid var(--neon-cyan);
-  outline-offset: 0.15rem;
-}
-
-::selection {
-  background: rgba(255, 79, 122, 0.35);
-}
-
-/* ===== Neon window frame =====
+  /* ===== Neon window frame =====
    <span class="nf"><i></i></span> as the first child of any position:relative
    panel draws the mockup frame around it: chamfered top-left and bottom-right
    corners, a step in the top edge near the right, a faint inner line, three
    ticks on the left side, and a glow. The frame is drawn on its own layer
    (clip-path on pseudo-elements of .nf only), so menus inside the panel are
    never clipped. Colour comes from --wc. */
-.nf {
-  --k: 0.9rem; /* corner cut */
-  /* Line weight. A window sets --frame-beam to draw its frame heavier. */
-  --t: var(--frame-beam, var(--beam));
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  color: var(--wc, var(--neon-violet));
-  filter: url(#phosphor);
-}
+  .nf {
+    --k: 0.9rem; /* corner cut */
+    /* Line weight. A window sets --frame-beam to draw its frame heavier. */
+    --t: var(--frame-beam, var(--beam));
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    color: var(--wc, var(--neon-violet));
+    filter: url(#phosphor);
+  }
 
-.nf::before,
-.nf::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: currentColor;
-}
+  .nf::before,
+  .nf::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+  }
 
-/* Outer line: an evenodd ring, outer path then inner path. */
-.nf::before {
-  clip-path: polygon(
-    evenodd,
-    var(--k) 0,
-    calc(100% - 3.75rem) 0,
-    calc(100% - 3.2rem) 0.45rem,
-    calc(100% - 1.3rem) 0.45rem,
-    calc(100% - 0.85rem) 0,
-    100% 0,
-    100% calc(100% - var(--k)),
-    calc(100% - var(--k)) 100%,
-    0 100%,
-    0 var(--k),
-    var(--k) 0,
-    calc(var(--k) + var(--t) * 0.42) var(--t),
-    calc(var(--t)) calc(var(--k) + var(--t) * 0.42),
-    var(--t) calc(100% - var(--t)),
-    calc(100% - var(--k) - var(--t) * 0.42) calc(100% - var(--t)),
-    calc(100% - var(--t)) calc(100% - var(--k) - var(--t) * 0.42),
-    calc(100% - var(--t)) var(--t),
-    calc(100% - 0.85rem + var(--t) * 0.6) var(--t),
-    calc(100% - 1.3rem + var(--t) * 0.4) calc(0.45rem + var(--t)),
-    calc(100% - 3.2rem - var(--t) * 0.4) calc(0.45rem + var(--t)),
-    calc(100% - 3.75rem - var(--t) * 0.6) var(--t),
-    calc(var(--k) + var(--t) * 0.42) var(--t)
-  );
-}
+  /* Outer line: an evenodd ring, outer path then inner path. */
+  .nf::before {
+    clip-path: polygon(
+      evenodd,
+      var(--k) 0,
+      calc(100% - 3.75rem) 0,
+      calc(100% - 3.2rem) 0.45rem,
+      calc(100% - 1.3rem) 0.45rem,
+      calc(100% - 0.85rem) 0,
+      100% 0,
+      100% calc(100% - var(--k)),
+      calc(100% - var(--k)) 100%,
+      0 100%,
+      0 var(--k),
+      var(--k) 0,
+      calc(var(--k) + var(--t) * 0.42) var(--t),
+      calc(var(--t)) calc(var(--k) + var(--t) * 0.42),
+      var(--t) calc(100% - var(--t)),
+      calc(100% - var(--k) - var(--t) * 0.42) calc(100% - var(--t)),
+      calc(100% - var(--t)) calc(100% - var(--k) - var(--t) * 0.42),
+      calc(100% - var(--t)) var(--t),
+      calc(100% - 0.85rem + var(--t) * 0.6) var(--t),
+      calc(100% - 1.3rem + var(--t) * 0.4) calc(0.45rem + var(--t)),
+      calc(100% - 3.2rem - var(--t) * 0.4) calc(0.45rem + var(--t)),
+      calc(100% - 3.75rem - var(--t) * 0.6) var(--t),
+      calc(var(--k) + var(--t) * 0.42) var(--t)
+    );
+  }
 
-/* Inner line, a few pixels in, fainter. */
-.nf::after {
-  --i: 0.3rem;
-  --ki: calc(var(--k) - 0.15rem);
-  inset: var(--i);
-  opacity: 0.4;
-  clip-path: polygon(
-    evenodd,
-    var(--ki) 0,
-    100% 0,
-    100% calc(100% - var(--ki)),
-    calc(100% - var(--ki)) 100%,
-    0 100%,
-    0 var(--ki),
-    var(--ki) 0,
-    calc(var(--ki) + 0.5px) 1px,
-    1px calc(var(--ki) + 0.5px),
-    1px calc(100% - 1px),
-    calc(100% - var(--ki) - 0.5px) calc(100% - 1px),
-    calc(100% - 1px) calc(100% - var(--ki) - 0.5px),
-    calc(100% - 1px) 1px,
-    calc(var(--ki) + 0.5px) 1px
-  );
-}
+  /* Inner line, a few pixels in, fainter. */
+  .nf::after {
+    --i: 0.3rem;
+    --ki: calc(var(--k) - 0.15rem);
+    inset: var(--i);
+    opacity: 0.4;
+    clip-path: polygon(
+      evenodd,
+      var(--ki) 0,
+      100% 0,
+      100% calc(100% - var(--ki)),
+      calc(100% - var(--ki)) 100%,
+      0 100%,
+      0 var(--ki),
+      var(--ki) 0,
+      calc(var(--ki) + 0.5px) 1px,
+      1px calc(var(--ki) + 0.5px),
+      1px calc(100% - 1px),
+      calc(100% - var(--ki) - 0.5px) calc(100% - 1px),
+      calc(100% - 1px) calc(100% - var(--ki) - 0.5px),
+      calc(100% - 1px) 1px,
+      calc(var(--ki) + 0.5px) 1px
+    );
+  }
 
-/* Three ticks just outside the left edge. */
-.nf > i {
-  position: absolute;
-  left: -0.55rem;
-  top: 30%;
-  width: 0.35rem;
-  height: 1.05rem;
-  background-image: repeating-linear-gradient(
-    180deg,
-    currentColor 0 2px,
-    transparent 2px 0.45rem
-  );
-}
+  /* Three ticks just outside the left edge. */
+  .nf > i {
+    position: absolute;
+    left: -0.55rem;
+    top: 30%;
+    width: 0.35rem;
+    height: 1.05rem;
+    background-image: repeating-linear-gradient(
+      180deg,
+      currentColor 0 2px,
+      transparent 2px 0.45rem
+    );
+  }
 
-/* Window tab: the label sits in a raised trapezoid on the top edge. Its
+  /* Window tab: the label sits in a raised trapezoid on the top edge. Its
    background is page colour so the frame line stops at the tab's feet. */
-.nfTab {
-  position: absolute;
-  top: 0;
-  left: 1.4rem;
-  transform: translateY(calc(-100% + 2px));
-  z-index: 1;
-  padding: 0.28rem 1.1rem 0.2rem;
-  line-height: 1;
-  font-family: var(--tab-font);
-  font-weight: 700;
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--wc, var(--neon-violet));
-  text-shadow: 0 0 4.8px
-    color-mix(in srgb, var(--wc, var(--neon-violet)) 75%, transparent);
-  isolation: isolate;
-}
+  .nfTab {
+    position: absolute;
+    top: 0;
+    left: 1.4rem;
+    transform: translateY(calc(-100% + 2px));
+    z-index: 1;
+    padding: 0.28rem 1.1rem 0.2rem;
+    line-height: 1;
+    font-family: var(--tab-font);
+    font-weight: 700;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--wc, var(--neon-violet));
+    text-shadow: 0 0 4.8px
+      color-mix(in srgb, var(--wc, var(--neon-violet)) 75%, transparent);
+    isolation: isolate;
+  }
 
-.nfTab::before,
-.nfTab::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
+  .nfTab::before,
+  .nfTab::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
 
-/* Page-colour fill, trapezoid, covering the frame line under the tab. */
-.nfTab::after {
-  inset: 0;
-  z-index: -2;
-  background-color: var(--background-color);
-  clip-path: polygon(0 100%, 0.6rem 0, calc(100% - 0.6rem) 0, 100% 100%);
-}
+  /* Page-colour fill, trapezoid, covering the frame line under the tab. */
+  .nfTab::after {
+    inset: 0;
+    z-index: -2;
+    background-color: var(--background-color);
+    clip-path: polygon(0 100%, 0.6rem 0, calc(100% - 0.6rem) 0, 100% 100%);
+  }
 
-/* Tab outline: the two slanted sides and the top, open at the bottom. */
-.nfTab::before {
-  inset: 0;
-  background-color: var(--wc, var(--neon-violet));
-  filter: url(#phosphor);
-  clip-path: polygon(
-    0 100%,
-    0.6rem 0,
-    calc(100% - 0.6rem) 0,
-    100% 100%,
-    calc(100% - 1.6px) 100%,
-    calc(100% - 0.6rem - 0.5px) 1.5px,
-    calc(0.6rem + 0.5px) 1.5px,
-    1.6px 100%
-  );
-}
+  /* Tab outline: the two slanted sides and the top, open at the bottom. */
+  .nfTab::before {
+    inset: 0;
+    background-color: var(--wc, var(--neon-violet));
+    filter: url(#phosphor);
+    clip-path: polygon(
+      0 100%,
+      0.6rem 0,
+      calc(100% - 0.6rem) 0,
+      100% 100%,
+      calc(100% - 1.6px) 100%,
+      calc(100% - 0.6rem - 0.5px) 1.5px,
+      calc(0.6rem + 0.5px) 1.5px,
+      1.6px 100%
+    );
+  }
 
-/* Info buttons: the round ⓘ glyph becomes a small outlined square with an
+  /* Info buttons: the round ⓘ glyph becomes a small outlined square with an
    "i" in tab type. The glyph keeps its space; its ink is hidden. */
-.popupIcon,
-[class*="InfoModal"][class*="__infoIcon"] {
-  position: relative;
-  color: transparent !important;
-  text-shadow: none !important;
-}
+  .popupIcon,
+  [class*="InfoModal"][class*="__infoIcon"] {
+    position: relative;
+    color: transparent !important;
+    text-shadow: none !important;
+  }
 
-.popupIcon::after,
-[class*="InfoModal"][class*="__infoIcon"]::after {
-  content: "i";
-  position: absolute;
-  inset: 0.1em;
-  display: grid;
-  place-items: center;
-  border: 0;
-  font-family: var(--tab-font);
-  font-size: 0.85em;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--neon-dim);
-}
+  .popupIcon::after,
+  [class*="InfoModal"][class*="__infoIcon"]::after {
+    content: "i";
+    position: absolute;
+    inset: 0.1em;
+    display: grid;
+    place-items: center;
+    border: 0;
+    font-family: var(--tab-font);
+    font-size: 0.85em;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--neon-dim);
+  }
 
-.popupIcon:hover::after,
-[class*="InfoModal"][class*="__infoIcon"]:hover::after {
-  border-color: var(--neon-cyan);
-  color: var(--neon-cyan);
-}
+  .popupIcon:hover::after,
+  [class*="InfoModal"][class*="__infoIcon"]:hover::after {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+  }
 
-/* ===== No rounded rectangles (DESIGN.md §3). Circles stay circles. ===== */
-a.primary,
-a.outline,
-input,
-select,
-textarea,
-.card {
-  border-radius: 0;
-}
+  /* ===== No rounded rectangles (DESIGN.md §3). Circles stay circles. ===== */
+  a.primary,
+  a.outline,
+  input,
+  select,
+  textarea,
+  .card {
+    border-radius: 0;
+  }
 
-/* Range sliders: a hairline track with a cyan thumb. */
-input[type="range"] {
-  accent-color: var(--neon-cyan);
-}
+  /* Range sliders: a hairline track with a cyan thumb. */
+  input[type="range"] {
+    accent-color: var(--neon-cyan);
+  }
 
-/* Line-art icons (DESIGN.md §3) mark fine strokes with .beamDetail. In a
+  /* Line-art icons (DESIGN.md §3) mark fine strokes with .beamDetail. In a
    container under 24px they drop out rather than clog the glyph. */
-@container (max-width: 23px) {
-  .beamDetail {
-    display: none;
+  @container (max-width: 23px) {
+    .beamDetail {
+      display: none;
+    }
   }
 }

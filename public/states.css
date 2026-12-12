@@ -1,0 +1,104 @@
+/* ===== Interaction states =====
+   Hover, press and keyboard focus for every control. Deliberately NOT in a
+   layer: these sit above both the base layer and a component's resting
+   look (they compete with component modules by specificity, as plain CSS
+   does), so a component that styles its own border or background still
+   lights up on hover. A component that wants a different hover writes its
+   own :hover rule. Order: pre-neon rules first, then neon. */
+a:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+button:not(:disabled):hover {
+  background-color: var(--hovered-bg);
+}
+
+button:not(:disabled):active {
+  filter: brightness(0.9);
+}
+
+button.selected:not(:disabled):hover {
+  background-color: var(--on-bg);
+}
+
+button.iconButton:not(:disabled):hover {
+  background-color: var(--light-bg);
+}
+
+button.iconButton:not(:disabled):active {
+  transform: none;
+  box-shadow: none;
+}
+
+button.primary:not(:disabled):hover,
+a.primary:hover {
+  background-color: var(--primary-bg);
+  filter: brightness(0.92);
+}
+
+button.outline:not(:disabled):hover,
+a.outline:hover {
+  background-color: var(--hovered-bg);
+}
+
+button.outline:not(:disabled):active {
+  filter: brightness(0.9);
+}
+
+input[type="textbox"]:focus-visible {
+  border: var(--border-size) solid var(--accent-color);
+}
+
+button:not(:disabled):hover {
+  background-color: var(--hovered-bg);
+  border-color: var(--wc, var(--neon-cyan));
+}
+
+button:not(:disabled):active {
+  filter: brightness(1.25);
+}
+
+button.selected:not(:disabled):hover {
+  position: relative;
+  background-color: transparent;
+  color: var(--neon-cyan);
+  border-color: var(--neon-cyan);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
+  /* Heavy beam: 1px border + inset line = --beam-heavy. */
+  box-shadow:
+    0 0 0.6rem rgba(63, 230, 214, 0.45),
+    inset 0 0 0 calc(var(--beam-heavy) - var(--beam)) var(--neon-cyan);
+}
+
+button.iconButton:not(:disabled):hover {
+  background-color: var(--hovered-bg);
+}
+
+button.primary:not(:disabled):hover,
+a.primary:hover {
+  background-color: rgba(63, 230, 214, 0.08);
+  filter: none;
+}
+
+button.outline:not(:disabled):hover,
+a.outline:hover {
+  background-color: var(--hovered-bg);
+}
+
+input[type="textbox"]:focus-visible,
+input[type="text"]:focus-visible {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 0.5rem rgba(63, 230, 214, 0.4);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: var(--border-size) solid var(--neon-cyan);
+  outline-offset: 0.15rem;
+}

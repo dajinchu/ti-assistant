@@ -1,7 +1,9 @@
 import { Metadata, Viewport } from "next";
 import { Suspense } from "react";
+import "../../public/tokens.css";
 import "../../public/site.css";
 import "../../public/neon.css";
+import "../../public/states.css";
 import { getMessages } from "../../src/util/server";
 import { InnerLayout, LoadingLayout } from "./inner-layout";
 import { Finlandica, Jura } from "next/font/google";
