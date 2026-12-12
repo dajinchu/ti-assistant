@@ -84,7 +84,7 @@
 }
 
 .used .CardName {
-  color: #565b64;
+  color: var(--passed-text);
 }
 
 .Row.passed:not(.active) .CardName {
@@ -92,5 +92,5 @@
 }
 
 .Row.passed .used .CardName {
-  color: #565b64;
+  color: var(--passed-text);
 }

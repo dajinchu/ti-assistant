@@ -492,15 +492,15 @@
   0% {
     opacity: 0;
     transform: scale(1.8);
-    color: #fff;
+    color: var(--neon-ink);
     text-shadow:
-      0 0 0.8rem color-mix(in srgb, #fff 70%, transparent),
-      0 0 2rem color-mix(in srgb, #fff 30%, transparent);
+      0 0 0.8rem color-mix(in srgb, var(--neon-ink) 70%, transparent),
+      0 0 2rem color-mix(in srgb, var(--neon-ink) 30%, transparent);
   }
   40% {
     opacity: 1;
     transform: scale(1);
-    color: #fff;
+    color: var(--neon-ink);
     text-shadow:
       0 0 0.8rem color-mix(in srgb, var(--neon-cyan) 70%, transparent),
       0 0 2rem color-mix(in srgb, var(--neon-cyan) 30%, transparent);

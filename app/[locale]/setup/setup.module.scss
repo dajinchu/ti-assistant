@@ -254,7 +254,7 @@ button.Remove {
 }
 
 .Dot.set {
-  border: 2px solid rgba(255, 255, 255, 0.25);
+  border: 2px solid color-mix(in srgb, var(--neon-ink) 25%, transparent);
   background-color: var(--c);
 }
 
