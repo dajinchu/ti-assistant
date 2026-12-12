@@ -288,7 +288,7 @@ function InfoButton({ component }: { component: AnyComponent }) {
         )
       }
     >
-      &#x24D8;
+      i
     </button>
   );
 }

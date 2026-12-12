@@ -12,6 +12,7 @@ import LabeledDiv from "../../../../../../../src/components/LabeledDiv/LabeledDi
 import ObjectiveCard from "../../../../../../../src/components/ObjectiveRow/ObjectiveCard";
 import ObjectiveSelectHoverMenu from "../../../../../../../src/components/ObjectiveSelectHoverMenu/ObjectiveSelectHoverMenu";
 import { Selector } from "../../../../../../../src/components/Selector/Selector";
+import VPTrack from "../../../../../../../src/components/VPTrack/VPTrack";
 import TechResearchSection from "../../../../../../../src/components/TechResearchSection/TechResearchSection";
 import TechSelectHoverMenu from "../../../../../../../src/components/TechSelectHoverMenu/TechSelectHoverMenu";
 import {
@@ -34,7 +35,6 @@ import {
   useFactionTechs,
   useFactions,
 } from "../../../../../../../src/context/factionDataHooks";
-import { useCompleteOrderedFactionIds } from "../../../../../../../src/context/gameDataHooks";
 import { useObjectives } from "../../../../../../../src/context/objectiveDataHooks";
 import {
   useAgendaUnlocked,
@@ -48,7 +48,6 @@ import {
 } from "../../../../../../../src/context/techDataHooks";
 import { ClientOnlyHoverMenu } from "../../../../../../../src/HoverMenu";
 import { LockedButtons } from "../../../../../../../src/LockedButton";
-import { NumberedItem } from "../../../../../../../src/NumberedItem";
 import { TechRow } from "../../../../../../../src/TechRow";
 import {
   getLogEntries,
@@ -77,6 +76,8 @@ import {
   rem,
 } from "../../../../../../../src/util/util";
 import styles from "./StatusPhase.module.scss";
+import dynamic from "next/dynamic";
+import { useCompleteOrderedFactionIds } from "../../../../../../../src/context/gameDataHooks";
 import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 
 function CommandTokenGains({ large = false }: { large?: boolean }) {
@@ -296,6 +297,14 @@ function ActionCardDraws({ large = false }: { large?: boolean }) {
   );
 }
 
+const FactionPanel = dynamic(
+  () => import("../../../../../../../src/components/FactionPanel"),
+  {
+    loading: () => <div className="popupIcon">&#x24D8;</div>,
+    ssr: false,
+  },
+);
+
 function FactionRow({
   factionId,
   initiative,
@@ -319,6 +328,7 @@ function FactionRow({
 }) {
   const colors = useAllFactionColors();
   const names = useFactionDisplayNameObject(factionId);
+  const options = useOptions();
   return (
     <div
       className={`${styles.FactionRow} ${current ? styles.rowCurrent : ""} ${
@@ -327,29 +337,79 @@ function FactionRow({
       style={{ "--fc": colors[factionId]?.color } as CSSProperties}
     >
       <div className={styles.RowHead} title={names.name}>
-        <span className={styles.RowInitiative}>{initiative}</span>
+        <span className={styles.RowInitiative}>
+          {String(initiative).padStart(2, "0")}
+        </span>
         <span className={styles.RowIcon}>
           <FactionComponents.Icon factionId={factionId} size="100%" />
         </span>
         <FactionLabel factionId={factionId} className={styles.RowName} />
+        <span className={styles.RowNames}>
+          <span className={styles.RowPlayer}>
+            {names.playerName || names.shortName}
+          </span>
+          {names.playerName ? (
+            <span className={styles.RowFaction}>{names.shortName}</span>
+          ) : null}
+        </span>
         {done ? (
           <span className={styles.RowCheck} aria-hidden>
             &#x2713;
           </span>
         ) : null}
+        <span className={styles.RowVps}>
+          <span className={styles.VpTrack}>
+            <VPTrack factionId={factionId} />
+          </span>
+          <span className={styles.RowInfo}>
+            <FactionPanel factionId={factionId} options={options} />
+          </span>
+        </span>
       </div>
       <div
-        className={`${styles.RowSlot} ${publicScored ? styles.slotScored : ""} ${
-          cannot ? styles.slotQuiet : ""
-        }`}
+        className={`${styles.RowSlot} ${styles.publicSlot} ${
+          publicScored ? styles.slotScored : ""
+        } ${cannot ? styles.slotQuiet : ""}`}
       >
         {publicNode}
       </div>
       <div
-        className={`${styles.RowSlot} ${secretScored ? styles.slotScored : ""}`}
+        className={`${styles.RowSlot} ${styles.secretSlot} ${
+          secretScored ? styles.slotScored : ""
+        }`}
       >
         {secretNode}
       </div>
+    </div>
+  );
+}
+
+// A scored objective, as on the wide screen: a glowing cell with the
+// objective's name. Tapping the x unscores it (undo exists).
+function ScoredCell({
+  objectiveId,
+  onRemove,
+}: {
+  objectiveId: ObjectiveId;
+  onRemove: () => void;
+}) {
+  const objectives = useObjectives();
+  const viewOnly = useViewOnly();
+  const objective = objectives[objectiveId];
+  return (
+    <div className={styles.ScoredCell} title={objective?.description}>
+      <span className={styles.ScoredName}>
+        <span aria-hidden>&#x2713;</span> {objective?.name ?? objectiveId}
+      </span>
+      {viewOnly ? null : (
+        <button
+          className={styles.ScoredRemove}
+          onClick={onRemove}
+          aria-label="Unscore"
+        >
+          &#x2715;
+        </button>
+      )}
     </div>
   );
 }
@@ -416,313 +476,336 @@ function MiddleColumn({ embedded = false }: { embedded?: boolean }) {
 
   const hideObjectives = options.hide?.includes("OBJECTIVES");
 
+  const scoreRows = (
+    <div
+      className={embedded ? styles.ScoreObjectivesSection : styles.ScoreRows}
+    >
+      {filteredStrategyCards.map((card) => {
+        const factionId = card.faction;
+        if (!factionId) {
+          return null;
+        }
+        const canScoreObjectives = Object.values(planets ?? {}).reduce(
+          (canScore, planet) => {
+            if (factionId === "Clan of Saar") {
+              return true;
+            }
+            if (
+              planet.home &&
+              planet.faction === factionId &&
+              planet.owner !== factionId &&
+              !planet.attributes.includes("space-station")
+            ) {
+              return false;
+            }
+            return canScore;
+          },
+          true,
+        );
+        const scoredObjectives = getLogEntries<ScoreObjectiveData>(
+          currentTurn,
+          "SCORE_OBJECTIVE",
+        )
+          .filter((logEntry) => logEntry.data.event.faction === card.faction)
+          .map((logEntry) => logEntry.data.event.objective);
+        const scoredPublics = scoredObjectives.filter((objective) => {
+          const objectiveObj = objectives ? objectives[objective] : undefined;
+          if (!objectiveObj) {
+            return false;
+          }
+          return (
+            objectiveObj.type === "STAGE ONE" ||
+            objectiveObj.type === "STAGE TWO"
+          );
+        });
+        const scoredSecrets = scoredObjectives.filter((objective) => {
+          const objectiveObj = objectives ? objectives[objective] : undefined;
+          if (!objectiveObj) {
+            return false;
+          }
+          return objectiveObj.type === "SECRET";
+        });
+        const availableObjectives = Object.values(objectives).filter(
+          (objective) => {
+            return (
+              objective.selected &&
+              (!objective.phase || objective.phase === "STATUS") &&
+              (objective.type === "STAGE ONE" ||
+                objective.type === "STAGE TWO") &&
+              (!(objective.scorers ?? []).includes(factionId) ||
+                scoredPublics.includes(objective.id))
+            );
+          },
+        );
+        const secrets = Object.values(objectives).filter((objective) => {
+          return (
+            objective.type === "SECRET" &&
+            ((objective.scorers ?? []).length === 0 ||
+              scoredSecrets.includes(objective.id)) &&
+            objective.phase === "STATUS"
+          );
+        });
+        const noneLeft = intl.formatMessage({
+          id: "HQ3wv9",
+          description:
+            "Message telling a player that they have scored all objectives.",
+          defaultMessage: "No unscored Public Objectives",
+        });
+        const cannotScore = intl.formatMessage({
+          id: "CoNZle",
+          description:
+            "Message telling a player that they cannot score public objectives.",
+          defaultMessage: "Cannot score Public Objectives",
+        });
+        const publicNode = !canScoreObjectives ? (
+          <div className={`${styles.NoneSlot} smallFont`} title={cannotScore}>
+            <FormattedMessage
+              id="aFq9Zr"
+              description="Short label in place of the Public button when a player cannot score a public objective."
+              defaultMessage="Cannot score"
+            />
+          </div>
+        ) : !scoredPublics[0] && availableObjectives.length === 0 ? (
+          <div className={`${styles.NoneSlot} smallFont`} title={noneLeft}>
+            <FormattedMessage
+              id="u0Xw3N"
+              description="Short label in place of the Public button when a player has no public objective left to score."
+              defaultMessage="None left"
+            />
+          </div>
+        ) : (
+          <div
+            className="flexColumn smallFont"
+            style={{
+              width: "100%",
+              alignItems: scoredPublics[0] ? "flex-start" : "center",
+              // gridColumn: "1 / 2",
+            }}
+          >
+            <div style={{ width: "fit-content" }}>
+              {scoredPublics[0] ? (
+                <Selector
+                  options={availableObjectives}
+                  selectedItem={scoredPublics[0]}
+                  hoverMenuLabel={
+                    <FormattedMessage
+                      id="6EVvXu"
+                      description="Label for selecting a public objective."
+                      defaultMessage="Public"
+                    />
+                  }
+                  toggleItem={(objectiveId, add) => {
+                    if (add) {
+                      dataUpdate(
+                        Events.ScoreObjectiveEvent(factionId, objectiveId),
+                      );
+                    } else {
+                      dataUpdate(
+                        Events.UnscoreObjectiveEvent(factionId, objectiveId),
+                      );
+                    }
+                  }}
+                  renderItem={(objectiveId) => {
+                    const unscore = () => {
+                      dataUpdate(
+                        Events.UnscoreObjectiveEvent(factionId, objectiveId),
+                      );
+                    };
+                    return (
+                      <>
+                        <div className={styles.narrowOnly}>
+                          <ObjectiveCard
+                            objectiveId={objectiveId}
+                            removeObjective={unscore}
+                          />
+                        </div>
+                        <div className={styles.wideOnly}>
+                          <ScoredCell
+                            objectiveId={objectiveId}
+                            onRemove={unscore}
+                          />
+                        </div>
+                      </>
+                    );
+                  }}
+                />
+              ) : (
+                <ObjectiveSelectHoverMenu
+                  action={(objectiveId) => {
+                    dataUpdate(
+                      Events.ScoreObjectiveEvent(factionId, objectiveId),
+                    );
+                  }}
+                  label={
+                    <FormattedMessage
+                      id="6EVvXu"
+                      description="Label for selecting a public objective."
+                      defaultMessage="Public"
+                    />
+                  }
+                  objectives={availableObjectives}
+                  fontSize={rem(14)}
+                />
+              )}
+            </div>
+          </div>
+        );
+        const secretNode = (
+          <div
+            className="flexColumn smallFont"
+            style={{
+              alignItems: "flex-start",
+              // gridColumn: "3 / 4",
+            }}
+          >
+            <div style={{ width: "fit-content" }}>
+              {scoredSecrets[0] ? (
+                <Selector
+                  options={secrets}
+                  selectedItem={scoredSecrets[0]}
+                  hoverMenuLabel={
+                    <FormattedMessage
+                      id="ggO0Am"
+                      description="Label for selecting a secret objective."
+                      defaultMessage="Secret"
+                    />
+                  }
+                  style={{ maxWidth: `calc(88vw - ${rem(50)})` }}
+                  itemsPerColumn={10}
+                  toggleItem={(objectiveId, add) => {
+                    if (add) {
+                      dataUpdate(
+                        Events.ScoreObjectiveEvent(factionId, objectiveId),
+                      );
+                    } else {
+                      dataUpdate(
+                        Events.UnscoreObjectiveEvent(factionId, objectiveId),
+                      );
+                    }
+                  }}
+                  renderItem={(objectiveId) => {
+                    const unscore = () => {
+                      dataUpdate(
+                        Events.UnscoreObjectiveEvent(factionId, objectiveId),
+                      );
+                    };
+                    return (
+                      <>
+                        <div className={styles.narrowOnly}>
+                          <ObjectiveCard
+                            objectiveId={objectiveId}
+                            removeObjective={unscore}
+                          />
+                        </div>
+                        <div className={styles.wideOnly}>
+                          <ScoredCell
+                            objectiveId={objectiveId}
+                            onRemove={unscore}
+                          />
+                        </div>
+                      </>
+                    );
+                  }}
+                />
+              ) : (
+                <ObjectiveSelectHoverMenu
+                  action={(objectiveId) => {
+                    dataUpdate(
+                      Events.ScoreObjectiveEvent(factionId, objectiveId),
+                    );
+                  }}
+                  label={
+                    <FormattedMessage
+                      id="ggO0Am"
+                      description="Label for selecting a secret objective."
+                      defaultMessage="Secret"
+                    />
+                  }
+                  objectives={secrets}
+                  fontSize={rem(14)}
+                  perColumn={13}
+                />
+              )}
+            </div>
+          </div>
+        );
+        if (embedded) {
+          return (
+            <FactionCard
+              key={card.id}
+              factionId={factionId}
+              style={{
+                width: "100%",
+                position: "relative",
+                gridColumn: "span 2",
+              }}
+              innerStyle={{
+                display: "grid",
+                gridTemplateColumns: "subgrid",
+                justifyItems: "center",
+                gridAutoFlow: "column",
+              }}
+            >
+              {publicNode}
+              {secretNode}
+            </FactionCard>
+          );
+        }
+        return (
+          <FactionRow
+            key={card.id}
+            factionId={factionId}
+            initiative={card.order}
+            current={factionId === currentFactionId}
+            done={finished(factionId)}
+            publicScored={!!scoredPublics[0]}
+            secretScored={!!scoredSecrets[0]}
+            cannot={!canScoreObjectives}
+            publicNode={publicNode}
+            secretNode={secretNode}
+          />
+        );
+      })}
+    </div>
+  );
+
   let innerContent = (
     <div className="flexColumn" style={{ width: "100%" }}>
       {!revealedObjective && !hideObjectives ? (
-        <PhaseFrame
-          title={
-            <FormattedMessage
-              id="WHJC8f"
-              description="Text telling the players to score objectives."
-              defaultMessage="Score Objectives"
-            />
-          }
-        >
-          <div
-            className={
-              embedded ? styles.ScoreObjectivesSection : styles.ScoreRows
+        embedded ? (
+          <PhaseFrame
+            title={
+              <FormattedMessage
+                id="WHJC8f"
+                description="Text telling the players to score objectives."
+                defaultMessage="Score Objectives"
+              />
             }
           >
-            {filteredStrategyCards.map((card) => {
-              const factionId = card.faction;
-              if (!factionId) {
-                return null;
-              }
-              const canScoreObjectives = Object.values(planets ?? {}).reduce(
-                (canScore, planet) => {
-                  if (factionId === "Clan of Saar") {
-                    return true;
-                  }
-                  if (
-                    planet.home &&
-                    planet.faction === factionId &&
-                    planet.owner !== factionId &&
-                    !planet.attributes.includes("space-station")
-                  ) {
-                    return false;
-                  }
-                  return canScore;
-                },
-                true,
-              );
-              const scoredObjectives = getLogEntries<ScoreObjectiveData>(
-                currentTurn,
-                "SCORE_OBJECTIVE",
-              )
-                .filter(
-                  (logEntry) => logEntry.data.event.faction === card.faction,
-                )
-                .map((logEntry) => logEntry.data.event.objective);
-              const scoredPublics = scoredObjectives.filter((objective) => {
-                const objectiveObj = objectives
-                  ? objectives[objective]
-                  : undefined;
-                if (!objectiveObj) {
-                  return false;
-                }
-                return (
-                  objectiveObj.type === "STAGE ONE" ||
-                  objectiveObj.type === "STAGE TWO"
-                );
-              });
-              const scoredSecrets = scoredObjectives.filter((objective) => {
-                const objectiveObj = objectives
-                  ? objectives[objective]
-                  : undefined;
-                if (!objectiveObj) {
-                  return false;
-                }
-                return objectiveObj.type === "SECRET";
-              });
-              const availableObjectives = Object.values(objectives).filter(
-                (objective) => {
-                  return (
-                    objective.selected &&
-                    (!objective.phase || objective.phase === "STATUS") &&
-                    (objective.type === "STAGE ONE" ||
-                      objective.type === "STAGE TWO") &&
-                    (!(objective.scorers ?? []).includes(factionId) ||
-                      scoredPublics.includes(objective.id))
-                  );
-                },
-              );
-              const secrets = Object.values(objectives).filter((objective) => {
-                return (
-                  objective.type === "SECRET" &&
-                  ((objective.scorers ?? []).length === 0 ||
-                    scoredSecrets.includes(objective.id)) &&
-                  objective.phase === "STATUS"
-                );
-              });
-              const noneLeft = intl.formatMessage({
-                id: "HQ3wv9",
-                description:
-                  "Message telling a player that they have scored all objectives.",
-                defaultMessage: "No unscored Public Objectives",
-              });
-              const cannotScore = intl.formatMessage({
-                id: "CoNZle",
-                description:
-                  "Message telling a player that they cannot score public objectives.",
-                defaultMessage: "Cannot score Public Objectives",
-              });
-              const publicNode = !canScoreObjectives ? (
-                <div className={`${styles.NoneSlot} smallFont`} title={cannotScore}>
-                  <FormattedMessage
-                    id="aFq9Zr"
-                    description="Short label in place of the Public button when a player cannot score a public objective."
-                    defaultMessage="Cannot score"
-                  />
-                </div>
-              ) : !scoredPublics[0] && availableObjectives.length === 0 ? (
-                <div className={`${styles.NoneSlot} smallFont`} title={noneLeft}>
-                  <FormattedMessage
-                    id="u0Xw3N"
-                    description="Short label in place of the Public button when a player has no public objective left to score."
-                    defaultMessage="None left"
-                  />
-                </div>
-              ) : (
-                <div
-                  className="flexColumn smallFont"
-                  style={{
-                    width: "100%",
-                    alignItems: scoredPublics[0] ? "flex-start" : "center",
-                    // gridColumn: "1 / 2",
-                  }}
-                >
-                  <div style={{ width: "fit-content" }}>
-                    {scoredPublics[0] ? (
-                      <Selector
-                        options={availableObjectives}
-                        selectedItem={scoredPublics[0]}
-                        hoverMenuLabel={
-                          <FormattedMessage
-                            id="6EVvXu"
-                            description="Label for selecting a public objective."
-                            defaultMessage="Public"
-                          />
-                        }
-                        toggleItem={(objectiveId, add) => {
-                          if (add) {
-                            dataUpdate(
-                              Events.ScoreObjectiveEvent(
-                                factionId,
-                                objectiveId,
-                              ),
-                            );
-                          } else {
-                            dataUpdate(
-                              Events.UnscoreObjectiveEvent(
-                                factionId,
-                                objectiveId,
-                              ),
-                            );
-                          }
-                        }}
-                        renderItem={(objectiveId) => {
-                          return (
-                            <ObjectiveCard
-                              objectiveId={objectiveId}
-                              removeObjective={() => {
-                                dataUpdate(
-                                  Events.UnscoreObjectiveEvent(
-                                    factionId,
-                                    objectiveId,
-                                  ),
-                                );
-                              }}
-                            />
-                          );
-                        }}
-                      />
-                    ) : (
-                      <ObjectiveSelectHoverMenu
-                        action={(objectiveId) => {
-                          dataUpdate(
-                            Events.ScoreObjectiveEvent(factionId, objectiveId),
-                          );
-                        }}
-                        label={
-                          <FormattedMessage
-                            id="6EVvXu"
-                            description="Label for selecting a public objective."
-                            defaultMessage="Public"
-                          />
-                        }
-                        objectives={availableObjectives}
-                        fontSize={rem(14)}
-                      />
-                    )}
-                  </div>
-                </div>
-              );
-              const secretNode = (
-                <div
-                  className="flexColumn smallFont"
-                  style={{
-                    alignItems: "flex-start",
-                    // gridColumn: "3 / 4",
-                  }}
-                >
-                  <div style={{ width: "fit-content" }}>
-                    {scoredSecrets[0] ? (
-                      <Selector
-                        options={secrets}
-                        selectedItem={scoredSecrets[0]}
-                        hoverMenuLabel={
-                          <FormattedMessage
-                            id="ggO0Am"
-                            description="Label for selecting a secret objective."
-                            defaultMessage="Secret"
-                          />
-                        }
-                        style={{ maxWidth: `calc(88vw - ${rem(50)})` }}
-                        itemsPerColumn={10}
-                        toggleItem={(objectiveId, add) => {
-                          if (add) {
-                            dataUpdate(
-                              Events.ScoreObjectiveEvent(
-                                factionId,
-                                objectiveId,
-                              ),
-                            );
-                          } else {
-                            dataUpdate(
-                              Events.UnscoreObjectiveEvent(
-                                factionId,
-                                objectiveId,
-                              ),
-                            );
-                          }
-                        }}
-                        renderItem={(objectiveId) => {
-                          return (
-                            <ObjectiveCard
-                              objectiveId={objectiveId}
-                              removeObjective={() => {
-                                dataUpdate(
-                                  Events.UnscoreObjectiveEvent(
-                                    factionId,
-                                    objectiveId,
-                                  ),
-                                );
-                              }}
-                            />
-                          );
-                        }}
-                      />
-                    ) : (
-                      <ObjectiveSelectHoverMenu
-                        action={(objectiveId) => {
-                          dataUpdate(
-                            Events.ScoreObjectiveEvent(factionId, objectiveId),
-                          );
-                        }}
-                        label={
-                          <FormattedMessage
-                            id="ggO0Am"
-                            description="Label for selecting a secret objective."
-                            defaultMessage="Secret"
-                          />
-                        }
-                        objectives={secrets}
-                        fontSize={rem(14)}
-                        perColumn={13}
-                      />
-                    )}
-                  </div>
-                </div>
-              );
-              if (embedded) {
-                return (
-                  <FactionCard
-                    key={card.id}
-                    factionId={factionId}
-                    style={{
-                      width: "100%",
-                      position: "relative",
-                      gridColumn: "span 2",
-                    }}
-                    innerStyle={{
-                      display: "grid",
-                      gridTemplateColumns: "subgrid",
-                      justifyItems: "center",
-                      gridAutoFlow: "column",
-                    }}
-                  >
-                    {publicNode}
-                    {secretNode}
-                  </FactionCard>
-                );
-              }
-              return (
-                <FactionRow
-                  key={card.id}
-                  factionId={factionId}
-                  initiative={card.order}
-                  current={factionId === currentFactionId}
-                  done={finished(factionId)}
-                  publicScored={!!scoredPublics[0]}
-                  secretScored={!!scoredSecrets[0]}
-                  cannot={!canScoreObjectives}
-                  publicNode={publicNode}
-                  secretNode={secretNode}
+            {scoreRows}
+          </PhaseFrame>
+        ) : (
+          <div className={styles.ScoreTable}>
+            <div className={styles.ScoreHeader} aria-hidden>
+              <span />
+              <span className={styles.headPublic}>
+                <FormattedMessage
+                  id="6EVvXu"
+                  description="Label for selecting a public objective."
+                  defaultMessage="Public"
                 />
-              );
-            })}
+              </span>
+              <span className={styles.headSecret}>
+                <FormattedMessage
+                  id="ggO0Am"
+                  description="Label for selecting a secret objective."
+                  defaultMessage="Secret"
+                />
+              </span>
+            </div>
+            {scoreRows}
           </div>
-        </PhaseFrame>
+        )
       ) : (
         <div
           className="flexColumn"
@@ -745,6 +828,35 @@ function MiddleColumn({ embedded = false }: { embedded?: boolean }) {
         {innerContent}
       </div>
     </React.Fragment>
+  );
+}
+
+// One status step. On wide screens the number is drawn by the row itself and
+// the current step gets corner brackets; elsewhere it is a plain list item.
+function Step({
+  num,
+  current,
+  done,
+  children,
+}: {
+  num: number;
+  current: boolean;
+  done: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <li
+      className={`${styles.Step} ${current ? styles.stepCurrent : ""} ${
+        done ? styles.stepDone : ""
+      }`}
+    >
+      <span className={styles.StepNum} aria-hidden>
+        {String(num).padStart(2, "0")}
+      </span>
+      <div className={styles.StepBody} style={{ fontWeight: "normal" }}>
+        {children}
+      </div>
+    </li>
   );
 }
 
@@ -1111,11 +1223,57 @@ export default function StatusPhase() {
     });
   }
 
+  // Step numbers as shown in the steps window. The start-of-phase reminder,
+  // when there is one, takes the first number.
+  const base = hasStartOfStatusPhaseAbilities() ? 1 : 0;
+  const stepNum = {
+    start: 1,
+    score: base + 1,
+    reveal: base + 2,
+    draw: base + 3,
+    remove: base + 4,
+    gain: base + 5,
+    ready: base + 6,
+    repair: base + 7,
+    ret: base + 8,
+    end: base + 9,
+  };
+  const scoring = !revealedObjective && !options.hide?.includes("OBJECTIVES");
+  const currentStep = scoring ? stepNum.score : stepNum.draw;
+  const revealLabel = (
+    <FormattedMessage
+      id="lDBTCO"
+      description="Instruction telling the speaker to reveal objectives."
+      defaultMessage="Reveal {count, number} {type} {count, plural, one {objective} other {objectives}}"
+      values={{
+        count: 1,
+        type:
+          round > 3
+            ? objectiveTypeString("STAGE TWO", intl)
+            : objectiveTypeString("STAGE ONE", intl),
+      }}
+    />
+  );
+
   return (
     <>
       <ol className={`largeFont ${styles.LeftColumn}`}>
+        <span className="nf" aria-hidden>
+          <i />
+        </span>
+        <span className={`nfTab ${styles.wideOnly}`}>
+          <FormattedMessage
+            id="neonStatusSteps"
+            description="Tab label on the window listing the steps of the status phase."
+            defaultMessage="Steps"
+          />
+        </span>
         {!hasStartOfStatusPhaseAbilities() ? null : (
-          <NumberedItem>
+          <Step
+            num={stepNum.start}
+            current={currentStep === stepNum.start}
+            done={currentStep > stepNum.start}
+          >
             <ClientOnlyHoverMenu
               label={
                 <FormattedMessage
@@ -1200,9 +1358,13 @@ export default function StatusPhase() {
                 </Conditional>
               </div>
             </ClientOnlyHoverMenu>
-          </NumberedItem>
+          </Step>
         )}
-        <NumberedItem>
+        <Step
+          num={stepNum.score}
+          current={currentStep === stepNum.score}
+          done={currentStep > stepNum.score}
+        >
           <FormattedMessage
             id="WHJC8f"
             description="Text telling the players to score objectives."
@@ -1213,9 +1375,14 @@ export default function StatusPhase() {
               <MiddleColumn embedded />
             </div>
           ) : null}
-        </NumberedItem>
-        <NumberedItem>
-          <div className="largeFont">
+        </Step>
+        <Step
+          num={stepNum.reveal}
+          current={currentStep === stepNum.reveal}
+          done={currentStep > stepNum.reveal}
+        >
+          <span className={styles.wideOnly}>{revealLabel}</span>
+          <div className={`largeFont ${styles.narrowOnly}`}>
             <Conditional
               appSection="OBJECTIVES"
               fallback={
@@ -1285,8 +1452,12 @@ export default function StatusPhase() {
               </FactionCard>
             </Conditional>
           </div>
-        </NumberedItem>
-        <NumberedItem>
+        </Step>
+        <Step
+          num={stepNum.draw}
+          current={currentStep === stepNum.draw}
+          done={currentStep > stepNum.draw}
+        >
           <FormattedMessage
             id="xtgxwA"
             description="Instruction telling players to draw action cards."
@@ -1297,15 +1468,23 @@ export default function StatusPhase() {
               <ActionCardDraws />
             </div>
           ) : null}
-        </NumberedItem>
-        <NumberedItem>
+        </Step>
+        <Step
+          num={stepNum.remove}
+          current={currentStep === stepNum.remove}
+          done={currentStep > stepNum.remove}
+        >
           <FormattedMessage
             id="Jdx9F+"
             description="Instruction telling players to remove command tokens."
             defaultMessage="Remove Command Tokens"
           />
-        </NumberedItem>
-        <NumberedItem>
+        </Step>
+        <Step
+          num={stepNum.gain}
+          current={currentStep === stepNum.gain}
+          done={currentStep > stepNum.gain}
+        >
           <FormattedMessage
             id="YotjeE"
             description="Instruction telling players to gain and redistribute Tokens."
@@ -1316,30 +1495,46 @@ export default function StatusPhase() {
               <CommandTokenGains />
             </div>
           ) : null}
-        </NumberedItem>
-        <NumberedItem>
+        </Step>
+        <Step
+          num={stepNum.ready}
+          current={currentStep === stepNum.ready}
+          done={currentStep > stepNum.ready}
+        >
           <FormattedMessage
             id="OVn1wE"
             description="Instruction telling players to ready cards."
             defaultMessage="Ready Cards"
           />
-        </NumberedItem>
-        <NumberedItem>
+        </Step>
+        <Step
+          num={stepNum.repair}
+          current={currentStep === stepNum.repair}
+          done={currentStep > stepNum.repair}
+        >
           <FormattedMessage
             id="xhMq82"
             description="Instruction telling players to repair units."
             defaultMessage="Repair Units"
           />
-        </NumberedItem>
-        <NumberedItem>
+        </Step>
+        <Step
+          num={stepNum.ret}
+          current={currentStep === stepNum.ret}
+          done={currentStep > stepNum.ret}
+        >
           <FormattedMessage
             id="0NYmNN"
             description="Instruction telling players to return strategy cards."
             defaultMessage="Return Strategy Cards"
           />
-        </NumberedItem>
+        </Step>
         {!hasEndOfStatusPhaseAbilities() ? null : (
-          <NumberedItem>
+          <Step
+            num={stepNum.end}
+            current={currentStep === stepNum.end}
+            done={currentStep > stepNum.end}
+          >
             <ClientOnlyHoverMenu
               label={
                 <FormattedMessage
@@ -1395,7 +1590,7 @@ export default function StatusPhase() {
                   })}
               </div>
             </ClientOnlyHoverMenu>
-          </NumberedItem>
+          </Step>
         )}
         <div className={styles.EmbeddedObjectives}>
           <LockedButtons
@@ -1406,12 +1601,88 @@ export default function StatusPhase() {
         </div>
       </ol>
       <div className={styles.MainColumn}>
-        <MiddleColumn />
-        <LockedButtons
-          unlocked={statusPhaseComplete(currentTurn)}
-          buttons={nextPhaseButtons}
-          viewOnly={viewOnly}
-        />
+        <div className={styles.MainWindow}>
+          <span className="nf" aria-hidden>
+            <i />
+          </span>
+          <span className="nfTab">
+            {String(currentStep).padStart(2, "0")} &middot;{" "}
+            {scoring ? (
+              <FormattedMessage
+                id="WHJC8f"
+                description="Text telling the players to score objectives."
+                defaultMessage="Score Objectives"
+              />
+            ) : (
+              <FormattedMessage
+                id="xtgxwA"
+                description="Instruction telling players to draw action cards."
+                defaultMessage="Draw Action Cards"
+              />
+            )}
+          </span>
+          <div className={styles.MainWindowBody}>
+            <MiddleColumn />
+          </div>
+        </div>
+        <div className={styles.BottomBar}>
+          <div className={`${styles.RevealWindow} ${styles.wideOnly}`}>
+            <span className="nf" aria-hidden>
+              <i />
+            </span>
+            <div className={styles.RevealBody}>
+              <Conditional
+                appSection="OBJECTIVES"
+                fallback={
+                  <span className={styles.RevealText}>{revealLabel}</span>
+                }
+              >
+                <span className={styles.RevealSpeaker} title={speaker}>
+                  <FactionComponents.Icon factionId={speaker} size="100%" />
+                </span>
+                {revealedObjective ? (
+                  <div className={styles.Revealed}>
+                    <ObjectiveCard
+                      objectiveId={revealedObjective}
+                      removeObjective={() =>
+                        dataUpdate(Events.HideObjectiveEvent(revealedObjective))
+                      }
+                    />
+                  </div>
+                ) : (
+                  <div className={styles.RevealButton}>
+                    <ObjectiveSelectHoverMenu
+                      action={(objectiveId) =>
+                        dataUpdate(Events.RevealObjectiveEvent(objectiveId))
+                      }
+                      label={revealLabel}
+                      objectives={Object.values(availableObjectives).filter(
+                        (objective) => {
+                          return (
+                            objective.type ===
+                            (round > 3 ? "STAGE TWO" : "STAGE ONE")
+                          );
+                        },
+                      )}
+                    />
+                  </div>
+                )}
+              </Conditional>
+            </div>
+          </div>
+          <div className={styles.AdvanceWindow}>
+            <span className="nf" aria-hidden>
+              <i />
+            </span>
+            <div className={styles.AdvanceBody}>
+              <LockedButtons
+                unlocked={statusPhaseComplete(currentTurn)}
+                buttons={nextPhaseButtons}
+                viewOnly={viewOnly}
+              />
+            </div>
+          </div>
+        </div>
       </div>
     </>
   );

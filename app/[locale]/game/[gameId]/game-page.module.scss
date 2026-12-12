@@ -51,7 +51,7 @@ a.ObjectiveView {
 .SeatsLabel {
   display: none;
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -66,8 +66,8 @@ a.Seat {
   padding: 0.5rem 0.75rem 0.5rem 0.625rem;
   background-color: var(--panel-2);
   border: 1px solid var(--hidden-border);
-  border-left: 0.25rem solid var(--fc);
-  border-radius: 0.1875rem;
+  border-left: var(--beam) solid var(--fc);
+  border-radius: 0;
   box-shadow: 0 0.1875rem 0 var(--ledge-color);
   color: var(--foreground-color);
   text-decoration: none;
@@ -100,14 +100,14 @@ a.Seat {
 .SeatFaction {
   color: var(--fc);
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.125rem;
   line-height: 1.15;
 }
 
 .SeatPlayer {
   color: var(--dimmed-text);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.9375rem;
 }
 

@@ -60,7 +60,7 @@ function Primary({ factionId }: { factionId: FactionId }) {
       <Conditional appSection="PLANETS">
         <div
           style={{
-            backdropFilter: `blur(${rem(4)})`,
+            backdropFilter: undefined,
             padding: `${rem(2)} 0`,
           }}
         >

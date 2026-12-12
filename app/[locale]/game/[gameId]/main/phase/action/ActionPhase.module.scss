@@ -1,3 +1,4 @@
+@use "../../../../../../../src/styles/neon";
 .LeftColumn {
   display: flex;
   flex-direction: column;
@@ -10,7 +11,7 @@
   width: 16rem;
   padding: 1rem 0.75rem;
   background-color: var(--disabled-bg);
-  border-radius: 0.1875rem;
+  border-radius: 0;
 }
 
 .ActivePlayerColumn {
@@ -108,9 +109,9 @@
   padding: 0.375rem 0.5rem 0.375rem 0.875rem;
   background-color: var(--light-bg);
   box-shadow:
-    inset 0.375rem 0 0 var(--fc),
+    inset var(--beam) 0 0 var(--fc),
     inset 0 0 0 0.125rem color-mix(in srgb, var(--fc) 45%, transparent);
-  border-radius: 0.125rem;
+  border-radius: 0;
   transition:
     transform 120ms,
     background-color 120ms;
@@ -121,7 +122,7 @@
   transform: translateX(0.75rem);
   background-color: var(--panel-4);
   box-shadow:
-    inset 0.375rem 0 0 var(--fc),
+    inset var(--beam) 0 0 var(--fc),
     inset 0 0 0 0.125rem var(--fc);
 }
 
@@ -148,7 +149,7 @@
   align-items: center;
   gap: 0.375rem;
   color: var(--fc);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 0.9375rem;
   line-height: 1.1;
   white-space: nowrap;
@@ -279,4 +280,155 @@
   box-sizing: border-box;
   padding: 0.75rem 0.75rem 0.75rem 0.5rem;
   overflow-x: clip;
+}
+
+// ===== Neon =====
+// Column headings read as window tabs; initiative rows are open lines with a
+// hairline divider; the active row gets cyan corner brackets instead of a fill.
+.LeftColumn {
+  --wc: var(--hue-frame);
+  padding: 1.1rem 0.6rem 0.6rem;
+}
+
+.ColumnHeading.ColumnHeading {
+  position: absolute;
+  margin: 0;
+  font-size: 0.68rem;
+  font-stretch: normal;
+}
+
+.InitiativeBlock {
+  width: 100%;
+}
+
+.InitiativeBlock {
+  position: relative;
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: inset 0 -1px 0 var(--neon-faint);
+  padding: 0.45rem 0.5rem 0.45rem 0.75rem;
+}
+
+.InitiativeBlock.active {
+  transform: none;
+  background-color: rgba(63, 230, 214, 0.05);
+  box-shadow: none;
+  background-image:
+    linear-gradient(var(--neon-cyan), var(--neon-cyan)),
+    linear-gradient(var(--neon-cyan), var(--neon-cyan)),
+    linear-gradient(var(--neon-cyan), var(--neon-cyan)),
+    linear-gradient(var(--neon-cyan), var(--neon-cyan)),
+    linear-gradient(var(--neon-cyan), var(--neon-cyan)),
+    linear-gradient(var(--neon-cyan), var(--neon-cyan)),
+    linear-gradient(var(--neon-cyan), var(--neon-cyan)),
+    linear-gradient(var(--neon-cyan), var(--neon-cyan));
+  background-size:
+    0.6rem 2px,
+    2px 0.6rem,
+    0.6rem 2px,
+    2px 0.6rem,
+    0.6rem 2px,
+    2px 0.6rem,
+    0.6rem 2px,
+    2px 0.6rem;
+  background-position:
+    left top,
+    left top,
+    right top,
+    right top,
+    left bottom,
+    left bottom,
+    right bottom,
+    right bottom;
+  background-repeat: no-repeat;
+  filter: drop-shadow(
+    0 0 0.25rem color-mix(in srgb, var(--neon-cyan) 70%, transparent)
+  );
+}
+
+.InitiativeFaction {
+  font-weight: 700;
+  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--fc) 60%, transparent);
+}
+
+.CardName {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.78rem;
+}
+
+.used .CardName {
+  color: #3a3a5a;
+}
+
+// ===== Secondaries: one framed cell per player; tap cycles done/skip =====
+.SecGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr));
+  gap: 0.3rem;
+  width: 100%;
+}
+
+button.SecCell {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 0.45rem;
+  align-items: center;
+  justify-items: start;
+  min-height: 2.7rem;
+  padding: 0.25rem 0.4rem;
+  column-gap: 0.35rem;
+  border: var(--beam) solid
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
+  border-left: 2px solid var(--fc);
+  background: transparent;
+  text-align: left;
+}
+
+button.SecCell > :nth-child(2) {
+  grid-row: 1 / span 2;
+}
+
+.SecName {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--fc);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.SecMark {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.35rem;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+button.SecCell.done {
+  @include neon.selected(var(--neon-cyan));
+  border-left: 2px solid var(--fc);
+}
+
+button.SecCell.done .SecMark {
+  color: var(--neon-cyan);
+}
+
+button.SecCell.skipped {
+  opacity: 0.4;
+}
+
+button.SecCell.skipped .SecMark {
+  color: var(--muted-text);
+}
+
+.EndTurnButton {
+  --frame-beam: var(--beam-heavy);
+  font-weight: 700;
+  -webkit-text-stroke: 1px currentColor;
 }

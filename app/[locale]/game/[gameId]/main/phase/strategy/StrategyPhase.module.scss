@@ -1,3 +1,5 @@
+@use "../../../../../../../src/styles/neon";
+
 .LeftColumn {
   display: flex;
   flex-direction: column;
@@ -33,7 +35,7 @@
 
 .PhaseComplete {
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.5rem;
   text-transform: uppercase;
 }
@@ -61,7 +63,7 @@
   flex-wrap: wrap;
   gap: 0.375rem;
   font-size: max(1.5rem, 11cqi);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--relic-color);
 }
 
@@ -80,7 +82,7 @@
   min-width: 0;
   padding: 0.25rem 0.375rem 0.25rem 0.625rem;
   background-color: var(--dark-hover-bg);
-  box-shadow: inset 0.3rem 0 0 var(--fb);
+  box-shadow: inset var(--beam-heavy) 0 0 var(--fb);
 }
 
 // Narrow cards drop the emblem so the faction name has room.
@@ -95,7 +97,7 @@
 }
 
 .HolderFaction {
-  font-weight: 800;
+  font-weight: 700;
   font-size: max(0.8125rem, 7.5cqi);
   line-height: 1.05;
   white-space: nowrap;
@@ -140,5 +142,479 @@
   .MainColumn {
     width: 100%;
     padding-top: 0;
+  }
+}
+
+// ===== TV layout (wide screens) =====
+// Cards window left; picking, pick order and advance on the right. The
+// narrow-screen picker/list stay mounted but hidden.
+.TvCards,
+.TvPicking,
+.TvPickOrder,
+.TvAdvance {
+  display: none;
+}
+
+@media only screen and (min-width: 68.76rem) {
+  .NarrowOnly {
+    display: none !important;
+  }
+
+  // Beats `.Main > :nth-child(1)` from the page shell.
+  div.LeftColumn.LeftColumn {
+    order: 2;
+    flex: 0 0 40%;
+    width: auto;
+    position: static;
+    margin: 0;
+    gap: 1.3rem;
+    padding-top: 0.6rem;
+    min-height: calc(100dvh - 10.3rem);
+  }
+
+  div.MainColumn.MainColumn {
+    order: 1;
+    flex: 1 1 0;
+    padding-top: 0.6rem;
+    min-height: calc(100dvh - 10.6rem);
+  }
+
+  .TvCards,
+  .TvPicking,
+  .TvPickOrder,
+  .TvAdvance {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+  }
+
+  .TvCards {
+    flex: 1 1 auto;
+    padding: 0.7rem 1rem;
+  }
+
+  .TvCardRows {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .TvCardRow {
+    flex: 1 1 0;
+    min-height: 3.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 0.75rem 0 0.5rem;
+    border-bottom: 1px solid #1e1a3a;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &.pickable {
+      cursor: pointer;
+    }
+
+    &.pickable:hover {
+      background: color-mix(in srgb, var(--neon-cyan) 5%, transparent);
+    }
+
+    &.dim > :not(.TvCardRight) {
+      opacity: 0.42;
+    }
+
+    &.dim .TvCardRight {
+      opacity: 0.55;
+    }
+  }
+
+  .TvCardNumber {
+    width: 2rem;
+    display: flex;
+    justify-content: center;
+    flex: none;
+  }
+
+  .TvCardName {
+    font-family: var(--main-font);
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--neon-ink, var(--foreground-color));
+    white-space: nowrap;
+  }
+
+  .TvCardTg {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--numeral-font);
+    font-size: 0.7rem;
+    color: var(--relic-color, #f3c94b);
+    text-shadow: var(--glow-2);
+    white-space: nowrap;
+  }
+
+  .TvCardRight {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .PickButton {
+    height: 2.2rem;
+    width: 6.25rem;
+    padding: 0;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--tab-font);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--neon-cyan);
+    background: transparent;
+    border: 1px solid rgba(63, 230, 214, 0.5);
+    border-radius: 0;
+
+    &:hover:not(:disabled) {
+      @include neon.selected;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+    }
+  }
+
+  // Emblem + player + faction
+  .NameTag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+    flex: 0 1 auto;
+    white-space: nowrap;
+
+    > :first-child {
+      flex: none;
+    }
+  }
+
+  .NameTagPlayer {
+    font-family: var(--main-font);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--fc);
+    text-shadow: 0 0 0.55rem color-mix(in srgb, var(--fc) 60%, transparent);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 3rem;
+  }
+
+  .NameTagFaction {
+    @include neon.tab;
+    font-size: 0.5rem;
+    color: var(--muted-text);
+    align-self: flex-end;
+    margin-bottom: 0.25rem;
+    flex: none;
+  }
+
+  .NameTag.lg {
+    gap: 0.8rem;
+
+    .NameTagPlayer {
+      font-size: 1.6rem;
+    }
+
+    .NameTagFaction {
+      font-size: 0.7rem;
+      margin-bottom: 0.4rem;
+    }
+  }
+
+  .Info {
+    position: relative;
+    z-index: 2;
+    font-size: 0.8rem;
+    color: var(--muted-text);
+  }
+
+  // Picking window
+  .TvPicking {
+    padding: 0.9rem 1.4rem 0.75rem;
+    min-height: 9.6rem;
+  }
+
+  .TvPickingBody,
+  .TvComplete {
+    position: relative;
+    z-index: 1;
+  }
+
+  .TvPickingBody {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    flex: 1;
+  }
+
+  .TvPickingHead {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .TvPickingWho {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+    flex: 1 1 0;
+    overflow: hidden;
+  }
+
+  .TvPickingName {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .TvPickingName > .NameTag {
+    flex: none;
+  }
+
+  .TvPickCount {
+    @include neon.tab;
+    font-size: 0.6rem;
+    color: var(--neon-pink);
+    white-space: nowrap;
+  }
+
+  .TvTimer {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+    flex: none;
+    font-size: 3.7rem;
+    color: var(--neon-ink);
+    text-shadow: 0 0 0.55rem
+      color-mix(in srgb, var(--fc, var(--hue-act)) 60%, transparent);
+  }
+
+  .TvSubTimer {
+    font-size: 0.75rem;
+    color: var(--muted-text);
+    text-shadow: none;
+  }
+
+  .TvPickingFoot {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+
+  .TvHint {
+    @include neon.tab;
+    font-size: 0.55rem;
+    color: var(--neon-cyan);
+    white-space: nowrap;
+  }
+
+  .TvOnDeck {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    @include neon.tab;
+    font-size: 0.55rem;
+    color: var(--dimmed-text);
+    white-space: nowrap;
+    min-width: 0;
+
+    .NameTagPlayer {
+      font-size: 0.85rem;
+      max-width: 9rem;
+    }
+
+    .NameTagFaction {
+      display: none;
+    }
+  }
+
+  .TvComplete {
+    margin: auto 0;
+    font-family: var(--main-font);
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--neon-cyan);
+    text-align: center;
+  }
+
+  // Pick order window
+  .TvPickOrder {
+    padding: 0.45rem 1rem 0.45rem 0.9rem;
+  }
+
+  .PickRows {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .PickRow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.4rem;
+    padding: 0 0.5rem 0 0.6rem;
+    border-bottom: 1px solid #1e1a3a;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &.active {
+      box-shadow: inset var(--beam) 0 0 var(--neon-pink);
+    }
+
+    .NameTagPlayer {
+      font-size: 1rem;
+      min-width: 4rem;
+    }
+  }
+
+  .PickIndex {
+    font-family: var(--numeral-font);
+    font-size: 1rem;
+    color: var(--dimmed-text);
+    width: 1.4rem;
+    flex: none;
+  }
+
+  .PickRight {
+    margin-left: auto;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .PickCard {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    font-size: 0.95rem;
+  }
+
+  .PickSlash {
+    color: var(--dimmed-text);
+  }
+
+  .PickCardName {
+    font-family: var(--main-font);
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--neon-ink, var(--foreground-color));
+  }
+
+  .PickingTag {
+    @include neon.tab;
+    font-size: 0.55rem;
+    color: var(--neon-pink);
+    text-shadow: 0 0 0.55rem
+      color-mix(in srgb, var(--neon-pink) 60%, transparent);
+  }
+
+  .PickNone {
+    color: var(--dimmed-text);
+    font-size: 0.9rem;
+  }
+
+  .PickVp {
+    flex: none;
+    width: 2.6rem;
+    text-align: right;
+    font-family: var(--numeral-font);
+    font-size: 1.05rem;
+    color: var(--neon-ink, var(--foreground-color));
+
+    small {
+      @include neon.tab;
+      font-size: 0.45rem;
+      margin-left: 0.2rem;
+      color: var(--dimmed-text);
+    }
+  }
+
+  // Start / end of phase extras keep their old look between the windows.
+  .Extras {
+    position: relative;
+    z-index: 1;
+  }
+
+  // Advance button
+  .TvAdvance {
+    margin-top: auto;
+    height: 3.7rem;
+    flex: none;
+  }
+
+  .TvAdvanceButton {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-family: var(--main-font);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--neon-pink);
+    text-shadow: 0 0 0.55rem
+      color-mix(in srgb, var(--neon-pink) 60%, transparent);
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+      color: var(--neon-pink);
+      background: transparent;
+      opacity: 0.7;
+    }
+
+    &:hover:not(:disabled) {
+      color: var(--neon-cyan);
+      text-shadow: 0 0 0.55rem
+        color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+    }
+  }
+
+  .Lock {
+    display: inline-flex;
   }
 }

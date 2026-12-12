@@ -13,7 +13,7 @@
 // game page scroll a little.
 @media only screen and (min-width: 68.76rem) {
   .Main [class*="__LeftColumn"] {
-    padding-bottom: 10rem;
+    margin-bottom: 10rem;
   }
 }
 
@@ -54,4 +54,45 @@
 .Main > :has(:global(.hoverParent):hover),
 .Main > :has(:global(.hoverParent.hover)) {
   z-index: 2;
+}
+
+// Neon: side windows have a tab above their top edge; start them lower so the
+// tab clears the fixed header.
+@media only screen and (min-width: 44.0625rem) {
+  .Main {
+    padding-top: 1.1rem;
+  }
+
+  .Main [class*="__LeftColumn"],
+  .Main [class*="__SummaryColumn"] {
+    top: 4.4rem;
+  }
+}
+
+// TV: the header band is fixed and 7.4rem tall; there is no nav bar. Each
+// phase lays out the full width itself (its player list replaces the
+// speaker-order column), so the summary column is hidden.
+@media only screen and (min-width: 68.76rem) {
+  .Main {
+    padding: 8.4rem 1.25rem 1.25rem;
+    gap: 1.25rem;
+  }
+
+  .Main > :nth-child(1) {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .Main [class*="__LeftColumn"],
+  .Main [class*="__SummaryColumn"] {
+    top: 8.4rem;
+  }
+
+  .Main > [class*="__SummaryColumn"] {
+    display: none;
+  }
+
+  .Main [class*="__LeftColumn"] {
+    margin-bottom: 0;
+  }
 }

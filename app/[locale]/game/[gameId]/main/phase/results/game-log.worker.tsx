@@ -1,4 +1,4 @@
-import { LogEntryElementProps } from "../../../../../../../src/components/LogEntry";
+import type { LogEntryElementProps } from "../../../../../../../src/components/LogEntry";
 import {
   buildCompleteObjectives,
   buildCompletePlanets,
@@ -16,7 +16,7 @@ import { computeVPsByCategory } from "../../../../../../../src/util/factions";
 import { getMapString } from "../../../../../../../src/util/options";
 import { ActionLog } from "../../../../../../../src/util/types/types";
 import { objectEntries, objectKeys } from "../../../../../../../src/util/util";
-import { getTechCountsByType } from "./TechGraph";
+import { getTechCountsByType } from "./techCounts";
 
 type WithKey<T> = T & { key: number };
 

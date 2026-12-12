@@ -1,3 +1,4 @@
+@use "../../../../../../../src/styles/neon";
 .ScoreObjectivesSection {
   display: grid;
 
@@ -35,13 +36,13 @@
   white-space: normal;
   padding: 1rem 0.75rem 1rem 2.25rem;
   background-color: var(--disabled-bg);
-  border-radius: 0.1875rem;
+  border-radius: 0;
   font-weight: 700;
 }
 
 .LeftColumn li::marker {
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--dimmed-text);
 }
 
@@ -123,7 +124,7 @@
   min-height: 4.5rem;
   padding: 0.5rem;
   background-color: var(--panel-1);
-  border-left: 0.3125rem solid var(--fc);
+  border-left: var(--beam) solid var(--fc);
 }
 
 .rowCurrent {
@@ -141,7 +142,7 @@
   gap: 0.625rem;
   min-width: 0;
   color: var(--fc);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .RowInitiative {
@@ -172,7 +173,7 @@
 .RowCheck {
   flex: none;
   font-size: 1.25rem;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .RowSlot {
@@ -197,8 +198,8 @@
   height: 1.85rem;
   padding: 0 0.75rem;
   line-height: 1;
-  border: 1.5px dashed var(--panel-4);
-  border-radius: 0.1875rem;
+  border: var(--beam) dashed var(--panel-4);
+  border-radius: 0;
   color: var(--passed-text);
   font-family: var(--main-font);
   font-weight: 700;
@@ -235,5 +236,552 @@
   .NoneSlot {
     height: 1.85rem;
     padding: 0 0.5rem;
+  }
+}
+
+// ===== Neon =====
+.slotScored {
+  --muted-text: color-mix(in srgb, var(--fc) 70%, var(--neon-ink));
+  @include neon.lit(var(--fc));
+}
+
+// Rows are open lines; the player being scored gets cyan brackets-style
+// outline; slots are outlined cells.
+.FactionRow {
+  background-color: transparent;
+  border-left: 2px solid color-mix(in srgb, var(--fc) 70%, transparent);
+  box-shadow: inset 0 -1px 0 var(--neon-faint);
+}
+
+.rowCurrent {
+  background-color: rgba(63, 230, 214, 0.05);
+  box-shadow:
+    0 0 0 1px var(--neon-cyan),
+    0 0 0.6rem rgba(63, 230, 214, 0.35);
+}
+
+.RowHead {
+  font-weight: 700;
+}
+
+.RowInitiative {
+  font-weight: 500;
+  color: var(--neon-dim);
+}
+
+.rowCurrent .RowInitiative {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+}
+
+.RowSlot {
+  background-color: transparent;
+}
+
+// The status steps read as a numbered readout.
+.LeftColumn {
+  --wc: var(--hue-frame);
+  background-color: transparent;
+  border-radius: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.9rem;
+}
+
+.LeftColumn li::marker {
+  font-family: var(--numeral-font);
+  font-weight: 500;
+  color: var(--neon-violet);
+}
+
+// ===== Neon TV layout =====
+.wideOnly {
+  display: none;
+}
+
+.StepNum {
+  display: none;
+}
+
+.RowNames,
+.RowVps {
+  display: none;
+}
+
+// Main window (score table, or the remaining steps after the reveal).
+.MainWindow {
+  --wc: var(--hue-act);
+  position: relative;
+  padding: 1.75rem 0.9rem 0.9rem;
+}
+
+.MainWindowBody {
+  position: relative;
+  z-index: 1;
+}
+
+.ScoreTable {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.ScoreHeader {
+  display: none;
+}
+
+.BottomBar {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.AdvanceWindow {
+  --wc: var(--hue-frame);
+  position: relative;
+  flex: 1;
+  padding: 1rem;
+}
+
+.AdvanceBody {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+// Sizes below assume the TV root size (1rem = 24px at 1920 wide), so they
+// map to the mockup's pixels divided by 24.
+@media only screen and (min-width: 68.76rem) {
+  .wideOnly {
+    display: revert;
+  }
+
+  .narrowOnly {
+    display: none !important;
+  }
+
+  // ---- Steps window ----
+  .LeftColumn.LeftColumn {
+    flex: none;
+    width: 19.6rem;
+    height: calc(100dvh - 9.65rem);
+    box-sizing: border-box;
+    padding: 1.1rem 0.85rem 0.7rem;
+    gap: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    letter-spacing: 0.06em;
+  }
+
+  .LeftColumn > :global(.nfTab) {
+    position: absolute;
+    left: 1.4rem;
+    top: 0;
+  }
+
+  .Step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: 3.9rem;
+    box-sizing: border-box;
+    padding: 0 0.55rem;
+    border-bottom: 1px solid #1e1a3a;
+    color: #6a6690;
+  }
+
+  .StepNum {
+    display: inline;
+    flex: none;
+    min-width: 1.6rem;
+    font-family: var(--numeral-font);
+    font-size: 1.25rem;
+    color: var(--neon-dim);
+  }
+
+  .StepBody {
+    min-width: 0;
+    line-height: 1.15;
+  }
+
+  .stepCurrent {
+    color: var(--neon-ink);
+
+    .StepNum {
+      color: var(--neon-cyan);
+      text-shadow: 0 0 0.55rem
+        color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+    }
+
+    // Corner brackets: a border masked down to its four corners.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0.15rem -0.2rem;
+      pointer-events: none;
+      border: 2px solid var(--neon-cyan);
+      filter: drop-shadow(
+        0 0 0.25rem color-mix(in srgb, var(--neon-cyan) 70%, transparent)
+      );
+      $m:
+        linear-gradient(#000 0 0) top left / 0.55rem 0.55rem no-repeat,
+        linear-gradient(#000 0 0) top right / 0.55rem 0.55rem no-repeat,
+        linear-gradient(#000 0 0) bottom left / 0.55rem 0.55rem no-repeat,
+        linear-gradient(#000 0 0) bottom right / 0.55rem 0.55rem no-repeat;
+      -webkit-mask: $m;
+      mask: $m;
+    }
+  }
+
+  // ---- Main column ----
+  .MainColumn {
+    height: calc(100dvh - 9.65rem);
+    min-height: 0;
+    padding-top: 0;
+    gap: 1rem;
+  }
+
+  .MainWindow {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 1.1rem 0.9rem 0.5rem;
+  }
+
+  .MainWindow > :global(.nfTab) {
+    position: absolute;
+    left: 1.4rem;
+    top: 0;
+  }
+
+  .ScoreTable {
+    gap: 0;
+  }
+
+  .ScoreHeader,
+  .FactionRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 13.75rem 13.75rem;
+    column-gap: 0.7rem;
+  }
+
+  .ScoreHeader {
+    padding: 0 0.4rem 0.2rem;
+    @include neon.tab;
+    font-size: 0.55rem;
+
+    .headPublic {
+      color: var(--neon-cyan);
+      text-shadow: 0 0 0.3rem
+        color-mix(in srgb, var(--neon-cyan) 45%, transparent);
+    }
+
+    .headSecret {
+      color: var(--neon-violet);
+      text-shadow: 0 0 0.3rem
+        color-mix(in srgb, var(--neon-violet) 45%, transparent);
+    }
+  }
+
+  .FactionRow {
+    align-items: center;
+    min-height: 3.5rem;
+    padding: 0 0.4rem;
+    border-left: 0;
+    border-bottom: 1px solid #1e1a3a;
+    box-shadow: none;
+  }
+
+  // Whose score is up: a cyan edge and a faint wash, no outline box.
+  .rowCurrent {
+    background-color: rgba(63, 230, 214, 0.04);
+    box-shadow: inset 2px 0 0 var(--neon-cyan);
+  }
+
+  .RowHead {
+    gap: 0.75rem;
+  }
+
+  .RowInitiative {
+    min-width: 1.5rem;
+    font-size: 1.25rem;
+    text-align: left;
+  }
+
+  .RowIcon {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .RowName {
+    display: none;
+  }
+
+  .RowNames {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    width: 9.6rem;
+    flex: none;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .RowPlayer {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--fc);
+    text-shadow: 0 0 0.3rem color-mix(in srgb, var(--fc) 45%, transparent);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .RowFaction {
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-text);
+  }
+
+  .RowCheck {
+    font-size: 0.9rem;
+    color: var(--neon-cyan);
+  }
+
+  .RowVps {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+
+  .RowSlot {
+    padding: 0;
+    height: 2.5rem;
+    align-items: stretch;
+    justify-content: stretch;
+    border: 0;
+    box-shadow: none;
+    background: none;
+  }
+
+  .RowSlot > div,
+  .RowSlot > div > div {
+    width: 100% !important;
+    height: 100%;
+    align-items: stretch !important;
+  }
+
+  // Unscored: an outlined dropdown cell with a chevron.
+  .RowSlot :global(.hoverParent) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .RowSlot [class*="hoverLabel"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding: 0 0.7rem;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .RowSlot [class*="hoverLabel"]::after {
+    content: "";
+    width: 0.3rem;
+    height: 0.3rem;
+    margin-left: 0.5rem;
+    border-right: var(--beam) solid currentColor;
+    border-bottom: var(--beam) solid currentColor;
+    transform: translateY(-0.1rem) rotate(45deg);
+    opacity: 0.7;
+  }
+
+  .slotScored {
+    background-image: none;
+    color: inherit;
+  }
+
+  .RowSlot .wideOnly {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .RowSlot > .NoneSlot {
+    align-items: center !important;
+  }
+
+  .NoneSlot {
+    width: 100%;
+    height: 100%;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .ScoredCell {
+    --sc: var(--neon-cyan);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding: 0 1.4rem 0 1rem;
+    @include neon.selected(var(--sc));
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  // Small marker at the left edge.
+  .ScoredCell::before {
+    content: "";
+    position: absolute;
+    left: 0.35rem;
+    top: 50%;
+    border: 0.2rem solid transparent; // neon-ok: triangle glyph
+    border-left: 0.28rem solid var(--sc); // neon-ok: triangle glyph
+    border-right: 0;
+    transform: translateY(-50%);
+  }
+
+  .secretSlot .ScoredCell {
+    --sc: var(--neon-violet);
+  }
+
+  .ScoredName {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .ScoredRemove {
+    position: absolute;
+    right: 0.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0.1rem 0.25rem;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    opacity: 0.55;
+    font-size: 0.6rem;
+  }
+
+  .ScoredRemove:hover {
+    opacity: 1;
+  }
+
+  // VP track (src/components/VPTrack); smaller cells to fit the row.
+  .VpTrack {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .VpTrack > span > i {
+    width: 0.5rem;
+    height: 0.8rem;
+  }
+
+  .RowInfo {
+    display: inline-flex;
+    font-size: 0.75rem;
+    color: var(--muted-text);
+  }
+
+  // ---- Bottom windows ----
+  .BottomBar {
+    flex: none;
+    height: 5rem;
+    gap: 1rem;
+  }
+
+  .RevealWindow,
+  .AdvanceWindow {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    padding: 0.6rem 1rem;
+  }
+
+  .RevealWindow {
+    --wc: var(--hue-frame);
+  }
+
+  .RevealBody,
+  .AdvanceBody {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .RevealSpeaker {
+    position: relative;
+    flex: none;
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  .RevealButton [class*="hoverLabel"],
+  .RevealText {
+    font-size: 1rem !important;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--neon-ink);
+  }
+
+  .RevealButton [class*="hoverLabel"] {
+    padding: 0.5rem 1rem;
+    border-color: transparent;
+  }
+
+  .Revealed {
+    min-width: 0;
+    flex: 1;
+    max-width: 22rem;
+  }
+
+  .AdvanceBody > div {
+    gap: 0.7rem;
+    font-size: 0.9rem;
+    flex-wrap: nowrap;
+  }
+
+  .AdvanceWindow {
+    flex-grow: 1.15;
+  }
+
+  .AdvanceBody :global(button) {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 0.55rem 0.7rem;
   }
 }

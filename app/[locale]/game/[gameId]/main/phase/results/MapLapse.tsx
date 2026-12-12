@@ -56,7 +56,7 @@ export default function MapLapse({
       <ChipGroup
         style={{
           flexDirection: "column",
-          borderRadius: "0.6em",
+          borderRadius: 0,
           gap: "0.125em",
           alignItems: "flex-start",
         }}

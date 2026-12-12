@@ -30,20 +30,14 @@ import {
 import { objectKeys, rem } from "../../../../../../../../src/util/util";
 import { computeVotes } from "../AgendaPhase";
 
-export default function VotingColumn({
-  speaker,
-  manualVotes,
-}: {
-  speaker: FactionId;
-  manualVotes?: boolean;
-}) {
-  const agendas = useAgendas();
-  const currentTurn = useCurrentTurn();
-  const factions = useFactions();
-
+// Voting runs clockwise from the speaker's left, speaker last; Argent Flight
+// always votes first.
+export function getVotingOrder(
+  factions: Partial<Record<FactionId, Faction>>,
+  speaker: FactionId,
+) {
   const speakerOrder = factions[speaker]?.order ?? 1;
-
-  const votingOrder = Object.values(factions).sort((a, b) => {
+  return Object.values(factions).sort((a, b) => {
     if (a.name === "Argent Flight") {
       return -1;
     }
@@ -64,6 +58,20 @@ export default function VotingColumn({
     }
     return a.order - b.order;
   });
+}
+
+export default function VotingColumn({
+  speaker,
+  manualVotes,
+}: {
+  speaker: FactionId;
+  manualVotes?: boolean;
+}) {
+  const agendas = useAgendas();
+  const currentTurn = useCurrentTurn();
+  const factions = useFactions();
+
+  const votingOrder = getVotingOrder(factions, speaker);
 
   const activeAgenda = getActiveAgenda(currentTurn);
   const currentAgenda = activeAgenda ? agendas[activeAgenda] : undefined;
@@ -148,7 +156,7 @@ export default function VotingColumn({
   );
 }
 
-function SpeakerTieBreak({ speaker }: { speaker: FactionId }) {
+export function SpeakerTieBreak({ speaker }: { speaker: FactionId }) {
   const agendas = useAgendas();
   const currentTurn = useCurrentTurn();
   const dataUpdate = useDataUpdate();

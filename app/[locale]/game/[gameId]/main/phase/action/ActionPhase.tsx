@@ -22,7 +22,6 @@ import FactionIcon from "../../../../../../../src/components/FactionIcon/Faction
 import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
 import LabeledDiv from "../../../../../../../src/components/LabeledDiv/LabeledDiv";
 import LabeledLine from "../../../../../../../src/components/LabeledLine/LabeledLine";
-import MultiStateToggle from "../../../../../../../src/components/MultiStateToggle/MultiStateToggle";
 import PromissoryMenu from "../../../../../../../src/components/PromissoryMenu/PromissoryMenu";
 import { TacticalAction } from "../../../../../../../src/components/TacticalAction";
 import TechResearchSection from "../../../../../../../src/components/TechResearchSection/TechResearchSection";
@@ -47,9 +46,7 @@ import {
   useAllSecondariesCompleted,
   useFaction,
   useFactionColors,
-  useFactionSecondary,
   useIsFactionPassed,
-  useFactionDisplayNameObject,
   useNumFactions,
   usePassedFactionIds,
 } from "../../../../../../../src/context/factionDataHooks";
@@ -64,7 +61,6 @@ import { SymbolX } from "../../../../../../../src/icons/svgs";
 import { InfoRow } from "../../../../../../../src/InfoRow";
 import { LockedButtons } from "../../../../../../../src/LockedButton";
 import {
-  FactionSecondaryTimer,
   FactionTimer,
   StaticFactionTimer,
 } from "../../../../../../../src/Timer";
@@ -85,69 +81,14 @@ import { phaseString } from "../../../../../../../src/util/strings";
 import { Optional } from "../../../../../../../src/util/types/types";
 import { rem } from "../../../../../../../src/util/util";
 import styles from "./ActionPhase.module.scss";
+import SecondaryRows from "../../../../../../../src/components/SecondaryRows/SecondaryRows";
 import Faunus from "./Actions/Faunus";
 import { ComponentAction } from "./ComponentAction";
 import StrategicActions from "./StrategicActions/StrategicActions";
+import TvActionPhase, { useIsTV } from "./TvActionPhase";
 
 interface FactionActionButtonsProps {
   factionId: FactionId;
-}
-
-function SecondaryFactionCheck({
-  factionId,
-  primaryCompleted,
-}: {
-  factionId: FactionId;
-  primaryCompleted: boolean;
-}) {
-  const dataUpdate = useDataUpdate();
-  const secondaryState = useFactionSecondary(factionId);
-  const viewOnly = useViewOnly();
-
-  return (
-    <div key={factionId} className="flexColumn" style={{ gap: rem(2) }}>
-      <MultiStateToggle
-        key={factionId}
-        selected={
-          secondaryState === "DONE"
-            ? "Positive"
-            : secondaryState === "SKIPPED"
-              ? "Negative"
-              : undefined
-        }
-        toggleFn={(nextVal) => {
-          if (viewOnly) {
-            return;
-          }
-          if (!nextVal) {
-            dataUpdate(Events.MarkSecondaryEvent(factionId, "PENDING"));
-          }
-          switch (nextVal) {
-            case "Positive":
-              dataUpdate(Events.MarkSecondaryEvent(factionId, "DONE"));
-              break;
-            case "Negative":
-              dataUpdate(Events.MarkSecondaryEvent(factionId, "SKIPPED"));
-              break;
-          }
-        }}
-      >
-        <FactionComponents.Icon factionId={factionId} size={24} />
-      </MultiStateToggle>
-      <FactionSecondaryTimer
-        factionId={factionId}
-        active={primaryCompleted && secondaryState === "PENDING"}
-        style={{
-          fontSize: rem(16),
-          width: "auto",
-          color:
-            primaryCompleted && secondaryState === "PENDING"
-              ? "var(--foreground-color)"
-              : "var(--passed-text)",
-        }}
-      />
-    </div>
-  );
 }
 
 function SecondaryCheck({
@@ -159,32 +100,12 @@ function SecondaryCheck({
   primaryCompleted: boolean;
   orderedFactionIds: FactionId[];
 }) {
-  let allCompleted = useAllSecondariesCompleted();
   return (
-    <div className="flexColumn hugeFont">
-      <div
-        className="flexRow"
-        style={{
-          justifyContent: "center",
-          flexWrap: "wrap",
-          gap: rem(4),
-        }}
-      >
-        {orderedFactionIds.map((factionId) => {
-          if (factionId === activeFactionId) {
-            return null;
-          }
-          return (
-            <SecondaryFactionCheck
-              key={factionId}
-              factionId={factionId}
-              primaryCompleted={primaryCompleted}
-            />
-          );
-        })}
-      </div>
-      {allCompleted ? "Secondaries completed" : null}
-    </div>
+    <SecondaryRows
+      factionIds={orderedFactionIds.filter((id) => id !== activeFactionId)}
+      primaryCompleted={primaryCompleted}
+      columns={3}
+    />
   );
 }
 
@@ -1645,7 +1566,11 @@ export function NextPlayerButtons({
   );
 }
 
-function PuppetsOnAString({ activeFactionId }: { activeFactionId: FactionId }) {
+export function PuppetsOnAString({
+  activeFactionId,
+}: {
+  activeFactionId: FactionId;
+}) {
   const dataUpdate = useDataUpdate();
   const passedFactions = usePassedFactionIds().filter(
     (factionId) => factionId !== activeFactionId,
@@ -1713,7 +1638,7 @@ function ActivePlayerColumn({
       style={
         turnTime
           ? { fontSize: rem(15), fontWeight: 700 }
-          : { fontSize: rem(48), fontWeight: 800 }
+          : { fontSize: rem(48), fontWeight: 700 }
       }
     />
   );
@@ -1737,7 +1662,7 @@ function ActivePlayerColumn({
                     hideHours
                     style={{
                       fontSize: rem(48),
-                      fontWeight: 800,
+                      fontWeight: 700,
                       color: turnTime.color,
                       transition: "color 300ms",
                     }}
@@ -1808,7 +1733,7 @@ function OnDeck({ factionId }: { factionId: FactionId }) {
         style={{
           color: colors.color,
           fontFamily: "var(--main-font)",
-          fontWeight: 800,
+          fontWeight: 700,
           fontSize: rem(22),
         }}
       >
@@ -1850,7 +1775,10 @@ export function StrategyCardColumn({
 
   return (
     <div className={`${styles.LeftColumn} ${inline ? styles.Inline : ""}`}>
-      <h3 className={styles.ColumnHeading}>
+      <span className="nf" aria-hidden>
+        <i />
+      </span>
+      <h3 className={`${styles.ColumnHeading} nfTab`}>
         <FormattedMessage
           id="09baik"
           description="An ordering of factions based on initiative."
@@ -1929,6 +1857,63 @@ export default function ActionPhase() {
 
   const activeFactionId = useActiveFactionId();
   const onDeckFactionId = useOnDeckFactionId();
+  const isTV = useIsTV();
+
+  const complete = (
+    <div
+      className="flexColumn"
+      style={isTV ? undefined : { height: `calc(100dvh - ${rem(180)})` }}
+    >
+      <div
+        className="flexRow"
+        style={{
+          fontSize: rem(28),
+          textAlign: "center",
+          width: "100%",
+        }}
+      >
+        <FormattedMessage
+          id="Gns4AS"
+          description="Text showing that the current phase is complete"
+          defaultMessage="{phase} Phase Complete"
+          values={{ phase: phaseString("ACTION", intl) }}
+        />
+      </div>
+      <UnpassSection />
+      <LockedButtons
+        unlocked={true}
+        buttons={[
+          {
+            text: intl.formatMessage(
+              {
+                id: "8/h2ME",
+                defaultMessage: "Advance to {phase} Phase",
+                description:
+                  "Text on a button that will advance the game to a specific phase.",
+              },
+              { phase: phaseString("STATUS", intl) },
+            ),
+            onClick: () => {
+              dataUpdate(Events.AdvancePhaseEvent());
+            },
+            primary: true,
+            style: { fontSize: rem(32) },
+          },
+        ]}
+        viewOnly={viewOnly}
+      />
+    </div>
+  );
+
+  if (isTV) {
+    return (
+      <TvActionPhase
+        activeFactionId={activeFactionId}
+        onDeckFactionId={onDeckFactionId}
+        complete={complete}
+      />
+    );
+  }
 
   return (
     <>
@@ -1939,49 +1924,7 @@ export default function ActionPhase() {
           onDeckFactionId={onDeckFactionId}
         />
       ) : (
-        <div
-          className="flexColumn"
-          style={{ height: `calc(100dvh - ${rem(180)})` }}
-        >
-          <div
-            className="flexRow"
-            style={{
-              fontSize: rem(28),
-              textAlign: "center",
-              width: "100%",
-            }}
-          >
-            <FormattedMessage
-              id="Gns4AS"
-              description="Text showing that the current phase is complete"
-              defaultMessage="{phase} Phase Complete"
-              values={{ phase: phaseString("ACTION", intl) }}
-            />
-          </div>
-          <UnpassSection />
-          <LockedButtons
-            unlocked={true}
-            buttons={[
-              {
-                text: intl.formatMessage(
-                  {
-                    id: "8/h2ME",
-                    defaultMessage: "Advance to {phase} Phase",
-                    description:
-                      "Text on a button that will advance the game to a specific phase.",
-                  },
-                  { phase: phaseString("STATUS", intl) },
-                ),
-                onClick: () => {
-                  dataUpdate(Events.AdvancePhaseEvent());
-                },
-                primary: true,
-                style: { fontSize: rem(32) },
-              },
-            ]}
-            viewOnly={viewOnly}
-          />
-        </div>
+        complete
       )}
     </>
   );

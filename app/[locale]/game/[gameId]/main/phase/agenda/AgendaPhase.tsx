@@ -49,14 +49,18 @@ import { rem } from "../../../../../../../src/util/util";
 import styles from "./AgendaPhase.module.scss";
 import AfterAnAgendaIsRevealed from "./components/AfterAnAgendaIsRevealed";
 import AgendaSelect from "./components/AgendaSelect";
+import AgendaTv, { useIsTv } from "./components/AgendaTv";
 import { CastVotesSection } from "./components/CastVotesSection";
 import CovertLegislation from "./components/CovertLegislation";
 import StartVoting from "./components/StartVoting";
+import VoteTally from "./components/VoteTally";
 import VotingColumn from "./components/VotingColumn";
 import WhenAnAgendaIsRevealed from "./components/WhenAnAgendaIsRevealed";
 
-export function computeVotes(
-  agenda: Optional<Agenda>,
+// Each faction's vote for this agenda, with the extras that apply to it
+// (Blood Pact, Distinguished Councilor, Council Preserve, Predictive
+// Intelligence, Argent Flight). Abstentions and zero votes are left out.
+export function computeVoteBreakdown(
   currentTurn: ActionLog,
   numFactions: number,
   representativeGovernmentPassed: boolean,
@@ -75,38 +79,58 @@ export function computeVotes(
     currentTurn,
     "Predictive Intelligence",
   ) as FactionId[];
+  const breakdown: { faction: FactionId; target: string; votes: number }[] =
+    [];
+  getAllVotes(currentTurn).forEach((voteEvent) => {
+    if (
+      !voteEvent.target ||
+      voteEvent.target === "Abstain" ||
+      (voteEvent.votes ?? 0) <= 0
+    ) {
+      return;
+    }
+    let votes = (voteEvent.votes ?? 0) + (voteEvent.extraVotes ?? 0);
+    if (voteEvent.faction === "Empyrean" && bloodPactUsed) {
+      votes += 4;
+    }
+    if (voteEvent.faction === currentCouncilor) {
+      votes += 5;
+    }
+    if (voteEvent.faction === councilPreservePlayer) {
+      votes += 5;
+    }
+    if (usingPredictive.includes(voteEvent.faction)) {
+      votes += 3;
+    }
+    if (
+      voteEvent.faction === "Argent Flight" &&
+      !representativeGovernmentPassed
+    ) {
+      votes += numFactions;
+    }
+    breakdown.push({
+      faction: voteEvent.faction,
+      target: voteEvent.target,
+      votes,
+    });
+  });
+  return breakdown;
+}
+
+export function computeVotes(
+  agenda: Optional<Agenda>,
+  currentTurn: ActionLog,
+  numFactions: number,
+  representativeGovernmentPassed: boolean,
+) {
   const castVotes: { [key: string]: number } =
     agenda && agenda.elect === "For/Against" ? { For: 0, Against: 0 } : {};
-  const voteEvents = getAllVotes(currentTurn);
-  voteEvents.forEach((voteEvent) => {
-    if (
-      voteEvent.target &&
-      voteEvent.target !== "Abstain" &&
-      (voteEvent.votes ?? 0) > 0
-    ) {
-      let votes = castVotes[voteEvent.target] ?? 0;
-      votes += voteEvent.votes ?? 0;
-      votes += voteEvent.extraVotes ?? 0;
-      if (voteEvent.faction === "Empyrean" && bloodPactUsed) {
-        votes += 4;
-      }
-      if (voteEvent.faction === currentCouncilor) {
-        votes += 5;
-      }
-      if (voteEvent.faction === councilPreservePlayer) {
-        votes += 5;
-      }
-      if (usingPredictive.includes(voteEvent.faction)) {
-        votes += 3;
-      }
-      if (
-        voteEvent.faction === "Argent Flight" &&
-        !representativeGovernmentPassed
-      ) {
-        votes += numFactions;
-      }
-      castVotes[voteEvent.target] = votes;
-    }
+  computeVoteBreakdown(
+    currentTurn,
+    numFactions,
+    representativeGovernmentPassed,
+  ).forEach(({ target, votes }) => {
+    castVotes[target] = (castVotes[target] ?? 0) + votes;
   });
   const orderedVotes: {
     [key: string]: number;
@@ -299,7 +323,7 @@ function AgendaSteps() {
   );
 }
 
-function DictatePolicy({}) {
+export function DictatePolicy({}) {
   const actionLog = useActionLog();
   const agendas = useAgendas();
   const dataUpdate = useDataUpdate();
@@ -453,11 +477,15 @@ export default function AgendaPhase() {
   const state = useGameState();
   const strategyCards = useStrategyCards();
   const viewOnly = useViewOnly();
+  const isTv = useIsTv();
 
   const intl = useIntl();
 
   if (!agendas || !factions) {
     return null;
+  }
+  if (isTv) {
+    return <AgendaTv />;
   }
   const currentTurn = getCurrentTurnLogEntries(actionLog);
 
@@ -581,54 +609,11 @@ export default function AgendaPhase() {
                 values={{ phase: phaseString("AGENDA", intl) }}
               />
             </div>
-            <DictatePolicy />
-            {checksAndBalances &&
-            checksAndBalances.resolved &&
-            !checksAndBalances.passed &&
-            checksAndBalances.activeRound === state?.round ? (
-              <div
-                style={{
-                  fontSize: rem(28),
-                }}
-              >
-                <FormattedMessage
-                  id="urcttb"
-                  defaultMessage="Ready {num, select, 3 {3} other {all}} planets, then"
-                  description="Text explaining how many planets to ready."
-                  values={{ num: 3 }}
-                />
-              </div>
-            ) : (
-              <div
-                style={{
-                  fontSize: rem(28),
-                }}
-              >
-                <FormattedMessage
-                  id="urcttb"
-                  defaultMessage="Ready {num, select, 3 {3} other {all}} planets, then"
-                  description="Text explaining how many planets to ready."
-                  values={{ num: 1 }}
-                />
-              </div>
-            )}
-            <button
-              style={{
-                marginTop: rem(12),
-                fontSize: rem(24),
-              }}
-              onClick={() => dataUpdate(Events.AdvancePhaseEvent())}
-              disabled={viewOnly}
-            >
-              {intl.formatMessage({
-                id: "5WXn8l",
-                defaultMessage: "Start Next Round",
-                description: "Text on a button that will start the next round.",
-              })}
-            </button>
+            <PhaseCompleteSteps />
           </div>
         ) : (
           <React.Fragment>
+            <VoteTally />
             <VotingColumn speaker={state.speaker} />
             <DictatePolicy />
             <LockedButtons
@@ -658,5 +643,66 @@ export default function AgendaPhase() {
         )}
       </div>
     </React.Fragment>
+  );
+}
+
+// After both agendas: Dictate Policy, the planets to ready and the button to
+// start the next round.
+export function PhaseCompleteSteps() {
+  const agendas = useAgendas();
+  const dataUpdate = useDataUpdate();
+  const state = useGameState();
+  const viewOnly = useViewOnly();
+  const intl = useIntl();
+  const checksAndBalances = agendas["Checks and Balances"];
+  return (
+    <>
+      <DictatePolicy />
+
+      {checksAndBalances &&
+      checksAndBalances.resolved &&
+      !checksAndBalances.passed &&
+      checksAndBalances.activeRound === state?.round ? (
+        <div
+          style={{
+            fontSize: rem(28),
+          }}
+        >
+          <FormattedMessage
+            id="urcttb"
+            defaultMessage="Ready {num, select, 3 {3} other {all}} planets, then"
+            description="Text explaining how many planets to ready."
+            values={{ num: 3 }}
+          />
+        </div>
+      ) : (
+        <div
+          style={{
+            fontSize: rem(28),
+          }}
+        >
+          <FormattedMessage
+            id="urcttb"
+            defaultMessage="Ready {num, select, 3 {3} other {all}} planets, then"
+            description="Text explaining how many planets to ready."
+            values={{ num: 1 }}
+          />
+        </div>
+      )}
+      <button
+        style={{
+          marginTop: rem(12),
+          fontSize: rem(24),
+        }}
+        onClick={() => dataUpdate(Events.AdvancePhaseEvent())}
+        disabled={viewOnly}
+      >
+        {intl.formatMessage({
+          id: "5WXn8l",
+          defaultMessage: "Start Next Round",
+          description: "Text on a button that will start the next round.",
+        })}
+      </button>
+    </>
   );
 }

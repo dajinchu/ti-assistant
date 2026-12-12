@@ -35,7 +35,7 @@ export default function Graph({
       style={{
         height: "100%",
         backgroundColor: "var(--light-bg)",
-        borderRadius: rem(4),
+        borderRadius: 0,
       }}
     >
       {xGrid.map((_, index) => {

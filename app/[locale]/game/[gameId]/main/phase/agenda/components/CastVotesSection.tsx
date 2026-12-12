@@ -1,20 +1,11 @@
 import { FormattedMessage, useIntl } from "react-intl";
 import LabeledDiv from "../../../../../../../../src/components/LabeledDiv/LabeledDiv";
+import { translateOutcome } from "../../../../../../../../src/components/VoteBlock/VoteBlock";
 import {
-  canFactionVote,
-  computeRemainingVotes,
-  translateOutcome,
-} from "../../../../../../../../src/components/VoteBlock/VoteBlock";
-import {
-  useActionLog,
   useAgendas,
-  useAttachments,
   useCurrentTurn,
-  useLeaders,
-  useOptions,
   usePlanets,
   useStrategyCards,
-  useTechs,
   useViewOnly,
 } from "../../../../../../../../src/context/dataHooks";
 import { useFactions } from "../../../../../../../../src/context/factionDataHooks";
@@ -26,10 +17,6 @@ import {
   getSelectedSubAgenda,
   getSpeakerTieBreak,
 } from "../../../../../../../../src/util/actionLog";
-import {
-  getCurrentPhasePreviousLogEntries,
-  getCurrentTurnLogEntries,
-} from "../../../../../../../../src/util/api/actionLog";
 import { useDataUpdate } from "../../../../../../../../src/util/api/dataUpdate";
 import { Events } from "../../../../../../../../src/util/api/events";
 import { ActionLog } from "../../../../../../../../src/util/types/types";
@@ -41,24 +28,24 @@ import CovertLegislation from "./CovertLegislation";
 export function CastVotesSection({
   hideObjectives,
   showRemainingVotes,
+  bare,
 }: {
+  // TV: render the contents without the "Results" frame.
+  bare?: boolean;
   hideObjectives?: boolean;
+  // On the agenda screen the tally band shows the votes and what is left to
+  // cast, so this section keeps only the details and the resolve button.
   showRemainingVotes?: boolean;
 }) {
-  const actionLog = useActionLog();
   const agendas = useAgendas();
-  const attachments = useAttachments();
   const currentTurn = useCurrentTurn();
   const dataUpdate = useDataUpdate();
   const factions = useFactions();
   const intl = useIntl();
-  const leaders = useLeaders();
   const objectives = useObjectives();
-  const options = useOptions();
   const planets = usePlanets();
   const state = useGameState();
   const strategyCards = useStrategyCards();
-  const techs = useTechs();
   const viewOnly = useViewOnly();
 
   if (!state.votingStarted) {
@@ -84,35 +71,6 @@ export function CastVotesSection({
   const representativeGovernmentPassed =
     agendas["Representative Government"]?.passed;
 
-  let totalVotes = 0;
-  for (const faction of Object.values(factions)) {
-    if (
-      !canFactionVote(
-        faction,
-        agendas,
-        state,
-        getCurrentTurnLogEntries(actionLog),
-        leaders,
-      )
-    ) {
-      continue;
-    }
-    const factionVotes = computeRemainingVotes(
-      faction.id,
-      factions,
-      planets,
-      attachments,
-      agendas,
-      options,
-      state,
-      getCurrentPhasePreviousLogEntries(actionLog),
-      leaders,
-      techs,
-    );
-    totalVotes += factionVotes.influence;
-    totalVotes += factionVotes.extraVotes;
-  }
-
   const votes = computeVotes(
     currentAgenda,
     currentTurn,
@@ -129,11 +87,6 @@ export function CastVotesSection({
     .map(([target, _]) => {
       return target;
     });
-
-  for (const numVotes of Object.values(votes)) {
-    totalVotes -= numVotes;
-  }
-  totalVotes = Math.max(totalVotes, 0);
 
   const selectedSubAgenda = getSelectedSubAgenda(currentTurn);
   const subAgenda = selectedSubAgenda ? agendas[selectedSubAgenda] : undefined;
@@ -172,8 +125,9 @@ export function CastVotesSection({
     dataUpdate(Events.ResolveAgendaEvent(currentAgenda.id, target));
   }
 
+  const Wrapper = bare ? BareWrapper : LabeledDiv;
   return (
-    <LabeledDiv
+    <Wrapper
       label={
         <FormattedMessage
           id="uxvbkq"
@@ -182,7 +136,7 @@ export function CastVotesSection({
         />
       }
     >
-      {votes && Object.keys(votes).length > 0 ? (
+      {!showRemainingVotes && votes && Object.keys(votes).length > 0 ? (
         <div
           className="flexColumn"
           style={{
@@ -190,7 +144,6 @@ export function CastVotesSection({
             padding: `${rem(8)} ${rem(20)}`,
             alignItems: "flex-start",
             border: `${"1px"} solid var(--passed-text)`,
-            borderRadius: rem(10),
             width: "100%",
           }}
         >
@@ -211,16 +164,6 @@ export function CastVotesSection({
               </div>
             );
           })}
-        </div>
-      ) : null}
-      {showRemainingVotes ? (
-        <div>
-          <FormattedMessage
-            id="8j6M9c"
-            defaultMessage="Remaining Votes: {votes}"
-            description="Label for a section listing out the remaining votes."
-            values={{ votes: totalVotes }}
-          />
         </div>
       ) : null}
       <CovertLegislation.RevealAgenda />
@@ -251,6 +194,22 @@ export function CastVotesSection({
           </button>
         </div>
       ) : null}
-    </LabeledDiv>
+    </Wrapper>
+  );
+}
+
+function BareWrapper({
+  children,
+}: {
+  label?: React.ReactNode;
+  children?: React.ReactNode;
+}) {
+  return (
+    <div
+      className="flexColumn"
+      style={{ width: "100%", alignItems: "stretch" }}
+    >
+      {children}
+    </div>
   );
 }

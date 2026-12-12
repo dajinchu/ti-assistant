@@ -1,0 +1,498 @@
+@use "../../../../../../../../src/styles/neon";
+
+// TV agenda screen: the tally across the top, then Directive · Your vote ·
+// Voting order. On a 1920 screen 1rem is 24px; sizes follow the mockup.
+.Tv {
+  display: grid;
+  grid-template-columns: 28fr 32fr 30fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 1.33rem;
+  row-gap: 1.6rem;
+  width: 100%;
+  min-height: calc(100dvh - 9.8rem);
+  padding-top: 0.4rem;
+  box-sizing: border-box;
+}
+
+.TallyArea {
+  grid-column: 1 / -1;
+}
+
+.Window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  min-height: 17.5rem;
+  padding: 1.3rem 1.15rem 1rem;
+  box-sizing: border-box;
+
+  > :not(:global(.nf)) {
+    position: relative;
+    z-index: 1;
+  }
+
+  // Open menus rise above the neighbouring windows.
+  &:has(:global(.hoverParent):hover),
+  &:has(:global(.hoverParent.hover)) {
+    z-index: 3;
+  }
+}
+
+.Window > .Tab {
+  position: absolute;
+  left: 1.4rem;
+  top: 0;
+  z-index: 2;
+}
+
+.directive {
+  --wc: var(--hue-frame);
+}
+
+.vote {
+  --wc: var(--hue-act);
+}
+
+.order {
+  --wc: var(--hue-frame);
+}
+
+.Push {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+}
+
+.Hint,
+.Caption {
+  @include neon.tab;
+  font-size: 0.56rem;
+  color: var(--dimmed-text, var(--muted-text));
+}
+
+.Caption {
+  text-align: center;
+}
+
+.Menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 0.4rem;
+  padding-top: 0;
+  font-size: 0.75rem;
+}
+
+.Menus {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+}
+
+// ---- Directive ----
+.AgendaHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.AgendaName {
+  font-family: var(--main-font);
+  font-weight: 700;
+  font-size: 2.1rem;
+  line-height: 1.1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neon-ink, #fff);
+  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-violet) 60%, transparent);
+  overflow-wrap: break-word;
+}
+
+.AgendaName.waiting {
+  font-size: 1.4rem;
+  color: var(--muted-text);
+  text-shadow: none;
+}
+
+.Remove {
+  margin-left: auto;
+  flex: none;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.4rem;
+  color: var(--neon-pink);
+  border-color: color-mix(in srgb, var(--neon-pink) 50%, transparent);
+}
+
+.Elect {
+  @include neon.tab;
+  color: var(--neon-violet);
+  font-size: 0.62rem;
+}
+
+.Description {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  font-weight: 500;
+
+  > div > div {
+    display: inline;
+  }
+}
+
+.OutcomeWord {
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.Resolve {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.Pinned {
+  margin-top: auto;
+}
+
+// ---- Vote window ----
+.VoterHead {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.Name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.Player {
+  flex: 0 0 auto;
+  font-family: var(--main-font);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--fc);
+  text-shadow: 0 0 0.3rem color-mix(in srgb, var(--fc) 45%, transparent);
+}
+
+.FactionShort {
+  @include neon.tab;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.5rem;
+  color: var(--muted-text);
+}
+
+.Name.lg .Player {
+  font-size: 1.4rem;
+}
+
+.Name.lg .FactionShort {
+  font-size: 0.62rem;
+}
+
+.Available {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--numeral-font);
+  font-size: 0.9rem;
+  color: var(--neon-cyan);
+}
+
+.Hex {
+  display: inline-block;
+  width: 1.9rem;
+  height: 2.1rem;
+}
+
+.VotePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.Stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.6rem;
+  margin-top: 0.2rem;
+}
+
+.Step {
+  width: 3.3rem;
+  height: 100%;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.Amount {
+  flex: 1;
+  text-align: center;
+  font-family: var(--numeral-font);
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+}
+
+.Outcomes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  font-size: 0.8rem;
+
+  &.big .Outcome {
+    flex: 1.3 1 0;
+    height: 4rem;
+    font-size: 1.25rem;
+  }
+
+  &.big .Outcome.abstain {
+    flex: 1 1 0;
+    font-size: 0.92rem;
+  }
+}
+
+.Outcome {
+  flex: 1 1 30%;
+  min-width: 0;
+  height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0 0.4rem;
+  font-family: var(--main-font);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--oc);
+  border: 1px solid var(--oc);
+  background: transparent;
+  box-shadow: 0 0 0.4rem color-mix(in srgb, var(--oc) 40%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+
+  &.abstain {
+    border-color: var(--neon-line, #2e2a52);
+    box-shadow: none;
+  }
+
+  &.selected,
+  &.selected:not(:disabled):hover {
+    @include neon.lit(var(--oc));
+  }
+}
+
+.OutcomeName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.OutcomeVotes {
+  font-family: var(--numeral-font);
+  font-weight: 500;
+}
+
+.Extras {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 0.65rem;
+}
+
+.CannotVote {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 0.6rem;
+  font-size: 1rem;
+  padding: 1rem 0;
+  color: var(--muted-text);
+}
+
+.Reveal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.RevealButton {
+  display: flex;
+  justify-content: center;
+}
+
+.Before {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+// VoteBlock lays itself out on a four-column subgrid.
+.RiderGrid {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  align-items: flex-end;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+}
+
+.StartVoting {
+  @include neon.primary;
+  margin-top: auto;
+  height: 3.4rem;
+  font-size: 1.25rem;
+}
+
+.Complete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+}
+
+// ---- Voting order ----
+.Order {
+  display: flex;
+  flex-direction: column;
+}
+
+.Row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.4rem;
+  padding: 0 0.35rem;
+  border-bottom: 1px solid var(--neon-line, #1e1a3a);
+  cursor: pointer;
+  box-sizing: border-box;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--neon-blue) 8%, transparent);
+  }
+
+  &.current {
+    box-shadow: inset var(--beam) 0 0 var(--neon-pink);
+    padding-left: 0.5rem;
+  }
+
+  &.editing {
+    outline: 1px solid color-mix(in srgb, var(--neon-cyan) 70%, transparent);
+    outline-offset: -1px;
+  }
+}
+
+.Index {
+  flex: none;
+  font-family: var(--numeral-font);
+  font-size: 0.95rem;
+  color: var(--dimmed-text, var(--muted-text));
+}
+
+.Info {
+  display: inline-flex;
+  flex: none;
+  font-size: 0.6rem;
+}
+
+.Vp {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--numeral-font);
+  font-size: 0.75rem;
+  color: var(--neon-orange);
+  white-space: nowrap;
+
+  small {
+    margin-left: 0.15rem;
+    font-family: var(--tab-font);
+    font-size: 0.42rem;
+    color: var(--muted-text);
+  }
+}
+
+.Votes {
+  width: 1.8rem;
+  flex: none;
+  text-align: right;
+  font-family: var(--numeral-font);
+  font-size: 0.75rem;
+  color: var(--muted-text);
+
+  small {
+    font-size: 0.55rem;
+  }
+}
+
+.Status {
+  @include neon.tab;
+  width: 4.4rem;
+  flex: none;
+  text-align: right;
+  font-size: 0.54rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.OrderFooter {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  font-size: 0.7rem;
+}
+
+.Timers {
+  display: flex;
+  gap: 0.8rem;
+  font-size: 0.5rem;
+  color: var(--muted-text);
+}
+
+// Once every vote is in, resolving is the one thing to press.
+.ResolveBig {
+  flex: 1;
+
+  > div > div:last-child > button {
+    @include neon.primary;
+    font-size: 1rem;
+    min-height: 3.4rem;
+    white-space: normal;
+  }
+}
+
+.Tv.done {
+  grid-template-rows: 1fr;
+}
+
+.Complete > button {
+  @include neon.primary;
+  font-size: 1.1rem;
+  min-height: 3.4rem;
+  padding: 0 1.5rem;
+}

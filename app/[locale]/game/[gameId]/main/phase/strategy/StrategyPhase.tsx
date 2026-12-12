@@ -39,6 +39,12 @@ import { Optional } from "../../../../../../../src/util/types/types";
 import { objectEntries, rem } from "../../../../../../../src/util/util";
 import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import styles from "./StrategyPhase.module.scss";
+import {
+  TvAdvanceButton,
+  TvCardsWindow,
+  TvPickOrderWindow,
+  TvPickingWindow,
+} from "./StrategyTv";
 
 function ChecksAndBalancesMenu({
   factionId,
@@ -521,7 +527,7 @@ function PickerFrame({
 
   if (!activeFactionId) {
     return (
-      <div className={styles.PhaseComplete}>
+      <div className={`${styles.PhaseComplete} ${styles.NarrowOnly}`}>
         <FormattedMessage
           id="Gns4AS"
           description="Text showing that the current phase is complete"
@@ -539,13 +545,13 @@ function PickerFrame({
       style={
         turnTime
           ? { fontSize: rem(15), fontWeight: 700 }
-          : { fontSize: rem(36), fontWeight: 800 }
+          : { fontSize: rem(36), fontWeight: 700 }
       }
     />
   );
 
   return (
-    <div className={styles.Picker}>
+    <div className={`${styles.Picker} ${styles.NarrowOnly}`}>
       <ActiveFrame
         factionId={activeFactionId}
         compact
@@ -556,7 +562,7 @@ function PickerFrame({
               hideHours
               style={{
                 fontSize: rem(36),
-                fontWeight: 800,
+                fontWeight: 700,
                 color: turnTime.color,
                 transition: "color 300ms",
               }}
@@ -770,8 +776,10 @@ export default function StrategyPhase() {
           activeFactionId={activeFactionId}
           onDeckFactionId={onDeckFactionId}
         />
+        <TvPickingWindow />
+        <TvPickOrderWindow />
         {hasStartOfStrategyPhaseAbilities() ? (
-          <div className="flexColumn">
+          <div className={`flexColumn ${styles.Extras}`}>
             <FormattedMessage
               id="4PYolM"
               description="Text showing that something will occur at the start of a specific phase."
@@ -836,7 +844,7 @@ export default function StrategyPhase() {
           </div>
         ) : null}
         {haveAllFactionsPicked() && hasEndOfStrategyPhaseAbilities() ? (
-          <div className="flexColumn">
+          <div className={`flexColumn ${styles.Extras}`}>
             <FormattedMessage
               id="CG2MQj"
               description="Text showing that something will occur at the end of a specific phase."
@@ -893,12 +901,35 @@ export default function StrategyPhase() {
             <ImperialArbiter strategyCards={orderedStrategyCards} />
           </div>
         ) : null}
+        <TvAdvanceButton />
       </div>
       <div className={styles.MainColumn}>
-        <StrategyCardSelectList mobile={false} />
+        <div className={styles.NarrowOnly}>
+          <StrategyCardSelectList mobile={false} />
+        </div>
+        <TvCardsWindow
+          checksAndBalancesMenu={(cardId) => (
+            <ChecksAndBalancesMenu
+              factionId={activeFactionId}
+              strategyCards={orderedStrategyCards}
+              onSelect={(factionId) => {
+                if (!activeFactionId) {
+                  return;
+                }
+                dataUpdate(
+                  Events.AssignStrategyCardEvent(
+                    factionId,
+                    cardId,
+                    activeFactionId,
+                  ),
+                );
+              }}
+            />
+          )}
+        />
         {activeFactionId ? null : (
           <button
-            className="primary"
+            className={`primary ${styles.NarrowOnly}`}
             style={{ fontSize: rem(28) }}
             onClick={() => dataUpdate(Events.AdvancePhaseEvent())}
             disabled={viewOnly}

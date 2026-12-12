@@ -11,6 +11,7 @@ import {
   TIASession,
 } from "../../../../server/util/fetch";
 import DataInitializer from "../../../../src/context/DataWrapper";
+import FactionColorVars from "../../../../src/components/FactionIcon/FactionColorVars";
 import { getSessionIdFromCookie } from "../../../../src/util/server";
 import { Optional } from "../../../../src/util/types/types";
 import DynamicSidebars from "./dynamic-sidebars";
@@ -73,6 +74,7 @@ export default async function Layout({
           gameId={gameId}
           data={fetchGameData(gameId, sessionId)}
         >
+          <FactionColorVars />
           <DynamicSidebars />
           <RememberGame />
           <InstallTakeover />

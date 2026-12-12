@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useGameId } from "../../../../../../src/context/dataHooks";
 import { usePhase } from "../../../../../../src/context/stateDataHooks";
 import { setGameId } from "../../../../../../src/util/api/util";
@@ -11,6 +11,7 @@ import ResultsPhase from "./results/ResultsPhase";
 import SetupPhase from "./setup/SetupPhase";
 import StatusPhase from "./status/StatusPhase";
 import StrategyPhase from "./strategy/StrategyPhase";
+import PhaseBoot from "./PhaseBoot";
 
 export default function PhaseSection() {
   const gameId = useGameId();
@@ -22,9 +23,39 @@ export default function PhaseSection() {
     }
   }, [gameId, phase]);
 
-  return <InnerContent phase={phase} />;
+  const boot = usePhaseBoot(phase);
+
+  return (
+    <>
+      {boot ? <PhaseBoot key={boot} /> : null}
+      <InnerContent phase={phase} />
+    </>
+  );
 }
 
+// Counts phase changes after the first known phase. The count keys the beam
+// trace overlay so it replays on each change; it clears once it has played.
+function usePhaseBoot(phase: Phase) {
+  const [seen, setSeen] = useState(phase);
+  const [boot, setBoot] = useState<number>();
+
+  if (phase !== seen) {
+    setSeen(phase);
+    if (seen !== "UNKNOWN" && phase !== "UNKNOWN") {
+      setBoot((count) => (count ?? 0) + 1);
+    }
+  }
+
+  useEffect(() => {
+    if (!boot) {
+      return;
+    }
+    const timeout = setTimeout(() => setBoot(undefined), 2000);
+    return () => clearTimeout(timeout);
+  }, [boot]);
+
+  return boot;
+}
 function InnerContent({ phase }: { phase: Phase }) {
   switch (phase) {
     case "SETUP":

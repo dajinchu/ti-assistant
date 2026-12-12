@@ -73,7 +73,7 @@ function Primary({ factionId }: { factionId: FactionId }) {
     <>
       <div
         style={{
-          backdropFilter: `blur(${rem(4)})`,
+          backdropFilter: undefined,
           padding: `${rem(2)} 0`,
         }}
       >

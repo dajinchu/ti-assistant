@@ -92,7 +92,10 @@ export default function SummaryColumn() {
         paddingTop: undefined, // numFactions === 8 ? rem(48) : undefined,
       }}
     >
-      <h3 className={styles.Heading}>{title}</h3>
+      <span className="nf" aria-hidden>
+        <i />
+      </span>
+      <h3 className={`${styles.Heading} nfTab`}>{title}</h3>
 
       {orderedFactionIds.map((factionId) => {
         return <FactionDiv key={factionId} factionId={factionId} />;
