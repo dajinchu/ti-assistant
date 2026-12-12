@@ -210,7 +210,7 @@ div.UpdateBox {
     left: auto;
     right: 12.75rem;
     width: min(33rem, 30vw);
-    height: 5.4rem;
+    height: var(--tv-band-window-h);
     box-sizing: border-box;
     margin-top: 0;
     z-index: 52;

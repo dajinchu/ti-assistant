@@ -84,6 +84,8 @@
   --beam-hair: 1px;
   --beam: 2px;
   --beam-heavy: 3.5px;
+  /* TV header windows (Session, Update, Sys) share one height. */
+  --tv-band-window-h: 5.875rem;
 }
 
 body {

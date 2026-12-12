@@ -314,8 +314,9 @@ button.Trigger[aria-expanded="true"] {
     padding: 0 0.5rem 0 0.375rem;
   }
 
+  // The body is inset 0.5rem: header content lands on the 1rem gutter.
   :global(html):has(.Switcher) [class*="__NavBar"] {
-    padding-inline: 0.625rem 0.375rem;
+    padding-inline: 0.5rem;
   }
 }
 

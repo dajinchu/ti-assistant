@@ -253,6 +253,8 @@
 
   .Session,
   .Sys {
+    height: var(--tv-band-window-h);
+    box-sizing: border-box;
     position: relative;
     --wc: var(--hue-frame);
     display: flex;

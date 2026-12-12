@@ -242,6 +242,10 @@ area densely. They're rare on purpose.
   (checked at 390×664, 740 and 844). Choices open the slide-up **PickerSheet**
   (`PhonePickerProvider` / `usePhonePicker()`), not hover menus.
 - Density is high: shrink before adding padding.
+- **One gutter per device.** Every window, strip, button row, header item and
+  nav item starts and ends on the same line: 1rem from the screen edge on
+  phone, 1.25rem on TV (header band and body alike). Window tick marks and
+  tabs may sit outside it. Check with a left/right edge dump, not by eye.
 - **Naming a player:** emblem · player name · faction name (see `AGENTS.md`).
   On a one-line result (a finished combat) the player name alone stands for
   the side.
