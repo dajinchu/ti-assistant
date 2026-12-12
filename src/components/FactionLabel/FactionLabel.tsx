@@ -42,24 +42,24 @@ export default function FactionLabel({
       title={player ? `${player} · ${names.name}` : names.name}
     >
       {iconSize ? (
-        <span className={styles.Icon}>
+        <span className={styles.Icon} data-part="label-icon">
           <FactionIcon factionId={factionId} size={iconSize} />
         </span>
       ) : null}
       {layout === "stacked" ? (
-        <span className={styles.Text}>
-          <span className={styles.Faction}>{faction}</span>
-          {player ? <span className={styles.Player}>{player}</span> : null}
+        <span className={styles.Text} data-part="label-text">
+          <span className={styles.Faction} data-part="label-faction">{faction}</span>
+          {player ? <span className={styles.Player} data-part="label-player">{player}</span> : null}
         </span>
       ) : (
-        <span className={styles.Text}>
+        <span className={styles.Text} data-part="label-text">
           {player ? (
             <>
-              <span className={styles.Player}>{player}</span>
-              <span className={styles.Dot}>·</span>
+              <span className={styles.Player} data-part="label-player">{player}</span>
+              <span className={styles.Dot} data-part="label-dot">·</span>
             </>
           ) : null}
-          <span className={styles.Faction}>{faction}</span>
+          <span className={styles.Faction} data-part="label-faction">{faction}</span>
         </span>
       )}
     </span>

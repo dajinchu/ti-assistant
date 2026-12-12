@@ -152,7 +152,7 @@
 // Portrait tablets: the centre column is narrow, so the heading steps down.
 @media only screen and (min-width: 44.0625rem) and (max-width: 60rem) {
   .Name {
-    font-size: 1.375rem !important;
+    font-size: 1.375rem;
   }
 
   .Time {
@@ -181,7 +181,7 @@
     height: 2.5rem;
   }
   .Name {
-    font-size: 1.625rem !important;
+    font-size: 1.625rem;
   }
   .Times {
     flex-direction: row;

@@ -57,6 +57,7 @@
 
 // Codex Night: a plain panel; the card icon carries the card's colour.
 .StrategyCardElement.StrategyCardElement {
+  // neon-ok: outranks the shared hover/base rule
   border: none;
   border-radius: 0;
   box-shadow: none;
@@ -80,18 +81,20 @@
 
 // ===== Neon: each card is an outlined row; tap to pick =====
 .StrategyCardElement.StrategyCardElement {
+  // neon-ok: outranks the shared hover/base rule
   background-color: transparent;
   border: 1px solid var(--neon-line);
   border-radius: 0;
 }
 
-button.StrategyCardElement.StrategyCardElement:not(:disabled):hover {
+button.StrategyCardElement.StrategyCardElement:not(:disabled):hover { // neon-ok: outranks another module's rule on the same element
   background-color: rgba(63, 230, 214, 0.06);
   border-color: var(--neon-cyan);
   box-shadow: 0 0 0.6rem rgba(63, 230, 214, 0.35);
 }
 
 .StrategyCardElement.StrategyCardElement:disabled {
+  // neon-ok: outranks the shared hover/base rule
   border-color: var(--neon-faint);
   background-color: transparent;
 }

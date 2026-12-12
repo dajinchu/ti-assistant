@@ -166,7 +166,7 @@
     display: none;
   }
 
-  :global(body:has([data-tv-band])) [class*="__NavBar"] {
+  :global(body:has([data-tv-band])) [data-part="nav-bar"] {
     display: none;
   }
 
@@ -249,7 +249,7 @@
     color: var(--muted-text);
   }
 
-  .SessionClock :global([class*="__ClockRow"]) {
+  .SessionClock [data-part="clock-row"] {
     gap: 0.6rem;
   }
 
@@ -262,7 +262,7 @@
   }
 
   // The game clock row: reuse GameTimer; its own label reads "Game".
-  .SessionClock :global([class*="__ClockLabel"]) {
+  .SessionClock [data-part="clock-label"] {
     width: 4.4rem;
     font-family: var(--numeral-font);
     font-weight: 500;
@@ -272,15 +272,17 @@
     color: var(--muted-text);
   }
 
-  .SessionClock :global([class*="__ClockLabel"])::after {
+  .SessionClock [data-part="clock-label"]::after {
     content: " :";
   }
 
-  .SessionClock :global([class*="__ClockRow"]) > :nth-child(2) {
-    font-size: 1rem !important;
-    font-family: var(--numeral-font) !important;
-    font-weight: 500 !important;
-    width: auto !important;
+  .SessionClock [data-part="clock-row"] > :nth-child(2) {
+    font-size: 1rem !important; // neon-ok: beats an inline style
+    font-family: var(
+      --numeral-font
+    ) !important; // neon-ok: beats an inline style
+    font-weight: 500 !important; // neon-ok: beats an inline style
+    width: auto !important; // neon-ok: beats an inline style
   }
 
   .TvTitle {
@@ -346,11 +348,11 @@
 
   .SysButtons > :global(button),
   .SysButtons > * > :global(button) {
-    width: 2.5rem !important;
-    height: 2.5rem !important;
-    border-radius: 0 !important;
+    width: 2.5rem !important; // neon-ok: beats an inline style
+    height: 2.5rem !important; // neon-ok: beats an inline style
+    border-radius: 0 !important; // neon-ok: beats an inline style
     border: var(--beam) solid
-      color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent) !important;
+      color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent) !important; // neon-ok: beats an inline style
     color: var(--hue-act);
   }
 }

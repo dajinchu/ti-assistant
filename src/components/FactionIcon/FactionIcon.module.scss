@@ -40,6 +40,6 @@
 // Inside a control the control itself blooms (neon.css); don't double it.
 :global(:is(button, label, a.primary, a.outline)) .Line,
 :global([class*="UpdateBoxElement"]) .Line,
-:global([class*="__Segment"]) .Line {
+[data-part="segment"] .Line {
   filter: none;
 }

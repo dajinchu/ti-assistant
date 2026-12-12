@@ -26,6 +26,7 @@ function Chip({
     <button
       type="button"
       className={`${styles.Chip} ${selected ? styles.selected : ""}`}
+      data-part="faction-chip"
       style={{ "--fc": colors.color } as CSSProperties}
       aria-pressed={selected}
       disabled={disabled}
@@ -65,7 +66,7 @@ export default function FactionChips({
   viewOnly?: boolean;
 }) {
   return (
-    <div className={styles.Chips}>
+    <div className={styles.Chips} data-part="faction-chips">
       {factions.map((id) => {
         const isSelected = id === selected;
         return (

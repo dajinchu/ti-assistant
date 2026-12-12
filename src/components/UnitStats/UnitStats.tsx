@@ -86,7 +86,7 @@ function UnitStat({
   }
 
   return (
-    <div className={styles.UnitStat}>
+    <div className={styles.UnitStat} data-part="unit-stat">
       <div
         style={{
           fontSize: "calc(1em / 3)",

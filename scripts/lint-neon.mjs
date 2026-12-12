@@ -3,7 +3,7 @@
 //   node scripts/lint-neon.mjs            → report everything
 //   node scripts/lint-neon.mjs --changed  → only files changed vs HEAD
 // A line can opt out with a trailing comment: /* neon-ok: reason */ or
-// // neon-ok: reason
+// // neon-ok: reason (on the same line or the next one)
 import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { relative } from "node:path";
@@ -124,7 +124,7 @@ const RULES = [
   {
     id: "doubled-class",
     why: "No doubled classes (.X.X) to win specificity.",
-    css: /(^|[\s,(>~+])\.([A-Za-z][\w-]*)\.\2(?![\w-])/,
+    css: /\.([A-Za-z][\w-]*)\.\1(?![\w-])/,
     bad: () => true,
   },
   {
@@ -148,7 +148,9 @@ for (const f of files) {
   const isTsx = f.endsWith(".tsx");
   const lines = readFileSync(ROOT + f, "utf8").split("\n");
   lines.forEach((line, i) => {
-    if (/neon-ok/.test(line) || /^\s*(\/\/|\*|\/\*)/.test(line)) return;
+    // An exception comment counts on its own line or the line before or after (Prettier
+    // moves a trailing comment there when it wraps a long line).
+    if (/neon-ok/.test(line) || /neon-ok/.test(lines[i + 1] ?? "") || /neon-ok/.test(lines[i - 1] ?? "") || /^\s*(\/\/|\*|\/\*)/.test(line)) return;
     for (const r of RULES) {
       if (r.skip?.(f)) continue;
       const re = isTsx ? r.tsx : r.css;

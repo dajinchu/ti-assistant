@@ -382,17 +382,26 @@ rules below keep each look in one place.
      parent should do marks itself (`data-results` on a combat or planet
      section with results) and the parent's module reads it with
      `:has([data-results])`.
+   - **Generic pieces expose named parts.** A reusable leaf marks its
+     elements with `data-part` (`trigger`, `chevron`, `card`, `card-body`,
+     `label-player`, `left-column`…), and a container that must restyle it in
+     place selects `[data-part="…"]`, never the child's classes. Same
+     specificity as a class, and it survives renames.
    - A prop or variant class works too when the parent renders the child
      directly.
-4. **No specificity hacks.** No `!important` (except to beat an inline style
-   you can't remove, marked `neon-ok`) and no doubled classes. If a rule loses,
-   it's in the wrong file or the wrong layer.
+4. **No specificity hacks.** No `!important` and no doubled classes. If a
+   rule loses, it's in the wrong file or the wrong layer. The exceptions are
+   marked `neon-ok` with the reason: an `!important` that beats an inline
+   style set in TSX, and a doubled class that must outrank the shared hover
+   rule in `states.css`. Prefer removing the inline style at its source; don't
+   add new exceptions without one of those reasons.
 5. **Layout values live once.** A padding shared by a row and its active state
    is a local var (`--row-pl`) set once, not two literals.
 
 **Refactor safety net:** `DUMP=/tmp/before node run.js` in
 `pw/states/` records the computed style of every element (and its hover
-look) on all 75 scenario screens; after a change, `DUMP=/tmp/after node
+look) on every scenario screen (action phase, each strategy card, and the
+strategy, status and agenda phases); after a change, `DUMP=/tmp/after node
 run.js` then `node diff.js /tmp/before /tmp/after` lists every element whose
 look moved. A pure refactor must diff to zero.
 

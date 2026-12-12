@@ -196,6 +196,7 @@
 
 // A scored objective: the whole slot is filled in the faction colour.
 .slotScored {
+  // neon-ok: retints muted text on a coloured fill
   --muted-text: rgba(16, 18, 22, 0.75);
   background-color: var(--fc);
   box-shadow: none;
@@ -214,7 +215,7 @@
 
 // Long descriptions on a scored objective would stretch the row.
 .slotScored [class*="SelectableRow"] > div > div:nth-child(2) {
-  display: -webkit-box !important;
+  display: -webkit-box !important; // neon-ok: beats an inline style
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
@@ -229,6 +230,7 @@
 
 // ===== Neon =====
 .slotScored {
+  // neon-ok: retints muted text on a coloured fill
   --muted-text: color-mix(in srgb, var(--fc) 70%, var(--neon-ink));
   @include neon.lit(var(--fc));
 }
@@ -346,11 +348,12 @@
   }
 
   .narrowOnly {
-    display: none !important;
+    display: none !important; // neon-ok: beats an inline style
   }
 
   // ---- Steps window ----
   .LeftColumn.LeftColumn {
+    // neon-ok: outranks the shared hover/base rule
     flex: none;
     width: 19.6rem;
     height: calc(100dvh - 9.65rem);
@@ -558,9 +561,9 @@
 
   .RowSlot > div,
   .RowSlot > div > div {
-    width: 100% !important;
+    width: 100% !important; // neon-ok: beats an inline style
     height: 100%;
-    align-items: stretch !important;
+    align-items: stretch !important; // neon-ok: beats an inline style
   }
 
   // Unscored: an outlined dropdown cell with a chevron.
@@ -577,7 +580,7 @@
     width: 100%;
     height: 100%;
     padding: 0 0.7rem;
-    font-size: 0.72rem !important;
+    font-size: 0.72rem !important; // neon-ok: beats an inline style
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
@@ -605,7 +608,7 @@
   }
 
   .RowSlot > .NoneSlot {
-    align-items: center !important;
+    align-items: center !important; // neon-ok: beats an inline style
   }
 
   .NoneSlot {
@@ -732,7 +735,7 @@
 
   .RevealButton [class*="hoverLabel"],
   .RevealText {
-    font-size: 1rem !important;
+    font-size: 1rem !important; // neon-ok: beats an inline style
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;

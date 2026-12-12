@@ -176,7 +176,7 @@
 
 // After an action is chosen: End Turn and Take Another Action get their own
 // centred line, with On Deck below on the right.
-.EndRow.EndRow {
+.EndRow {
   flex: 1 0 100%;
   align-items: center;
 }
@@ -212,14 +212,14 @@
 // End Turn and Take Another Action side by side when they fit, otherwise
 // stacked full width.
 @media only screen and (max-width: 44rem) {
-  .NextRow.NextRow {
+  .NextRow {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: stretch;
     width: 100%;
   }
 
-  .NextRow.NextRow > button {
+  .NextRow > button {
     flex: 1 1 auto;
     white-space: nowrap;
     text-align: center;
@@ -237,7 +237,7 @@
 // Narrow screens: strategy cards on top, the other actions on the row below,
 // each row splitting its width evenly. Spans come from the component.
 @media only screen and (max-width: 60rem) {
-  .ActionPicker.ActionPicker {
+  .ActionPicker {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-auto-rows: minmax(2.5rem, auto);
@@ -270,7 +270,7 @@
   padding: 1.1rem 0.6rem 0.6rem;
 }
 
-.ColumnHeading.ColumnHeading {
+.ColumnHeading {
   position: absolute;
   margin: 0;
   font-size: 0.68rem;

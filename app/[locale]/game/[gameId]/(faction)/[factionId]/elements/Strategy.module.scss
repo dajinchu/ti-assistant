@@ -140,21 +140,21 @@ button.Choice.on:not(:disabled):hover {
 }
 
 .PickWindow > div {
-  gap: 0 !important;
+  gap: 0 !important; // neon-ok: beats an inline style
 }
 
 .PickWindow > div > button,
 .PickWindow > div > div {
   min-height: 3.375rem;
-  border: 0 !important;
-  border-bottom: 1px solid var(--neon-line) !important;
-  border-radius: 0 !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
+  border: 0 !important; // neon-ok: beats an inline style
+  border-bottom: 1px solid var(--neon-line) !important; // neon-ok: beats an inline style
+  border-radius: 0 !important; // neon-ok: beats an inline style
+  background-color: transparent !important; // neon-ok: beats an inline style
+  box-shadow: none !important; // neon-ok: beats an inline style
 }
 
 .PickWindow > div > :last-child {
-  border-bottom: 0 !important;
+  border-bottom: 0 !important; // neon-ok: beats an inline style
 }
 
 .PickWindow > div > button:not(:disabled):active {
@@ -162,7 +162,7 @@ button.Choice.on:not(:disabled):hover {
     in srgb,
     var(--neon-cyan) 10%,
     transparent
-  ) !important;
+  ) !important; // neon-ok: beats an inline style
 }
 
 // A row already taken: dimmed.
@@ -171,7 +171,7 @@ button.Choice.on:not(:disabled):hover {
 }
 
 // ===== Neon: primary Done =====
-button.DoneButton.DoneButton {
+button.DoneButton.DoneButton { // neon-ok: outranks another module's rule on the same element
   @include neon.primary;
   min-height: 3rem;
   font-size: 1.1rem;
@@ -179,6 +179,7 @@ button.DoneButton.DoneButton {
 }
 
 .Settled.Settled {
+  // neon-ok: outranks the shared hover/base rule
   min-height: 2.75rem;
   padding: 0 0 0 0.75rem;
   border: 1px solid var(--neon-line);
@@ -202,6 +203,7 @@ button.DoneButton.DoneButton {
 
 // Window titles: one line for every card name.
 .Head.Head {
+  // neon-ok: outranks the shared hover/base rule
   font-size: 0.85rem;
   line-height: 1.25;
   letter-spacing: 0.1em;
@@ -209,8 +211,8 @@ button.DoneButton.DoneButton {
 
 // A primary with nothing to choose (Construction, Trade…): heading and Done
 // share one line, so the turn fits without scrolling.
-[class$="__Card"]:has(
-  > [class*="__CardBody"] > :is(button.DoneButton, .Settled):only-child
+[data-part="card"]:has(
+  > [data-part="card-body"] > :is(button.DoneButton, .Settled):only-child
 ) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(7rem, auto);
@@ -223,9 +225,9 @@ button.DoneButton.DoneButton {
     margin: 0;
   }
 
-  > [class*="__CardBody"] {
+  > [data-part="card-body"] {
     grid-column: 2;
     grid-row: 1;
-    padding: 0 !important;
+    padding: 0 !important; // neon-ok: beats an inline style
   }
 }

@@ -228,7 +228,7 @@ export default function FactionContent({
           onTurnTab={tabShown === "turn"}
         />
         {dockTurnActions ? (
-          <div className={strip.DockActions}>
+          <div className={strip.DockActions} data-part="dock-actions">
             <NextPlayerButtons activeFactionId={factionId} />
           </div>
         ) : null}

@@ -286,6 +286,7 @@
 }
 
 .Role.Role {
+  // neon-ok: outranks the shared hover/base rule
   @include neon.frame(var(--rc), 0.6rem);
   padding: 0.85rem 0.9rem 0.6rem;
   gap: 0.25rem;
@@ -322,6 +323,7 @@
 }
 
 .Step.Step {
+  // neon-ok: outranks the shared hover/base rule
   grid-template-columns: 1.6rem 1fr;
   align-items: baseline;
   padding: 0.55rem 0.75rem 0.55rem 0.6rem;
@@ -336,6 +338,7 @@
 }
 
 .Step.Step .StepNumber {
+  // neon-ok: outranks the shared hover/base rule
   font-family: var(--numeral-font);
   font-weight: 500;
   font-size: 1rem;
@@ -347,6 +350,7 @@
 }
 
 .Step.Step .StepName {
+  // neon-ok: outranks the shared hover/base rule
   font-size: 0.95rem;
   letter-spacing: 0.06em;
   color: var(--neon-ink);
@@ -362,6 +366,7 @@
 }
 
 .RoundLabel.RoundLabel {
+  // neon-ok: outranks the shared hover/base rule
   @include neon.tab;
   font-size: 0.6rem;
   color: var(--neon-violet);
@@ -373,6 +378,7 @@
 
 // Hints are outlined chips in their player's side colour.
 .Hint.Hint {
+  // neon-ok: outranks the shared hover/base rule
   --hc: var(--side, var(--neon-dim));
   border: var(--beam) solid color-mix(in srgb, var(--hc) 60%, transparent);
   border-radius: 0;
@@ -386,24 +392,27 @@
 }
 
 .Hint.Hint:hover {
+  // neon-ok: outranks the shared hover/base rule
   box-shadow: 0 0 0.5rem color-mix(in srgb, var(--hc) 55%, transparent);
 }
 
 .UnknownBadge.UnknownBadge {
+  // neon-ok: outranks the shared hover/base rule
   border-radius: 0;
   border: 1px dashed var(--neon-dim);
   font-family: var(--numeral-font);
 }
 
 .Footer.Footer {
+  // neon-ok: outranks the shared hover/base rule
   padding-block: 0.75rem 0.25rem;
   background-color: var(--background-color);
   border-top: 1px solid var(--neon-line);
 }
 
 .Duration * {
-  font-family: var(--numeral-font) !important;
-  font-size: 2rem !important;
+  font-family: var(--numeral-font) !important; // neon-ok: beats an inline style
+  font-size: 2rem !important; // neon-ok: beats an inline style
   color: var(--neon-violet);
   text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-violet) 75%, transparent);
 }
@@ -428,34 +437,34 @@
 }
 
 // Player over faction, so long names stay inside the window.
-.Role [class*="__Text"] {
+.Role [data-part="label-text"] {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   line-height: 1.1;
 }
 
-.Role.defender [class*="__Text"] {
+.Role.defender [data-part="label-text"] {
   align-items: flex-end;
 }
 
-.Role [class$="__Dot"] {
+.Role [data-part="label-dot"] {
   display: none;
 }
 
-.Role [class$="__Faction"] {
+.Role [data-part="label-faction"] {
   @include neon.tab;
   font-size: 0.6rem;
   color: var(--neon-dim);
 }
 
-.Role [class$="__Player"] {
+.Role [data-part="label-player"] {
   max-width: none;
   font-size: 1.35rem;
   font-weight: 700;
 }
 
-.Role [class$="__Icon"] {
+.Role [data-part="label-icon"] {
   transform: scale(1.3);
   margin-inline: 0.2rem;
 }
@@ -464,8 +473,8 @@
 // BeamTrace draws both frames outward from the VS; the real frames, the
 // fighters and the VS arrive as the traces finish.
 @media (min-width: 68.76rem) and (prefers-reduced-motion: no-preference) {
-  .Role.Role::before,
-  .Role.Role::after,
+  .Role.Role::before, // neon-ok: outranks the shared hover/base rule
+  .Role.Role::after, // neon-ok: outranks the shared hover/base rule
   .Role > * {
     opacity: 0;
     animation: duelIn 0.35s 0.7s ease-out forwards;

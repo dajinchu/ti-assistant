@@ -24,6 +24,7 @@
 }
 
 .Tab.Tab {
+  // neon-ok: outranks the shared hover/base rule
   font-size: 0.55rem;
 }
 
@@ -216,6 +217,7 @@
 }
 
 .Speaker.Speaker {
+  // neon-ok: outranks the shared hover/base rule
   // A status line like Now / Next, in the speaker's gold.
   color: var(--neon-yellow, #ffd84a);
 }
@@ -302,7 +304,7 @@
 
 .Modes > * {
   display: flex;
-  flex-wrap: nowrap !important;
+  flex-wrap: nowrap !important; // neon-ok: beats an inline style
   gap: 0.42rem;
   width: 100%;
 }
@@ -314,7 +316,7 @@
   padding-inline: 0.5rem;
   white-space: nowrap;
   justify-content: center;
-  --font-size: 0.8rem !important;
+  --font-size: 0.8rem !important; // neon-ok: beats an inline style
   min-height: 2.3rem;
 }
 
@@ -380,12 +382,12 @@
 }
 
 .GiveTile > :global(.hoverParent) {
-  position: absolute !important;
+  position: absolute !important; // neon-ok: beats an inline style
   inset: 0;
   z-index: 2;
 }
 
-.GiveTile > :global(.hoverParent) > [class*="__hoverLabel"] {
+.GiveTile > :global(.hoverParent) > [data-part="hover-label"] {
   width: 100%;
   height: 100%;
   max-width: none;
@@ -412,6 +414,7 @@
 }
 
 .EndTurn.EndTurn {
+  // neon-ok: outranks the shared hover/base rule
   width: 100%;
   height: 100%;
   min-height: 6.25rem;
@@ -457,7 +460,7 @@
   min-height: 3.75rem;
 }
 
-.Another.Another,
+.Another.Another, // neon-ok: outranks the shared hover/base rule
 .Advance {
   position: relative;
   display: flex;
@@ -497,9 +500,9 @@
 }
 
 .Advance button {
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+  border: 0 !important; // neon-ok: beats an inline style
+  background: transparent !important; // neon-ok: beats an inline style
+  box-shadow: none !important; // neon-ok: beats an inline style
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -539,15 +542,15 @@
 .Turn > [style*="numeral-font"],
 .BigTotal > * {
   // Present but quieter than END TURN: ink digits, faction-tinted glow.
-  font-size: 4.6rem !important;
-  font-weight: 700 !important;
+  font-size: 4.6rem !important; // neon-ok: beats an inline style
+  font-weight: 700 !important; // neon-ok: beats an inline style
   color: var(--neon-ink);
   text-shadow: 0 0 4.8px
     color-mix(in srgb, var(--fc, var(--hue-act)) 75%, transparent);
 }
 
 .BigTotal > * {
-  font-size: 4rem !important;
+  font-size: 4rem !important; // neon-ok: beats an inline style
 }
 
 .Total {
@@ -654,11 +657,11 @@
 .Window > :has(:global(.hoverParent):focus-within),
 .GiveTile:has(:global(.hoverParent.hover)),
 .GiveTile:has(:global(.hoverParent):hover) {
-  z-index: 5 !important;
+  z-index: 5 !important; // neon-ok: beats an inline style
 }
 
 // The promissory trigger's own small icon is replaced by the tile face.
-.GiveTile > :global(.hoverParent) > [class*="__hoverLabel"] > * {
+.GiveTile > :global(.hoverParent) > [data-part="hover-label"] > * {
   opacity: 0;
 }
 
@@ -686,16 +689,16 @@
 // window (sized so the page stays one screen) instead of the page.
 // The list grows from zero to fill whatever the window has left, so it never
 // pushes the page taller and never leaves dead space under it.
-.Content:has([class*="ComponentPicker"][class*="__Picker"]),
-.Content > div:has([class*="ComponentPicker"][class*="__Picker"]),
-.Content [class*="ComponentPicker"][class*="__Picker"] {
+.Content:has([data-part="component-picker"]),
+.Content > div:has([data-part="component-picker"]),
+.Content [data-part="component-picker"] {
   display: flex;
   flex-direction: column;
   flex: 1 1 0;
   min-height: 0;
 }
 
-.Tv [class*="ComponentPicker"][class*="__Scroll"] {
+.Tv [data-part="component-picker-scroll"] {
   flex: 1 1 0;
   min-height: 6rem;
   max-height: none;
@@ -707,7 +710,8 @@
 
 .Confirm,
 .EndTurn.EndTurn.EndTurn {
-  min-height: 4.8rem !important;
+  // neon-ok: outranks the shared hover/base rule
+  min-height: 4.8rem !important; // neon-ok: beats an inline style
 }
 
 .Centre {
@@ -716,15 +720,16 @@
 
 .Confirm,
 .EndTurn.EndTurn.EndTurn {
-  min-height: 4.2rem !important;
+  // neon-ok: outranks the shared hover/base rule
+  min-height: 4.2rem !important; // neon-ok: beats an inline style
 }
 
-.Content [class*="LabeledLine"][class*="__LabeledLine"] {
+.Content [data-part="labeled-line"] {
   min-height: 1.3rem;
 }
 
-.Content [class*="FactionChips"][class*="__Chip"],
-.Content button[class*="__SecCell"] {
+.Content [data-part="faction-chip"],
+.Content [data-part="faction-chips"] {
   min-height: 2.3rem;
 }
 
@@ -786,8 +791,8 @@
 // With results logged, the Actions window takes only the space left above
 // END TURN; the two tile rows share it and the results scroll in their tile.
 .Actions:has(
-  [class$="__CardBody"] > :nth-child(2),
-  [class$="__CardBody"] > div > :nth-child(2)
+  [data-part="card-body"] > :nth-child(2),
+  [data-part="card-body"] > div > :nth-child(2)
 ) {
   flex: 1 1 0;
   min-height: 0;
@@ -799,6 +804,7 @@
 // the Actions window takes the rest; its content fills that space (Tactical
 // tiles shrink) and scrolls inside the window only as a last resort.
 .Tv.Tv {
+  // neon-ok: outranks the shared hover/base rule
   height: calc(100dvh - 9.8rem);
   min-height: 0;
   grid-template-rows: minmax(0, 1fr);
@@ -811,6 +817,7 @@
 }
 
 .Actions.Actions {
+  // neon-ok: outranks the shared hover/base rule
   flex: 1 1 0;
   min-height: 0;
 }
@@ -839,6 +846,7 @@
 // Windows with a tab need the tab's height between them, or the tab sits on
 // the frame above.
 .Centre.Centre {
+  // neon-ok: outranks the shared hover/base rule
   gap: 1.6rem;
 }
 

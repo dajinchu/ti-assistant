@@ -537,13 +537,13 @@ button.HeadResearch {
 
 // Left-aligned like the text around it.
 .StatLine > div {
-  justify-content: flex-start !important;
+  justify-content: flex-start !important; // neon-ok: beats an inline style
 }
 
 // Cell styling comes from UnitStats itself (neon chamfered cells).
 
 // Hit marks stack tight beside the value.
-.StatLine [class$="__UnitStat"] span {
+.StatLine [data-part="unit-stat"] span {
   display: block;
   line-height: 0;
 }

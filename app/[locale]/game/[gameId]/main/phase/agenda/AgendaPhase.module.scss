@@ -1,4 +1,4 @@
-.LeftColumn.LeftColumn {
+.LeftColumn {
   align-self: flex-start;
   justify-content: flex-start;
   flex: none;
@@ -10,7 +10,7 @@
   border-radius: 0;
 }
 
-.MiddleColumn.MiddleColumn {
+.MiddleColumn {
   justify-content: flex-start;
   padding-top: 0.5rem;
   flex: 1;
@@ -21,19 +21,19 @@
 
 // Tablets: the speaker order sits right under the phase, not a screen away.
 @media only screen and (max-width: 68.75rem) {
-  .MiddleColumn.MiddleColumn {
+  .MiddleColumn {
     min-height: 0;
   }
 }
 
 @media only screen and (max-width: 37.5rem) {
-  .LeftColumn.LeftColumn {
+  .LeftColumn {
     padding-top: 1.25rem; // room for the agenda timer labels
     position: static;
     width: 100%;
   }
 
-  .MiddleColumn.MiddleColumn {
+  .MiddleColumn {
     padding-top: 0;
     min-height: fit-content;
   }

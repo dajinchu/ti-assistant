@@ -37,6 +37,7 @@ export function ClientOnlyHoverMenu({
       <div className="hoverParent largeFont" style={buttonStyle}>
         <div
           className={`${styles.hoverLabel} ${edged ? styles.edged : ""}`}
+          data-part="hover-label"
           style={{ "--edge-color": borderColor } as CSSProperties}
         >
           {label}
@@ -257,6 +258,7 @@ export function HoverMenu({
     >
       <div
         className={`${styles.hoverLabel} ${edged ? styles.edged : ""}`}
+          data-part="hover-label"
         style={{ "--edge-color": borderColor } as CSSProperties}
       >
         {label}

@@ -1512,6 +1512,7 @@ export function NextPlayerButtons({
           <button
             onClick={() => dataUpdate(Events.EndTurnEvent({ skipTurn: true }))}
             className={`${styles.EndTurnButton} outline`}
+            data-part="end-turn"
             disabled={viewOnly}
             style={{ fontSize: "1rem" }}
           >
@@ -1532,10 +1533,15 @@ export function NextPlayerButtons({
 
   return (
     <div className={`flexColumn ${styles.EndRow}`}>
-      <div className={`flexRow ${styles.NextRow}`} style={{ gap: rem(12) }}>
+      <div
+        className={`flexRow ${styles.NextRow}`}
+        style={{ gap: rem(12) }}
+        data-part="next-row"
+      >
         <button
           onClick={() => dataUpdate(Events.EndTurnEvent({}))}
           className={`${styles.EndTurnButton} primary`}
+          data-part="end-turn"
           disabled={viewOnly}
           style={{ "--edge-color": colors.color } as CSSProperties}
         >
@@ -1774,7 +1780,10 @@ export function StrategyCardColumn({
   });
 
   return (
-    <div className={`${styles.LeftColumn} ${inline ? styles.Inline : ""}`}>
+    <div
+      className={`${styles.LeftColumn} ${inline ? styles.Inline : ""}`}
+      data-part="left-column"
+    >
       <span className="nf" aria-hidden>
         <i />
       </span>

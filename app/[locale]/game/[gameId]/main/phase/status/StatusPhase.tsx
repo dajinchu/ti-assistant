@@ -1257,7 +1257,7 @@ export default function StatusPhase() {
 
   return (
     <>
-      <ol className={`largeFont ${styles.LeftColumn}`}>
+      <ol className={`largeFont ${styles.LeftColumn}`} data-part="left-column">
         <span className="nf" aria-hidden>
           <i />
         </span>

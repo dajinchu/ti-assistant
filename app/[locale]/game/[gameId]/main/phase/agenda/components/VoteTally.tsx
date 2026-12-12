@@ -261,6 +261,7 @@ function TallyRow({
         {segments.map((segment) => (
           <div
             key={segment.factionId}
+            data-part="segment"
             className={`${styles.Segment} ${
               segment.current ? styles.current : ""
             }`}
@@ -285,6 +286,7 @@ function TallyRow({
         {ghost > 0 ? (
           <div
             className={styles.Segment}
+            data-part="segment"
             style={{ "--n": ghost, "--pc": "var(--row)" } as CSSProperties}
           >
             <div className={styles.Ghost}>

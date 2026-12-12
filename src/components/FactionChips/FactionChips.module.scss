@@ -124,6 +124,6 @@ button.Chip:disabled .Name {
 }
 
 :global([data-ctx="steps"]) .Chips > button > :first-child {
-  width: 1.4rem !important;
-  height: 1.4rem !important;
+  width: 1.4rem;
+  height: 1.4rem;
 }

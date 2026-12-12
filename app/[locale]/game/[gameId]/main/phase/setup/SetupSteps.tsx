@@ -43,7 +43,7 @@ export default function SetupSteps({ intl }: { intl: IntlShape }) {
   }, [revealedObjectives, objectives]);
 
   return (
-    <div className={`largeFont ${styles.LeftColumn}`}>
+    <div className={`largeFont ${styles.LeftColumn}`} data-part="left-column">
       <div className={`flexRow ${styles.StepsTitle}`}>
         <FormattedMessage
           id="9DZz2w"

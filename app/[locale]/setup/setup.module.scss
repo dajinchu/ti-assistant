@@ -70,7 +70,7 @@
   border-top: 1px solid var(--hidden-border);
 
   // The variant chips are wider than a phone; let them wrap.
-  [class*="__ChipGroup"] {
+  [data-part="chip-group"] {
     flex-wrap: wrap;
     max-width: 100%;
   }
@@ -230,7 +230,7 @@ button.Remove {
   flex: none;
   width: 1.125rem;
   padding: 0;
-  font-size: 0.875rem !important;
+  font-size: 0.875rem !important; // neon-ok: beats an inline style
   text-align: center;
 }
 

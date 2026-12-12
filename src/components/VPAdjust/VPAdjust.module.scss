@@ -48,7 +48,7 @@ button.Step:disabled {
 
 // Neon: square beam-edged cells, quieter than the scoring buttons.
 .VPAdjust button,
-button.Step.Step {
+button.Step.Step { // neon-ok: outranks another module's rule on the same element
   border-radius: 0;
   border-color: color-mix(
     in srgb,

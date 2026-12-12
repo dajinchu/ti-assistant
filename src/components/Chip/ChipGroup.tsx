@@ -17,6 +17,7 @@ export default function ChipGroup({
         {label}
         <div
           className={`${styles.ChipGroup} ${className ?? ""}`}
+          data-part="chip-group"
           style={style}
         >
           {children}
@@ -25,7 +26,8 @@ export default function ChipGroup({
     );
   }
   return (
-    <div className={`${styles.ChipGroup} ${className ?? ""}`} style={style}>
+    <div className={`${styles.ChipGroup} ${className ?? ""}`}
+          data-part="chip-group" style={style}>
       {children}
     </div>
   );

@@ -433,7 +433,7 @@
 }
 
 // ===== Neon pass: the list =====
-.Search.Search {
+.Search {
   border: var(--beam) solid
     color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
   border-radius: 0;
@@ -447,7 +447,7 @@
   }
 }
 
-.Heading.Heading {
+.Heading {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -465,7 +465,7 @@
   }
 }
 
-.Pick.Pick {
+.Pick {
   border-radius: 0;
   background: transparent;
   border: var(--beam) solid
@@ -473,7 +473,7 @@
   box-shadow: none;
 }
 
-.Pick.Pick:not(:disabled):hover {
+.Pick:not(:disabled):hover {
   border-color: var(--neon-cyan);
 }
 
@@ -502,7 +502,7 @@
   color: var(--neon-dim);
 }
 
-button.Info.Info {
+button.Info.Info { // neon-ok: outranks another module's rule on the same element
   top: 0.4rem;
   right: 0.4rem;
   width: 1.4rem;
@@ -519,7 +519,7 @@ button.Info.Info {
   color: var(--neon-dim);
 }
 
-button.Info.Info:hover {
+button.Info.Info:hover { // neon-ok: outranks another module's rule on the same element
   border-color: var(--neon-cyan);
   color: var(--neon-cyan);
 }

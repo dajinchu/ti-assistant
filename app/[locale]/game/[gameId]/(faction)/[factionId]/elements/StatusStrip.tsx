@@ -181,6 +181,7 @@ function Segment({
   const colors = useFactionColors(factionId);
   return (
     <span
+      data-part="segment"
       className={`${styles.Segment} ${mine ? styles.mine : ""} ${
         now ? styles.now : ""
       }`}

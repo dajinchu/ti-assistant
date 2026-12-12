@@ -633,7 +633,10 @@ export function ComponentPicker({
     .filter((section) => section.items.length > 0);
 
   return (
-    <div className={`${styles.Picker} ${inSheet ? styles.inSheet : ""}`}>
+    <div
+      className={`${styles.Picker} ${inSheet ? styles.inSheet : ""}`}
+      data-part="component-picker"
+    >
       <input
         type="search"
         className={styles.Search}
@@ -642,7 +645,7 @@ export function ComponentPicker({
         placeholder={intl.formatMessage(M.search)}
         aria-label={intl.formatMessage(M.search)}
       />
-      <div className={styles.Scroll}>
+      <div className={styles.Scroll} data-part="component-picker-scroll">
         {visible.length === 0 ? (
           <div className={styles.Empty}>
             <FormattedMessage {...M.noMatches} />

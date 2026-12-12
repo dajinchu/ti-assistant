@@ -74,6 +74,7 @@
 
 // ===== Neon close button: an outlined square, like the picker sheet's =====
 .Modal .Button.Button {
+  // neon-ok: outranks the shared hover/base rule
   z-index: 2;
   border-radius: 0;
   width: 2.4rem;
@@ -84,6 +85,7 @@
 }
 
 .Modal .Button.Button:hover {
+  // neon-ok: outranks the shared hover/base rule
   border-color: var(--hue-act);
   box-shadow: 0 0 0.5rem color-mix(in srgb, var(--hue-act) 50%, transparent);
 }

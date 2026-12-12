@@ -90,11 +90,11 @@
 
 @media only screen and (min-width: 68.76rem) {
   .NarrowOnly {
-    display: none !important;
+    display: none;
   }
 
   // Beats `.Main > :nth-child(1)` from the page shell.
-  div.LeftColumn.LeftColumn {
+  div.LeftColumn.LeftColumn { // neon-ok: outranks another module's rule on the same element
     order: 2;
     flex: 0 0 40%;
     width: auto;
@@ -105,7 +105,7 @@
     min-height: calc(100dvh - 10.3rem);
   }
 
-  div.MainColumn.MainColumn {
+  div.MainColumn.MainColumn { // neon-ok: outranks another module's rule on the same element
     order: 1;
     flex: 1 1 0;
     padding-top: 0.6rem;

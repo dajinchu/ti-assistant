@@ -224,7 +224,7 @@ div.UpdateBox {
 }
 
 .UpdateBoxElement > button {
-  position: static !important;
+  position: static !important; // neon-ok: beats an inline style
 }
 
 .UpdateBoxElement > button::after {

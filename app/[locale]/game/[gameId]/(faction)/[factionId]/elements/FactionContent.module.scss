@@ -184,7 +184,7 @@
   }
 
   .Nav::after {
-    background-color: var(--background-color) !important;
+    background-color: var(--background-color);
   }
 
   .NavItem,
@@ -250,7 +250,7 @@
 @media only screen and (max-width: 44rem) {
   // Room for the End Turn tiles pinned above the tab bar (their height
   // tracks the tiles' clamp in Strip.module.scss).
-  .Content.HasStrip:has([class*="__DockActions"]:not(:empty)) {
+  .Content.HasStrip:has([data-part="dock-actions"]:not(:empty)) {
     padding-bottom: calc(
       clamp(4rem, 11dvh, 5.5rem) + 5.5rem + env(safe-area-inset-bottom)
     );
@@ -263,9 +263,9 @@
 // / End Turn), then the tab bar. Everything is in flow, so nothing is pinned
 // over content and the turn tab fits by construction, not by tuned sizes.
 @media only screen and (max-width: 44rem) {
-  .Content.Content,
-  .Content.Content.HasStrip,
-  .Content.HasStrip:has([class*="__DockActions"]:not(:empty)) {
+  .Content,
+  .Content.HasStrip,
+  .Content.HasStrip:has([data-part="dock-actions"]:not(:empty)) {
     position: fixed;
     z-index: 1;
     top: var(--phone-header-h, 4rem);
@@ -289,10 +289,10 @@
   .Panel > * {
     flex: 1 0 auto;
     // Short content starts at the top, not floating mid-screen.
-    justify-content: flex-start !important;
+    justify-content: flex-start;
   }
 
-  .Nav.Nav {
+  .Nav {
     position: relative;
     order: 2;
     flex: none;

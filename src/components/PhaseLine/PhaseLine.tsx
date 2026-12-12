@@ -28,6 +28,7 @@ export default function PhaseLine({ docked = false }: { docked?: boolean }) {
   return (
     <div
       className={`${styles.PhaseLine} ${docked ? styles.docked : ""}`}
+      data-part="phase-line"
       data-phase-docked={docked ? "" : undefined}
     >
       {phase !== "SETUP" ? (

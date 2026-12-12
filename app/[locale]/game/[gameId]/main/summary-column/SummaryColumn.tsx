@@ -87,6 +87,7 @@ export default function SummaryColumn() {
   return (
     <div
       className={`${styles.SummaryColumn} ${numFactions > 6 ? styles.dense : ""}`}
+      data-part="summary-column"
       style={{
         gap: numFactions < 8 ? rem(8) : rem(4),
         paddingTop: undefined, // numFactions === 8 ? rem(48) : undefined,

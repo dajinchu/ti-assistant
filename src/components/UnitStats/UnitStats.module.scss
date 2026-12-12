@@ -78,7 +78,7 @@
   font-weight: 500;
   color: var(--neon-ink);
   text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-ink) 65%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--edge) 55%, transparent) !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--edge) 55%, transparent) !important; // neon-ok: beats an inline style
 }
 
 .UnitStat > div:last-child {
@@ -87,7 +87,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted-text);
-  padding: 0.06em 0 0.08em !important;
+  padding: 0.06em 0 0.08em !important; // neon-ok: beats an inline style
 }
 
 // Hit marks: small, glowing, tight beside the value.
@@ -99,5 +99,6 @@
 }
 
 .UnitStat span {
+  // neon-ok: retints ink inside the stat block
   --foreground-color: var(--neon-pink);
 }

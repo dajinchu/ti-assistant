@@ -134,7 +134,7 @@ button.Row:not(:disabled):hover {
   font-size: 0.5rem;
 }
 
-.cells.cells button.done {
+.cells button.done {
   border-color: color-mix(in srgb, var(--neon-cyan) 55%, transparent);
   box-shadow:
     inset 0 0 0 0.12rem var(--background-color),

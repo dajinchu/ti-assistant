@@ -47,8 +47,8 @@ export default function GameTimer({ frozen = false }) {
 
   return (
     <div className={styles.GameTimer}>
-      <div className={styles.ClockRow}>
-        <span className={styles.ClockLabel}>
+      <div className={styles.ClockRow} data-part="clock-row">
+        <span className={styles.ClockLabel} data-part="clock-label">
           <FormattedMessage
             id="+XKsgE"
             description="Text used to identify the current game."

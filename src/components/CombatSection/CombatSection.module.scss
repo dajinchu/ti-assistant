@@ -99,9 +99,9 @@ button.OpponentRow {
 }
 
 .ActiveTime * {
-  width: auto !important;
-  font-family: var(--numeral-font) !important;
-  font-size: 1.1rem !important;
+  width: auto !important; // neon-ok: beats an inline style
+  font-family: var(--numeral-font) !important; // neon-ok: beats an inline style
+  font-size: 1.1rem !important; // neon-ok: beats an inline style
   color: var(--neon-ink);
   text-shadow: 0 0 4.8px color-mix(in srgb, var(--hue-frame) 75%, transparent);
 }
@@ -166,12 +166,15 @@ button.OpponentRow {
 }
 
 // The line is short: the player's name stands for the side when there is one.
-.Finished > .Participant [class*="__Player"] ~ [class*="__Dot"],
-.Finished > .Participant [class*="__Player"] ~ [class*="__Faction"] {
+.Finished > .Participant [data-part="label-player"] ~ [data-part="label-dot"],
+.Finished
+  > .Participant
+  [data-part="label-player"]
+  ~ [data-part="label-faction"] {
   display: none;
 }
 
-.Finished > .Participant [class*="__Player"] {
+.Finished > .Participant [data-part="label-player"] {
   max-width: none;
 }
 
@@ -194,8 +197,8 @@ button.OpponentRow {
 }
 
 .FinishedTime * {
-  width: auto !important;
-  font-family: var(--numeral-font) !important;
-  font-size: 0.85rem !important;
+  width: auto !important; // neon-ok: beats an inline style
+  font-family: var(--numeral-font) !important; // neon-ok: beats an inline style
+  font-size: 0.85rem !important; // neon-ok: beats an inline style
   color: var(--neon-ink);
 }

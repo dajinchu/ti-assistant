@@ -575,7 +575,7 @@ export default function AgendaPhase() {
 
   return (
     <React.Fragment>
-      <div className={`flexColumn ${styles.LeftColumn}`}>
+      <div className={`flexColumn ${styles.LeftColumn}`} data-part="left-column">
         <AgendaSteps />
       </div>
       <div

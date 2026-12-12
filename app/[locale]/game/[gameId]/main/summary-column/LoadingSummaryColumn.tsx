@@ -13,6 +13,7 @@ export default function LoadingSummaryColumn() {
   return (
     <div
       className={styles.SummaryColumn}
+      data-part="summary-column"
       style={{
         gap: rem(12),
       }}

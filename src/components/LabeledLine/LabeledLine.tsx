@@ -35,6 +35,7 @@ export default function LabeledLine({
   return (
     <div
       className={`${styles.LabeledLine} ${className ?? ""}`}
+      data-part="labeled-line"
       style={labeledLineStyle}
     >
       {leftLabel ? <div className={styles.label}>{leftLabel}</div> : null}

@@ -31,7 +31,7 @@ export async function InnerLayout({
         <SettingsProvider>
           <TimerProvider>
             <ModalProvider>
-              <div className={styles.NavBar}>
+              <div className={styles.NavBar} data-part="nav-bar">
                 <div className="flexRow" style={{ marginInlineEnd: "auto" }}>
                   <NavBarLeft>
                     <GameViewsLink>
