@@ -61,7 +61,8 @@ almost the same colour. **The frame carries the shape, not the fill.**
 | `--neon-blue` | `#5a86ff` | Time and history (player-time chart), the defender in combat. |
 | `--neon-gold` | `#ffd166` | Speaker, and things that need doing. Use sparingly. |
 | `--neon-red` | `#ff5a6a` | Destructive or guarded actions (Advance Phase, remove). |
-| `--neon-ink` | `#ece8ff` | Main text. |
+| `--neon-ink` | `#c4eaff` | Main text: blue-white phosphor. |
+| `--dimmed-text` / `--between-text` / `--muted-text` / `--passed-text` | `#91c8f0` / `#75afd8` / `#5a93bb` / `#2d5a78` | Secondary text: the same phosphor at lower beam. |
 | `--neon-dim` | `#8a84b8` | Secondary text and labels. |
 | `--hue-frame` / `--hue-act` | violet / cyan | **Window roles.** Panels use only these two: structure (lists, headers, info) and interaction (things you press). The active player's window takes their faction colour. Other hues are for factions and alerts. |
 | `--neon-line` | `#2e2a52` | Dividers and grid lines only — never a control's edge. |
@@ -81,6 +82,11 @@ Rules:
   controls are a standard beam at half intensity in their window's hue.
   Interactive elements get a visible edge. Selected elements glow. Only one
   thing per screen gets the full primary treatment.
+
+**No neutral white or grey.** A vector screen has no grey phosphor: dim is a
+weaker beam of the same colour, and "white" on a monochrome tube is tinted.
+Text uses the blue-white tones above. Never a neutral hex (`#fff`, `#aaa`,
+`rgba(255,255,255,…)`); pick the text token of the right brightness.
 
 ## 3. Geometry
 

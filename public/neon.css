@@ -30,7 +30,9 @@
     0 0 0.8rem color-mix(in srgb, currentColor 70%, transparent),
     0 0 2rem color-mix(in srgb, currentColor 30%, transparent);
 
-  --neon-ink: #ece8ff;
+  /* Text is blue-white phosphor (a monochrome vector tube's white), never
+     neutral grey; the dimmer tones are the same phosphor at lower beam. */
+  --neon-ink: #c4eaff;
   --neon-dim: #8a84b8;
   --neon-line: #2e2a52;
   --neon-faint: #1e1a3a;
@@ -66,12 +68,12 @@
   --amber-text: var(--neon-orange);
   --gold-text: var(--neon-gold);
 
-  --passed-text: #55507a;
-  --muted-text: var(--neon-dim);
-  --between-text: #a29dc8;
-  --dimmed-text: #c4c0e4;
+  --passed-text: #2d5a78;
+  --muted-text: #5a93bb;
+  --between-text: #75afd8;
+  --dimmed-text: #91c8f0;
   --foreground-color: var(--neon-ink);
-  --disabled-fg: #4a4670;
+  --disabled-fg: #2d5a78;
 
   --border-size: 0.0625rem;
   --thick-border-size: 0.125rem;
