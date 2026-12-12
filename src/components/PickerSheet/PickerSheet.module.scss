@@ -284,7 +284,8 @@ input.Search:focus {
 
 button.Row {
   background-color: transparent;
-  border: 1px solid var(--neon-line);
+  border: var(--beam) solid
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
   box-shadow: none;
   font-weight: 700;
 }
