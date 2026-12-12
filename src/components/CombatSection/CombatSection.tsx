@@ -86,9 +86,9 @@ export default function CombatSection({
               <CombatTypeName type={activeCombat.type} />
             </span>
             <div className={styles.Versus}>
-              <CombatParticipant factionId={activeCombat.attacker} />
+              <CombatParticipant factionId={activeCombat.attacker} size={22} />
               <span className={styles.Vs}>vs</span>
-              <CombatParticipant factionId={activeCombat.defender} />
+              <CombatParticipant factionId={activeCombat.defender} size={22} />
               <span className={styles.ActiveTime}>
                 <CombatDuration combat={activeCombat} />
               </span>
@@ -283,20 +283,23 @@ export function CombatDuration({ combat }: { combat: Combat }) {
 
 function FinishedCombat({ combat }: { combat: Combat }) {
   return (
-    <div
-      className="flexRow"
-      style={{ gap: rem(6), fontSize: rem(14), justifyContent: "flex-start" }}
-    >
-      <CombatTypeName type={combat.type} />
+    <div className={styles.Finished}>
+      <span className={styles.FinishedType}>
+        <CombatTypeName type={combat.type} />
+      </span>
       <CombatParticipant factionId={combat.attacker} size={18} />
-      vs
+      <span className={styles.FinishedVs}>vs</span>
       <CombatParticipant factionId={combat.defender} size={18} />
-      <TimerDisplay
-        time={getCombatDuration(combat, combat.endMillis ?? combat.startMillis)}
-        hideHours
-        width={105}
-        style={{ fontSize: rem(14), fontFamily: "var(--main-font)" }}
-      />
+      <span className={styles.FinishedTime}>
+        <TimerDisplay
+          time={getCombatDuration(
+            combat,
+            combat.endMillis ?? combat.startMillis,
+          )}
+          hideHours
+          width={60}
+        />
+      </span>
     </div>
   );
 }

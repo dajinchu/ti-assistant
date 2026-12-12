@@ -319,9 +319,8 @@ function ActionsColumn({ activeFactionId }: { activeFactionId: FactionId }) {
           ) : (
             <AdditionalActions factionId={activeFactionId} />
           )}
-          {tactical ? <TvGive factionId={activeFactionId} tile /> : null}
         </div>
-        {tactical ? null : <TvGive factionId={activeFactionId} />}
+        <TvGive factionId={activeFactionId} />
         <Card label="End of Turn" style={{ width: "100%" }}>
           <ExpeditionSelector factionId={activeFactionId} />
         </Card>
@@ -567,16 +566,10 @@ function TimeBar({
 
 // Give: the phone's note buttons (each opens the faction picker sheet).
 // Mahact's Alliance works differently; keep the full promissory menu there.
-function TvGive({
-  factionId,
-  tile = false,
-}: {
-  factionId: FactionId;
-  tile?: boolean;
-}) {
+function TvGive({ factionId }: { factionId: FactionId }) {
   if (factionId === "Mahact Gene-Sorcerers") {
     return (
-      <div className={`${styles.GiveTile} ${tile ? "" : styles.GiveStrip}`}>
+      <div className={`${styles.GiveTile} ${styles.GiveStrip}`}>
         <span className={styles.GiveFace} aria-hidden>
           <span className={styles.GiveIcon} />
           <FormattedMessage
@@ -590,8 +583,8 @@ function TvGive({
     );
   }
   return (
-    <div className={tile ? styles.GiveNotesTile : styles.GiveNotesLine}>
-      <GiveNotes factionId={factionId} tile={tile} />
+    <div className={styles.GiveNotesLine}>
+      <GiveNotes factionId={factionId} />
     </div>
   );
 }

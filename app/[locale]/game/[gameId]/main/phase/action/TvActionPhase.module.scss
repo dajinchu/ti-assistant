@@ -231,11 +231,23 @@
     linear-gradient(var(--b), var(--b)), linear-gradient(var(--b), var(--b)),
     linear-gradient(var(--b), var(--b)), linear-gradient(var(--b), var(--b));
   background-size:
-    0.6rem 2px, 2px 0.6rem, 0.6rem 2px, 2px 0.6rem,
-    0.6rem 2px, 2px 0.6rem, 0.6rem 2px, 2px 0.6rem;
+    0.6rem 2px,
+    2px 0.6rem,
+    0.6rem 2px,
+    2px 0.6rem,
+    0.6rem 2px,
+    2px 0.6rem,
+    0.6rem 2px,
+    2px 0.6rem;
   background-position:
-    left top, left top, right top, right top,
-    left bottom, left bottom, right bottom, right bottom;
+    left top,
+    left top,
+    right top,
+    right top,
+    left bottom,
+    left bottom,
+    right bottom,
+    right bottom;
   background-repeat: no-repeat;
   margin-inline: -0.35rem;
   padding-inline: 0.85rem 0.95rem;
@@ -307,29 +319,6 @@
   background-color: var(--background-color);
 }
 
-// ----- Tactical: the steps as big framed tiles, two by two -----
-.Tiles {
-  flex: 1 1 auto;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(7.4rem, 1fr));
-  grid-auto-rows: auto;
-  gap: 0.5rem;
-}
-
-// The TacticalAction root and its pieces join this grid.
-.Tiles > div:first-child {
-  display: contents;
-}
-
-// Everything that is not one of the first three sections takes a full row,
-// after the tiles.
-.Tiles > div:first-child > * {
-  grid-column: 1 / -1;
-  order: 2;
-}
-
-.Tiles > div:first-child > [class$="__Card"]:nth-child(-n + 3),
 .GiveTile {
   grid-column: auto;
   order: 0;
@@ -344,23 +333,8 @@
   order: 1;
 }
 
-.Tiles > div:first-child > [class$="__Card"]:nth-child(1) {
-  --wc: var(--hue-act);
-  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4f7a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4l16 16M20 4L4 20M4 4v4M4 4h4M20 4v4M20 4h-4M4 20v-4M4 20h4M20 20v-4M20 20h-4M12 8l4 4-4 4-4-4z'/%3E%3C/svg%3E");
-}
-
-.Tiles > div:first-child > [class$="__Card"]:nth-child(2) {
-  --wc: var(--hue-act);
-  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233fe6d6' stroke-width='1.4'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cellipse cx='12' cy='12' rx='4' ry='9'/%3E%3Cpath d='M3 12h18M5 7h14M5 17h14'/%3E%3C/svg%3E");
-}
-
-.Tiles > div:first-child > [class$="__Card"]:nth-child(3) {
-  --wc: var(--hue-act);
-  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b48cff' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M12 2L3 21h18z'/%3E%3Cpath d='M12 2l-3 19M12 2l3 19'/%3E%3C/svg%3E");
-}
-
 // The tile icon above the section's button.
-.Tiles > div:first-child > [class$="__Card"]:nth-child(-n + 3) > [class$="__CardBody"]::before,
+
 .GiveIcon {
   content: "";
   display: block;
@@ -372,35 +346,6 @@
   background: var(--icon) center / contain no-repeat;
   filter: drop-shadow(0 0 0.2rem var(--wc))
     drop-shadow(0 0 0.6rem color-mix(in srgb, var(--wc) 60%, transparent));
-}
-
-.Tiles > div:first-child > [class$="__Card"]:nth-child(-n + 3) > label {
-  display: none;
-}
-
-.Tiles > div:first-child > [class$="__Card"]:nth-child(-n + 3) > [class$="__CardBody"],
-.Tiles > div:first-child > [class$="__Card"]:nth-child(-n + 3) > [class$="__CardBody"] > div {
-  align-items: center !important;
-}
-
-// The section's button reads as the tile's label.
-.Tiles [class$="__Card"]:nth-child(-n + 3) > [class$="__CardBody"] > :global(.hoverParent) > [class*="__hoverLabel"],
-.Tiles [class$="__Card"]:nth-child(-n + 3) > [class$="__CardBody"] > div > :global(.hoverParent) > [class*="__hoverLabel"] {
-  border: 0;
-  background: transparent;
-  font-family: var(--main-font);
-  font-weight: 700;
-  font-size: 0.83rem;
-  line-height: 1.15;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  text-align: center;
-  padding: 0.25rem 0.5rem;
-}
-
-.Tiles [class$="__Card"]:nth-child(-n + 3) [class*="__hoverLabel"]:hover {
-  color: var(--wc);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--wc) 60%, transparent);
 }
 
 // Give: the promissory note menu, its small trigger stretched over the tile.
@@ -477,7 +422,9 @@
   padding: 0;
   text-transform: uppercase;
   color: var(--neon-cyan);
-  text-shadow: 0 0 0.8rem color-mix(in srgb, var(--neon-cyan) 70%, transparent), 0 0 2rem color-mix(in srgb, var(--neon-cyan) 30%, transparent);
+  text-shadow:
+    0 0 0.8rem color-mix(in srgb, var(--neon-cyan) 70%, transparent),
+    0 0 2rem color-mix(in srgb, var(--neon-cyan) 30%, transparent);
 }
 
 .EndTurn.Skip {
@@ -585,7 +532,8 @@
   font-size: 4.6rem !important;
   font-weight: 700 !important;
   color: var(--neon-ink);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--fc, var(--hue-act)) 60%, transparent);
+  text-shadow: 0 0 0.55rem
+    color-mix(in srgb, var(--fc, var(--hue-act)) 60%, transparent);
 }
 
 .BigTotal > * {
@@ -604,7 +552,6 @@
 .TotalTime {
   color: var(--foreground-color);
 }
-
 
 .TotalTime > * {
   font-size: 0.83rem;
@@ -695,9 +642,6 @@
 .Window > :has(:global(.hoverParent):hover),
 .Window > :has(:global(.hoverParent.hover)),
 .Window > :has(:global(.hoverParent):focus-within),
-.Tiles [class$="__CardBody"]:has(:global(.hoverParent):hover),
-.Tiles [class$="__CardBody"]:has(:global(.hoverParent.hover)),
-.Tiles [class$="__CardBody"]:has(:global(.hoverParent):focus-within),
 .GiveTile:has(:global(.hoverParent.hover)),
 .GiveTile:has(:global(.hoverParent):hover) {
   z-index: 5 !important;
@@ -751,44 +695,12 @@
   mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
 }
 
-// Tactical tiles now use the phone's row variant (tap → picker sheet); the
-// tile look comes from the phone's .Tiles rules. TV sizing:
-.Tiles {
-  gap: 0.5rem;
-}
-
-.Tiles [class*="__Rows"] > :is([class$="__Row"], [class*="__Row "]),
-.Tiles [class*="__RowBody"] button[class*="__Trigger"] {
-  min-height: 7.4rem;
-}
-
-.Tiles [class*="__RowBody"] button[class*="__Trigger"] {
-  padding: 3.6rem 0.5rem 0.8rem;
-  font-size: 0.83rem;
-}
-
-.Tiles [class*="__Rows"] > :is([class$="__Row"], [class*="__Row "]) > [class*="__RowIcon"] {
-  top: 1rem;
-}
-
-// Give (the phone's GiveNotes): a tile in the tactical grid, a line under the
-// content otherwise.
-.GiveNotesTile {
-  display: contents;
-}
-
-.GiveNotesTile > * {
-  order: 0;
-  min-height: 7.4rem;
-}
-
 .GiveNotesLine {
   width: 100%;
   margin-top: 0.4rem;
 }
 
-.GiveNotesLine:empty,
-.GiveNotesTile:empty {
+.GiveNotesLine:empty {
   display: none;
 }
 
@@ -818,11 +730,12 @@
 
 .GiveNotesLine [class*="__NotesLabel"] > svg {
   color: var(--hue-act);
-  filter: drop-shadow(0 0 0.25rem color-mix(in srgb, var(--hue-act) 70%, transparent));
+  filter: drop-shadow(
+    0 0 0.25rem color-mix(in srgb, var(--hue-act) 70%, transparent)
+  );
 }
 
-.GiveNotesLine button[class*="__NoteChip"],
-.GiveNotesTile button[class*="__NoteChip"] {
+.GiveNotesLine button[class*="__NoteChip"] {
   flex: 1 1 0 !important;
   justify-content: center;
   min-height: 2.1rem !important;
@@ -833,40 +746,12 @@
   letter-spacing: 0.06em;
 }
 
-.GiveNotesLine button[class*="__NoteChip"]:hover,
-.GiveNotesTile button[class*="__NoteChip"]:hover {
+.GiveNotesLine button[class*="__NoteChip"]:hover {
   border-color: var(--hue-act) !important;
 }
 
-.GiveNotesLine button[class*="__NoteChip"] > [class*="__Chevron"],
-.GiveNotesTile button[class*="__NoteChip"] > [class*="__Chevron"] {
+.GiveNotesLine button[class*="__NoteChip"] > [class*="__Chevron"] {
   display: none;
-}
-
-// Tactical: the Give tile is the same height as the others.
-.GiveNotesTile > * {
-  min-height: 7.4rem;
-  gap: 0.3rem;
-  padding: 0.7rem 0.6rem 0.6rem;
-}
-
-// Keep the centre column one screen tall: shorter tiles and confirm.
-.Tiles {
-  grid-template-rows: repeat(2, minmax(6.3rem, auto));
-}
-
-.Tiles [class*="__Rows"] > :is([class$="__Row"], [class*="__Row "]),
-.Tiles [class*="__RowBody"] button[class*="__Trigger"],
-.GiveNotesTile > * {
-  min-height: 6.3rem;
-}
-
-.Tiles [class*="__RowBody"] button[class*="__Trigger"] {
-  padding-top: 3.2rem;
-}
-
-.Tiles [class*="__Rows"] > :is([class$="__Row"], [class*="__Row "]) > [class*="__RowIcon"] {
-  top: 0.8rem;
 }
 
 .Confirm,
@@ -881,12 +766,6 @@
 .Confirm,
 .EndTurn.EndTurn.EndTurn {
   min-height: 4.2rem !important;
-}
-
-.Tiles [class*="__Rows"] > :is([class$="__Row"], [class*="__Row "]),
-.Tiles [class*="__RowBody"] button[class*="__Trigger"],
-.GiveNotesTile > * {
-  min-height: 6rem;
 }
 
 .Content [class*="LabeledLine"][class*="__LabeledLine"] {
@@ -915,92 +794,6 @@
   padding: 0;
   border: 0;
   box-shadow: none;
-}
-
-// Extra rows under the tiles (frontier, relics, Nekro…): the tiles go
-// horizontal (icon left of the label) so the column still fits one screen.
-.Tiles:has([class*="__Plain"] [class*="__RowBody"]:not(:empty), [class*="CombatSection"][class*="__Active"], [class*="__ClaimedPlanetRow"], [class$="__CardBody"] > :nth-child(2), [class$="__CardBody"] > div > :nth-child(2)) {
-  grid-template-rows: none;
-}
-
-.Tiles:has([class*="__Plain"] [class*="__RowBody"]:not(:empty), [class*="CombatSection"][class*="__Active"], [class*="__ClaimedPlanetRow"], [class$="__CardBody"] > :nth-child(2), [class$="__CardBody"] > div > :nth-child(2)) [class*="__Rows"] > :is([class$="__Row"], [class*="__Row "]),
-.Tiles:has([class*="__Plain"] [class*="__RowBody"]:not(:empty), [class*="CombatSection"][class*="__Active"], [class*="__ClaimedPlanetRow"], [class$="__CardBody"] > :nth-child(2), [class$="__CardBody"] > div > :nth-child(2)) [class*="__RowBody"] button[class*="__Trigger"],
-.Tiles:has([class*="__Plain"] [class*="__RowBody"]:not(:empty), [class*="CombatSection"][class*="__Active"], [class*="__ClaimedPlanetRow"], [class$="__CardBody"] > :nth-child(2), [class$="__CardBody"] > div > :nth-child(2)) .GiveNotesTile > * {
-  min-height: 4.2rem;
-}
-
-.Tiles:has([class*="__Plain"] [class*="__RowBody"]:not(:empty), [class*="CombatSection"][class*="__Active"], [class*="__ClaimedPlanetRow"], [class$="__CardBody"] > :nth-child(2), [class$="__CardBody"] > div > :nth-child(2)) [class*="__RowBody"] button[class*="__Trigger"] {
-  justify-content: flex-start;
-  padding: 0.5rem 0.6rem 0.5rem 3.4rem;
-  text-align: left;
-}
-
-.Tiles:has([class*="__Plain"] [class*="__RowBody"]:not(:empty), [class*="CombatSection"][class*="__Active"], [class*="__ClaimedPlanetRow"], [class$="__CardBody"] > :nth-child(2), [class$="__CardBody"] > div > :nth-child(2)) [class*="__Rows"] > :is([class$="__Row"], [class*="__Row "]) > [class*="__RowIcon"] {
-  top: 50%;
-  left: 1.6rem;
-  transform: translate(-50%, -50%);
-  width: 2.1rem;
-  height: 2.1rem;
-}
-
-.Tiles:has([class*="__Plain"] [class*="__RowBody"]:not(:empty), [class*="CombatSection"][class*="__Active"], [class*="__ClaimedPlanetRow"], [class$="__CardBody"] > :nth-child(2), [class$="__CardBody"] > div > :nth-child(2)) .GiveNotesTile > * {
-  padding: 0.5rem 0.6rem;
-}
-
-.Tiles:has([class*="__Plain"] [class*="__RowBody"]:not(:empty), [class*="CombatSection"][class*="__Active"], [class*="__ClaimedPlanetRow"], [class$="__CardBody"] > :nth-child(2), [class$="__CardBody"] > div > :nth-child(2)) .GiveNotesTile [class*="__NotesLabel"] {
-  flex-direction: row;
-  align-self: flex-start;
-}
-
-.Tiles:has([class*="__Plain"] [class*="__RowBody"]:not(:empty), [class*="CombatSection"][class*="__Active"], [class*="__ClaimedPlanetRow"], [class$="__CardBody"] > :nth-child(2), [class$="__CardBody"] > div > :nth-child(2)) .GiveNotesTile [class*="__NotesLabel"] > svg {
-  width: 1.6rem;
-  height: 1.6rem;
-}
-
-.Tiles:has([class*="__Plain"] [class*="__RowBody"]:not(:empty), [class*="CombatSection"][class*="__Active"], [class*="__ClaimedPlanetRow"], [class$="__CardBody"] > :nth-child(2), [class$="__CardBody"] > div > :nth-child(2)) .GiveNotesTile button[class*="__NoteChip"] {
-  min-height: 1.7rem !important;
-}
-
-// Buttons inside the extra rows keep their own small size.
-.Tiles.Tiles [class*="__Rows"] > [class*="__Plain"] button[class*="__Trigger"] {
-  min-height: 2.1rem;
-  padding: 0.2rem 0.75rem;
-  justify-content: center;
-  text-align: center;
-}
-
-.Tiles [class*="__Rows"] > [class*="__Plain"] [class*="__RowBody"] > * {
-  justify-content: flex-start;
-}
-
-.Tiles [class*="__Rows"] > [class*="__Plain"] {
-  padding: 0.45rem 0.6rem;
-  gap: 0.6rem;
-}
-
-.Tiles [class*="CombatSection"][class*="__Active"] {
-  gap: 0.3rem;
-}
-
-.Tiles [class*="CombatSection"][class*="__Active"] button {
-  min-height: 2rem;
-}
-
-.Tiles.Tiles
-  [class*="__Rows"]
-  > :is([class$="__Row"], [class*="__Row "]):has(
-    [class*="CombatSection"][class*="__Active"],
-    [class*="__ClaimedPlanetRow"]
-  )
-  > [class*="__RowBody"] {
-  padding-block: 0.55rem 0.5rem;
-}
-
-// Tile labels sit just under their icon (centred in the space below it),
-// not pinned to the bottom edge.
-.Tiles.Tiles [class*="__RowBody"] button[class*="__Trigger"] {
-  align-items: center;
-  padding-bottom: 0.6rem;
 }
 
 // ===== Ambient edge glow (active player's colour) =====
@@ -1054,40 +847,45 @@
   }
 }
 
-// A tile with results (a logged combat, a claimed planet) stays in its cell on
-// the TV, unlike the phone where it takes the full row: the window must keep
-// END TURN on screen. The results scroll inside the tile.
-// Triple class: must outrank the phone rule in Turn.module.scss that spans a
-// tile with two+ results across the row.
-.Tiles.Tiles.Tiles
-  [class*="__Rows"]
-  > :is([class$="__Row"], [class*="__Row "]):not([class*="__Plain"]) {
-  grid-column: auto;
-  min-height: 0;
-}
-
-.Tiles.Tiles [class*="__Rows"] [class*="__RowBody"] {
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
 // With results logged, the Actions window takes only the space left above
 // END TURN; the two tile rows share it and the results scroll in their tile.
-.Actions:has([class$="__CardBody"] > :nth-child(2), [class$="__CardBody"] > div > :nth-child(2)) {
+.Actions:has(
+  [class$="__CardBody"] > :nth-child(2),
+  [class$="__CardBody"] > div > :nth-child(2)
+) {
   flex: 1 1 0;
   min-height: 0;
 }
 
-.Tiles.Tiles:has([class$="__CardBody"] > :nth-child(2), [class$="__CardBody"] > div > :nth-child(2)) {
-  flex: 1 1 0;
+// ===== One screen by construction =====
+// The TV is one fixed-height row: every column gets exactly the space under
+// the header. In the centre, Confirm and the bottom row keep their height and
+// the Actions window takes the rest; its content fills that space (Tactical
+// tiles shrink) and scrolls inside the window only as a last resort.
+.Tv.Tv {
+  height: calc(100dvh - 9.8rem);
   min-height: 0;
-  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
 }
 
-.Tiles.Tiles:has([class$="__CardBody"] > :nth-child(2), [class$="__CardBody"] > div > :nth-child(2))
-  [class*="__Rows"]
-  > :is([class$="__Row"], [class*="__Row "]) {
+.Centre,
+.Right,
+.Initiative {
   min-height: 0;
-  overflow: hidden;
+}
+
+.Actions.Actions {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.Actions > .Content {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.Actions > :not(.Content):not(:global(.nf)) {
+  flex: none;
 }

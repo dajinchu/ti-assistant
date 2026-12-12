@@ -52,41 +52,42 @@ button.OpponentRow {
 }
 
 // ===== Neon: a combat in progress =====
+// One compact block: type and clock on top, attacker and defender down the
+// left, Combat Helper and End Combat beside them on the right.
 .Active {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.45rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(6.5rem, auto);
+  align-items: center;
+  gap: 0.25rem 0.6rem;
   width: 100%;
   min-width: 0;
   text-align: left;
 }
 
+.Versus,
+.ActiveButtons {
+  display: contents;
+}
+
 .ActiveType {
   @include neon.tab;
+  grid-area: 1 / 1;
   font-size: 0.62rem;
   color: var(--hue-frame);
   text-shadow: 0 0 0.55rem color-mix(in srgb, var(--hue-frame) 60%, transparent);
 }
 
-// Attacker over defender, each marked with its side colour; the combat
-// clock on the right.
-.Versus {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto auto;
-  align-items: center;
-  gap: 0.3rem 0.75rem;
+// Attacker over defender, each marked with its side colour.
+.Versus > .Participant {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
   font-size: 0.95rem;
   font-weight: 700;
 }
 
-.Versus > .Participant {
-  min-width: 0;
-}
-
 .Versus > .Participant ~ .Participant {
-  grid-row: 2;
+  grid-row: 3;
 }
 
 .Vs {
@@ -94,35 +95,37 @@ button.OpponentRow {
 }
 
 .ActiveTime {
-  grid-column: 2;
-  grid-row: 1 / span 2;
+  grid-area: 1 / 2;
+  justify-self: end;
 }
 
 .ActiveTime * {
   width: auto !important;
   font-family: var(--numeral-font) !important;
-  font-size: 1.2rem !important;
+  font-size: 1.1rem !important;
   color: var(--neon-ink);
   text-shadow: 0 0 0.55rem color-mix(in srgb, var(--hue-frame) 60%, transparent);
 }
 
-// Side by side when there is room, stacked in a narrow tile.
-.ActiveButtons {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr));
-  gap: 0.4rem;
+.ActiveButtons > .Helper {
+  grid-area: 2 / 2;
+}
+
+.ActiveButtons > .End {
+  grid-area: 3 / 2;
 }
 
 .ActiveButtons button {
   justify-content: center;
-  min-height: 2.4rem;
+  min-height: 1.85rem;
+  padding: 0.15rem 0.6rem;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
   font-family: var(--main-font);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   min-width: 0;
   text-align: center;
@@ -142,4 +145,58 @@ button.OpponentRow {
 
 .ActiveButtons button.End:not(:disabled):hover {
   border-color: var(--neon-ink);
+}
+
+// ===== Neon: a finished combat, one line =====
+.Finished {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-width: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.Finished > .Participant {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+// The line is short: the player's name stands for the side when there is one.
+.Finished > .Participant [class*="__Player"] ~ [class*="__Dot"],
+.Finished > .Participant [class*="__Player"] ~ [class*="__Faction"] {
+  display: none;
+}
+
+.Finished > .Participant [class*="__Player"] {
+  max-width: none;
+}
+
+.FinishedType {
+  @include neon.tab;
+  flex: none;
+  font-size: 0.62rem;
+  color: var(--hue-frame);
+}
+
+.FinishedVs {
+  flex: none;
+  color: var(--dimmed-text);
+  font-size: 0.7rem;
+}
+
+.FinishedTime {
+  flex: none;
+  margin-left: auto;
+}
+
+.FinishedTime * {
+  width: auto !important;
+  font-family: var(--numeral-font) !important;
+  font-size: 0.85rem !important;
+  color: var(--neon-ink);
 }
