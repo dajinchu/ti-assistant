@@ -165,8 +165,11 @@ export function SheetFrame({
         aria-modal="true"
         onClick={(e) => e.stopPropagation()}
       >
+        <span className="nf" aria-hidden>
+          <i />
+        </span>
         <div className={styles.Header}>
-          <div className={styles.Title}>{title}</div>
+          <div className={`nfTab ${styles.Title}`}>{title}</div>
           <button
             type="button"
             className={styles.Close}

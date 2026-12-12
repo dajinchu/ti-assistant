@@ -9,7 +9,7 @@ interface TimerDisplayProps {
   style?: CSSProperties;
 }
 
-// Always the body font with tabular numerals so digits do not jump around as the
+// Always the monospaced readout font, so digits do not jump around as the
 // time changes.
 export default function TimerDisplay({
   time,
@@ -33,9 +33,9 @@ export default function TimerDisplay({
     justifyContent: "center",
     whiteSpace: "nowrap",
     lineHeight: 1,
-    fontWeight: 700,
     ...style,
-    fontFamily: "var(--primary-font)",
+    fontFamily: "var(--numeral-font)",
+    fontWeight: 500,
     fontVariantNumeric: "tabular-nums lining-nums",
     fontFeatureSettings: '"tnum" 1, "lnum" 1',
   };
@@ -50,11 +50,15 @@ export default function TimerDisplay({
             position: "absolute",
             bottom: "100%",
             left: 0,
-            marginBottom: "0.1rem",
-            fontSize: "0.75rem",
-            fontWeight: 600,
+            marginBottom: "0.2rem",
+            fontFamily: "var(--tab-font)",
+            fontSize: "0.6rem",
+            fontWeight: 700,
             lineHeight: 1,
-            letterSpacing: 0,
+            letterSpacing: "0.16em",
+            textTransform: "uppercase",
+            whiteSpace: "nowrap",
+            color: "var(--muted-text)",
           }}
         >
           {label}

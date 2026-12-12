@@ -46,8 +46,11 @@ export default function LabeledDiv({
   return (
     <div className={`${styles.LabeledDiv} ${className ?? ""}`} style={divStyle}>
       {blur ? <div className={styles.blurBox}></div> : null}
+      <span className="nf" aria-hidden>
+        <i />
+      </span>
       <div
-        className={`${styles.label} ${styles.left}`}
+        className={`${styles.label} ${styles.left} nfTab`}
         style={{
           maxWidth: opts.fixedWidth ? `calc(100% - ${rem(14)})` : undefined,
         }}
@@ -55,7 +58,9 @@ export default function LabeledDiv({
         {label}
       </div>
       {!!rightLabel ? (
-        <div className={`${styles.label} ${styles.right}`}>{rightLabel}</div>
+        <div className={`${styles.label} ${styles.right} nfTab`}>
+          {rightLabel}
+        </div>
       ) : null}
       <div className={styles.hiddenLabel}>
         <div>{label}</div>

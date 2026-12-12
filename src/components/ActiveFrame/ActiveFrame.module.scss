@@ -89,7 +89,7 @@
 
 .Name {
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   font-stretch: 120%;
   line-height: 1;
   text-transform: uppercase;
@@ -117,7 +117,7 @@
   font-weight: 700;
   background-color: var(--panel-4);
   color: var(--foreground-color);
-  border-radius: 0.125rem;
+  border-radius: 0;
 }
 
 .Times {
@@ -129,7 +129,7 @@
 
 .Time {
   font-size: 3rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
 }
 
@@ -238,9 +238,65 @@
   display: inline-block;
   margin-left: 0.5rem;
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: 500;
   text-transform: none;
   letter-spacing: 0;
   vertical-align: middle;
   color: var(--dimmed-text);
+}
+
+// ===== Neon =====
+// The frame is the global .nf layer in the player's colour; the old ivory
+// chamfer layers are cleared.
+.Frame {
+  --wc: var(--fc, var(--neon-pink));
+  padding: 0;
+}
+
+.Frame::before,
+.Inner::before {
+  background-color: transparent;
+}
+
+.Inner {
+  z-index: 1;
+}
+
+// The band becomes a short glowing tick inside the top edge.
+.Band {
+  height: 0.2rem;
+  margin: 0.7rem 0 0 calc(var(--inner-chamfer) + 0.6rem);
+  width: 30%;
+  clip-path: none;
+  box-shadow: 0 0 0.6rem var(--fc);
+}
+
+.Name {
+  font-weight: 700;
+  font-stretch: normal;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--fc) 60%, transparent);
+}
+
+.Tag {
+  background-color: transparent;
+  border: 1px solid var(--neon-line);
+  border-radius: 0;
+  font-family: var(--tab-font);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.Time {
+  font-family: var(--numeral-font);
+  font-weight: 500;
+  color: var(--neon-pink);
+  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-pink) 60%, transparent);
+}
+
+.SubTime {
+  font-family: var(--numeral-font);
+  font-weight: 500;
+  color: var(--neon-dim);
 }

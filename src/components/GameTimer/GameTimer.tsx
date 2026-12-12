@@ -1,5 +1,5 @@
 import { use, useEffect } from "react";
-import { FormattedMessage } from "react-intl";
+import { FormattedMessage, useIntl } from "react-intl";
 import { TimerContext } from "../../context/contexts";
 import { useGameId, useTimers, useViewOnly } from "../../context/dataHooks";
 import { usePhase } from "../../context/stateDataHooks";
@@ -8,6 +8,7 @@ import { rem } from "../../util/util";
 import TimerDisplay from "../TimerDisplay/TimerDisplay";
 import TurnTimer from "../TurnTimer/TurnTimer";
 import styles from "./GameTimer.module.scss";
+import { PauseSVG, PlaySVG } from "../../icons/ui/Pause";
 
 // Counts the game clock on this device. Every open device counts; the timers
 // listener merges them by taking the larger value, so they stay in step
@@ -60,7 +61,7 @@ export default function GameTimer({ frozen = false }) {
           style={{
             fontSize: rem(28),
             fontFamily: "var(--primary-font)",
-            fontWeight: 800,
+            fontWeight: 700,
             letterSpacing: "-0.01em",
           }}
         />
@@ -95,5 +96,45 @@ export default function GameTimer({ frozen = false }) {
       {/* Mounted for the turn alerts; the time is shown in each phase body. */}
       {!frozen ? <TurnTimer gameTime={gameTimer} hidden /> : null}
     </div>
+  );
+}
+
+// Icon-only pause / resume, for the TV header's Sys window.
+export function PauseIconButton() {
+  const gameId = useGameId();
+  const setGlobalPause = useSetGlobalPause();
+  const timers = useTimers();
+  const viewOnly = useViewOnly();
+  const intl = useIntl();
+  if (viewOnly) {
+    return null;
+  }
+  const paused = timers.paused;
+  const label = paused
+    ? intl.formatMessage({
+        id: "dNmJ1r",
+        description: "Text shown on a button that will unpause the game.",
+        defaultMessage: "Unpause",
+      })
+    : intl.formatMessage({
+        id: "COzTbT",
+        description: "Text shown on a button that will pause the game.",
+        defaultMessage: "Pause",
+      });
+  return (
+    <button
+      className={styles.PauseIcon}
+      title={label}
+      aria-label={label}
+      aria-pressed={!!paused}
+      onClick={() => setGlobalPause(gameId, !paused)}
+    >
+      <span
+        style={{ display: "inline-flex", width: 14, height: 14 }}
+        aria-hidden="true"
+      >
+        {paused ? <PlaySVG /> : <PauseSVG />}
+      </span>
+    </button>
   );
 }

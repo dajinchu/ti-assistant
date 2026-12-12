@@ -14,14 +14,14 @@
 
 .MiniNumber {
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 19px;
   fill: var(--ctx);
 }
 
 .BackNumber {
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   fill: var(--passed-text);
 }
 
@@ -49,8 +49,44 @@
   background-color: var(--cc);
   color: var(--ctx);
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1rem;
   line-height: 1;
-  clip-path: polygon(0 0, calc(100% - 0.4rem) 0, 100% 0.4rem, 100% 100%, 0 100%);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 0.4rem) 0,
+    100% 0.4rem,
+    100% 100%,
+    0 100%
+  );
+}
+
+// ===== Neon =====
+.Mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--numeral-font);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--cc);
+  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--cc) 60%, transparent);
+}
+
+.Mini.dim {
+  color: color-mix(in srgb, var(--cc) 35%, #3a3a5a);
+  text-shadow: none;
+}
+
+.NumberTag {
+  width: auto;
+  height: auto;
+  min-width: 0.9rem;
+  background-color: transparent;
+  color: var(--cc);
+  font-family: var(--numeral-font);
+  font-weight: 500;
+  font-size: 1.15em;
+  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--cc) 60%, transparent);
+  clip-path: none;
 }

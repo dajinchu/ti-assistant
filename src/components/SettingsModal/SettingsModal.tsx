@@ -25,6 +25,7 @@ import NumberInput from "../NumberInput/NumberInput";
 import TechIcon from "../TechIcon/TechIcon";
 import AppPreferences from "./AppPreferences";
 import TurnAlertSettings from "./TurnAlertSettings";
+import styles from "./SettingsModal.module.scss";
 import { DummyTechTree } from "../TechTree/TechTree";
 
 export default function SettingsModal() {
@@ -37,17 +38,7 @@ export default function SettingsModal() {
       }}
     >
       <div className="flexRow centered extraLargeFont">
-        <div
-          style={{
-            backgroundColor: "var(--panel-2, var(--background-color))",
-            borderBottom: "3px solid var(--ivory, var(--hidden-border))",
-            padding: `${rem(4)} ${rem(24)}`,
-            textTransform: "uppercase",
-            letterSpacing: "0.08em",
-            fontWeight: 800,
-            width: "min-content",
-          }}
-        >
+        <div className={styles.Title}>
           <FormattedMessage
             id="iL4f7y"
             description="Title for a section about changing settings."
@@ -137,44 +128,18 @@ function SettingsModalContent() {
         ) : null}
       </ChipGroup>
 
-      <div
-        className="flexColumn"
-        style={{
-          zIndex: 1,
-          width: "fit-content",
-          backgroundColor: "var(--background-color)",
-          borderRadius: rem(4),
-          border: `${rem(1)} solid var(--hidden-border)`,
-          padding: rem(8),
-        }}
-      >
+      <div className={`flexColumn ${styles.Panel}`}>
+        <span className="nf" aria-hidden>
+          <i />
+        </span>
         {selectedTab === "DISPLAY SETTINGS" ? (
           <>
-            Display Settings
             <div style={{ width: "fit-content", scale: 1 }}>
               <DummyFactionSummary settings={localSettings} />
             </div>
             <div style={{ width: "fit-content" }}>
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: rem(4),
-                  padding: rem(8),
-                  backgroundColor: "var(--panel-2)",
-                  borderRadius: rem(3),
-                }}
-              >
-                <div
-                  style={{
-                    fontFamily: "var(--main-font)",
-                    fontWeight: 800,
-                    fontSize: rem(11),
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    color: "var(--muted-text)",
-                  }}
-                >
+              <div className={styles.Group}>
+                <div className={styles.OptLabel}>
                   Tech Summary
                 </div>
                 <ChipGroup>
@@ -280,11 +245,10 @@ function SettingsModalContent() {
             </div>
             <div className="flexRow">
               <div>
-                Left:
+                <div className={styles.OptLabel}>Left</div>
                 <ChipGroup
                   style={{
                     flexDirection: "column",
-                    borderRadius: "0.6em",
                     gap: "0.125em",
                   }}
                 >
@@ -321,11 +285,10 @@ function SettingsModalContent() {
                 </ChipGroup>
               </div>
               <div>
-                Center:
+                <div className={styles.OptLabel}>Center</div>
                 <ChipGroup
                   style={{
                     flexDirection: "column",
-                    borderRadius: "0.6em",
                     gap: "0.125em",
                   }}
                 >
@@ -364,11 +327,10 @@ function SettingsModalContent() {
                 </ChipGroup>
               </div>
               <div>
-                Right:
+                <div className={styles.OptLabel}>Right</div>
                 <ChipGroup
                   style={{
                     flexDirection: "column",
-                    borderRadius: "0.6em",
                     gap: "0.125em",
                   }}
                 >
@@ -407,11 +369,10 @@ function SettingsModalContent() {
                 </ChipGroup>
               </div>
               <div>
-                Left Label:
+                <div className={styles.OptLabel}>Left Label</div>
                 <ChipGroup
                   style={{
                     flexDirection: "column",
-                    borderRadius: "0.6em",
                     gap: "0.125em",
                   }}
                 >
@@ -444,11 +405,10 @@ function SettingsModalContent() {
                 </ChipGroup>
               </div>
               <div>
-                Right Label:{" "}
+                <div className={styles.OptLabel}>Right Label</div>
                 <ChipGroup
                   style={{
                     flexDirection: "column",
-                    borderRadius: "0.6em",
                     gap: "0.125em",
                   }}
                 >

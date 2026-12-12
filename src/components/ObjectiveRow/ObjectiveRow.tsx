@@ -129,7 +129,7 @@ export default function ObjectiveRow({
               width: "100%",
               fontFamily: "var(--primary-font)",
               fontSize: em(14),
-              fontWeight: 400,
+              fontWeight: 500,
               textAlign: "left",
               lineHeight: 1.25,
               paddingBottom: em(2),
@@ -176,7 +176,7 @@ export default function ObjectiveRow({
                         alignItems: "center",
                         fontWeight: "bold",
                         justifyContent: "center",
-                        borderRadius: rem(16),
+                        borderRadius: 0,
                         boxShadow: `${"1px"} ${"1px"} ${"4px"} black`,
                       }}
                       onClick={

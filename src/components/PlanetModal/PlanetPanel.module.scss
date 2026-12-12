@@ -1,3 +1,4 @@
+@use "../../styles/neon";
 .planetColumn {
   display: flex;
   flex-direction: column;
@@ -6,7 +7,7 @@
 
   width: 100%;
   background-color: var(--background-color);
-  border-radius: 0.25rem;
+  border-radius: 0;
   padding: 0.25rem 0;
   gap: 0.25rem;
   height: 100%;
@@ -203,4 +204,20 @@
   .collapsiblePlanetColumn:has(:global(.hoverParent.hover)) {
     overflow: visible;
   }
+}
+
+// ===== Neon: each faction's planets sit in a window frame in its colour =====
+.planetColumn.planetColumn {
+  @include neon.frame(var(--color), 0.6rem);
+  background-color: color-mix(
+    in srgb,
+    var(--background-color) 94%,
+    transparent
+  );
+  padding: 0.5rem 0.25rem;
+}
+
+.planetColumn.planetColumn > * {
+  position: relative;
+  z-index: 1;
 }

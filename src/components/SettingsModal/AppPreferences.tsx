@@ -4,11 +4,9 @@ import Cookies from "js-cookie";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { use, useEffect, useState } from "react";
-import { ModalContext } from "../../context/contexts";
+import { ModalContext, SettingsContext } from "../../context/contexts";
 import { FormattedMessage, useIntl } from "react-intl";
 import { InstallAppIcon } from "../InstallPrompt/icons";
-import DarkModeSVG from "../../icons/ui/DarkModeSVG";
-import LightModeSVG from "../../icons/ui/LightMode";
 import { setInstallSheetOpen, useInstallKind } from "../../util/install";
 import { rem } from "../../util/util";
 import Chip from "../Chip/Chip";
@@ -38,16 +36,15 @@ function Row({
         flexDirection: "column",
         gap: rem(4),
         padding: rem(8),
-        backgroundColor: "var(--panel-2)",
-        borderRadius: rem(3),
+        border: "1px solid var(--neon-line)",
       }}
     >
       <div
         style={{
-          fontFamily: "var(--main-font)",
-          fontWeight: 800,
-          fontSize: rem(11),
-          letterSpacing: "0.08em",
+          fontFamily: "var(--tab-font)",
+          fontWeight: 500,
+          fontSize: rem(10),
+          letterSpacing: "0.14em",
           textTransform: "uppercase",
           color: "var(--muted-text)",
         }}
@@ -116,81 +113,6 @@ function LanguageRow() {
   );
 }
 
-function ThemeRow() {
-  const [theme, setTheme] = useState<string>("dark");
-  useEffect(() => {
-    const w = window as any;
-    setTheme(w.__theme || "dark");
-    w.__onThemeChange = setTheme;
-  }, []);
-  const choose = (next: string) => {
-    (window as any).__setPreferredTheme?.(next);
-    setTheme(next);
-  };
-  return (
-    <Row
-      label={
-        <FormattedMessage
-          id="UEcW6G"
-          description="Label for the light or dark theme setting."
-          defaultMessage="Theme"
-        />
-      }
-    >
-      <ChipGroup>
-        <Chip
-          selected={theme === "light"}
-          toggleFn={() => choose("light")}
-          style={{ height: rem(32) }}
-          fontSize={14}
-        >
-          <span
-            style={{
-              display: "inline-flex",
-              width: rem(18),
-              height: rem(18),
-              marginRight: rem(6),
-              ["--foreground-color" as string]: "currentColor",
-            }}
-            aria-hidden
-          >
-            <LightModeSVG />
-          </span>
-          <FormattedMessage
-            id="eRgell"
-            description="Option to use the light theme."
-            defaultMessage="Light"
-          />
-        </Chip>
-        <Chip
-          selected={theme !== "light"}
-          toggleFn={() => choose("dark")}
-          style={{ height: rem(32) }}
-          fontSize={14}
-        >
-          <span
-            style={{
-              display: "inline-flex",
-              width: rem(18),
-              height: rem(18),
-              marginRight: rem(6),
-              ["--foreground-color" as string]: "currentColor",
-            }}
-            aria-hidden
-          >
-            <DarkModeSVG />
-          </span>
-          <FormattedMessage
-            id="/au2yy"
-            description="Option to use the dark theme."
-            defaultMessage="Dark"
-          />
-        </Chip>
-      </ChipGroup>
-    </Row>
-  );
-}
-
 function InstallRow() {
   const intl = useIntl();
   const { popModal } = use(ModalContext);
@@ -226,6 +148,29 @@ function InstallRow() {
   );
 }
 
+function MapTilesRow() {
+  const { settings, updateSetting } = use(SettingsContext);
+  const mapTiles = settings["map-tiles"] ?? "VECTOR";
+  return (
+    <Row label="Map tiles">
+      <ChipGroup>
+        <Chip
+          selected={mapTiles === "VECTOR"}
+          toggleFn={() => updateSetting("map-tiles", "VECTOR")}
+        >
+          Vector
+        </Chip>
+        <Chip
+          selected={mapTiles === "ARTWORK"}
+          toggleFn={() => updateSetting("map-tiles", "ARTWORK")}
+        >
+          Artwork
+        </Chip>
+      </ChipGroup>
+    </Row>
+  );
+}
+
 // First section of the settings modal: things that belong to the device and
 // not to a game.
 export default function AppPreferences() {
@@ -236,7 +181,7 @@ export default function AppPreferences() {
     >
       <InstallRow />
       <LanguageRow />
-      <ThemeRow />
+      <MapTilesRow />
     </div>
   );
 }

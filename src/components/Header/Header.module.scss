@@ -49,7 +49,7 @@
 
 .PhaseName {
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   font-stretch: 125%;
   font-size: 1.375rem;
   line-height: 1;
@@ -194,5 +194,226 @@
     align-items: center;
     width: 100%;
     padding: 0.25rem 0;
+  }
+}
+
+// ===== Neon =====
+.PhaseName {
+  font-weight: 500;
+  font-stretch: normal;
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+  color: var(--neon-pink);
+  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-pink) 60%, transparent);
+}
+
+.Round {
+  font-family: var(--tab-font);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--neon-dim);
+}
+
+.Round :global(*) {
+  font-family: var(--numeral-font);
+}
+
+// ===== TV band (wide screens): Session · title · [Update] · Sys =====
+.TvBand {
+  display: none;
+}
+
+@media only screen and (min-width: 68.76rem) {
+  // The band replaces the nav bar and the old top bar.
+  .TopBar {
+    display: none;
+  }
+
+  :global(body:has([data-tv-band])) [class*="__NavBar"] {
+    display: none;
+  }
+
+  .TvBand {
+    display: grid;
+    grid-template-columns: 21rem 1fr min(33rem, 30vw) 10.5rem;
+    column-gap: 1.25rem;
+    align-items: stretch;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 7.4rem;
+    padding: 1.35rem 1.25rem 0.65rem;
+    box-sizing: border-box;
+    z-index: 51;
+    background: linear-gradient(var(--background-color) 80%, transparent);
+  }
+
+  .Session,
+  .Sys {
+    position: relative;
+    --wc: var(--hue-frame);
+    display: flex;
+    align-items: center;
+    padding: 0.45rem 1rem 0.45rem 1.1rem;
+    min-width: 0;
+  }
+
+  // The Update window is the footer panel, placed over this column.
+  .TvBand > .Sys {
+    grid-column: 4;
+  }
+
+  .WinTab {
+    position: absolute;
+    left: 1.4rem;
+    top: 0;
+    z-index: 2;
+    color: var(--wc);
+  }
+
+  .SessionRows {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    width: 100%;
+  }
+
+  .SessionRow {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 1.4rem;
+    font-family: var(--numeral-font);
+    font-size: 0.95rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--neon-ink);
+  }
+
+  .SessionRow :global(button) {
+    border-radius: 0;
+    padding: 0.05rem 0.5rem;
+    font-size: 0.95rem;
+    min-height: 0;
+  }
+
+  .SessionKey {
+    width: 4.4rem;
+    flex: none;
+    font-family: var(--numeral-font);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-text);
+  }
+
+  .SessionClock :global([class*="__ClockRow"]) {
+    gap: 0.6rem;
+  }
+
+  .SessionKey::after {
+    content: " :";
+  }
+
+  .SessionVal {
+    font-family: var(--numeral-font);
+  }
+
+  // The game clock row: reuse GameTimer; its own label reads "Game".
+  .SessionClock :global([class*="__ClockLabel"]) {
+    width: 4.4rem;
+    font-family: var(--numeral-font);
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-text);
+  }
+
+  .SessionClock :global([class*="__ClockLabel"])::after {
+    content: " :";
+  }
+
+  .SessionClock :global([class*="__ClockRow"]) > :nth-child(2) {
+    font-size: 1rem !important;
+    font-family: var(--numeral-font) !important;
+    font-weight: 500 !important;
+    width: auto !important;
+  }
+
+  .TvTitle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .TvPhase {
+    font-family: var(--main-font);
+    font-weight: 700;
+    font-size: clamp(1.4rem, 1.9vw, 2.3rem);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--hue-frame);
+    text-shadow:
+      0 0 0.8rem color-mix(in srgb, var(--hue-frame) 70%, transparent),
+      0 0 2rem color-mix(in srgb, var(--hue-frame) 30%, transparent);
+  }
+
+  .TvPhaseTime {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--tab-font);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted-text);
+  }
+
+  .TvPhaseTime::before,
+  .TvPhaseTime::after {
+    content: "";
+    width: 5rem;
+    height: 1px;
+    background: color-mix(in srgb, var(--hue-frame) 55%, transparent);
+  }
+
+  .Diamond {
+    filter: url(#phosphor);
+    width: 0.45rem;
+    height: 0.45rem;
+    border: 1px solid var(--hue-frame);
+    transform: rotate(45deg);
+  }
+
+  .SysButtons {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+    width: 100%;
+  }
+
+  .SysButtons > :global(button),
+  .SysButtons > * > :global(button) {
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+    border-radius: 0 !important;
+    border: var(--beam) solid
+      color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent) !important;
+    color: var(--hue-act);
   }
 }

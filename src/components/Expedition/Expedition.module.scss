@@ -16,7 +16,7 @@
   height: var(--height);
 
   color: #72d4f7;
-  text-shadow: 0 0 4px #72d4f7;
+  text-shadow: 0 0 4px #72d4f7; // neon-ok: legibility halo
 
   line-height: var(--height);
   font-size: var(--height);
@@ -30,7 +30,7 @@
 .InfluenceIcon.Faded,
 .ResourcesIcon.Faded {
   color: var(--passed-text);
-  text-shadow: 0 0 4px var(--passed-text);
+  text-shadow: 0 0 4px var(--passed-text); // neon-ok: legibility halo
 }
 
 .InfluenceText {
@@ -51,7 +51,7 @@
   height: var(--height);
 
   color: var(--gold-text);
-  text-shadow: 0 0 4px #fad54d;
+  text-shadow: 0 0 4px #fad54d; // neon-ok: legibility halo
 
   line-height: var(--height);
   font-size: calc(var(--height) * 0.7);

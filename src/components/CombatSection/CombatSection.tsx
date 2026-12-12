@@ -81,25 +81,23 @@ export default function CombatSection({
           <FinishedCombat key={index} combat={combat} />
         ))}
         {activeCombat ? (
-          <div
-            className="flexColumn"
-            style={{ gap: rem(4), alignItems: "flex-start" }}
-          >
-            <CombatTypeName type={activeCombat.type} />
-            <div
-              className="flexRow"
-              style={{ gap: rem(12), justifyContent: "flex-start" }}
-            >
+          <div className={styles.Active}>
+            <span className={styles.ActiveType}>
+              <CombatTypeName type={activeCombat.type} />
+            </span>
+            <div className={styles.Versus}>
               <CombatParticipant factionId={activeCombat.attacker} />
-              vs
+              <span className={styles.Vs}>vs</span>
               <CombatParticipant factionId={activeCombat.defender} />
-              <CombatDuration combat={activeCombat} />
+              <span className={styles.ActiveTime}>
+                <CombatDuration combat={activeCombat} />
+              </span>
             </div>
-            <div
-              className="flexRow"
-              style={{ gap: rem(8), justifyContent: "flex-start" }}
-            >
-              <button onClick={() => openModal(<CombatHelper />)}>
+            <div className={styles.ActiveButtons}>
+              <button
+                className={styles.Helper}
+                onClick={() => openModal(<CombatHelper />)}
+              >
                 <FormattedMessage
                   id="ajKJpO"
                   description="Text on a button that opens the combat helper."
@@ -107,6 +105,7 @@ export default function CombatSection({
                 />
               </button>
               <button
+                className={styles.End}
                 disabled={viewOnly}
                 onClick={() =>
                   dataUpdate(

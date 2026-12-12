@@ -55,9 +55,11 @@ export function useDisplayedTurnTime() {
   if (!settings["show-turn-timer"] || !hasTurn) {
     return undefined;
   }
+  const state = getTurnAlertState(turnTime, settings);
   return {
     time: turnTime,
-    color: ALERT_COLORS[getTurnAlertState(turnTime, settings)],
+    color: ALERT_COLORS[state],
+    state,
   };
 }
 

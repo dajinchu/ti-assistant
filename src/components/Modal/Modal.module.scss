@@ -15,8 +15,12 @@
   justify-content: center;
   color: var(--foreground-color);
 
-  backdrop-filter: blur(0.5rem);
-  background-color: rgba(2, 3, 4, 0.55);
+  backdrop-filter: none;
+  background-color: color-mix(
+    in srgb,
+    var(--background-color) 97%,
+    transparent
+  );
 }
 
 .Overlay {
@@ -102,7 +106,7 @@
   @include main-font;
   text-align: center;
   font-size: 2.5rem;
-  font-weight: 800;
+  font-weight: 700;
   font-stretch: 112%;
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -191,4 +195,73 @@
 
 :global(.hoverInfo):has(.Modal.shown) {
   clip-path: polygon(-1000% -1000%, -1000% 1000%, 1000% 1000%, 1000% -1000%);
+}
+
+// ===== Neon: modals are HUD windows =====
+// Chamfered fill (the .nf frame's shape) behind a .nf frame, a glowing
+// title with no header bar.
+.ModalContent .Content {
+  --wc: var(--neon-cyan);
+  --local-background: var(--background-color);
+}
+
+.ModalContent .Content::before {
+  background-color: var(--background-color);
+  clip-path: polygon(
+    0.9rem 0,
+    calc(100% - 3.75rem) 0,
+    calc(100% - 3.2rem) 0.45rem,
+    calc(100% - 1.3rem) 0.45rem,
+    calc(100% - 0.85rem) 0,
+    100% 0,
+    100% calc(100% - 0.9rem),
+    calc(100% - 0.9rem) 100%,
+    0 100%,
+    0 0.9rem
+  );
+  box-shadow: none;
+}
+
+.ModalContent .Content > :global(.nf) {
+  z-index: 0;
+}
+
+.ModalContent .Header,
+.ModalContent .Body {
+  position: relative;
+  z-index: 1;
+}
+
+.ModalContent .Header {
+  padding: 0.9rem 2.5rem 0.35rem;
+  background-color: transparent;
+  clip-path: none;
+}
+
+.ModalContent .Title {
+  font-family: var(--main-font);
+  font-weight: 700;
+  font-stretch: normal;
+  letter-spacing: 0.14em;
+  color: var(--neon-ink);
+  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+}
+
+.ModalContent .Body {
+  padding: 0 0.6rem 0.6rem;
+}
+
+@media (max-width: 700px) {
+  .ModalContent.FullScreenOnMobile .Content::before {
+    clip-path: none;
+  }
+
+  .ModalContent.FullScreenOnMobile .Content > :global(.nf) {
+    display: none;
+  }
+
+  .ModalContent.FullScreenOnMobile .Header {
+    padding: 0.6rem 3rem 0.35rem;
+    border-bottom: 1px solid var(--neon-line);
+  }
 }

@@ -1,0 +1,76 @@
+@use "../../styles/neon";
+
+// DESIGN.md §5: score tracks are beam-edged cells, scored cells hatched.
+.Track {
+  filter: url(#phosphor);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12rem;
+}
+
+.Track > i {
+  flex: none;
+  width: 0.68rem;
+  height: 1rem;
+  box-sizing: border-box;
+  border: var(--beam) solid color-mix(in srgb, var(--fc) 35%, transparent);
+}
+
+.Track > i.on {
+  border-color: var(--fc);
+  @include neon.raster(var(--fc), 85%, 3.5px);
+  box-shadow: 0 0 0.35rem color-mix(in srgb, var(--fc) 60%, transparent);
+}
+
+.Num {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2rem;
+  font-family: var(--numeral-font);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--fc);
+}
+
+.Num > small {
+  @include neon.tab;
+  font-size: 0.7rem;
+  color: var(--muted-text);
+}
+
+// Just scored: the cell's edge flares white and its hatching sweeps up from
+// the bottom; the numeral flashes. Decorative, so off with reduced motion.
+@media (prefers-reduced-motion: no-preference) {
+  .Track > i.fresh {
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    animation: cellFill 0.9s calc(var(--n, 0) * 0.18s)
+      cubic-bezier(0.3, 0, 0.2, 1) both;
+  }
+
+  .Num.fresh {
+    animation: numFlash 1.2s ease-out both;
+  }
+}
+
+// Flare by brightness, not colour: Chrome interpolates #fff → oklch faction
+// colours through garbage hues.
+@keyframes cellFill {
+  0% {
+    background-size: 100% 0%;
+    filter: brightness(3) saturate(0.3);
+    box-shadow: 0 0 1.2rem var(--fc);
+  }
+  55% {
+    background-size: 100% 100%;
+    filter: brightness(2);
+    box-shadow: 0 0 1rem var(--fc);
+  }
+}
+
+@keyframes numFlash {
+  0% {
+    filter: brightness(2.4) saturate(0.4);
+  }
+}

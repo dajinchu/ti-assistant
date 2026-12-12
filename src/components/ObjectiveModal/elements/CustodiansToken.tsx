@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { useViewOnly } from "../../../context/dataHooks";
 import { useFactionColors } from "../../../context/factionDataHooks";
 import { useOrderedFactionIds } from "../../../context/gameDataHooks";
@@ -7,6 +6,7 @@ import { useDataUpdate } from "../../../util/api/dataUpdate";
 import { Events } from "../../../util/api/events";
 import { rem } from "../../../util/util";
 import FactionSelectRadialMenu from "../../FactionSelectRadialMenu/FactionSelectRadialMenu";
+import CustodiansSVG from "../../../icons/ui/Custodians";
 
 export default function CustodiansToken() {
   const dataUpdate = useDataUpdate();
@@ -26,13 +26,7 @@ export default function CustodiansToken() {
         height: rem(72),
       }}
     >
-      <Image
-        sizes={rem(144)}
-        src={`/images/custodians.png`}
-        alt={`Custodians Token`}
-        fill
-        style={{ objectFit: "contain" }}
-      />
+      <CustodiansSVG />
       <div
         className="flexRow"
         style={{

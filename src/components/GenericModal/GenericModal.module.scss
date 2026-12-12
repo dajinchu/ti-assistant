@@ -10,8 +10,12 @@
   flex-direction: column;
   align-items: center;
   color: var(--foreground-color);
-  backdrop-filter: blur(0.5rem);
-  background-color: rgba(2, 3, 4, 0.55);
+  backdrop-filter: none;
+  background-color: color-mix(
+    in srgb,
+    var(--background-color) 97%,
+    transparent
+  );
 }
 
 .Modal .Content {
@@ -63,12 +67,12 @@
 
 .Modal .Title {
   background-color: var(--panel-2);
-  border-radius: 0.25rem;
+  border-radius: 0;
   padding: 0.25rem 2rem;
   text-align: center;
   flex-basis: 100%;
   font-size: 2.5rem;
-  font-weight: 800;
+  font-weight: 700;
   font-stretch: 112%;
   text-transform: uppercase;
 }
@@ -87,4 +91,20 @@
     left: 0.5rem;
     top: 0.5rem;
   }
+}
+
+// ===== Neon close button: an outlined square, like the picker sheet's =====
+.Modal .Button.Button {
+  z-index: 2;
+  border-radius: 0;
+  width: 2.4rem;
+  background-color: var(--background-color);
+  border: var(--beam) solid color-mix(in srgb, var(--hue-act) 50%, transparent);
+  box-shadow: none;
+  color: var(--hue-act);
+}
+
+.Modal .Button.Button:hover {
+  border-color: var(--hue-act);
+  box-shadow: 0 0 0.5rem color-mix(in srgb, var(--hue-act) 50%, transparent);
 }

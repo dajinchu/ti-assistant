@@ -172,7 +172,7 @@ export default function PlanetRow({
               position: "absolute",
               color: claimedColor?.color,
               backgroundColor: "var(--background-color)",
-              borderRadius: rem(5),
+              borderRadius: 0,
               border: `${"1px"} solid ${claimedColor?.border}`,
               padding: `0 ${rem(4)}`,
               fontSize: rem(12),

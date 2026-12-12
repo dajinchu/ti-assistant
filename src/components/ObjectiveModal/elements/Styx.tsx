@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { useOptions, useViewOnly } from "../../../context/dataHooks";
 import { useAllFactionColors } from "../../../context/factionDataHooks";
 import { useOrderedFactionIds } from "../../../context/gameDataHooks";
@@ -7,6 +6,7 @@ import { useDataUpdate } from "../../../util/api/dataUpdate";
 import { Events } from "../../../util/api/events";
 import { rem } from "../../../util/util";
 import FactionSelectRadialMenu from "../../FactionSelectRadialMenu/FactionSelectRadialMenu";
+import StyxSVG from "../../../icons/ui/Styx";
 
 export default function Styx() {
   const dataUpdate = useDataUpdate();
@@ -32,14 +32,7 @@ export default function Styx() {
         height: rem(72),
       }}
     >
-      <Image
-        sizes={rem(144)}
-        // TODO: Replace with higher quality image of Styx.
-        src={`/images/styx.png`}
-        alt={`Styx`}
-        fill
-        style={{ objectFit: "contain" }}
-      />
+      <StyxSVG />
       <div
         className="flexRow"
         style={{

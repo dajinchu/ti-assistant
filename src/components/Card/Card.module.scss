@@ -9,7 +9,7 @@
   --local-background: var(--disabled-bg);
   // --background-color: var(--disabled-bg);
 
-  border-radius: 0.1875rem;
+  border-radius: 0;
   width: 100%;
 }
 
@@ -49,4 +49,30 @@
 .Card .Icon {
   // Reset font size to ensure icons are all the same size.
   font-size: 1rem;
+}
+
+// Neon: a window frame (.nf child) instead of a filled box.
+.Card {
+  --wc: var(--hue-frame);
+  background-color: transparent;
+  --local-background: transparent;
+  border: 0 !important;
+  border-radius: 0;
+  padding: 0.95rem 0.75rem 0.6rem;
+}
+.Card .Card {
+  --wc: var(--hue-frame);
+  background-color: transparent;
+}
+.Card > label,
+.CardBody {
+  position: relative;
+  z-index: 1;
+}
+.Card > label {
+  font-family: var(--tab-font);
+  font-weight: 500;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }

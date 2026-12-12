@@ -1,0 +1,105 @@
+@use "../../styles/neon";
+
+.Chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr));
+  gap: 0.3rem;
+  width: 100%;
+}
+
+button.Chip {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem;
+  border: var(--beam) solid color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+
+button.Chip > :first-child {
+  flex: none;
+}
+
+.Names {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.1;
+}
+
+.Name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--main-font);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--fc);
+}
+
+.Short,
+.Note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  @include neon.tab;
+  font-size: 0.55rem;
+  color: var(--muted-text);
+}
+
+.Note {
+  color: var(--neon-gold);
+}
+
+button.Chip:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--neon-cyan) 60%, var(--neon-line));
+}
+
+// Chosen: the mode-tab treatment, a cyan double outline and a ▸ marker.
+button.Chip.selected {
+  @include neon.selected;
+  padding-left: 1.1rem;
+}
+
+button.Chip.selected::before {
+  content: "▸";
+  position: absolute;
+  left: 0.35rem;
+  font-size: 0.6rem;
+  color: var(--neon-cyan);
+}
+
+button.Chip.selected .Name {
+  color: var(--fc);
+  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--fc) 60%, transparent);
+}
+
+button.Chip:disabled {
+  cursor: default;
+}
+
+button.Chip:disabled > :first-child,
+button.Chip:disabled .Name {
+  opacity: 0.4;
+}
+
+@media only screen and (min-width: 68.76rem) {
+  .Chips {
+    grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr));
+  }
+
+  button.Chip {
+    min-height: 2.4rem;
+  }
+
+  .Name {
+    font-size: 0.85rem;
+  }
+}

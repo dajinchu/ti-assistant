@@ -4,6 +4,7 @@ import { playChime, playTick, playTimeUp } from "../../util/turnAlertSounds";
 import { rem } from "../../util/util";
 import NumberInput from "../NumberInput/NumberInput";
 import Toggle from "../Toggle/Toggle";
+import styles from "./SettingsModal.module.scss";
 
 type UpdateSetting = <T extends keyof Settings>(
   setting: T,
@@ -50,7 +51,7 @@ export default function TurnAlertSettings({
 
   return (
     <>
-      Turn Alerts
+      <div className={styles.OptLabel}>Turn Alerts</div>
       <div
         style={{
           display: "grid",
@@ -133,16 +134,7 @@ export default function TurnAlertSettings({
           {volume}%
         </div>
       </div>
-      <div
-        style={{
-          fontSize: rem(12),
-          color: "var(--muted-text)",
-          maxWidth: rem(360),
-        }}
-      >
-        This device only. Alerts play during Strategy and Action phase turns,
-        but not while secondaries are resolved or the game is paused.
-      </div>
+      <div className={styles.OptLabel}>This device only</div>
     </>
   );
 }

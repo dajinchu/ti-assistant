@@ -35,57 +35,82 @@ export default async function Page({ params }: PageProps<"/[locale]">) {
             description: "More info on the home page for TI Assistant.",
           })}
         </p>
-        <ResumeGame prevGameId={prevGameId} />
-        <Link href={"/setup"} className={`primary ${styles.NewGame}`}>
-          {intl.formatMessage({
-            id: "+HPhsr",
-            defaultMessage: "New Game",
-            description: "A button that will start a new game.",
-          })}
-        </Link>
-        <JoinGame />
-        <hr className={styles.Divider} />
-        <div className={styles.OtherLinks}>
-          <Link href={"/archive"} className="outline">
-            <span className={styles.Icon}>
-              <ArchiveSVG />
-            </span>
+        <div className={`${styles.Window} ${styles.Play}`}>
+          <span className="nf" aria-hidden>
+            <i />
+          </span>
+          <div className="nfTab">
             {intl.formatMessage({
-              id: "zOtJ5A",
-              defaultMessage: "Archive",
-              description: "A button that will open the archive page.",
+              id: "neonHomePlay",
+              defaultMessage: "Play",
+              description:
+                "Tab title of the home page window with new, resume and join game.",
+            })}
+          </div>
+          <ResumeGame prevGameId={prevGameId} />
+          <Link href={"/setup"} className={`primary ${styles.NewGame}`}>
+            {intl.formatMessage({
+              id: "+HPhsr",
+              defaultMessage: "New Game",
+              description: "A button that will start a new game.",
             })}
           </Link>
-          <Link href={"/stats"} className="outline">
-            <span className={styles.Icon}>
-              <StatsSVG />
-            </span>
+          <JoinGame />
+        </div>
+        <div className={`${styles.Window} ${styles.More}`}>
+          <span className="nf" aria-hidden>
+            <i />
+          </span>
+          <div className="nfTab">
             {intl.formatMessage({
-              id: "aO0PYJ",
-              defaultMessage: "Stats",
-              description: "A button that will open the statistics page.",
+              id: "neonHomeMore",
+              defaultMessage: "More",
+              description:
+                "Tab title of the home page window with archive, stats, map builder and supporters links.",
             })}
-          </Link>
-          <Link href={"/map-builder"} className="outline">
-            <span className={styles.Icon}>
-              <MapBuilderSVG />
-            </span>
-            {intl.formatMessage({
-              id: "OAXWRP",
-              defaultMessage: "Map Builder",
-              description: "A button that will open the map builder.",
-            })}
-          </Link>
-          <Link href={`/supporters`} className="outline">
-            <span className={styles.Icon}>
-              <HeartSVG />
-            </span>
-            {intl.formatMessage({
-              id: "4Z//RZ",
-              defaultMessage: "Supporters",
-              description: "A button that will open the supporters page.",
-            })}
-          </Link>
+          </div>
+          <div className={styles.OtherLinks}>
+            <Link href={"/archive"} className="outline">
+              <span className={styles.Icon}>
+                <ArchiveSVG />
+              </span>
+              {intl.formatMessage({
+                id: "zOtJ5A",
+                defaultMessage: "Archive",
+                description: "A button that will open the archive page.",
+              })}
+            </Link>
+            <Link href={"/stats"} className="outline">
+              <span className={styles.Icon}>
+                <StatsSVG />
+              </span>
+              {intl.formatMessage({
+                id: "aO0PYJ",
+                defaultMessage: "Stats",
+                description: "A button that will open the statistics page.",
+              })}
+            </Link>
+            <Link href={"/map-builder"} className="outline">
+              <span className={styles.Icon}>
+                <MapBuilderSVG />
+              </span>
+              {intl.formatMessage({
+                id: "OAXWRP",
+                defaultMessage: "Map Builder",
+                description: "A button that will open the map builder.",
+              })}
+            </Link>
+            <Link href={`/supporters`} className="outline">
+              <span className={styles.Icon}>
+                <HeartSVG />
+              </span>
+              {intl.formatMessage({
+                id: "4Z//RZ",
+                defaultMessage: "Supporters",
+                description: "A button that will open the supporters page.",
+              })}
+            </Link>
+          </div>
         </div>
         <SupportSection intl={intl} />
       </div>

@@ -1,3 +1,4 @@
+@use "../../styles/neon";
 // The chamfered shapes are painted on ::before layers behind the content rather
 // than clipping the elements themselves, so hover menus can open past the edge.
 .Frame {
@@ -51,7 +52,7 @@
 .Title {
   margin: 0 0 0.75rem;
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   font-stretch: 120%;
   font-size: 2rem;
   line-height: 1;
@@ -63,4 +64,26 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
+}
+
+// ===== Neon =====
+.Frame {
+  --wc: var(--hue-frame);
+  padding: 0;
+}
+
+.Frame::before,
+.Inner::before {
+  background-color: transparent;
+}
+
+.Inner {
+  z-index: 1;
+}
+
+.Title {
+  color: var(--neon-pink);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-pink) 60%, transparent);
 }

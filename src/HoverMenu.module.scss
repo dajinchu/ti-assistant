@@ -51,3 +51,24 @@
   --edge-width: 0.25rem;
   padding-left: 0.75rem;
 }
+
+// ===== Neon: dropdown triggers are outlined; a coloured edge stays a 2px
+// line on the left. =====
+.hoverLabel,
+.innerHoverLabel {
+  background-color: transparent;
+  border: 1px solid var(--neon-line);
+  border-radius: 0;
+  font-weight: 600;
+  box-shadow: inset var(--edge-width, 0) 0 0 var(--edge-color, transparent);
+}
+
+.hoverLabel.edged,
+.innerHoverLabel.edged {
+  --edge-width: 2px;
+}
+
+.hoverLabel:hover {
+  background-color: var(--hovered-bg);
+  border-color: color-mix(in srgb, var(--neon-cyan) 60%, var(--neon-line));
+}

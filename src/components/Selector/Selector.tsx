@@ -2,6 +2,7 @@ import React, { CSSProperties, ReactNode, useEffect } from "react";
 import { ClientOnlyHoverMenu } from "../../HoverMenu";
 import { SelectableRow } from "../../SelectableRow";
 import LabeledDiv from "../LabeledDiv/LabeledDiv";
+import { PickerSheet, usePhonePicker } from "../PickerSheet/PickerSheet";
 import { rem } from "../../util/util";
 
 interface SelectorProps<Id extends string, Name extends string> {
@@ -51,6 +52,7 @@ export function Selector<Id extends string, Name extends string>({
   style,
   viewOnly,
 }: SelectorProps<Id, Name>) {
+  const phonePicker = usePhonePicker();
   const shouldAutoSelect = !!autoSelect && options.length <= 1;
 
   useEffect(() => {
@@ -94,6 +96,23 @@ export function Selector<Id extends string, Name extends string>({
       return <LabeledDiv label={selectedLabel}>{innerValue}</LabeledDiv>;
     }
     return innerValue;
+  }
+
+  // In the phone / TV tile layouts the choice opens the picker sheet.
+  if (phonePicker) {
+    return (
+      <PickerSheet
+        label={hoverMenuLabel}
+        items={options.map((option) => ({
+          id: option.id,
+          label: option.name,
+          searchText: option.name,
+        }))}
+        onSelect={(id) => toggleItem(id, true)}
+        disabled={viewOnly}
+        compact
+      />
+    );
   }
 
   const innerStyle: CSSProperties = {

@@ -99,6 +99,9 @@ export function ModalContent({
       className={`${styles.ModalContent} ${fullScreenOnMobile ? styles.FullScreenOnMobile : ""}`}
     >
       <div className={styles.Content}>
+        <span className="nf" aria-hidden>
+          <i />
+        </span>
         <div className={styles.Header}>
           <div className={styles.Title}>{title}</div>
         </div>

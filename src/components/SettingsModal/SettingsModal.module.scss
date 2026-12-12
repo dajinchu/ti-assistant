@@ -1,0 +1,35 @@
+@use "../../styles/neon";
+
+// Settings: glowing title over one framed panel (DESIGN.md windows).
+.Title {
+  @include neon.title;
+  padding: 0.25rem 1.5rem 0.75rem;
+}
+
+.Panel {
+  --wc: var(--neon-violet);
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  max-width: 100%;
+  padding: 1.25rem 1.25rem 1.1rem;
+}
+
+.Panel > :not(:global(.nf)) {
+  position: relative;
+  z-index: 1;
+}
+
+.Group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.25rem 0;
+}
+
+.OptLabel {
+  @include neon.tab;
+  margin-bottom: 0.35rem;
+  font-size: 0.62rem;
+  color: var(--neon-dim);
+}

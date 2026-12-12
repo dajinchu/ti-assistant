@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { Dispatch, SetStateAction, use, useEffect, useState } from "react";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
@@ -24,6 +23,10 @@ import {
 import { mapStyleString } from "../../../src/util/strings";
 import { rem } from "../../../src/util/util";
 import styles from "./page.module.scss";
+import {
+  RotateClockwiseSVG,
+  RotateCounterClockwiseSVG,
+} from "../../../src/icons/ui/Rotate";
 
 type Filter =
   | "BASE_GAME"
@@ -305,10 +308,10 @@ export default function MapBuilderPage() {
           <LabeledDiv
             label="Tile Pool"
             style={{
-              marginTop: "0.5rem",
+              marginTop: "1.5rem",
             }}
             innerStyle={{
-              height: `calc(100dvh - 7.5rem)`,
+              height: `calc(100dvh - 8.5rem)`,
               justifyContent: "flex-start",
             }}
           >
@@ -396,11 +399,10 @@ export default function MapBuilderPage() {
                     })
                   }
                 >
-                  <Image
-                    src={`/images/rotate-clockwise.png`}
-                    alt="Rotate clockwise"
+                  <RotateClockwiseSVG
                     width={18}
                     height={18}
+                    aria-label="Rotate clockwise"
                   />
                 </button>
                 <button
@@ -414,11 +416,10 @@ export default function MapBuilderPage() {
                     })
                   }
                 >
-                  <Image
-                    src={`/images/rotate-counter-clockwise.png`}
-                    alt="Rotate counter-clockwise"
+                  <RotateCounterClockwiseSVG
                     width={18}
                     height={18}
+                    aria-label="Rotate counter-clockwise"
                   />
                 </button>
               </div>

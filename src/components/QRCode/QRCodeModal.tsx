@@ -22,7 +22,7 @@ export default function QRCodeModal({
           backgroundColor: "var(--background-color)",
           border: "1px solid var(--neutral-border)",
           padding: `${rem(4)} ${rem(8)}`,
-          borderRadius: rem(4),
+          borderRadius: 0,
           width: "fit-content",
         }}
       >

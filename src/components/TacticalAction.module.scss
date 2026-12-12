@@ -1,3 +1,4 @@
+@use "../styles/neon";
 .TacticalAction {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
@@ -141,4 +142,14 @@
 
 .Plain .RowBody > div {
   gap: 0.5rem;
+}
+
+// Neon window frame.
+.Rows {
+  @include neon.frame(var(--neon-blue));
+  padding: 0.5rem 0.25rem 0.25rem;
+}
+// The rows are cards, but the list already has the frame.
+.RowBody :global(.nf) {
+  display: none;
 }

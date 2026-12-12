@@ -18,6 +18,9 @@ export default function Card({
 }>) {
   return (
     <div className={styles.Card} style={style}>
+      <span className="nf" aria-hidden>
+        <i />
+      </span>
       <label>
         {label}
         {icon ? <div className={styles.Icon}>{icon}</div> : null}
@@ -53,10 +56,12 @@ export function FactionCard({
         )
       }
       icon={<FactionIcon factionId={factionId} size={20} />}
-      style={{
-        border: `1px solid ${factionColor.border}`,
-        ...style,
-      }}
+      style={
+        {
+          "--wc": factionColor.color,
+          ...style,
+        } as CSSProperties
+      }
       innerStyle={innerStyle}
     >
       {children}

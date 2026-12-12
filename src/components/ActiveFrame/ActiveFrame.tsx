@@ -58,6 +58,9 @@ export default function ActiveFrame({
       className={`${styles.Frame} ${compact ? styles.compact : ""}`}
       style={{ "--fc": colors.color, ...style } as ActiveFrameCSS}
     >
+      <span className="nf" aria-hidden>
+        <i />
+      </span>
       <div className={styles.Inner}>
         <div className={styles.Band}></div>
         <div className={styles.Head}>

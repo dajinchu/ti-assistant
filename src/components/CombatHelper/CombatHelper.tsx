@@ -1,4 +1,4 @@
-import { Fragment, ReactNode, use, useEffect, useRef, useState } from "react";
+import { CSSProperties, Fragment, ReactNode, use, useEffect, useRef, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { CombatStep } from "../../../server/data/combat";
 import { ModalContext } from "../../context/contexts";
@@ -9,7 +9,11 @@ import {
   useTechs,
   useViewOnly,
 } from "../../context/dataHooks";
-import { useFaction, useFactions } from "../../context/factionDataHooks";
+import {
+  useFaction,
+  useFactionColors,
+  useFactions,
+} from "../../context/factionDataHooks";
 import { useFactionCombatTimer } from "../../Timer";
 import { useDataUpdate } from "../../util/api/dataUpdate";
 import { Events } from "../../util/api/events";
@@ -37,6 +41,7 @@ import TechIcon from "../TechIcon/TechIcon";
 import UnitIcon from "../Units/Icons";
 import UnitStats from "../UnitStats/UnitStats";
 import PromissoryMenuSVG from "../../icons/ui/PromissoryMenu";
+import BeamTrace from "../BeamTrace/BeamTrace";
 import styles from "./CombatHelper.module.scss";
 
 type Tab = "STEPS" | "UNITS";
@@ -88,6 +93,12 @@ export default function CombatHelper() {
   const factions = useFactions();
   const attacker = useFaction(activeCombat?.attacker ?? "Vuil'raith Cabal");
   const defender = useFaction(activeCombat?.defender ?? "Vuil'raith Cabal");
+  const attackerColor = useFactionColors(
+    activeCombat?.attacker ?? "Vuil'raith Cabal",
+  ).color;
+  const defenderColor = useFactionColors(
+    activeCombat?.defender ?? "Vuil'raith Cabal",
+  ).color;
 
   // Close once the combat ends.
   const hadCombat = useRef(!!activeCombat);
@@ -139,8 +150,20 @@ export default function CombatHelper() {
       title={<CombatTypeName type={activeCombat.type} />}
     >
       <div className={styles.CombatHelper}>
+        {/* TV: the two duel frames trace in from the VS outwards. */}
+        <BeamTrace
+          targets={`.${styles.Role}`}
+          within={`.${styles.Participants}`}
+          origin="center"
+          colorVar="--rc"
+          zIndex={2000}
+          after={250}
+        />
         <div className={styles.Participants}>
-          <div className={styles.Role}>
+          <div
+            className={`${styles.Role} ${styles.attacker}`}
+            style={{ "--rc": attackerColor } as CSSProperties}
+          >
             <span className={styles.RoleLabel}>
               <FormattedMessage
                 id="CKRE5z"
@@ -150,8 +173,11 @@ export default function CombatHelper() {
             </span>
             <CombatParticipant factionId={activeCombat.attacker} />
           </div>
-          vs
-          <div className={styles.Role}>
+          <span className={styles.Vs}>vs</span>
+          <div
+            className={`${styles.Role} ${styles.defender}`}
+            style={{ "--rc": defenderColor } as CSSProperties}
+          >
             <span className={styles.RoleLabel}>
               <FormattedMessage
                 id="mMtYWF"
@@ -207,7 +233,10 @@ export default function CombatHelper() {
                         forDefender.length === 0 &&
                         notes.length === 0;
                       return (
-                        <div key={step} className={styles.Step}>
+                        <div
+                          key={step}
+                          className={`${styles.Step} ${empty ? styles.empty : ""}`}
+                        >
                           <span className={styles.StepNumber}>
                             {stepNumber}
                           </span>
@@ -219,10 +248,12 @@ export default function CombatHelper() {
                               <FactionHints
                                 factionId={activeCombat.attacker}
                                 hints={forAttacker}
+                                side="attacker"
                               />
                               <FactionHints
                                 factionId={activeCombat.defender}
                                 hints={forDefender}
+                                side="defender"
                               />
                               <PromissoryHints hints={notes} />
                             </div>
@@ -252,7 +283,9 @@ export default function CombatHelper() {
           )}
         </div>
         <div className={styles.Footer}>
-          <CombatDuration combat={activeCombat} />
+          <span className={styles.Duration}>
+            <CombatDuration combat={activeCombat} />
+          </span>
           <button
             className="primary"
             style={{ fontSize: rem(18) }}
@@ -282,15 +315,21 @@ export default function CombatHelper() {
 function FactionHints({
   factionId,
   hints,
+  side,
 }: {
   factionId: FactionId;
   hints: CombatHint[];
+  side: "attacker" | "defender";
 }) {
+  const color = useFactionColors(factionId).color;
   if (hints.length === 0) {
     return null;
   }
   return (
-    <div className={styles.FactionHints}>
+    <div
+      className={`${styles.FactionHints} ${styles[side]}`}
+      style={{ "--side": color } as CSSProperties}
+    >
       <span className={styles.FactionLabel}>
         <FactionIcon factionId={factionId} size={18} />
       </span>

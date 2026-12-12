@@ -6,7 +6,7 @@
   background-color: var(--light-bg);
   --local-background: var(--light-bg);
   border: var(--border-size) solid var(--border-color);
-  border-radius: 0.1875rem;
+  border-radius: 0;
   width: 100%;
   box-sizing: border-box;
   margin-top: 0.25rem;
@@ -18,11 +18,11 @@
   box-sizing: border-box;
   left: 0;
   top: 0;
-  border-radius: 0.3125rem;
+  border-radius: 0;
   position: absolute;
   width: 100%;
   height: 100%;
-  backdrop-filter: blur(0.25rem);
+  backdrop-filter: none;
   filter: blur(0);
 }
 
@@ -48,10 +48,10 @@
   top: 0;
   transform: translateY(calc(-50% - 2px));
   background-color: var(--local-background);
-  border-radius: 0.125rem;
+  border-radius: 0;
   padding: 0 4px;
   color: var(--color);
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
   // Uppercase heavy type reads larger than the old labels; scale it back.
   font-size: 0.8em;
@@ -94,4 +94,43 @@
   z-index: -1;
   gap: 0.5rem;
   white-space: nowrap;
+}
+
+// ===== Neon window =====
+// The frame itself is the global .nf layer (public/neon.css) and the label is
+// a .nfTab; this only clears the box styles underneath.
+.LabeledDiv,
+.LabeledDiv .LabeledDiv,
+.LabeledDiv .LabeledDiv .LabeledDiv {
+  --wc: var(--color);
+  background-color: transparent;
+  --local-background: var(--background-color);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  margin-top: 1.1rem;
+}
+
+.innerDiv {
+  z-index: 1;
+  padding: 0.85rem 0.75rem 0.75rem 0.75rem;
+}
+
+.label {
+  max-width: calc(100% - 4.5rem);
+  transform: translateY(calc(-100% + 2px));
+  background-color: transparent;
+  border-radius: 0;
+  padding: 0.28rem 1.1rem 0.2rem;
+  font-size: 0.68rem;
+  line-height: 1;
+}
+
+.label.left {
+  left: 1.4rem;
+}
+
+.label.right {
+  left: auto;
+  right: 4.4rem;
 }

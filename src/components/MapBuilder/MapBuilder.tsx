@@ -1,7 +1,5 @@
-import NextImage from "next/image";
 import { use } from "react";
 import { useDrag, useDrop } from "react-dnd";
-import Hexagon from "../../../public/images/systems/Hexagon.png";
 import { DatabaseFnsContext } from "../../context/contexts";
 import {
   isFactionHomeSystem,
@@ -11,6 +9,8 @@ import {
 import { Optional } from "../../util/types/types";
 import { objectEntries, rem } from "../../util/util";
 import ResourcesIcon from "../ResourcesIcon/ResourcesIcon";
+import { EmptyHex } from "../Map/SystemImage";
+import SystemTileArt from "../Map/SystemTileArt";
 import styles from "./MapBuilder.module.scss";
 import { Hex } from "./hexGrid";
 
@@ -175,18 +175,7 @@ export function SystemImage({
           height: "100%",
         }}
       >
-        <NextImage
-          src={Hexagon}
-          alt={`System ${systemNumber} Tile`}
-          fill
-          sizes={rem(144)}
-          style={{
-            opacity: "10%",
-            objectFit: "contain",
-            filter: "invert(0.9)",
-          }}
-          priority
-        />
+        <EmptyHex />
         {isOver ? (
           <div
             style={{
@@ -221,13 +210,7 @@ export function SystemImage({
             height: "100%",
           }}
         >
-          <NextImage
-            src={`/images/systems/ST_${systemNumber}.png`}
-            alt={`System ${systemNumber} Tile`}
-            fill
-            sizes={rem(256)}
-            style={{ objectFit: "contain" }}
-          />
+          <SystemTileArt systemNumber={systemNumber} />
         </div>
       );
     }
@@ -241,14 +224,7 @@ export function SystemImage({
           height: "100%",
         }}
       >
-        <NextImage
-          src={Hexagon}
-          alt={`System Tile`}
-          fill
-          sizes={rem(144)}
-          style={{ opacity: "10%", objectFit: "contain" }}
-          priority
-        />
+        <EmptyHex />
         {isOver ? (
           <div
             style={{
@@ -279,14 +255,7 @@ export function SystemImage({
           height: "100%",
         }}
       >
-        <NextImage
-          src={`/images/systems/ST_299.png`}
-          alt={`Player Home System`}
-          sizes={rem(256)}
-          fill
-          style={{ objectFit: "contain" }}
-          priority
-        />
+        <SystemTileArt systemNumber="299" priority />
         {hideSystemNumbers ? null : (
           <div
             className="flexColumn"
@@ -315,7 +284,7 @@ export function SystemImage({
               style={{
                 backgroundColor: "var(--background-color)",
                 height: rem(32),
-                borderRadius: rem(8),
+                border: "1px solid var(--neon-line)",
                 gap: 0,
               }}
             >
@@ -373,13 +342,9 @@ export function SystemImage({
         opacity: isDragging ? "25%" : "100%",
       }}
     >
-      <NextImage
+      <SystemTileArt
         className={classNames}
-        src={`/images/systems/ST_${systemNumber}.png`}
-        alt={`System ${systemNumber} Tile`}
-        fill
-        sizes={rem(256)}
-        style={{ objectFit: "contain" }}
+        systemNumber={systemNumber}
         priority={systemNumber === "18"}
       />
       {hideSystemNumbers ? null : (

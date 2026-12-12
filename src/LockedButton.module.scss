@@ -1,0 +1,31 @@
+// The padlock in front of guarded buttons (advance phase): an outlined neon
+// cell; pink while locked, cyan once unlocked.
+.Lock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  flex: none;
+  color: var(--neon-pink);
+  border: 1px solid color-mix(in srgb, var(--neon-pink) 55%, transparent);
+  background: transparent;
+  filter: drop-shadow(0 0 0.25rem color-mix(in srgb, var(--neon-pink) 70%, transparent));
+  cursor: pointer;
+}
+
+.Lock:hover {
+  border-color: var(--neon-pink);
+}
+
+.Lock.open {
+  color: var(--neon-cyan);
+  border-color: color-mix(in srgb, var(--neon-cyan) 55%, transparent);
+  filter: drop-shadow(0 0 0.25rem color-mix(in srgb, var(--neon-cyan) 70%, transparent));
+}
+
+.Lock svg {
+  width: 1.1rem;
+  height: 1.32rem;
+}

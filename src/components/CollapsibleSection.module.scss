@@ -1,11 +1,12 @@
+@use "../styles/neon";
 .collapsibleContainer {
   display: flex;
   flex-direction: column;
   align-items: center;
 
   background-color: var(--panel-2);
-  box-shadow: inset 0.25rem 0 0 var(--color);
-  border-radius: 0.125rem;
+  box-shadow: inset var(--beam) 0 0 var(--color);
+  border-radius: 0;
 
   padding-bottom: 0.25rem;
 }
@@ -17,7 +18,7 @@
   cursor: pointer;
 
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 0.9375em;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -37,7 +38,6 @@
 }
 
 @media only screen and (max-width: 37.5rem) {
-
   .collapsible.collapsed {
     grid-template-rows: 0fr;
     overflow: hidden;
@@ -54,4 +54,9 @@
   .collapsible.overflow > .contentContainer {
     overflow: visible;
   }
+}
+
+// Neon window frame in the section colour.
+.collapsibleContainer {
+  @include neon.frame(var(--color, var(--neon-violet)));
 }

@@ -611,7 +611,7 @@ function SetupFactionPanelModal({
           style={{
             backgroundColor: "var(--background-color)",
             padding: `${rem(4)} ${rem(8)}`,
-            borderRadius: rem(4),
+            borderRadius: 0,
           }}
         >
           <FactionComponents.Icon factionId={selectedFaction.id} size={24} />

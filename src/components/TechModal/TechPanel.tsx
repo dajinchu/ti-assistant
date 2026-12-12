@@ -123,33 +123,19 @@ function FactionTechSection({ openedByDefault }: { openedByDefault: boolean }) {
             return (
               <LabeledDiv
                 key={factionId}
-                label={<FactionComponents.Name factionId={factionId} />}
+                label={
+                  <span
+                    className="flexRow"
+                    style={{ gap: rem(4), alignItems: "center" }}
+                  >
+                    <FactionComponents.Icon factionId={factionId} size={14} />
+                    <FactionComponents.Name factionId={factionId} />
+                  </span>
+                }
                 color={convertToFactionColor(factions[factionId]?.color)}
                 borderColor={convertToFactionBorder(factions[factionId]?.color)}
                 opts={{ fixedWidth: true }}
               >
-                <div
-                  className="flexRow"
-                  style={{
-                    left: 0,
-                    top: 0,
-                    width: "100%",
-                    height: "100%",
-                    position: "absolute",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      height: "90%",
-                      position: "absolute",
-                      aspectRatio: 1,
-                      opacity: 0.3,
-                    }}
-                  >
-                    <FactionComponents.Icon factionId={factionId} size="100%" />
-                  </div>
-                </div>
                 <div
                   className="flexColumn"
                   style={{
@@ -461,7 +447,7 @@ function UpgradeTechSection() {
   return (
     <div className={`${styles.techColumn} ${styles.lastColumn}`}>
       <div
-        className="centered largeFont"
+        className={styles.techTitle}
         onClick={() => setCollapsed(!collapsed)}
       >
         {techTypeString("UPGRADE", intl)}

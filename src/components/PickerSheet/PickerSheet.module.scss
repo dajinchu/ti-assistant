@@ -1,3 +1,4 @@
+@use "../../styles/neon";
 // A bottom sheet for choosing from a long list on the phone.
 
 button.Trigger {
@@ -61,7 +62,7 @@ button.Trigger.compact {
   padding: 0.75rem 0.75rem max(0.75rem, env(safe-area-inset-bottom));
   gap: 0.625rem;
   background-color: var(--panel-2);
-  border-radius: 1rem 1rem 0 0;
+  border-radius: 0;
   box-shadow: 0 -0.5rem 2rem rgba(0, 0, 0, 0.5);
   animation: rise 0.2s ease-out;
 }
@@ -91,7 +92,7 @@ button.Trigger.compact {
 .Title {
   min-width: 0;
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   font-stretch: 110%;
   font-size: 1.25rem;
   line-height: 1.1;
@@ -124,7 +125,7 @@ input.Search {
   color: var(--foreground-color);
   background-color: var(--panel-1);
   border: 1px solid var(--panel-4);
-  border-radius: 0.375rem;
+  border-radius: 0;
 }
 
 .List {
@@ -150,7 +151,7 @@ button.Row {
   padding: 0.5rem 0.75rem;
   text-align: left;
   font-size: 1.0625rem;
-  font-weight: 600;
+  font-weight: 700;
   background-color: var(--panel-3);
   box-shadow: inset 0 0 0 1px var(--panel-4);
 }
@@ -176,7 +177,7 @@ button.Row {
 
 .Secondary {
   font-size: 0.875rem;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.2;
   color: var(--muted-text);
 }
@@ -203,5 +204,156 @@ button.Row {
   .Sheet,
   .Overlay {
     animation: none;
+  }
+}
+
+// ===== Neon: the sheet is a HUD window =====
+// Chamfered frame (.nf child), title on a raised tab, outlined option rows,
+// and it powers on (a quick vertical open with a flicker) instead of sliding.
+.Overlay {
+  background-color: rgba(3, 2, 10, 0.72);
+  backdrop-filter: none;
+}
+
+.Sheet {
+  --wc: var(--neon-cyan);
+  position: relative;
+  margin-top: 1.6rem;
+  padding: 1.5rem 1rem max(0.9rem, env(safe-area-inset-bottom));
+  background-color: var(--background-color);
+  border-radius: 0;
+  box-shadow: 0 0 3rem rgba(63, 230, 214, 0.12);
+  animation: powerOn 0.22s steps(6, end);
+}
+
+.Sheet > :not(:global(.nf)) {
+  position: relative;
+  z-index: 1;
+}
+
+.Header {
+  min-height: 0;
+  padding-left: 0;
+}
+
+// The title rides on the frame's tab.
+.Title.Title {
+  position: absolute;
+  top: -1.5rem;
+  left: 1.4rem;
+  font-family: var(--tab-font);
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--neon-cyan);
+  max-width: calc(100% - 7rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+button.Close {
+  position: absolute;
+  top: -0.9rem;
+  right: 0.6rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  font-size: 1rem;
+  color: var(--hue-act);
+  background-color: var(--background-color);
+  border: var(--beam) solid color-mix(in srgb, var(--hue-act) 50%, transparent);
+  box-shadow: none;
+}
+
+input.Search {
+  border-radius: 0;
+  background-color: transparent;
+  border: var(--beam) solid
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
+  font-family: var(--main-font);
+}
+
+input.Search:focus {
+  border-color: var(--neon-cyan);
+  outline: none;
+}
+
+.List {
+  gap: 0.3rem;
+}
+
+button.Row {
+  background-color: transparent;
+  border: 1px solid var(--neon-line);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+button.Row:not(:disabled):hover,
+button.Row:focus-visible {
+  border-color: var(--neon-cyan);
+  box-shadow: inset var(--beam) 0 0 var(--neon-cyan);
+}
+
+button.Row:not(:disabled):active {
+  @include neon.selected;
+}
+
+.Secondary {
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+// Triggers that open a sheet: outlined cells with a small chevron.
+button.Trigger {
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: inset var(--beam) 0 0 var(--neon-cyan);
+  border: var(--beam) solid
+    color-mix(in srgb, var(--neon-cyan) 55%, transparent);
+}
+
+button.Trigger:not(:disabled):hover {
+  border-color: var(--neon-cyan);
+}
+
+button.Trigger .Chevron {
+  border-color: var(--neon-cyan);
+}
+
+// TV / wide screens: a window in the middle of the screen, not a bottom sheet.
+@media only screen and (min-width: 68.76rem) {
+  .Overlay {
+    justify-content: center;
+  }
+
+  .Sheet {
+    max-width: 38rem;
+    max-height: min(75dvh, 100%);
+  }
+}
+
+@keyframes powerOn {
+  0% {
+    transform: scaleY(0.04);
+    opacity: 0.2;
+  }
+  35% {
+    transform: scaleY(0.04);
+    opacity: 1;
+  }
+  55% {
+    transform: scaleY(1);
+    opacity: 0.4;
+  }
+  75% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
   }
 }

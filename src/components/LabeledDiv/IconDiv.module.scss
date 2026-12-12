@@ -4,7 +4,7 @@
   position: relative;
   gap: 0.5rem;
   border: var(--border-size) solid var(--color);
-  border-radius: 0.1875rem;
+  border-radius: 0;
   margin-left: calc(var(--icon-size) / 2);
 
   width: calc(100% - (var(--icon-size) / 2));
@@ -17,11 +17,11 @@
   box-sizing: border-box;
   left: 0;
   top: 0;
-  border-radius: 0.3125rem;
+  border-radius: 0;
   position: absolute;
   width: 100%;
   height: 100%;
-  backdrop-filter: blur(0.25rem);
+  backdrop-filter: none;
   filter: blur(0);
 }
 

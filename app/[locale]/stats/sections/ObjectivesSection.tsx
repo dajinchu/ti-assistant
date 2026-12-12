@@ -315,7 +315,7 @@ function ObjectiveModalContent({
         style={{
           backgroundColor: "var(--background-color)",
           padding: `${rem(4)} ${rem(8)}`,
-          borderRadius: rem(4),
+          borderRadius: 0,
           gap: 0,
           border: "1px solid var(--neutral-border)",
         }}

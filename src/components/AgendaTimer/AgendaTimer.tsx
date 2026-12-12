@@ -53,7 +53,7 @@ export default function AgendaTimer({ agendaNum }: { agendaNum: number }) {
   }
 
   return (
-    <div style={{ width: "100%", whiteSpace: "nowrap" }}>
+    <div style={{ minWidth: "8rem", whiteSpace: "nowrap" }}>
       <div
         className="flexColumn"
         style={{

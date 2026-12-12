@@ -297,6 +297,7 @@ export default function Footer({
       <LabeledDiv
         className={styles.UpdateBox}
         innerClass={styles.UpdateBoxContent}
+        color="var(--hue-frame)"
         label={
           viewOnly ? (
             <FormattedMessage

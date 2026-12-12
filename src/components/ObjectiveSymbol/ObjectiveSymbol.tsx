@@ -1,10 +1,10 @@
-import Image from "next/image";
 import { CSSProperties } from "react";
 import ObjectivesMenuSVG from "../../icons/ui/ObjectivesMenu";
 import PromissoryMenuSVG from "../../icons/ui/PromissoryMenu";
 import RelicMenuSVG from "../../icons/ui/RelicMenu";
 import { StrategyCardMini } from "../StrategyCardMark/StrategyCardMark";
 import styles from "./ObjectiveSymbol.module.scss";
+import CustodiansSVG from "../../icons/ui/Custodians";
 
 export type SymbolKind =
   | "STAGE ONE"
@@ -58,13 +58,7 @@ export default function ObjectiveSymbol({
     case "CUSTODIANS":
       return (
         <span className={styles.Symbol} style={box} aria-hidden>
-          <Image
-            src="/images/custodians.png"
-            alt=""
-            fill
-            sizes={`${size * 2}px`}
-            style={{ objectFit: "contain" }}
-          />
+          <CustodiansSVG />
         </span>
       );
     case "IMPERIAL":

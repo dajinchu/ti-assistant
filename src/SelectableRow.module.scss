@@ -6,3 +6,31 @@
   position: relative;
   box-sizing: border-box;
 }
+
+// Neon: add / remove are small outlined squares (pink remove, cyan add).
+.SelectableRow > button:global(.iconButton) {
+  --ic: var(--neon-pink);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.35em;
+  height: 1.35em;
+  margin: 0 0.45em 0 0;
+  padding: 0;
+  border: var(--beam) solid color-mix(in srgb, var(--ic) 55%, transparent);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ic);
+  font-size: 0.75em;
+  line-height: 1;
+}
+
+.SelectableRow > button:global(.iconButton.positive) {
+  --ic: var(--neon-cyan);
+}
+
+.SelectableRow > button:global(.iconButton):not(:disabled):hover {
+  border-color: var(--ic);
+  box-shadow: 0 0 0.4rem color-mix(in srgb, var(--ic) 55%, transparent);
+}

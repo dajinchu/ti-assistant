@@ -3,12 +3,13 @@
   display: flex;
   align-items: center;
   height: 2.5rem;
-  border: 0.125rem solid var(--interactive-bg);
-  border-radius: 0.25rem;
-  background-color: var(--panel-3);
+  border: var(--beam) solid color-mix(in srgb, var(--hue-act) 50%, transparent);
+  border-radius: 0;
+  background-color: transparent;
 
-  &:focus-within {
-    border-color: var(--foreground-color);
+  &:focus-within,
+  &:hover {
+    border-color: var(--hue-act);
   }
 
   select {
@@ -29,8 +30,8 @@
   }
 
   option {
-    color: initial;
-    background-color: initial;
+    color: var(--neon-ink);
+    background-color: var(--background-color);
   }
 }
 

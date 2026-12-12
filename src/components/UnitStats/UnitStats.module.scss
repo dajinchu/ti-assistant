@@ -14,6 +14,94 @@
 .UnitStat {
   width: 1em;
   border: 1px solid var(--foreground-color);
-  border-radius: 0.625rem;
+  border-radius: 0;
   text-align: center;
+}
+
+// ===== Neon: chamfered outlined cells side by side =====
+// Value (mono) over a rule, label in the tab font. The outline is a
+// clip-path ring on ::before, so the cell stays transparent on any panel.
+.UnitStatsGrid {
+  gap: 0;
+}
+
+.UnitStat {
+  --cut: 0.16em;
+  --edge: var(--neon-violet);
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  margin-inline-end: -1px;
+}
+
+.UnitStat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: var(--edge);
+  filter: drop-shadow(
+    0 0 0.25rem color-mix(in srgb, var(--edge) 70%, transparent)
+  );
+  clip-path: polygon(
+    evenodd,
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut)),
+    0 var(--cut),
+    var(--cut) 0,
+    calc(var(--cut) + 0.4px) 1px,
+    1px calc(var(--cut) + 0.4px),
+    1px calc(100% - var(--cut) - 0.4px),
+    calc(var(--cut) + 0.4px) calc(100% - 1px),
+    calc(100% - var(--cut) - 0.4px) calc(100% - 1px),
+    calc(100% - 1px) calc(100% - var(--cut) - 0.4px),
+    calc(100% - 1px) calc(var(--cut) + 0.4px),
+    calc(100% - var(--cut) - 0.4px) 1px,
+    calc(var(--cut) + 0.4px) 1px
+  );
+}
+
+.UnitStat > div {
+  position: relative;
+}
+
+.UnitStat > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0.08em;
+  min-height: 0.62em;
+  font-family: var(--numeral-font);
+  font-weight: 500;
+  color: var(--neon-ink);
+  text-shadow: 0 0 0.3rem color-mix(in srgb, var(--neon-ink) 45%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--edge) 55%, transparent) !important;
+}
+
+.UnitStat > div:last-child {
+  font-family: var(--tab-font);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  padding: 0.06em 0 0.08em !important;
+}
+
+// Hit marks: small, glowing, tight beside the value.
+.UnitStat span {
+  display: block;
+  line-height: 0;
+  color: var(--neon-pink);
+  filter: drop-shadow(
+    0 0 0.25rem color-mix(in srgb, var(--neon-pink) 70%, transparent)
+  );
+}
+
+.UnitStat span {
+  --foreground-color: var(--neon-pink);
 }

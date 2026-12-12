@@ -1,13 +1,16 @@
+// A beam-drawn ring: outline only. Callers still pass a backgroundColor from
+// the old design; the ring ignores it (DESIGN.md: no fills).
 .Circle {
   border-radius: 100%;
-  border: var(--border-size) solid var(--border-color);
+  border: var(--beam) solid var(--border-color);
+  background-color: transparent !important; // neon-ok: overrides inline fill prop
   width: var(--size);
   height: var(--size);
 }
 
 .tag {
   position: absolute;
-  background-color: var(--local-background);
+  background-color: var(--background-color);
   border-radius: 100%;
   margin-top: 58%;
   margin-left: 60%;

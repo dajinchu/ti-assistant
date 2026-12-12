@@ -14,17 +14,17 @@
 .arrow {
   width: 0;
   height: 0;
-  border-left: 0.375rem solid transparent;
-  border-right: 0.375rem solid transparent;
+  border-left: 0.375rem solid transparent; // neon-ok: triangle glyph
+  border-right: 0.375rem solid transparent; // neon-ok: triangle glyph
   cursor: pointer;
 }
 
 .arrowUp {
-  border-bottom: 0.5rem solid var(--up-arrow-color);
+  border-bottom: 0.5rem solid var(--up-arrow-color); // neon-ok: triangle glyph
 }
 
 .arrowDown {
-  border-top: 0.5rem solid var(--down-arrow-color);
+  border-top: 0.5rem solid var(--down-arrow-color); // neon-ok: triangle glyph
 }
 
 .InputBox {
@@ -35,10 +35,10 @@
 
   width: 2.25rem;
 
-  background-color: var(--dark-hover-bg);
+  background-color: transparent;
   color: var(--foreground-color);
-  // border: 2px solid var(--input-border-color);
-  border-radius: 0.25rem;
+  border: 1px solid var(--neon-line);
+  border-radius: 0;
   padding-block: 0.06125rem;
 }
 

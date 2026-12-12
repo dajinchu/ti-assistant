@@ -1,4 +1,5 @@
 @use "../styles/mixins" as *;
+@use "../styles/neon";
 
 .Modal {
   display: flex;
@@ -24,7 +25,7 @@
   @include main-font;
 
   background-color: var(--background-color);
-  border-radius: 0.25rem;
+  border-radius: 0;
   border: 1px solid var(--hidden-border);
   padding: 0.25rem 0.5rem;
   width: min-content;
@@ -34,7 +35,20 @@
   white-space: nowrap;
 }
 
+// Neon: the title glows on the field; settings are a plain row with a
+// tab-font label.
+.ModalTitle:not(.ModalSettings) {
+  @include neon.title;
+  padding: 0.25rem 0.75rem;
+}
+
 .ModalSettings {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  @include neon.tab;
+  font-size: 0.65rem;
+  color: var(--neon-dim);
   display: flex;
   flex-direction: row;
   align-items: center;

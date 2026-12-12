@@ -312,7 +312,7 @@ function OtherObjectives({
         gridColumn: "1 / 3",
         fontSize: zealousOrthodoxy ? rem(12) : undefined,
         backgroundColor: "var(--disabled-bg)",
-        borderRadius: "0.1875rem",
+        borderRadius: 0,
         padding: rem(4),
       }}
     >

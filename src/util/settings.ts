@@ -1,10 +1,12 @@
-import { PlanetPanelView } from "../components/PlanetModal/PlanetPanel";
+import type { PlanetPanelView } from "../components/PlanetModal/PlanetPanel";
 
 export const DEFAULT_SETTINGS: Settings = {
   "display-objective-description": false,
   "group-techs-by-faction": false,
   "planet-panel-view": "CLASSIC",
   "show-turn-timer": true,
+  // Map (per device)
+  "map-tiles": "VECTOR",
   // Turn Alert Settings (per device)
   "turn-chime-enabled": false,
   "turn-chime-minutes": 3,
@@ -26,6 +28,7 @@ export interface Settings {
   "group-techs-by-faction": boolean;
   "planet-panel-view": PlanetPanelView;
   "show-turn-timer": boolean;
+  "map-tiles": MapTiles;
   "turn-chime-enabled": boolean;
   "turn-chime-minutes": number;
   "turn-countdown-enabled": boolean;
@@ -39,6 +42,9 @@ export interface Settings {
   "fs-left-label": SummaryLabel;
   "fs-right-label": SummaryLabel;
 }
+
+// How system tiles are drawn on the map: vector line art or the tile artwork.
+export type MapTiles = "VECTOR" | "ARTWORK";
 
 export type TechSummaryDisplay =
   | "NONE"

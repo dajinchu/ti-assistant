@@ -28,7 +28,7 @@ export default function ObjectivePanel({ asModal }: { asModal?: boolean }) {
           gap: rem(12),
           isolation: "isolate",
           backgroundColor: "var(--background-color)",
-          borderRadius: rem(8),
+          borderRadius: 0,
         }}
       >
         <ObjectiveGrid asModal={asModal} />

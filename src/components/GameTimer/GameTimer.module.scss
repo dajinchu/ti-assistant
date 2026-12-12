@@ -42,3 +42,16 @@
     display: none;
   }
 }
+
+.PauseIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+}
+.PauseIcon[aria-pressed="true"] {
+  color: var(--neon-orange);
+  border-color: var(--neon-orange);
+}

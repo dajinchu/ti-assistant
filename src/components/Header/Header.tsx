@@ -24,7 +24,11 @@ import { Events } from "../../util/api/events";
 import { computeVPs } from "../../util/factions";
 import { phaseString } from "../../util/strings";
 import { rem } from "../../util/util";
-import GameTimer from "../GameTimer/GameTimer";
+import GameTimer, { PauseIconButton } from "../GameTimer/GameTimer";
+import QRCodeButtonWrapper, {
+  UndoButtonWrapper,
+} from "../QRCode/QRCodeButtonWrapper";
+import SettingsButton from "../SettingsModal/SettingsButton";
 import TimerDisplay from "../TimerDisplay/TimerDisplay";
 import styles from "./Header.module.scss";
 
@@ -119,6 +123,7 @@ export default function Header({ archive }: { archive?: boolean }) {
 
   return (
     <React.Fragment>
+      {archive ? null : <TvBand />}
       <div className={styles.TopBar}>
         {state.phase !== "SETUP" ? (
           <div className={styles.GameTimer}>
@@ -222,7 +227,7 @@ function PhaseTitle() {
             width={92}
             style={{
               fontSize: rem(20),
-              fontWeight: 600,
+              fontWeight: 700,
               color: "var(--muted-text)",
             }}
           />
@@ -239,6 +244,113 @@ function PhaseTitle() {
           />
         </span>
       ) : null}
+    </div>
+  );
+}
+
+// TV / desktop header (wide screens only): Session window, phase title, and
+// the Sys window. The Update window is the footer's panel, moved up here by
+// CSS. Replaces the nav bar and top bar on wide screens.
+function TvBand() {
+  const phase = usePhase();
+  const round = useRound();
+  const actionLog = useActionLog();
+  const timers = useTimers();
+  const intl = useIntl();
+
+  const showTimer = phase !== "SETUP" && phase !== "END";
+  const phaseStart = getNthMostRecentAction(actionLog, "ADVANCE_PHASE", 1);
+  const phaseSeconds = Math.max(
+    (timers.game ?? 0) - (phaseStart?.gameSeconds ?? 0),
+    0,
+  );
+
+  return (
+    <div className={styles.TvBand} data-tv-band>
+      <div className={styles.Session}>
+        <span className="nf" aria-hidden>
+          <i />
+        </span>
+        <span className={`nfTab ${styles.WinTab}`}>
+          <FormattedMessage
+            id="neonSession"
+            description="Label of the TV header window with the game code, round and game clock."
+            defaultMessage="Session"
+          />
+        </span>
+        <div className={styles.SessionRows}>
+          <div className={styles.SessionRow}>
+            <span className={styles.SessionKey}>
+              <FormattedMessage
+                id="neonCode"
+                description="Label for the game code in the TV header."
+                defaultMessage="Code"
+              />
+            </span>
+            <QRCodeButtonWrapper />
+          </div>
+          {phase !== "SETUP" ? (
+            <div className={styles.SessionRow}>
+              <span className={styles.SessionKey}>
+                <FormattedMessage
+                  id="neonRound"
+                  description="Label for the round number in the TV header."
+                  defaultMessage="Round"
+                />
+              </span>
+              <span className={styles.SessionVal}>{round}</span>
+            </div>
+          ) : null}
+          {phase !== "SETUP" ? (
+            <div className={`${styles.SessionRow} ${styles.SessionClock}`}>
+              <GameTimer frozen />
+            </div>
+          ) : null}
+        </div>
+      </div>
+      <div className={styles.TvTitle}>
+        <span className={styles.TvPhase}>
+          <FormattedMessage
+            id="Irm2+w"
+            defaultMessage="{phase} Phase"
+            description="Text shown on side of screen during a specific phase"
+            values={{ phase: phaseString(phase, intl) }}
+          />
+        </span>
+        {showTimer ? (
+          <span className={styles.TvPhaseTime}>
+            <span className={styles.Diamond} aria-hidden />
+            <FormattedMessage
+              id="neonPhaseTime"
+              description="Label before the time spent in the current phase."
+              defaultMessage="Phase"
+            />
+            <TimerDisplay
+              time={phaseSeconds}
+              width={80}
+              style={{ fontSize: rem(15), fontWeight: 500 }}
+            />
+            <span className={styles.Diamond} aria-hidden />
+          </span>
+        ) : null}
+      </div>
+      <div className={styles.Sys}>
+        <span className="nf" aria-hidden>
+          <i />
+        </span>
+        <span className={`nfTab ${styles.WinTab}`}>
+          <FormattedMessage
+            id="neonSys"
+            description="Label of the TV header window with pause, undo and settings."
+            defaultMessage="Sys"
+          />
+        </span>
+        <div className={styles.SysButtons}>
+          {phase !== "SETUP" && phase !== "END" ? <PauseIconButton /> : null}
+          <UndoButtonWrapper />
+          <SettingsButton />
+        </div>
+      </div>
     </div>
   );
 }

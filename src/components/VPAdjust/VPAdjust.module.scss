@@ -9,7 +9,7 @@
 
 .Label {
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted-text);
@@ -25,11 +25,12 @@ button.Step {
   padding: 0;
   font-size: 1rem;
   line-height: 1;
-  font-weight: 600;
-  border-radius: 0.125rem;
+  font-weight: 700;
+  border-radius: 0;
   background: transparent;
   color: var(--muted-text);
-  border: 1px dashed var(--panel-4);
+  border: var(--beam) solid
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
   box-shadow: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -43,4 +44,15 @@ button.Step:focus-visible:not(:disabled) {
 button.Step:disabled {
   opacity: 0.35;
   cursor: default;
+}
+
+// Neon: square beam-edged cells, quieter than the scoring buttons.
+.VPAdjust button,
+button.Step.Step {
+  border-radius: 0;
+  border-color: color-mix(
+    in srgb,
+    var(--wc, var(--neon-cyan)) 50%,
+    transparent
+  );
 }

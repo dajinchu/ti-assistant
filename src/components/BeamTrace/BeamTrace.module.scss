@@ -1,0 +1,60 @@
+// The beam traces window frames, then the lines decay like phosphor. With a
+// shade (phase change) the screen goes dark first and the content fades up.
+// See DESIGN.md §6.
+.Beam {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+}
+
+// The screen goes dark at once, then the new phase fades up.
+.Shade {
+  position: absolute;
+  inset: 0;
+  background: var(--background-color);
+  animation: bootShade 0.7s 0.85s ease-out forwards;
+}
+
+.Traces {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.Traces path {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: var(--beam);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 0.35rem var(--c)) drop-shadow(0 0 0.1rem #fff); // neon-ok: beam-head flare
+  animation:
+    bootTrace 0.55s var(--delay) cubic-bezier(0.45, 0, 0.25, 1) forwards,
+    bootDecay 0.6s 1.25s ease-in forwards;
+}
+
+@keyframes bootTrace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bootShade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes bootDecay {
+  to {
+    opacity: 0;
+  }
+}
+
+.Beam:not([data-shade]) .Traces path {
+  animation:
+    bootTrace 0.5s var(--delay) cubic-bezier(0.45, 0, 0.25, 1) forwards,
+    bootDecay 0.5s 0.75s ease-in forwards;
+}
+

@@ -36,7 +36,7 @@ export default function Circle({
     "--border-color": borderColor,
     "--size": em(size),
     backgroundColor: blur ? undefined : backgroundColor,
-    backdropFilter: blur ? `blur(${rem(4)})` : undefined,
+    backdropFilter: undefined,
     cursor: onClick ? "pointer" : undefined,
     ...style,
   };

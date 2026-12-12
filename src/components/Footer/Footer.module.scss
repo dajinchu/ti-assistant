@@ -84,7 +84,7 @@ div.UpdateBox {
     width: 1.5rem;
     background-color: var(--foreground-color);
 
-    border-radius: 0.25rem;
+    border-radius: 0;
   }
 
   .MobileMenu {
@@ -104,7 +104,7 @@ div.UpdateBox {
 
     z-index: 32;
     background-color: var(--panel-2);
-    border-radius: 0.25rem;
+    border-radius: 0;
     box-shadow:
       0 0.5rem 1.5rem rgba(0, 0, 0, 0.55),
       0 0 0 0.0625rem var(--panel-4);
@@ -142,12 +142,9 @@ div.UpdateBox {
   }
 }
 
-// Codex Night restyle: the Update panel reads as a chamfered panel with
-// bordered icon buttons.
+// The Update panel is an orange neon window (colour set on the LabeledDiv).
 div.UpdateBox {
-  background-color: var(--panel-2, var(--light-bg));
-  border-color: var(--ivory, var(--border-color));
-  border-width: 2px;
+  background-color: var(--background-color);
 }
 
 .UpdateBoxElement {
@@ -180,5 +177,50 @@ div.UpdateBox {
   .UpdateBox .ButtonLabel {
     font-size: 0.625rem;
     letter-spacing: 0.04em;
+  }
+}
+
+// ===== Neon: each update is an outlined cell with an orange glyph =====
+.UpdateBoxElement {
+  border: 1px solid color-mix(in srgb, var(--neon-orange) 30%, var(--neon-line));
+  padding: 0.35rem 0.2rem 0.3rem;
+}
+
+.UpdateBoxElement {
+  filter: url(#phosphor);
+  text-shadow: none;
+}
+
+.UpdateBoxElement :global(button) {
+  filter: none;
+}
+
+.ButtonLabel {
+  font-family: var(--tab-font);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--neon-ink);
+}
+
+// TV: the Update window sits in the header row, between the title and Sys.
+@media only screen and (min-width: 68.76rem) {
+  :global(body:has([data-tv-band])) div.UpdateBox {
+    top: 1.35rem;
+    bottom: auto;
+    left: auto;
+    right: 12.75rem;
+    width: min(33rem, 30vw);
+    height: 5.4rem;
+    box-sizing: border-box;
+    margin-top: 0;
+    z-index: 52;
+  }
+
+  :global(body:has([data-tv-band])) .UpdateBox .UpdateBoxContent {
+    grid-template-columns: repeat(var(--num-buttons), minmax(0, 1fr));
+    row-gap: 0;
+    height: 100%;
+    padding: 0.5rem 0.6rem;
+    box-sizing: border-box;
   }
 }

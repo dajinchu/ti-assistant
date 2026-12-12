@@ -39,7 +39,7 @@ export default function FactionModal({
         style={{
           backgroundColor: "var(--background-color)",
           padding: `${rem(4)} ${rem(8)}`,
-          borderRadius: rem(4),
+          borderRadius: 0,
           border: "1px solid var(--neutral-border)",
         }}
       >

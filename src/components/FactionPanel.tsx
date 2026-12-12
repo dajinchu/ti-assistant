@@ -55,7 +55,6 @@ export function UnitStat({
         width: rem(82),
         boxSizing: "border-box",
         border: "1px solid var(--foreground-color)",
-        borderRadius: rem(10),
       }}
     >
       <div
@@ -714,7 +713,7 @@ function FactionPanelContent({
                             color: "var(--foreground-color)",
                             border: "1px solid var(--foreground-color)",
                             padding: rem(2),
-                            borderRadius: rem(2),
+                            borderRadius: 0,
                             cursor: viewOnly ? "default" : "pointer",
                           }}
                           onClick={

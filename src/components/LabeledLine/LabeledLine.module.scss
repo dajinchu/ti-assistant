@@ -24,3 +24,29 @@
   font-weight: 700;
   white-space: nowrap;
 }
+
+// ===== Neon: section heading as a status label over a thin rule =====
+.LabeledLine {
+  min-height: 1.6rem;
+  gap: 0.6rem;
+}
+
+.LabeledLine hr {
+  border-top: 1px solid
+    color-mix(in srgb, var(--color, var(--neon-violet)) 45%, var(--neon-line));
+}
+
+.label {
+  font-family: var(--tab-font);
+  font-weight: 500;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color, var(--neon-violet));
+}
+
+// Controls placed in a heading (Done toggles, menus) keep their own type.
+.label :is(button, label, input) {
+  font-family: var(--main-font);
+  letter-spacing: 0.04em;
+}
