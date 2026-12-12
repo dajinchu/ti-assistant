@@ -316,7 +316,19 @@ export default function Footer({
         style={{ "--num-buttons": numButtons } as CSSProperties}
       >
         {!shouldBlockSpeakerUpdates() ? (
-          <div className={styles.UpdateBoxElement} style={{ gap: 0 }}>
+          <div
+            className={styles.UpdateBoxElement}
+            style={{ gap: 0 }}
+            // The whole cell opens the speaker menu, not just its circle.
+            onClick={(e) => {
+              const menu = e.currentTarget.querySelector<HTMLElement>(
+                "[class*='hoverParent']",
+              );
+              if (menu && !menu.contains(e.target as Node)) {
+                menu.click();
+              }
+            }}
+          >
             <FactionSelectRadialMenu
               borderColor={factionColors[speaker]?.border}
               selectedFaction={speaker}
@@ -511,7 +523,18 @@ export default function Footer({
           </div>
         ) : null}
         {tyrant ? (
-          <div className={styles.UpdateBoxElement} style={{ gap: 0 }}>
+          <div
+            className={styles.UpdateBoxElement}
+            style={{ gap: 0 }}
+            onClick={(e) => {
+              const menu = e.currentTarget.querySelector<HTMLElement>(
+                "[class*='hoverParent']",
+              );
+              if (menu && !menu.contains(e.target as Node)) {
+                menu.click();
+              }
+            }}
+          >
             <FactionSelectRadialMenu
               borderColor={factionColors[tyrant]?.border}
               selectedFaction={tyrant}

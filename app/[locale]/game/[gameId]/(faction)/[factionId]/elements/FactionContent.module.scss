@@ -295,6 +295,8 @@
 
   .Panel > * {
     flex: 1 0 auto;
+    // Short content starts at the top, not floating mid-screen.
+    justify-content: flex-start !important;
   }
 
   .Nav.Nav {

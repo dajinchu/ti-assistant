@@ -24,7 +24,7 @@
      all lit text has; 2 marks names, numbers and selections; 3 is for hero
      numerals and titles. Coloured glows use the same blur and strength
      (see neon.glow in _neon.scss). */
-  --glow-1: 0 0 4.8px color-mix(in srgb, currentColor 50%, transparent);
+  --glow-1: 0 0 4.8px color-mix(in srgb, currentColor 65%, transparent);
   --glow-2: 0 0 4.8px color-mix(in srgb, currentColor 75%, transparent);
   --glow-3:
     0 0 0.8rem color-mix(in srgb, currentColor 70%, transparent),

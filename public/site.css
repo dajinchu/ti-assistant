@@ -70,16 +70,16 @@
   --purple-hue: 297;
   --magenta-hue: 352;
 
-  /* Faction colours are text on near-black, so they are lighter than the
-     original palette for TV legibility. */
-  --red-faction-color: oklch(0.71 0.2 25);
-  --orange-faction-color: oklch(0.79 0.16 62);
-  --yellow-faction-color: oklch(0.88 0.16 92);
-  --green-faction-color: oklch(0.8 0.19 150);
-  --blue-faction-color: oklch(0.75 0.14 260);
-  --purple-faction-color: oklch(0.77 0.14 300);
-  --magenta-faction-color: oklch(0.76 0.19 352);
-  --black-faction-color: oklch(0.8 0 0);
+  /* Faction colours match the physical plastic: keep them exactly as in the
+     original app. Don't brighten or re-hue them for the neon look. */
+  --red-faction-color: oklch(0.66 0.22 29);
+  --orange-faction-color: oklch(0.66 0.14 70);
+  --yellow-faction-color: oklch(0.66 0.13 90);
+  --green-faction-color: oklch(0.66 0.22 142);
+  --blue-faction-color: oklch(0.66 0.18 260);
+  --purple-faction-color: oklch(0.66 0.2 297);
+  --magenta-faction-color: oklch(0.66 0.24 352);
+  --black-faction-color: oklch(0.66 0 0);
 
   --red-faction-border: oklch(0.3 0.12 29);
   --orange-faction-border: oklch(0.3 0.06 70);

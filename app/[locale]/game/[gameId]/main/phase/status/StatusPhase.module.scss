@@ -475,13 +475,13 @@
     .headPublic {
       color: var(--neon-cyan);
       text-shadow: 0 0 4.8px
-        color-mix(in srgb, var(--neon-cyan) 50%, transparent);
+        color-mix(in srgb, var(--neon-cyan) 65%, transparent);
     }
 
     .headSecret {
       color: var(--neon-violet);
       text-shadow: 0 0 4.8px
-        color-mix(in srgb, var(--neon-violet) 50%, transparent);
+        color-mix(in srgb, var(--neon-violet) 65%, transparent);
     }
   }
 
@@ -533,7 +533,7 @@
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--fc);
-    text-shadow: 0 0 4.8px color-mix(in srgb, var(--fc) 50%, transparent);
+    text-shadow: 0 0 4.8px color-mix(in srgb, var(--fc) 65%, transparent);
     overflow: hidden;
     text-overflow: ellipsis;
   }

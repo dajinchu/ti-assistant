@@ -102,7 +102,7 @@ export default async function RootLayout({
             <feGaussianBlur in="SourceGraphic" stdDeviation="2.4" />
             <feColorMatrix
               type="matrix"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.5 0"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.65 0"
             />
             <feMerge>
               <feMergeNode />

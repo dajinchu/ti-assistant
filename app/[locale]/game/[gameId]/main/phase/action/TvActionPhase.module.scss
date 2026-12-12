@@ -443,9 +443,10 @@
 }
 
 .EndTurn.Skip {
+  // A live control, one step below End Turn: plain ink, base glow, smaller.
   font-size: 2rem;
-  color: var(--muted-text);
-  text-shadow: none;
+  color: var(--neon-ink);
+  -webkit-text-stroke: 0;
 }
 
 .EndTurn:disabled {

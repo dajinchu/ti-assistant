@@ -145,7 +145,7 @@
 // --glow-1/2/3 in neon.css; use those when the glow is currentColor.
 @mixin glow($level: 2, $c: currentColor) {
   @if $level == 1 {
-    text-shadow: 0 0 4.8px color-mix(in srgb, #{$c} 50%, transparent);
+    text-shadow: 0 0 4.8px color-mix(in srgb, #{$c} 65%, transparent);
   } @else if $level == 2 {
     text-shadow: 0 0 4.8px color-mix(in srgb, #{$c} 75%, transparent);
   } @else {

@@ -224,3 +224,19 @@ div.UpdateBox {
     box-sizing: border-box;
   }
 }
+
+// The whole cell is the button: its icon, its label and the space around them.
+.UpdateBoxElement {
+  position: relative;
+}
+
+.UpdateBoxElement > button {
+  position: static !important;
+}
+
+.UpdateBoxElement > button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
