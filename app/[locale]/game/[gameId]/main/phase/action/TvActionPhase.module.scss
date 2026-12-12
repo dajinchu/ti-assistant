@@ -695,65 +695,6 @@
   mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
 }
 
-.GiveNotesLine {
-  width: 100%;
-  margin-top: 0.4rem;
-}
-
-.GiveNotesLine:empty {
-  display: none;
-}
-
-// Give line (strategic / component turns): an orange framed strip; the two
-// notes are orange outlined buttons.
-.GiveNotesLine > * {
-  @include neon.frame(var(--hue-act));
-  margin-top: 0;
-  padding: 0.55rem 0.8rem;
-  border-top: 0;
-}
-
-.GiveNotesLine [class*="__NotesRow"] {
-  flex-wrap: nowrap;
-  gap: 0.5rem;
-}
-
-.GiveNotesLine [class*="__NotesLabel"] {
-  font-family: var(--main-font);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--neon-ink);
-  margin-right: 0.4rem;
-}
-
-.GiveNotesLine [class*="__NotesLabel"] > svg {
-  color: var(--hue-act);
-  filter: drop-shadow(
-    0 0 0.25rem color-mix(in srgb, var(--hue-act) 70%, transparent)
-  );
-}
-
-.GiveNotesLine button[class*="__NoteChip"] {
-  flex: 1 1 0 !important;
-  justify-content: center;
-  min-height: 2.1rem !important;
-  border-color: color-mix(in srgb, var(--hue-act) 55%, transparent) !important;
-  color: var(--neon-ink) !important;
-  font-size: 0.72rem !important;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.GiveNotesLine button[class*="__NoteChip"]:hover {
-  border-color: var(--hue-act) !important;
-}
-
-.GiveNotesLine button[class*="__NoteChip"] > [class*="__Chevron"] {
-  display: none;
-}
-
 .Confirm,
 .EndTurn.EndTurn.EndTurn {
   min-height: 4.8rem !important;
@@ -779,21 +720,6 @@
 
 .Actions {
   gap: 0.45rem;
-}
-
-.GiveNotesLine > * {
-  padding: 0.35rem 0.7rem;
-}
-
-.GiveNotesLine button[class*="__NoteChip"] {
-  min-height: 1.8rem !important;
-}
-
-// The Give line already sits in an orange frame here.
-.GiveNotesLine [class*="__NotesLine"] {
-  padding: 0;
-  border: 0;
-  box-shadow: none;
 }
 
 // ===== Ambient edge glow (active player's colour) =====
@@ -888,4 +814,20 @@
 
 .Actions > :not(.Content):not(:global(.nf)) {
   flex: none;
+}
+
+// Give: the shared strip (Give.module.scss) as is, under the content.
+.GiveNotesLine {
+  flex: none;
+  width: 100%;
+}
+
+.GiveNotesLine:empty {
+  display: none;
+}
+
+// Windows with a tab need the tab's height between them, or the tab sits on
+// the frame above.
+.Centre.Centre {
+  gap: 1.6rem;
 }
