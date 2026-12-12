@@ -49,68 +49,6 @@
   color: var(--dimmed-text);
 }
 
-.CardGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.75rem;
-  align-items: start;
-}
-
-.TradeGoods {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-  font-size: max(1.5rem, 11cqi);
-  font-weight: 700;
-  color: var(--relic-color);
-}
-
-.TradeGood {
-  width: max(2.25rem, 17cqi);
-  height: max(2.25rem, 17cqi);
-  position: relative;
-}
-
-.Holder {
-  --fb: var(--foreground-color);
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  width: 100%;
-  min-width: 0;
-  padding: 0.25rem 0.375rem 0.25rem 0.625rem;
-  background-color: var(--dark-hover-bg);
-}
-
-// Narrow cards drop the emblem so the faction name has room.
-@container (max-width: 190px) {
-  .HolderIcon {
-    display: none;
-  }
-}
-
-.HolderText {
-  min-width: 0;
-}
-
-.HolderFaction {
-  font-weight: 700;
-  font-size: max(0.8125rem, 7.5cqi);
-  line-height: 1.05;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.HolderPlayer {
-  margin-top: 0.25rem;
-  font-weight: 700;
-  font-size: max(0.8125rem, 7.5cqi);
-  line-height: 1;
-}
-
 @media only screen and (max-width: 56.25rem) {
   .LeftColumn {
     position: static;
@@ -120,10 +58,6 @@
     width: 100%;
     height: fit-content;
     margin-top: 0;
-  }
-
-  .CardGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -423,13 +357,6 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem 1rem;
-  }
-
-  .TvHint {
-    @include neon.tab;
-    font-size: 0.55rem;
-    color: var(--neon-cyan);
-    white-space: nowrap;
   }
 
   .TvOnDeck {

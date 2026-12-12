@@ -39,26 +39,6 @@
   column-gap: 0.1875rem;
 }
 
-.TechSummaryGrid.Horizontal > .UnitUpgradeNumber {
-  grid-column: 5 / 6;
-}
-
-.TechSummaryGrid.Horizontal > .UnitUpgradeText {
-  grid-column: 5 / 12;
-}
-
-.TechSummaryGrid.Horizontal > .UnitUpgradeTree {
-  grid-column: 12 / 15;
-  display: flex;
-  height: 100%;
-  align-items: center;
-}
-
-.TechSummaryGrid.Horizontal > .FactionTechTree {
-  grid-column: 16 / 17;
-  grid-row: 1 / 4;
-}
-
 .CompactTechs {
   display: flex;
   flex-direction: row;

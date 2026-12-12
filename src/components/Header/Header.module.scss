@@ -1,11 +1,3 @@
-.LangSelect {
-  display: flex;
-  position: fixed;
-  top: 2rem;
-  left: 2rem;
-  z-index: 2;
-}
-
 // Desktop top bar: game clock on the left, phase title centred in the space
 // that is left. It sits over the nav bar, clear of the home link and the
 // buttons on the right.
@@ -71,29 +63,6 @@
   color: var(--passed-text);
 }
 
-.BackButton {
-  position: fixed;
-  top: 0.6rem;
-  left: 14.5rem;
-  z-index: 2;
-}
-
-.PassedLaws {
-  position: fixed;
-  top: 0.625rem;
-  right: 26.25rem;
-
-  z-index: 1;
-}
-
-.QRCode {
-  position: fixed;
-  top: 4rem;
-  left: 6rem;
-
-  z-index: 1;
-}
-
 .ControlButtons {
   display: flex;
   flex-direction: row;
@@ -113,26 +82,7 @@
   margin-inline: auto;
 }
 
-.Map {
-  position: fixed;
-  top: 5.75rem;
-  left: 3.75rem;
-
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
-}
-
 @media only screen and (max-width: 68.75rem) {
-  .LangSelect {
-    bottom: 2.25rem;
-    right: 2.25rem;
-    left: unset;
-    top: unset;
-  }
-
   // Tablet: the same top bar as the desktop, tucked between the home link
   // and the buttons on the right.
   .TopBar {
@@ -147,21 +97,6 @@
 
   .Round {
     font-size: 1rem;
-  }
-
-  .PassedLaws {
-    display: none;
-    // TODO: Decide whether or not to display passed laws on mobile.
-  }
-
-  .QRCode {
-    display: none;
-    // TODO: Decide whether or not to display QR code on mobile.
-  }
-
-  .Map {
-    display: none;
-    // TODO: Decide whether or not to display map on mobile.
   }
 
   .ControlButtons {

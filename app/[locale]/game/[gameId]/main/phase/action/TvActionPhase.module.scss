@@ -326,15 +326,6 @@
   width: 100%;
 }
 
-// Promissory note menu outside the tactical tiles: top-right of the window.
-.Promissory {
-  position: absolute !important;
-  top: 0;
-  right: 4.4rem;
-  transform: translateY(-50%);
-  background-color: var(--background-color);
-}
-
 .GiveTile {
   grid-column: auto;
   order: 0;

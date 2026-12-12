@@ -10,17 +10,6 @@
   width: 100%;
 }
 
-.ObjectiveSection {
-  display: grid;
-
-  grid-template-columns: subgrid;
-  grid-template-rows: 1fr 2fr;
-  align-items: center;
-  justify-items: center;
-
-  grid-column: 1 / 4;
-}
-
 .LeftColumn {
   display: flex;
   flex-direction: column;

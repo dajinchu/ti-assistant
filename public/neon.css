@@ -325,15 +325,13 @@
 
   /* Info buttons: the round ⓘ glyph becomes a small outlined square with an
    "i" in tab type. The glyph keeps its space; its ink is hidden. */
-  .popupIcon,
-  [class*="InfoModal"][class*="__infoIcon"] {
+  .popupIcon {
     position: relative;
-    color: transparent !important;
-    text-shadow: none !important;
+    color: transparent !important; /* neon-ok: hides the ⓘ glyph whatever colour the user sets */
+    text-shadow: none !important; /* neon-ok */
   }
 
-  .popupIcon::after,
-  [class*="InfoModal"][class*="__infoIcon"]::after {
+  .popupIcon::after {
     content: "i";
     position: absolute;
     inset: 0.1em;
@@ -347,8 +345,7 @@
     color: var(--neon-dim);
   }
 
-  .popupIcon:hover::after,
-  [class*="InfoModal"][class*="__infoIcon"]:hover::after {
+  .popupIcon:hover::after {
     border-color: var(--neon-cyan);
     color: var(--neon-cyan);
   }

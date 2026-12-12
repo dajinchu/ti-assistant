@@ -20,15 +20,6 @@
   height: var(--size);
 }
 
-.ResourceValue {
-  --size: calc(var(--height) * 0.44);
-  --font-size: calc(var(--height) * 0.24);
-  --width: var(--size);
-
-  top: 0;
-  left: 0;
-}
-
 .ResourceSymbol {
   --size: calc(var(--height) * 0.55);
   --font-size: var(--size);
@@ -41,15 +32,6 @@
   // text-shadow: 0 0 4px #fad54d;
   font-weight: bold;
   user-select: none;
-}
-
-.InfluenceValue {
-  --size: calc(var(--height) * 0.7);
-  --font-size: calc(var(--height) * 0.24);
-  --width: calc(var(--height) * 0.56);
-
-  bottom: 0;
-  right: 0;
 }
 
 .InfluenceSymbol {

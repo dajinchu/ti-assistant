@@ -6,19 +6,3 @@
   align-items: flex-start;
   justify-content: flex-start;
 }
-.LangSelect {
-  display: flex;
-  position: fixed;
-  top: 1rem;
-  left: 1rem;
-  z-index: 2;
-}
-
-@media only screen and (max-width: 56.25rem) {
-  .LangSelect {
-    bottom: 4rem;
-    right: 2rem;
-    left: unset;
-    top: unset;
-  }
-}

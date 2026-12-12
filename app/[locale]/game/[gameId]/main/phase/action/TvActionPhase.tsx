@@ -307,6 +307,7 @@ function ActionsColumn({ activeFactionId }: { activeFactionId: FactionId }) {
           className={`${styles.Content} ${
             tactical ? `${styles.Tiles} ${turn.Tiles}` : ""
           }`}
+          data-ctx={tactical ? "tiles" : undefined}
         >
           {tactical ? (
             // Tactical steps open the tap-to-pick sheet, as on the phone,

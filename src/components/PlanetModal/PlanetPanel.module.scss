@@ -44,11 +44,6 @@
   height: calc(100dvh - 2rem);
 }
 
-.planetColumn {
-  overflow: hidden;
-  max-height: 100%;
-}
-
 .planetList {
   width: 100%;
   font-size: 0.875rem;
@@ -80,11 +75,6 @@
   padding-bottom: 1.125rem;
 }
 
-.planetColumn > .collapsible {
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
 .planetTitle {
   display: flex;
   flex-direction: row;
@@ -95,14 +85,6 @@
   padding-bottom: 0.25rem;
 
   font-size: 0.875rem;
-}
-
-.collapsible {
-  display: grid;
-  gap: 0.5rem;
-  width: 100%;
-  height: 100%;
-  padding: 0 0.25rem;
 }
 
 .collapsiblePlanetColumn {
@@ -143,10 +125,6 @@
   .collapsiblePlanetColumn {
     height: auto;
   }
-
-  .planetColumn > .collapsible {
-    overflow: visible;
-  }
 }
 
 @media only screen and (max-width: 37.5rem) {
@@ -169,10 +147,6 @@
     height: unset;
   }
 
-  .planetColumn {
-    border: 2px solid var(--color);
-  }
-
   .unclaimedColumn {
     grid-row: unset;
     max-height: unset;
@@ -184,40 +158,7 @@
     max-height: auto;
   }
 
-  .collapsible {
-    grid-template-rows: 1fr;
-
-    transition: grid-template-rows 500ms;
-  }
-
-  .collapsible.collapsed {
-    grid-template-rows: 0fr;
-    overflow: hidden;
-  }
-
-  .collapsible.collapsed .collapsiblePlanetColumn {
-    padding: 0;
-
-    transition: padding 500ms;
-  }
-
   .collapsiblePlanetColumn:has(:global(.hoverParent.hover)) {
     overflow: visible;
   }
-}
-
-// ===== Neon: each faction's planets sit in a window frame in its colour =====
-.planetColumn.planetColumn {
-  @include neon.frame(var(--color), 0.6rem);
-  background-color: color-mix(
-    in srgb,
-    var(--background-color) 94%,
-    transparent
-  );
-  padding: 0.5rem 0.25rem;
-}
-
-.planetColumn.planetColumn > * {
-  position: relative;
-  z-index: 1;
 }

@@ -1,7 +1,7 @@
 /* ===== Cascade order =====
    Global CSS is layered so it always loses to component modules (which are
-   unlayered): a component never needs extra specificity or !important to
-   beat a global rule.
+   unlayered): a component never needs extra specificity to beat a global
+   rule.
      tokens  custom properties only (this file)
      base    element defaults and utilities: site.css (pre-neon) then
              neon.css. One layer, so the two still cascade by specificity
@@ -170,40 +170,4 @@
     /* Window tabs and small status labels: bold, small, widely spaced. */
     --tab-font: var(--font-jura), ui-monospace, monospace;
   }
-}
-
-@font-face {
-  font-family: "Slider";
-  src: url("Slider_Updated.ttf") format("truetype");
-  font-weight: 100;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Russo One";
-  src: url("RussoOne-Regular.ttf") format("truetype");
-  font-weight: 100;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Myriad Pro";
-  font-style: normal;
-  font-weight: normal;
-  src:
-    local("Myriad Pro"),
-    url("MYRIADPRO-REGULAR.woff") format("woff");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Source Sans";
-  font-style: normal;
-  font-weight: normal;
-  src:
-    local("Source Sans"),
-    url("SourceSans3-Regular.ttf") format("truetype");
-  font-display: swap;
 }

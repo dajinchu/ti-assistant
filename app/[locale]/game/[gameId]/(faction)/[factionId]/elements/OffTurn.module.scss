@@ -17,12 +17,6 @@
   text-align: center;
 }
 
-.WaitingWho {
-  max-width: 100%;
-  font-size: 1.375rem;
-  font-weight: 700;
-}
-
 .Doing {
   display: inline-flex;
   flex-wrap: wrap;
@@ -43,23 +37,6 @@
 
 .Muted {
   color: var(--muted-text);
-}
-
-// The secondary, as a prompt: ivory edge and a real primary button.
-.Prompt {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 0.625rem 0.75rem 0.75rem;
-  background-color: var(--panel-2);
-  box-shadow: inset 0 0 0 0.125rem var(--ivory);
-  border-radius: 0;
-}
-
-.Prompt.settled {
-  box-shadow: inset 0 0 0 1px var(--panel-4);
 }
 
 // The card is already named in the waiting card right above.
@@ -124,39 +101,6 @@ button.PromptUndo {
   opacity: 0.5;
 }
 
-// The combat the viewer is in, with the way back into the helper.
-.Combat {
-  --fc: var(--foreground-color);
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 0.5rem 0.5rem 0.5rem 1rem;
-  background-color: var(--panel-2);
-  box-shadow: inset 0 0 0 1px var(--panel-4);
-  border-radius: 0;
-}
-
-.CombatText {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 0;
-}
-
-.CombatType {
-  font-family: var(--main-font);
-  font-weight: 700;
-  font-stretch: 110%;
-  font-size: 0.875rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--dimmed-text);
-}
-
 .CombatLine {
   font-size: 1.0625rem;
   font-weight: 700;
@@ -166,34 +110,10 @@ button.PromptUndo {
   gap: 0.375rem;
 }
 
-.Combat > button {
-  flex: none;
-  min-height: 2.75rem;
-  display: inline-flex;
-  align-items: center;
-  padding: 0 0.875rem;
-  font-size: 0.9375rem;
-}
-
 // ===== Neon =====
 .PromptButtons > button.Primary,
 .PromptButtons > button.Primary:not(:disabled):hover {
   @include neon.primary;
-}
-
-// Neon window frames.
-.Waiting {
-  @include neon.frame(var(--fc, var(--neon-violet)));
-}
-.Prompt {
-  @include neon.frame(var(--neon-cyan));
-  padding-top: 0.7rem;
-}
-.Prompt.settled {
-  @include neon.frame(var(--neon-violet));
-}
-.Combat {
-  @include neon.frame(var(--neon-pink));
 }
 
 // ===== Neon windows (off turn) =====

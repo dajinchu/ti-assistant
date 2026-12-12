@@ -54,51 +54,6 @@ button.UndoButton {
   flex: none;
 }
 
-// One line per player: who on the left, timer and Done / Skip on the right.
-// Anything the card asks of them (tokens, a tech) goes on a line below.
-.Row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.5rem;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 0.375rem 0.375rem 0.375rem 0.625rem;
-  background-color: var(--panel-2);
-  border-radius: 0;
-}
-
-.Row > * {
-  grid-column: 1 / -1;
-}
-
-.Row > .RowHead {
-  grid-column: 1;
-  grid-row: 1;
-  min-width: 0;
-}
-
-.Row > .Choices {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.RowHead {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  font-size: 1.0625rem;
-}
-
-.Choices {
-  align-items: center;
-  display: flex;
-  flex-direction: row;
-  gap: 0.375rem;
-}
-
 button.Choice {
   flex: none;
   justify-content: center;
@@ -133,16 +88,6 @@ button.Choice.on:not(:disabled):hover {
   color: var(--foreground-color);
 }
 
-// The active player's view of everyone else's secondary: emblems, ticked or
-// struck through once they've chosen.
-.SecondaryStatus {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-  padding: 0.125rem;
-}
-
 button.StatusChip {
   position: relative;
   padding: 0;
@@ -167,54 +112,10 @@ button.StatusChip:disabled {
   cursor: default;
 }
 
-// Still to choose: dimmed.
-.StatusChip:not(.done):not(.skipped) > :first-child {
-  opacity: 0.45;
-}
-
-.StatusMark {
-  position: absolute;
-  right: -0.25rem;
-  bottom: -0.25rem;
-  display: grid;
-  place-items: center;
-  width: 1.125rem;
-  height: 1.125rem;
-  border-radius: 50%;
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.StatusMark:empty {
-  display: none;
-}
-
-.done .StatusMark {
-  color: #0b1a10;
-  background-color: #5fd38d;
-}
-
-.skipped .StatusMark {
-  color: var(--foreground-color);
-  background-color: var(--panel-4);
-}
-
 // ===== Neon =====
 button.Choice.on,
 button.Choice.on:not(:disabled):hover {
   @include neon.selected;
-}
-
-.done .StatusMark {
-  background-color: transparent;
-  color: var(--neon-cyan);
-  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
-}
-
-.skipped .StatusMark {
-  background-color: transparent;
-  color: var(--muted-text);
 }
 
 // Neon window frame for the settled card.

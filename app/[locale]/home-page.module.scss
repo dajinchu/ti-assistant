@@ -47,13 +47,6 @@ a.NewGame {
   padding-block: 0.32em;
 }
 
-.Divider {
-  width: 100%;
-  margin: 0.125rem 0;
-  border: 0;
-  border-top: 1px solid var(--hidden-border);
-}
-
 .OtherLinks {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

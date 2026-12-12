@@ -14,7 +14,7 @@ const changedOnly = process.argv.includes("--changed");
 const list = (cmd) =>
   execSync(cmd, { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
 let files = list(
-  "git ls-files --cached --others --exclude-standard -- 'app/**/*.scss' 'src/**/*.scss' 'public/neon.css' 'app/**/*.tsx' 'src/**/*.tsx'",
+  "git ls-files --cached --others --exclude-standard -- 'app/**/*.scss' 'src/**/*.scss' 'public/*.css' 'app/**/*.tsx' 'src/**/*.tsx'",
 );
 if (changedOnly) {
   const changed = new Set(
@@ -110,6 +110,31 @@ const RULES = [
     bad: () => true,
   },
   {
+    id: "cross-module",
+    why: "A module styles only its own classes. Don't select another module's classes ([class*=\"__X\"]); have the child style itself for a data-attribute context (DESIGN.md, CSS architecture).",
+    css: /\[class[*$^|~]?=\s*["']?[\w-]*__/,
+    bad: () => true,
+  },
+  {
+    id: "important",
+    why: "No !important: global CSS is layered below modules, so a rule that loses is in the wrong file.",
+    css: /!important/,
+    bad: () => true,
+  },
+  {
+    id: "doubled-class",
+    why: "No doubled classes (.X.X) to win specificity.",
+    css: /(^|[\s,(>~+])\.([A-Za-z][\w-]*)\.\2(?![\w-])/,
+    bad: () => true,
+  },
+  {
+    id: "token-redefined",
+    why: "Shared tokens are defined once, in public/tokens.css.",
+    css: /^\s*--(neon-[\w-]+|glow-\d|beam(-[\w-]+)?|panel-\d|hue-[\w-]+|sc-\d[\w-]*|[a-z]+-faction-(color|border)|[a-z]+-tech-color|(muted|dimmed|between|passed)-text|disabled-(fg|bg)|background-color|foreground-color)\s*:/,
+    bad: () => true,
+    skip: (f) => f === "public/tokens.css",
+  },
+  {
     id: "scanline",
     why: "No raster screen effects (use neon.raster for a local fill).",
     css: /repeating-linear-gradient\(\s*(0deg|180deg|to bottom)/,
@@ -125,6 +150,7 @@ for (const f of files) {
   lines.forEach((line, i) => {
     if (/neon-ok/.test(line) || /^\s*(\/\/|\*|\/\*)/.test(line)) return;
     for (const r of RULES) {
+      if (r.skip?.(f)) continue;
       const re = isTsx ? r.tsx : r.css;
       if (!re) continue;
       const m = line.match(re);

@@ -81,7 +81,7 @@ export default function CombatSection({
           <FinishedCombat key={index} combat={combat} />
         ))}
         {activeCombat ? (
-          <div className={styles.Active}>
+          <div className={styles.Active} data-results="combat">
             <span className={styles.ActiveType}>
               <CombatTypeName type={activeCombat.type} />
             </span>
@@ -283,7 +283,7 @@ export function CombatDuration({ combat }: { combat: Combat }) {
 
 function FinishedCombat({ combat }: { combat: Combat }) {
   return (
-    <div className={styles.Finished}>
+    <div className={styles.Finished} data-results="combat-done">
       <span className={styles.FinishedType}>
         <CombatTypeName type={combat.type} />
       </span>

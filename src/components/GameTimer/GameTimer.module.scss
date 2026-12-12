@@ -7,14 +7,6 @@
   white-space: nowrap;
 }
 
-// The turn timer hangs under the clock so the top bar stays one row tall.
-.TurnTimer {
-  position: absolute;
-  top: calc(100% + 0.65rem);
-  left: 4rem;
-  width: 8rem;
-}
-
 .ClockRow {
   display: flex;
   flex-direction: row;

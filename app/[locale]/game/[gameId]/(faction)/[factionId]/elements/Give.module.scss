@@ -29,61 +29,6 @@
   box-shadow: inset 0 0 0 2px var(--fc);
 }
 
-.ChoiceName {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 7rem;
-}
-
-.GiveBar {
-  width: 100%;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.375rem;
-}
-
-// The little promissory card: same glyph as the main screen's note menu.
-.CardButton {
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 0.875rem 0 0.625rem;
-  font-size: 0.9375rem;
-  font-weight: 700;
-}
-
-.CardButton.open,
-.CardButton.open:not(:disabled):hover {
-  background-color: var(--panel-4);
-  box-shadow: inset 0 calc(-1 * var(--beam-heavy)) 0 var(--foreground-color);
-}
-
-.CardIcon {
-  display: inline-flex;
-  width: 1.5rem;
-  height: 1.125rem;
-  color: var(--passed-text);
-}
-
-.GivePanel {
-  width: 100%;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.NoteTabs {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
 .Confirm {
   min-height: 3rem;
   font-size: 1.0625rem;
@@ -420,4 +365,25 @@ button.EditButton:not(:disabled):hover {
 
 .CounterValue {
   font-weight: 500;
+}
+
+// In the tactical tile grid ([data-ctx="tiles"]) Give is the last, full-width row.
+:global([data-ctx="tiles"]) > .NotesTile {
+  min-height: 0;
+}
+
+// Three tiles: combat and planets side by side, the objective as a wide tile
+// under them; then the turn's extra rows, then the Give strip. When a tile
+// holds results it takes the wide slot and the objective pairs with the other.
+:global([data-ctx="tiles"]) > .NotesLine {
+  grid-column: 1 / -1;
+  order: 2;
+  margin-top: 0;
+}
+
+// Short screens: a slimmer Give line in a turn step.
+@media (max-height: 760px) {
+  :global([data-ctx="steps"]) .NotesLine button.NoteChip {
+    min-height: 1.9rem;
+  }
 }

@@ -4,34 +4,9 @@
   --bd: var(--cc);
 }
 
-.Outline {
-  stroke: var(--bd);
-}
-
-.Corner {
-  fill: var(--bd);
-}
-
-.MiniNumber {
-  font-family: var(--main-font);
-  font-weight: 700;
-  font-size: 19px;
-  fill: var(--ctx);
-}
-
-.BackNumber {
-  font-family: var(--main-font);
-  font-weight: 700;
-  fill: var(--passed-text);
-}
-
 .Mini.faded {
   --bd: color-mix(in srgb, var(--cc) 30%, var(--panel-4));
   opacity: 0.8;
-}
-
-.Mini.faded .MiniNumber {
-  fill: var(--passed-text);
 }
 
 .Mini.played {

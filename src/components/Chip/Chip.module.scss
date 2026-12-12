@@ -1,15 +1,3 @@
-.ChipElement {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25em;
-
-  align-items: flex-start;
-}
-
-.ChipElement > label {
-  font-size: 0.75em;
-}
-
 .ChipGroupOuter {
   display: flex;
   flex-direction: column;

@@ -31,26 +31,8 @@
   align-items: center;
 }
 
-.Legend {
-  position: absolute;
-  margin-left: -120%;
-}
-
-.LegendContent {
-  display: flex;
-  flex-direction: column;
-  justify-content: stretch;
-  align-items: stretch;
-  gap: 0.5rem;
-}
-
 @media only screen and (max-width: 37.5rem) {
   .Map {
     flex-direction: column;
-  }
-
-  .Legend {
-    margin-left: 0;
-    bottom: -20dvh;
   }
 }

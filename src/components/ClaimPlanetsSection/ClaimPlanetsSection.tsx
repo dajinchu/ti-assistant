@@ -229,7 +229,7 @@ export function ClaimedPlanetRow({
   const adjustedPlanet = applyPlanetAttachments(planet, attachments);
 
   return (
-    <div key={event.planet} className={styles.ClaimedPlanetRow}>
+    <div key={event.planet} className={styles.ClaimedPlanetRow} data-results="planets">
       <div
         className="flexRow"
         style={{

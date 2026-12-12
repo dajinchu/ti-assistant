@@ -167,11 +167,6 @@
   fill: var(--panel-2);
 }
 
-.Dim {
-  fill: rgba(0, 0, 0, 0.55);
-}
-
-.Sheet2,
 .Sheet {
   fill: var(--panel-3);
 }
@@ -182,10 +177,6 @@
 
 .Bar {
   fill: var(--interactive-bg);
-}
-
-.Block {
-  fill: var(--panel-3);
 }
 
 .Rule {
@@ -208,10 +199,6 @@
   stroke-linecap: round;
 }
 
-.GlyphFill {
-  fill: var(--foreground-color);
-}
-
 .GlyphStroke {
   color: var(--foreground-color);
 }
@@ -220,19 +207,6 @@
   fill: var(--foreground-color);
   font-family: var(--main-font);
   font-weight: 700;
-  font-size: 12px;
-}
-
-.LabelSmall {
-  fill: var(--muted-text);
-  font-family: var(--main-font);
-  font-weight: 700;
-  font-size: 10px;
-}
-
-.LabelDim {
-  fill: var(--muted-text);
-  font-family: var(--main-font);
   font-size: 12px;
 }
 
@@ -272,10 +246,8 @@
   height: 3rem;
   margin-left: -4.5rem;
   color: #e6c75c;
-  filter: drop-shadow(0 0 0.2rem rgba(230, 199, 92, 0.6)) // neon-ok: map art / install pointer, own bloom
-    drop-shadow( // neon-ok: map art / install pointer, own bloom
-      0 0 0.6rem color-mix(in srgb, rgba(230, 199, 92, 0.6) 60%, transparent)
-    );
+  // neon-ok: install pointer art keeps its own bloom
+  filter: drop-shadow(0 0 0.2rem rgba(230, 199, 92, 0.6)) drop-shadow(0 0 0.6rem color-mix(in srgb, rgba(230, 199, 92, 0.6) 60%, transparent)); // neon-ok: install pointer art
   animation: point 1.1s ease-in-out infinite;
   pointer-events: none;
 

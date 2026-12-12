@@ -331,8 +331,10 @@ player's control in the cell.
 
 ## 10. Implementation toolkit
 
-- **Global sheet:** `public/neon.css` holds the tokens, base button/input reset,
-  `.nf` frame span, `.nfTab` tab and `.neonTab` label.
+- **Global sheets** (see "CSS architecture" below): `public/tokens.css` holds
+  every token; `public/neon.css` the base button/input look, the `.nf` frame
+  span, `.nfTab` tab and `.neonTab` label; `public/states.css` hover, press and
+  focus.
 - **Window frame:** add `<span className="nf" aria-hidden><i /></span>` as the
   first child and `<div className="nfTab …">Title</div>`, and set `--wc` for the
   hue. Where a child span isn't possible, use `@include neon.frame($c)` (it uses
@@ -345,14 +347,54 @@ player's control in the cell.
   spaced capitals, no box).
 - **Never put `clip-path` on a container that holds menus or popovers.** Clip
   pseudo-elements only.
-- **Styling another module's internals:** target CSS-module classes with
-  `[class*="__Name"]`, or `[class$="__Name"]` when a substring would collide
-  (`__Faction` vs `__FactionLabel`). Double the class (`.X.X`) to win
-  specificity rather than using `!important`.
 - **Icons** are stroked SVG line art (§3) with the shared bloom (`filter:
   url(#phosphor)`). Never add a PNG/WebP icon or a filled SVG.
 - **No "i" buttons on lists of players.** The player's emblem opens their
   faction panel.
+
+### CSS architecture
+
+Most layout bugs in this app came from the cascade, not from the design:
+rules in one file restyling another component's insides, specificity
+contests (`.X.X.X`, `!important`), and the same token defined twice. The
+rules below keep each look in one place.
+
+1. **Layers.** Global CSS is layered, `@layer tokens, base;` (declared in
+   `public/tokens.css`). Component modules are unlayered, so **a component
+   always beats a global rule** without extra specificity. `public/site.css`
+   (pre-neon utilities) and `public/neon.css` share the `base` layer.
+   `public/states.css` (hover, press, focus) is deliberately unlayered so a
+   control still lights up on hover even when its module sets a border or
+   background; a component that wants a different hover writes its own
+   `:hover` rule.
+2. **One token source.** A custom property that's shared is defined once, in
+   `tokens.css`. Components may set local knobs only (`--wc`, `--tc`,
+   `--row-pl`, `--frame-beam`).
+3. **A module styles only its own classes.** Never select another module's
+   classes (`[class*="__Name"]`, `[class$="__Name"]`); `npm run lint:neon`
+   fails on it. A component that should look different in some place offers
+   that look itself:
+   - **Context flows down as data attributes.** The container declares what it
+     is (`data-layout="tiles"`, `data-embed="row"`) and the child's own module
+     styles itself for that context:
+     `:global([data-layout="tiles"]) .Trigger { … }`.
+   - **State flows up as data attributes.** A child that changes what its
+     parent should do marks itself (`data-results` on a combat or planet
+     section with results) and the parent's module reads it with
+     `:has([data-results])`.
+   - A prop or variant class works too when the parent renders the child
+     directly.
+4. **No specificity hacks.** No `!important` (except to beat an inline style
+   you can't remove, marked `neon-ok`) and no doubled classes. If a rule loses,
+   it's in the wrong file or the wrong layer.
+5. **Layout values live once.** A padding shared by a row and its active state
+   is a local var (`--row-pl`) set once, not two literals.
+
+**Refactor safety net:** `DUMP=/tmp/before node run.js` in
+`pw/states/` records the computed style of every element (and its hover
+look) on all 75 scenario screens; after a change, `DUMP=/tmp/after node
+run.js` then `node diff.js /tmp/before /tmp/after` lists every element whose
+look moved. A pure refactor must diff to zero.
 
 ## 11. Auditing
 

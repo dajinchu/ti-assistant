@@ -83,25 +83,6 @@
   color: var(--muted-text);
 }
 
-.Tag {
-  display: inline-flex;
-  align-items: center;
-  height: 1.125rem;
-  padding: 0 0.3rem;
-  font-size: 0.6875rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  font-weight: 700;
-  background-color: var(--panel-4);
-  color: var(--foreground-color);
-  border-radius: 0;
-  flex: none;
-}
-
-.Row.active .Tag {
-  background-color: var(--background-color);
-}
-
 // Tablets: the speaker order drops under the phase content as a full-width
 // block, two rows to a line.
 @media only screen and (max-width: 68.75rem) {
@@ -200,16 +181,6 @@
 .Name {
   font-weight: 700;
   font-stretch: normal;
-}
-
-.Tag,
-.Row.active .Tag {
-  background-color: transparent;
-  border: 1px solid var(--neon-line);
-  border-radius: 0;
-  font-family: var(--tab-font);
-  font-weight: 500;
-  letter-spacing: 0.1em;
 }
 
 @media only screen and (max-width: 68.75rem) {

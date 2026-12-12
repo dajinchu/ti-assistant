@@ -86,9 +86,14 @@ export function PickerSheet<T extends string>({
         onClick={() => setOpen(true)}
         disabled={disabled}
         aria-haspopup="dialog"
+        data-part="trigger"
       >
         <span>{triggerLabel ?? label}</span>
-        <span className={styles.Chevron} aria-hidden="true" />
+        <span
+          className={styles.Chevron}
+          aria-hidden="true"
+          data-part="chevron"
+        />
       </button>
       {open ? (
         <Sheet
@@ -260,9 +265,14 @@ export function SheetTrigger({
         onClick={openSheet}
         disabled={disabled}
         aria-haspopup="dialog"
+        data-part="trigger"
       >
         <span>{label}</span>
-        <span className={styles.Chevron} aria-hidden="true" />
+        <span
+          className={styles.Chevron}
+          aria-hidden="true"
+          data-part="chevron"
+        />
       </button>
       {open ? (
         <SheetFrame title={label} onClose={close} tall>

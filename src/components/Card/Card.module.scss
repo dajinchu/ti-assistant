@@ -76,3 +76,11 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+
+// Short screens: tighter windows in a turn step so a strategy card's turn
+// fits.
+@media (max-height: 760px) {
+  :global([data-ctx="steps"]) .Card {
+    padding: 0.75rem 0.6rem 0.45rem;
+  }
+}

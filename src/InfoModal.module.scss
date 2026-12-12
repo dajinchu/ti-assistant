@@ -9,7 +9,29 @@
   width: 1em;
   height: 1em;
 
-  color: var(--muted-text);
+  // The round ⓘ glyph keeps its space but its ink is hidden; an "i" in tab
+  // type is drawn in its place.
+  color: transparent;
+  text-shadow: none;
+}
+
+.infoIcon::after {
+  content: "i";
+  position: absolute;
+  inset: 0.1em;
+  display: grid;
+  place-items: center;
+  border: 0;
+  font-family: var(--tab-font);
+  font-size: 0.85em;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--neon-dim);
+}
+
+.infoIcon:hover::after {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
 }
 
 .infoContent {

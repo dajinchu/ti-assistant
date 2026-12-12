@@ -122,24 +122,6 @@ button.Confirm:not(:disabled):hover {
   justify-content: center;
 }
 
-// Amber confirm block inside the vote card.
-.Needed {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 0.5rem;
-  box-shadow: inset 0 0 0 0.125rem #ffb81c;
-  border-radius: 0;
-}
-
-.NeededRow {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
 .HexEdit {
   position: relative;
   display: inline-block;

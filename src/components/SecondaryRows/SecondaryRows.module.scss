@@ -154,3 +154,40 @@ button.Row:not(:disabled):hover {
 .cells .State {
   letter-spacing: 0.06em;
 }
+
+// The secondary on your own turn ([data-ctx="steps"]): one row of emblems,
+// each with its time.
+
+// The secondary on your own turn: one row of emblems, each with its time.
+:global([data-ctx="steps"]) .cells {
+  grid-template-columns: repeat(auto-fit, minmax(2.75rem, 1fr));
+}
+
+:global([data-ctx="steps"]) .cells > button {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: 0.25rem 0.1rem 0.2rem;
+}
+
+:global([data-ctx="steps"]) .cells > button > :first-child {
+  grid-row: auto;
+}
+
+:global([data-ctx="steps"]) .cells .Name {
+  display: none;
+}
+
+:global([data-ctx="steps"]) .cells .Meta {
+  justify-content: center;
+}
+
+:global([data-ctx="steps"]) .cells .State {
+  display: none;
+}
+
+// Short screens: tighter cells so a strategy card's turn fits.
+@media (max-height: 760px) {
+  :global([data-ctx="steps"]) .cells button {
+    min-height: 2.3rem;
+  }
+}

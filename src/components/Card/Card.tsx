@@ -17,7 +17,7 @@ export default function Card({
   style?: CSSProperties;
 }>) {
   return (
-    <div className={styles.Card} style={style}>
+    <div className={styles.Card} style={style} data-part="card">
       <span className="nf" aria-hidden>
         <i />
       </span>
@@ -25,7 +25,7 @@ export default function Card({
         {label}
         {icon ? <div className={styles.Icon}>{icon}</div> : null}
       </label>
-      <div className={styles.CardBody} style={innerStyle}>
+      <div className={styles.CardBody} style={innerStyle} data-part="card-body">
         {children}
       </div>
     </div>

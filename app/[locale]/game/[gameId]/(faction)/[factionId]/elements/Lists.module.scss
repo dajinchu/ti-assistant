@@ -43,14 +43,6 @@
   height: 2.125rem;
 }
 
-.Resources {
-  color: var(--gold-text);
-}
-
-.Influence {
-  color: #72d4f7;
-}
-
 .HeadAction {
   margin-left: auto;
 }
@@ -86,25 +78,6 @@
   margin-right: 0.5rem;
 }
 
-.Empty {
-  padding: 1rem 0;
-  text-align: center;
-  color: var(--passed-text);
-}
-
-.GroupLabel {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.25rem;
-  font-family: var(--main-font);
-  font-weight: 700;
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--foreground-color);
-}
-
 // Collapsible section header: a button that holds the title and totals.
 .Disclosure {
   display: flex;
@@ -137,33 +110,11 @@
   display: none;
 }
 
-// The panels inside a More section keep their own look; they only need room.
-.MoreBody {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.75rem;
-  min-width: 0;
-  padding-bottom: 0.5rem;
-}
-
 // ===== Neon pass =====
 .Card {
   background-color: transparent;
   border: 1px solid var(--neon-line);
   border-radius: 0;
-}
-
-.GroupLabel {
-  @include neon.tab;
-  font-size: 0.68rem;
-  color: var(--neon-violet);
-}
-
-.GroupLabel::after {
-  content: "";
-  flex: 1;
-  border-top: 1px solid var(--neon-line);
 }
 
 // Collapsible headers: cyan chevron; section titles in tab type.

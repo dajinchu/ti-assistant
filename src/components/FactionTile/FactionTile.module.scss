@@ -22,27 +22,3 @@
 
   padding: 0 0.25rem;
 }
-
-.FactionTile .Icon {
-  position: absolute;
-  left: 0;
-  width: 100%;
-
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-
-  z-index: 0;
-}
-
-.FactionTile .Name {
-  position: relative;
-
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.25em;
-
-  text-align: center;
-}

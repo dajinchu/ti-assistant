@@ -65,10 +65,13 @@ export default function FactionActionPhase({
   return (
     <>
       <TurnBanner factionId={factionId} mine />
-      <div className={turn.Modes}>
+      <div className={turn.Modes} data-ctx="modes">
         <FactionActionButtons factionId={factionId} />
       </div>
-      <div className={tiles ? turn.Tiles : turn.Steps}>
+      <div
+        className={tiles ? turn.Tiles : turn.Steps}
+        data-ctx={tiles ? "tiles" : "steps"}
+      >
         {selectedAction && panels ? (
           <StrategyPanels factionId={factionId} action={selectedAction} />
         ) : (

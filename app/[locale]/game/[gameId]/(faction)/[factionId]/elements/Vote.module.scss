@@ -41,15 +41,6 @@
   color: var(--muted-text);
 }
 
-.Full {
-  box-sizing: border-box;
-  min-width: 18rem;
-  padding: 0.25rem;
-  white-space: pre-line;
-  font-size: 1.125rem;
-  line-height: 1.35;
-}
-
 .Elect {
   margin-bottom: 0.75rem;
   font-family: var(--main-font);
@@ -417,14 +408,6 @@ button.IconBtn {
   flex: 1 1 auto;
   min-width: 0;
 }
-.TapHint {
-  font-family: var(--tab-font);
-  font-size: 0.65rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-align: center;
-  color: var(--neon-dim);
-}
 
 // ===== Neon =====
 button.Chip.picked,
@@ -448,8 +431,7 @@ button.CastButton:not(:disabled):hover {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--neon-ink);
-  text-shadow: 0 0 4.8px
-    color-mix(in srgb, var(--neon-violet) 75%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-violet) 75%, transparent);
 }
 
 .AgendaBox .AgendaText {

@@ -39,17 +39,6 @@
     border-top: none;
   }
 
-  // Round, phase and clock: a bar across the full screen width, breaking out
-  // of the page's padding.
-  .TopBar {
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    padding-bottom: 0.3125rem;
-    background-color: var(--panel-2);
-    border-top: 1px solid var(--panel-4);
-    border-bottom: 1px solid var(--panel-4);
-  }
-
   // You're next: the whole dock takes the tint.
   .Dock:has(.next) {
     @include neon.raster(var(--dock-fc), 22%);
@@ -105,12 +94,6 @@ button.Strip:not(:disabled):active {
   background-color: var(--ivory);
 }
 
-.With {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
 // Information only: a dim panel, no colour.
 .quiet {
   color: var(--dimmed-text);
@@ -148,7 +131,6 @@ button.Strip:not(:disabled):active {
 }
 
 .Segment {
-
   filter: url(#phosphor);
   --fc: var(--dimmed-text);
   display: inline-flex;
@@ -236,12 +218,6 @@ button.Strip:not(:disabled):active {
 .DockActions [class*="__NextRow"] > button:not(:first-child) {
   font-size: 1rem !important;
   padding-inline: 0.5rem !important;
-}
-
-@media only screen and (min-width: 44.01rem) {
-  .TopBar {
-    display: none;
-  }
 }
 
 // ===== Neon =====

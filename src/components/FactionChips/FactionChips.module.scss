@@ -16,7 +16,8 @@ button.Chip {
   gap: 0.45rem;
   min-height: 2.75rem;
   padding: 0.25rem 0.5rem;
-  border: var(--beam) solid color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
+  border: var(--beam) solid
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
@@ -102,4 +103,27 @@ button.Chip:disabled .Name {
   .Name {
     font-size: 0.85rem;
   }
+}
+
+// In a turn step ([data-ctx="steps"]: a primary like Politics' speaker):
+// three across.
+// Faction pickers in a primary (Politics' speaker…): three across.
+:global([data-ctx="steps"]) .Chips {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+:global([data-ctx="steps"]) .Chips > button {
+  min-height: 2.4rem;
+  min-width: 0;
+}
+
+:global([data-ctx="steps"]) .Chips > button {
+  gap: 0.3rem;
+  padding-inline: 0.3rem;
+}
+
+:global([data-ctx="steps"]) .Chips > button > :first-child {
+  width: 1.4rem !important;
+  height: 1.4rem !important;
 }

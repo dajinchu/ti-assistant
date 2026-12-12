@@ -24,31 +24,10 @@
   }
 }
 
-.FactionIcon {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  position: absolute;
-  width: 100%;
-  height: 100%;
-
-  opacity: 0.25;
-  z-index: -1;
-  user-select: none;
-}
-
 .TFFactionSelectSection {
   display: flex;
   flex-direction: row;
   width: 100%;
-  gap: 0.5rem;
-}
-
-.TFFactionSelect {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
   gap: 0.5rem;
 }
 

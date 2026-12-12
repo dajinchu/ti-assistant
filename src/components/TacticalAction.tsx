@@ -329,11 +329,16 @@ export function TacticalRow({
   children,
 }: PropsWithChildren<{ icon: React.ReactNode; plain?: boolean }>) {
   return (
-    <div className={`${styles.Row} ${plain ? styles.Plain : ""}`}>
+    <div
+      className={`${styles.Row} ${plain ? styles.Plain : ""}`}
+      data-plain={plain || undefined}
+    >
       <span className={styles.RowIcon} aria-hidden="true">
         {icon}
       </span>
-      <div className={styles.RowBody}>{children}</div>
+      <div className={styles.RowBody} data-ctx="row">
+        {children}
+      </div>
     </div>
   );
 }
