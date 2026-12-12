@@ -237,19 +237,78 @@ area densely. They're rare on purpose.
 ## 7. Layout
 
 - **TV** (≥ `68.76rem`, the `useIsTV()` query) is a 1920×1080 dashboard that
-  must fit **one screen without scrolling**. Long lists scroll inside their
-  window (`flex: 1 1 0; min-height: 0`), never the page. Check every TV change
-  at 1920×1080.
-- **Phone** is a single column. Choices open the slide-up **PickerSheet**
+  must fit **one screen without scrolling**. Check every TV change at 1920×1080.
+- **Phone** is a single column that also fits one screen on the turn tab
+  (checked at 390×664, 740 and 844). Choices open the slide-up **PickerSheet**
   (`PhonePickerProvider` / `usePhonePicker()`), not hover menus.
 - Density is high: shrink before adding padding.
 - **Naming a player:** emblem · player name · faction name (see `AGENTS.md`).
+  On a one-line result (a finished combat) the player name alone stands for
+  the side.
+
+### Fit by construction, not by tuning
+
+Pages don't fit because each state was measured; they fit because the boxes
+are built to. Follow these rules and a new state fits without new CSS.
+
+1. **The screen is a fixed column.** The phone turn tab is `position: fixed`
+   between the header and the bottom edge: header, panel (`flex: 1 1 0;
+   min-height: 0; overflow-y: auto`), dock, nav. The TV is one grid row of
+   height `calc(100dvh - 9.8rem)`; each column is `min-height: 0`.
+2. **One flexible region per column.** Fixed-height parts (banner, mode tabs,
+   Confirm, the bottom buttons, the Give strip) are `flex: none`. Exactly one
+   region (the Actions content, the tile grid) is `flex: 1 1 0; min-height: 0`
+   and takes what's left.
+3. **Shrink, then scroll inside, never the page.** The flexible region first
+   shrinks its parts (tiles lose height, big type steps down with `dvh`
+   clamps). Only when that runs out does it scroll inside its own window.
+4. **Nothing collapses to zero.** A grid row is never smaller than its items'
+   minimum (`minmax(auto, 1fr)`, not `minmax(0, 1fr)`), and every item has a
+   readable minimum. Things with results (a running combat, planets taken)
+   size to their content and are never `overflow: hidden`.
+5. **Components read their own box, not the screen.** Use container queries
+   (`container-type: size` on the tile, `@container tile (max-height: …)`)
+   to switch a tile's layout, not viewport media queries. Turn containment
+   off (`container-type: normal`) on anything that must size to its content.
+6. **Phone and TV share components and rules.** A rule that makes the phone
+   fit (tile grid, Give strip) is written once, ungated, and the TV uses the
+   same markup. TV-only CSS is for sizing the TV columns, not for restyling a
+   shared component.
 
 ![Phone: tactical tiles, objectives tab, picker sheet](docs/design/phone-action-tactical.webp)
 ![](docs/design/phone-tab-obj.webp)
 ![](docs/design/phone-picker-sheet.webp)
 
-## 8. Behaviour (unchanged by the reskin)
+
+## 8. Components (from the action screen)
+
+Reuse these before inventing a new shape. Each is a framed window (`.nf`)
+unless noted.
+
+| Component | Where | Rules |
+| --- | --- | --- |
+| **Window** | `.nf` + `.nfTab`, `--wc` | One hue per window; the tab names it in small caps. Its content is a flex column. |
+| **Banner** | `Turn.module.scss` `.Banner` | The turn clock: big numerals, total on the right. Steps down (`clamp(…dvh…)`) when the mode below needs room. |
+| **Mode tabs** | `FactionActionButtons` | Unused strategy cards, Tactical, Component, Pass. One is `neon.selected`. Wraps on narrow phones. |
+| **Tile grid** | `Turn.module.scss` `.Tiles` | Three steps: two tiles side by side, the third wide under them; extra rows full-width after; Give strip last. Rows `minmax(auto, 1fr)`, `grid-auto-flow: row dense`. |
+| **Tile** | a tactical step | Icon over label when tall, icon beside label when short (container query). Minimum 3.25rem. |
+| **Tile with results** | combat, planets taken | Takes the wide slot; the other two tiles pair up. Sizes to its content. Its own button becomes a compact outlined button. |
+| **Running combat** | `CombatSection .Active` | Type and clock on top; attacker over defender on the left; Combat Helper (selected) and End Combat stacked on the right. |
+| **Finished combat** | `CombatSection .Finished` | One line: type tab, the two players, duration on the right. |
+| **Extra row** | `__Plain` rows (relics, frontier, Nekro, Muaat, Martyr) | Full width, icon left, outlined buttons; never squeezed. |
+| **Give strip** | `GiveNotes` | One line in every mode: label, then one outlined button per note. |
+| **Strategy card** | `StrategyPanels` | Primary body, then a Done (`neon.primary`). The body folds once done (Politics waits for a new speaker). |
+| **Secondary rows** | `SecondaryRows` | Three cells across, one per player: emblem, name, state. |
+| **Picker sheet** | `PickerSheet` | Slide-up list of outlined rows (`--beam`), hover lights the row, picked row `neon.selected`. |
+| **Dock** | `Strip.module.scss` `.Dock` | Take Another Action + End Turn. In flow above the nav, not fixed. |
+| **Confirm** | TV `.Confirm` | The one heavy-beam primary on the TV. |
+
+**Known gap:** on TV, strategic turns with per-player controls (Technology's
+five Research Tech pickers) still use the generic Card layout and scroll inside
+the Actions window. Next step: a TV version of Secondary rows with the
+player's control in the cell.
+
+## 9. Behaviour (unchanged by the reskin)
 
 - The redesign is a reskin. App behaviour is correct, so keep it. Mockups are
   directional.
@@ -257,7 +316,7 @@ area densely. They're rare on purpose.
 - Respect existing wrap behaviour on narrow screens, e.g. the action picker's
   mode tabs wrap on phone.
 
-## 9. Implementation toolkit
+## 10. Implementation toolkit
 
 - **Global sheet:** `public/neon.css` holds the tokens, base button/input reset,
   `.nf` frame span, `.nfTab` tab and `.neonTab` label.
@@ -281,7 +340,7 @@ area densely. They're rare on purpose.
   drop-shadow(0 0 .3rem currentColor)`). The info glyph is an outlined square
   "i". Never add a PNG/WebP icon or a filled SVG.
 
-## 10. Auditing
+## 11. Auditing
 
 **Static check (run before every UI change is done):** `npm run lint:neon`
 (`scripts/lint-neon.mjs`) reads every stylesheet and TSX inline style and fails
@@ -308,14 +367,23 @@ band and phone footer fades, and the current row's corner brackets (drawn with
 gradients). The audit only catches CSS. Still eyeball every screen for
 unframed panels, wrong hues and how-to text.
 
-## 11. Checklist before you call it done
+**State scenarios:** `/Users/dajinchu/code/ti-assistant-redesigns/pw/states/`
+rebuilds a clean action-phase sandbox game (`build.py`), then plays scripted
+states (`scenarios.js`: tactical, combat running, combat ended, each picker
+sheet, every strategy card before and after Done) on the active phone, an
+off-turn phone and the TV. `node run.js [id-substring]` saves screenshots to
+`shots/states/` and reports page scroll, unlit controls, thin edges (border
+plus inset shadow under 1.9px) and clipped text for each. Every state should
+report scroll 0 and empty lists.
+
+## 12. Checklist before you call it done
 
 1. Could a beam have drawn it? No fills, no rounded corners, no raster effects.
    Lines are beam tokens only; icons are stroked SVG. `npm run lint:neon` passes.
 2. One hue per window, cyan only for selected/primary, at most one primary per
    screen.
-3. TV fits 1920×1080 with no page scroll, and long lists scroll inside their
-   window.
+3. TV fits 1920×1080 and the phone turn tab fits 390×664, with no page
+   scroll; built by the rules in §7, checked with the state scenarios.
 4. Phone checked at ~390px wide, with choices in the PickerSheet.
 5. No instructional copy. Labels and data only.
 6. Reduced motion respected, and overlays don't block clicks.
