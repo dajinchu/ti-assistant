@@ -1,0 +1,152 @@
+// Shared neon treatments for CSS modules. `@use "…/styles/neon";` then
+// `@include neon.selected;` etc.
+
+// Chosen / on state: cyan outline with an inner line, glowing text, no fill.
+@mixin selected($c: var(--neon-cyan)) {
+  background-color: transparent;
+  color: $c;
+  border: 1px solid $c;
+  text-shadow: 0 0 0.55rem color-mix(in srgb, #{$c} 60%, transparent);
+  // Heavy beam: the 1px border plus an inset line makes --beam-heavy in all,
+  // without changing the box size.
+  box-shadow:
+    0 0 0.6rem color-mix(in srgb, #{$c} 45%, transparent),
+    inset 0 0 0 calc(var(--beam-heavy) - 1px) $c;
+}
+
+// The one thing to press: big glowing type in a double frame.
+// Switched on (one of several independent toggles): standard beam plus glow.
+// Heavy (neon.selected) is for the one choice picked from a set.
+@mixin on($c: var(--neon-cyan)) {
+  background-color: transparent;
+  color: $c;
+  border: 1px solid $c;
+  text-shadow: 0 0 0.55rem color-mix(in srgb, #{$c} 60%, transparent);
+  box-shadow:
+    0 0 0.5rem color-mix(in srgb, #{$c} 40%, transparent),
+    inset 0 0 0 calc(var(--beam) - 1px) $c;
+}
+
+@mixin primary($c: var(--neon-cyan)) {
+  @include selected($c);
+  font-family: var(--main-font);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  -webkit-text-stroke: 1px currentColor;
+  box-shadow:
+    0 0 0.8rem color-mix(in srgb, #{$c} 45%, transparent),
+    inset 0 0 0 calc(var(--beam-heavy) - 1px) $c;
+}
+
+// Something filled in (a scored objective): outline plus a hatched tint.
+// Raster fill: the beam sweeps close parallel lines to shade an area. An
+// option for "on" or "filled in" things (DESIGN.md §5), never the default.
+@mixin raster($c, $strength: 28%, $pitch: 5px) {
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, #{$c} #{$strength}, transparent) 0 var(--beam),
+    transparent var(--beam) #{$pitch}
+  );
+}
+
+@mixin lit($c) {
+  color: $c;
+  border: 1px solid $c;
+  @include raster($c);
+  box-shadow: 0 0 0.6rem color-mix(in srgb, #{$c} 55%, transparent);
+}
+
+// Window tab / status label type.
+@mixin tab {
+  font-family: var(--tab-font);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+// The window frame drawn on the element's own ::before/::after, for panels
+// that can't take the .nf child: chamfered outer line with the top-right
+// step, plus a faint inner line. clip-path is only on the pseudo-elements, so
+// menus inside are not clipped. Don't use on elements that already use
+// ::before/::after.
+@mixin frame($c: var(--neon-violet), $k: 0.75rem) {
+  position: relative;
+  background-color: transparent;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  // Beam width; set --frame-beam on the element to draw it heavier.
+  --fb: var(--frame-beam, var(--beam));
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    background-color: #{$c};
+  }
+
+  &::before {
+    inset: 0;
+    filter: drop-shadow(0 0 0.25rem color-mix(in srgb, #{$c} 70%, transparent));
+    clip-path: polygon(
+      evenodd,
+      #{$k} 0, calc(100% - 3.2rem) 0, calc(100% - 2.75rem) 0.4rem,
+      calc(100% - 1.1rem) 0.4rem, calc(100% - 0.7rem) 0, 100% 0,
+      100% calc(100% - #{$k}), calc(100% - #{$k}) 100%, 0 100%, 0 #{$k},
+      #{$k} 0,
+      calc(#{$k} + var(--fb) * 0.4) var(--fb), var(--fb) calc(#{$k} + var(--fb) * 0.4),
+      var(--fb) calc(100% - var(--fb)), calc(100% - #{$k} - var(--fb) * 0.4) calc(100% - var(--fb)),
+      calc(100% - var(--fb)) calc(100% - #{$k} - var(--fb) * 0.4), calc(100% - var(--fb)) var(--fb),
+      calc(100% - 0.7rem + var(--fb) * 0.6) var(--fb), calc(100% - 1.1rem + var(--fb) * 0.4) calc(0.4rem + var(--fb)),
+      calc(100% - 2.75rem - var(--fb) * 0.4) calc(0.4rem + var(--fb)), calc(100% - 3.2rem - var(--fb) * 0.6) var(--fb),
+      calc(#{$k} + var(--fb) * 0.4) var(--fb)
+    );
+  }
+
+  &::after {
+    inset: 0.25rem;
+    opacity: 0.35;
+    clip-path: polygon(
+      evenodd,
+      calc(#{$k} - 0.15rem) 0, 100% 0, 100% calc(100% - #{$k} + 0.15rem),
+      calc(100% - #{$k} + 0.15rem) 100%, 0 100%, 0 calc(#{$k} - 0.15rem),
+      calc(#{$k} - 0.15rem) 0,
+      calc(#{$k} - 0.15rem + 0.5px) 1px, 1px calc(#{$k} - 0.15rem + 0.5px),
+      1px calc(100% - 1px), calc(100% - #{$k} + 0.15rem - 0.5px) calc(100% - 1px),
+      calc(100% - 1px) calc(100% - #{$k} + 0.15rem - 0.5px), calc(100% - 1px) 1px,
+      calc(#{$k} - 0.15rem + 0.5px) 1px
+    );
+  }
+}
+
+// Phosphor glow in a colour other than the text's own. Levels match
+// --glow-1/2/3 in neon.css; use those when the glow is currentColor.
+@mixin glow($level: 2, $c: currentColor) {
+  @if $level == 1 {
+    text-shadow: 0 0 0.3rem color-mix(in srgb, #{$c} 45%, transparent);
+  } @else if $level == 2 {
+    text-shadow: 0 0 0.55rem color-mix(in srgb, #{$c} 60%, transparent);
+  } @else {
+    text-shadow:
+      0 0 0.8rem color-mix(in srgb, #{$c} 70%, transparent),
+      0 0 2rem color-mix(in srgb, #{$c} 30%, transparent);
+  }
+}
+
+// Screen / modal title: glowing spaced capitals, no box.
+@mixin title($c: var(--hue-frame)) {
+  font-family: var(--main-font);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: $c;
+  text-shadow:
+    0 0 0.8rem color-mix(in srgb, #{$c} 70%, transparent),
+    0 0 2rem color-mix(in srgb, #{$c} 30%, transparent);
+  background: none;
+  border: 0;
+  border-radius: 0;
+}

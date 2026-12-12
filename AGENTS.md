@@ -23,11 +23,16 @@ Always in this order: **faction emblem · player name · faction name**.
 
 ### General
 
-- High contrast; buttons must look like buttons (filled, with a ledge shadow).
-- Restrained gold/amber: only for things that need doing.
+**Visual design: read `DESIGN.md` before any UI change.** It is the source of
+truth for the neon HUD look (a vector display: glowing strokes, no fills, no
+rounded corners, no raster effects), colours, type, states, motion and the
+implementation toolkit, with example screenshots in `docs/design/`. When
+briefing a subagent on UI work, tell it to read `DESIGN.md` first. Run
+`npm run lint:neon` before finishing any UI change; it enforces the beam widths,
+two font weights, zero radii and SVG-only icons.
+
 - No explanatory sentences in the UI.
-- Fonts: Finlandica (body), Saira (headings), Cinzel (victory points).
 - Never put `clip-path` on a container that holds menus or popovers.
 - Keep information density high: shrink before adding padding.
-- Use the tokens in `public/site.css` (`--panel-1..4`, `--ivory`,
-  `--interactive-bg`, `--ledge-color`, `--muted-text`, `--passed-text`, …).
+- Use the tokens in `public/neon.css` (`--neon-*`, `--wc`) and the mixins in
+  `src/styles/_neon.scss`.

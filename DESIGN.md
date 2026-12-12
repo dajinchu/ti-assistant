@@ -1,0 +1,327 @@
+# Neon HUD design guidelines
+
+Read this before changing anything visual on the `neon` branch. It covers what
+the look is pretending to be, the rules that follow from that, and the code that
+implements them. Example screenshots are in `docs/design/`.
+
+![TV action phase](docs/design/tv-overview.webp)
+
+## 1. The premise: a vector display
+
+The app is drawn on an imaginary **vector monitor**. That's the kind of screen
+in early-80s vector arcade cabinets, oscilloscopes and Vectrex-style consoles.
+An electron beam draws lines directly onto a dark phosphor field. There are no
+pixels, no scan lines and no filled areas. Everything that's lit is a line the
+beam traced, and lines glow and bloom because phosphor does.
+
+Use this test for every decision: **could a beam have drawn this?**
+
+| A beam can draw… | A beam can't draw… |
+|---|---|
+| Outlines, frames, line-art icons | Solid panels, filled buttons, gradients as fills |
+| Glow and bloom around lit lines | Drop shadows, inner shadows, blur that isn't light |
+| Straight segments and 45° chamfers | Rounded corners, soft pill shapes |
+| Shading made of parallel strokes (hatching) | Flat tints, dithering, pixel patterns |
+| Lines tracing themselves in, then fading (persistence) | Scan-line wipes, raster flicker, CRT curvature |
+| Text as glowing strokes | Text on coloured boxes |
+
+The look is "a spaceship console in a 1980s film", rendered crisply on a 4K
+TV. It's retro in vocabulary, not in quality. Lines stay sharp, text stays
+readable, and nothing is smeared or noisy to fake age.
+
+### Inspiration (for vocabulary only; never copy)
+
+- **Vector arcade cabinets and wireframe space games of 1979–84.** Glowing
+  outlines on black, a handful of saturated phosphor colours, and shapes made of
+  straight segments.
+- **Oscilloscopes and lab instruments.** Graticule lines, a numeric readout next
+  to the trace, hairline ticks, and labels in small caps.
+- **Film computer graphics of the early 80s.** Wireframe terrain, glowing grid
+  lines, and frames that draw themselves on screen.
+- **Synthwave neon signage.** Tube-light colour and the double line of a neon
+  tube in its channel. That's where our outer-line-plus-faint-inner-line frame
+  comes from.
+- **Modern sci-fi game HUDs.** Chamfered windows with a labelled tab, and
+  numbered list rows.
+
+All designs must be original. Don't recreate any specific game's screens,
+logos, characters or layouts.
+
+## 2. Colour: phosphors on a black field
+
+The field is near-black violet (`--background-color: #07060d`). Panels are
+almost the same colour. **The frame carries the shape, not the fill.**
+
+| Token | Hex | Role |
+|---|---|---|
+| `--neon-cyan` | `#3fe6d6` | **Selected, primary, confirm.** The one thing to press, the current row, "on". |
+| `--neon-pink` | `#ff4f7a` | Session/system windows, the turn timer, the attacker in combat, over-time alerts. |
+| `--neon-orange` | `#ff8a52` | The Actions window, Give and trades, update shortcuts. |
+| `--neon-violet` | `#b48cff` | Neutral windows (initiative, steps), objectives, section headings. |
+| `--neon-blue` | `#5a86ff` | Time and history (player-time chart), the defender in combat. |
+| `--neon-gold` | `#ffd166` | Speaker, and things that need doing. Use sparingly. |
+| `--neon-red` | `#ff5a6a` | Destructive or guarded actions (Advance Phase, remove). |
+| `--neon-ink` | `#ece8ff` | Main text. |
+| `--neon-dim` | `#8a84b8` | Secondary text and labels. |
+| `--hue-frame` / `--hue-act` | violet / cyan | **Window roles.** Panels use only these two: structure (lists, headers, info) and interaction (things you press). The active player's window takes their faction colour. Other hues are for factions and alerts. |
+| `--neon-line` | `#2e2a52` | Dividers and grid lines only — never a control's edge. |
+| `--neon-faint` | `#1e1a3a` | The faintest rules and graticule lines. |
+
+**Faction colours** are a second palette for player identity only: the player
+name, the ambient edge glow, a faction's own chart bar. Never use them for
+window chrome.
+
+Rules:
+
+- Each window has **one hue**, set with `--wc`. Don't mix two window hues in one
+  frame.
+- Cyan means "selected / go". Don't use it as decoration. If everything glows
+  cyan, nothing is selected.
+- Brightness is a hierarchy. Dividers are dim lines (`--neon-line`); idle
+  controls are a standard beam at half intensity in their window's hue.
+  Interactive elements get a visible edge. Selected elements glow. Only one
+  thing per screen gets the full primary treatment.
+
+## 3. Geometry
+
+- **No rounded rectangles.** `border-radius: 0` on boxes, buttons and inputs.
+  **Circles are fine.** A beam draws them easily (emblem rings, dots, radar
+  rings), so `50%`/`100%` radii stay.
+- **Chamfers** are 45° cuts, about `0.75rem` on windows and smaller on tiles.
+- **The window frame** is an outer glowing line, plus a faint inner line about
+  `0.25rem` inside, plus a step notch at the top right. The window's name sits
+  on a tab that breaks the top edge at the left.
+- **Three beam widths.** Our imaginary display can drive the beam at three
+  intensities, so a line comes in exactly three widths. Use the tokens and
+  never a raw pixel value:
+
+  | Token | Width | Use |
+  |---|---|---|
+  | `--beam-hair` | 1px | Dividers, inner frame lines, graph grids. Never a control's edge. |
+  | `--beam` | 2px | Standard: window frames, tiles, line art, emblems |
+  | `--beam-heavy` | 3.5px | What matters right now: the turn window, END TURN / the primary action, the selected option |
+
+  - **Heavy is rare.** One or two heavy things per screen, the same budget as
+    the one primary action. If everything is heavy, nothing is.
+  - **Window frames** take `--beam` by default. A window draws heavy by setting
+    `--frame-beam: var(--beam-heavy)` (works for both `.nf` and
+    `@include neon.frame`).
+  - **Selected and primary** use `neon.selected` / `neon.primary`, which draw a
+    heavy line as a 1px border plus an inset line, so the box doesn't resize.
+    Toggles that are merely *on* use `neon.on` (standard beam).
+  - **Nothing in between.** No 1.5px, 3px or 0.25rem accent bars. Inset accent
+    bars use `--beam` (or `--beam-heavy` for the current row).
+  - **Brightness still matters.** Glow and colour do most of the emphasis;
+    width is the second lever, not the first.
+- **All line art is SVG.** Every icon, emblem and glyph we draw is an SVG with
+  `fill="none"`, `stroke="currentColor"`, `stroke-width` set from a beam token
+  and `vector-effect: non-scaling-stroke`, so its lines are the same width at
+  24px and at 120px. Raster images (PNG/WebP) and filled SVG shapes can't obey
+  the beam rule and don't belong in the UI.
+  - When an icon gets small, **drop detail**; don't thicken it. Emblems ship a
+    base group (`#b`) and a detail group (`#d`) that only draws at larger
+    sizes.
+  - **Points flare.** Dots and line ends may glow brighter than the line, as a
+    beam that pauses would.
+  - Exempt: text (it uses the font's own weights, below). Even the map is
+    line art: system tiles draw as vector schematics
+    (`src/components/Map/VectorSystemTile.tsx`: hex outlines by system type,
+    planets as trait-coloured rings with resource/influence, wormhole letters,
+    anomaly marks over a raster fill). The tile artwork remains as a device
+    setting (Settings → Map tiles), and flags are the only other raster.
+- **Tick marks** (the short dashes on window edges) and **corner brackets** (the
+  current-row marker) are the decoration vocabulary. Don't invent new ornament
+  types without a reason.
+
+![Window frame, tab, numbered rows, corner-bracket selection](docs/design/window-initiative.webp)
+
+## 4. Type
+
+One family: **Jura**, a monoline face whose strokes read as beam lines. It has
+Latin, Latin Extended, Cyrillic and Greek. Two weights only, mirroring the beam
+widths:
+
+| Weight | Use |
+|---|---|
+| 500 | Body text, data, numbers, labels |
+| 700 | Names, headings, buttons, window tabs and status labels |
+
+| Variable | Use |
+|---|---|
+| `--main-font` | Headings, buttons, names. Uppercase plus letter-spacing for buttons. |
+| `--primary-font` | Body text. |
+| `--numeral-font` | Timers, counts, VP and indices. Same family; use `tabular-nums` where digits tick. |
+| `--tab-font` | Window tabs and tiny status labels (NOW, NEXT, SPEAKER): 700, small, spaced `0.2em`. |
+
+- **Hero text is heavy beam.** The turn timer and END TURN add
+  `-webkit-text-stroke: 1px currentColor` on top of 700, the type equivalent of
+  `--beam-heavy`. Nothing else does.
+- **Phosphor glow has three levels, nothing in between.** All text inherits
+  `--glow-1` (a faint bloom in its own colour). `--glow-2` marks names,
+  numbers, selections and labels in a phosphor colour. `--glow-3` is for hero
+  numerals and titles. To glow in a colour other than the text's, use
+  `@include neon.glow(level, $c)`. Icons use `drop-shadow(0 0 .25rem …70%)`
+  (small) or `drop-shadow(0 0 .2rem c) drop-shadow(0 0 .6rem …60%)` (large).
+  The lint (`glow-level`, `icon-glow-level`) rejects other values.
+- **Every lit stroke blooms.** Controls (buttons, chips, inputs), emblems, VP
+  tracks and Update cells use `filter: url(#phosphor)` (the SVG bloom in the
+  root layout), so outline, icon and label glow in their own colours. Don't put
+  it on a container that already holds a lit control (it doubles); disabled
+  controls don't bloom. Divider lines (`--neon-line`) stay unlit.
+- Labels and data only. **No instructional text** ("tap to…", "select a…").
+
+## 5. States
+
+| State | Treatment | Code |
+|---|---|---|
+| Idle control | Transparent, `--beam` edge in the window hue at 50% (`color-mix(in srgb, var(--wc) 50%, transparent)`), ink text. No grey hairlines. | default `button` in `neon.css` |
+| Hover / focus | Edge goes to the full window hue | — |
+| Selected (the one choice picked from a set: mode tabs, radio chips, nav) | Cyan heavy-beam outline, glowing text, optional `▸` marker | `@include neon.selected` |
+| On (independent toggles / checkboxes; many can be on at once) | Cyan standard-beam outline, glowing text | `@include neon.on` |
+| Primary (one per screen) | Big bold spaced uppercase in a heavy-beam frame | `@include neon.primary` |
+| Filled in / scored | Outline plus **hatched** tint (beam shading) | `@include neon.lit($c)` |
+| Done / passed | Dimmed to `--passed-text`, no glow | — |
+| Disabled | `--disabled-fg`, no edge glow | — |
+
+**Score tracks are beam-edged cells.** One cell per point, `--beam` edge in the
+owner's colour — scored cells full colour with `neon.raster` hatching and a
+glow, unscored cells the same hue at ~35%. Never thin grey boxes. Lay tracks
+out on a CSS grid with fixed columns so every row's cells and numeral line up,
+and keep the score numeral (with a small `VP` unit) away from other numbers.
+
+**Game art is redrawn as line art.** Faction emblems, map tiles and game icons
+are stroked SVG (§3); the original artwork survives only behind the Map tiles
+setting. Empty map slots are outlined hexes. Fades of the
+page colour itself (the band under the fixed header, the phone's footer fade)
+are fine too: they read as darkness, not as fills.
+
+**Raster fill is an option, not the default.** A beam can shade an area by
+sweeping close parallel lines (`@include neon.raster($c, $strength)`, lines at
+`--beam` spacing). Reach for it when an outline alone doesn't say "this is on
+/ filled in": scored objectives (`neon.lit` uses it), a claimed planet, a
+committed vote. Keep it to things whose *state* is filled, never as panel
+decoration, and don't stack it with a heavy beam on the same element unless
+it's the single most important thing on screen.
+
+The only solid fills allowed are **tiny stamps** (the SPEAKER tag) and full
+**takeovers** (the phone's YOUR TURN screen), where the beam has painted the
+area densely. They're rare on purpose.
+
+![Tiles, mode tabs, the primary END TURN and the guarded Advance](docs/design/tiles-and-primary.webp)
+
+## 6. Motion: how a beam behaves
+
+- **Things draw in.** New windows, frames and the combat VS should *trace* their
+  lines (`stroke-dashoffset`, a growing `clip-path` on a pseudo-element, or
+  `scaleX` on a line) rather than fade or slide in.
+- **Things fade with persistence.** Leaving elements dim over ~200–400ms, like
+  phosphor decay. No hard cuts and no slide-outs.
+- **Brightness pulses, shapes don't bounce.** Use `opacity`/`filter:
+  brightness()` for emphasis. Don't use elastic or overshoot easing.
+- **Ambient, not alarming.** The edge glow breathes in the active player's
+  colour and speeds up as the turn runs long. There are no pop-ups or sounds for
+  pacing.
+- **No raster effects.** No full-screen scan-line wipes or textures, rolling bars, CRT
+  curvature, static noise or blur (overlays dim the screen with page colour). (Raster *fill* in §5 is different: a local shading
+  of one element, not a screen effect.)
+- **Phase change** (`main/phase/PhaseBoot.tsx`, TV only): the screen goes dark,
+  the beam traces every window frame of the new phase in its own colour (top to
+  bottom, staggered), then the content fades up as the traces decay. Reuse this
+  pattern for other "the screen changes" moments.
+- Always honour `prefers-reduced-motion`. Drop the animation and keep the end
+  state.
+- Animations never block input (`pointer-events: none` on overlays).
+
+![Ambient edge glow in the active player's colour](docs/design/ambient-glow.webp)
+
+## 7. Layout
+
+- **TV** (≥ `68.76rem`, the `useIsTV()` query) is a 1920×1080 dashboard that
+  must fit **one screen without scrolling**. Long lists scroll inside their
+  window (`flex: 1 1 0; min-height: 0`), never the page. Check every TV change
+  at 1920×1080.
+- **Phone** is a single column. Choices open the slide-up **PickerSheet**
+  (`PhonePickerProvider` / `usePhonePicker()`), not hover menus.
+- Density is high: shrink before adding padding.
+- **Naming a player:** emblem · player name · faction name (see `AGENTS.md`).
+
+![Phone: tactical tiles, objectives tab, picker sheet](docs/design/phone-action-tactical.webp)
+![](docs/design/phone-tab-obj.webp)
+![](docs/design/phone-picker-sheet.webp)
+
+## 8. Behaviour (unchanged by the reskin)
+
+- The redesign is a reskin. App behaviour is correct, so keep it. Mockups are
+  directional.
+- **One tap, no confirms.** Undo exists. Only Advance Phase is guarded (the lock).
+- Respect existing wrap behaviour on narrow screens, e.g. the action picker's
+  mode tabs wrap on phone.
+
+## 9. Implementation toolkit
+
+- **Global sheet:** `public/neon.css` holds the tokens, base button/input reset,
+  `.nf` frame span, `.nfTab` tab and `.neonTab` label.
+- **Window frame:** add `<span className="nf" aria-hidden><i /></span>` as the
+  first child and `<div className="nfTab …">Title</div>`, and set `--wc` for the
+  hue. Where a child span isn't possible, use `@include neon.frame($c)` (it uses
+  `::before`/`::after`).
+- **Beam tokens:** `--beam-hair`, `--beam`, `--beam-heavy` in `neon.css`;
+  `--frame-beam` on a window to change its frame width.
+- **Mixins:** `@use "…/src/styles/neon";` then `neon.selected`, `neon.primary`,
+  `neon.on`, `neon.lit`, `neon.raster($c, $strength)` (optional shading, see §5),
+  `neon.tab`, `neon.frame`, and `neon.title` (screen and modal titles: glowing
+  spaced capitals, no box).
+- **Never put `clip-path` on a container that holds menus or popovers.** Clip
+  pseudo-elements only.
+- **Styling another module's internals:** target CSS-module classes with
+  `[class*="__Name"]`, or `[class$="__Name"]` when a substring would collide
+  (`__Faction` vs `__FactionLabel`). Double the class (`.X.X`) to win
+  specificity rather than using `!important`.
+- **Icons** are stroked SVG line art (§3) with a soft glow (`filter:
+  drop-shadow(0 0 .3rem currentColor)`). The info glyph is an outlined square
+  "i". Never add a PNG/WebP icon or a filled SVG.
+
+## 10. Auditing
+
+**Static check (run before every UI change is done):** `npm run lint:neon`
+(`scripts/lint-neon.mjs`) reads every stylesheet and TSX inline style and fails
+on rounded rectangles, border widths that aren't beam tokens, off-beam inset
+bars, font weights other than 500/700, raw font families, raster UI images and
+scan-line gradients. A line that genuinely needs an exception (a CSS triangle
+glyph, say) ends with a `neon-ok: reason` comment. `--changed` checks only files
+that differ from HEAD.
+
+**Rendered check:** `/Users/dajinchu/code/ti-assistant-redesigns/pw/audit.js` walks every visible
+element (and its `::before`/`::after`) on a rendered page and lists rounded
+rectangles, off-beam widths (OFFBEAM), raster images (RASTERIMG), filled SVG
+shapes (FILLEDSVG), solid fills, gradient fills, offset drop shadows and scan-line
+textures, grouped by component:
+
+```sh
+cd /Users/dajinchu/code/ti-assistant-redesigns/pw
+node audit.js tv http://localhost:3002/en/game/NeonLab/main          # TV
+node audit.js phone "http://localhost:3002/en/game/NeonLab/Yin%20Brotherhood" 390 844
+```
+
+Expected, allowed hits: `Circle`/`Dot` radii, the SPEAKER stamp, the header
+band and phone footer fades, and the current row's corner brackets (drawn with
+gradients). The audit only catches CSS. Still eyeball every screen for
+unframed panels, wrong hues and how-to text.
+
+## 11. Checklist before you call it done
+
+1. Could a beam have drawn it? No fills, no rounded corners, no raster effects.
+   Lines are beam tokens only; icons are stroked SVG. `npm run lint:neon` passes.
+2. One hue per window, cyan only for selected/primary, at most one primary per
+   screen.
+3. TV fits 1920×1080 with no page scroll, and long lists scroll inside their
+   window.
+4. Phone checked at ~390px wide, with choices in the PickerSheet.
+5. No instructional copy. Labels and data only.
+6. Reduced motion respected, and overlays don't block clicks.
+7. Behaviour unchanged, with no new confirm steps.
+8. Screenshot TV and phone and compare against these examples.
+
+More reference screenshots: `docs/design/tv-combat-helper.webp`,
+`tv-picker-sheet.webp`, `tv-politics-chips-secondaries.webp`,
+`header-strip.webp`.

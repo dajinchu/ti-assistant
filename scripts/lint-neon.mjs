@@ -1,0 +1,141 @@
+#!/usr/bin/env node
+// Checks stylesheets and TSX inline styles against DESIGN.md.
+//   node scripts/lint-neon.mjs            → report everything
+//   node scripts/lint-neon.mjs --changed  → only files changed vs HEAD
+// A line can opt out with a trailing comment: /* neon-ok: reason */ or
+// // neon-ok: reason
+import { execSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { relative } from "node:path";
+
+const ROOT = new URL("..", import.meta.url).pathname;
+const changedOnly = process.argv.includes("--changed");
+
+const list = (cmd) =>
+  execSync(cmd, { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
+let files = list(
+  "git ls-files --cached --others --exclude-standard -- 'app/**/*.scss' 'src/**/*.scss' 'public/neon.css' 'app/**/*.tsx' 'src/**/*.tsx'",
+);
+if (changedOnly) {
+  const changed = new Set(
+    list("git diff --name-only HEAD; git ls-files --others --exclude-standard"),
+  );
+  files = files.filter((f) => changed.has(f));
+}
+
+// Beam widths allowed as raw values (tokens are always fine).
+const BEAMS = new Set(["0", "1px", "2px", "3.5px", "2.5px"]);
+const isBeamValue = (v) =>
+  BEAMS.has(v) || /var\(--(beam|frame-beam|border-size|fb|t)\b/.test(v) || /^calc\(var\(--beam/.test(v);
+
+const RULES = [
+  {
+    id: "radius",
+    why: "No rounded rectangles; only circles (50%/100%) or 0.",
+    css: /border(?:-(?:top|bottom)-(?:left|right))?-radius\s*:\s*([^;]+)/,
+    tsx: /borderRadius\s*:\s*["'`]?([^,}"'`]+)/,
+    bad: (v) => {
+      const t = v.trim().replace(/^["'`]|["'`,]+$/g, "");
+      return !/^(0|0px|0rem|50%|100%|9999px|inherit|unset|initial)(?![\w.])/.test(t) && !/var\(|size \/ 2/.test(t);
+    },
+  },
+  {
+    id: "beam",
+    why: "Border widths are beam tokens: --beam-hair 1px, --beam 2px, --beam-heavy 3.5px.",
+    css: /(?<![-\w])border(?:-(?:top|right|bottom|left))?(?:-width)?\s*:\s*([^;]+)/,
+    tsx: /\bborder(?:Top|Right|Bottom|Left)?(?:Width)?\s*:\s*["'`]([^"'`]+)/,
+    bad: (v) => {
+      const w = v.trim().split(/\s+/)[0];
+      if (/^(none|0|inherit|unset|initial|transparent|solid|dashed|dotted)$/.test(w)) return false;
+      if (!/^[\d.]/.test(w) && !/^var|^calc/.test(w)) return false;
+      return !isBeamValue(w);
+    },
+  },
+  {
+    id: "inset-bar",
+    why: "Inset accent lines are beam widths (1px, 2px, 3.5px or the heavy 2.5px-on-1px-border).",
+    css: /inset\s+(-?[\d.]+(?:px|rem)?)\s+(-?[\d.]+(?:px|rem)?)\s+0\b/,
+    bad: (a, b) => [a, b].some((x) => x && !/^-?0(px|rem)?$/.test(x) && !BEAMS.has(x.replace(/^-/, ""))),
+  },
+  {
+    id: "weight",
+    why: "Jura has two weights: 500 and 700.",
+    css: /font-weight\s*:\s*([^;!]+)/,
+    tsx: /fontWeight\s*:\s*["'`]?(\d{3}|bold|normal)/,
+    bad: (v) => !/^(500|700|inherit|unset|initial|normal|bold|var\()/.test(v.trim()),
+  },
+  {
+    id: "font",
+    why: "Use the font tokens (--main-font, --primary-font, --numeral-font, --tab-font).",
+    css: /font-family\s*:\s*([^;]+)/,
+    tsx: /fontFamily\s*:\s*["'`]([^"'`]+)/,
+    bad: (v) => !/var\(--|inherit|unset|initial/.test(v),
+  },
+  {
+    id: "raster-icon",
+    why: "UI images are stroked SVG; PNG/WebP only for map artwork (systems, flags).",
+    css: /url\(["']?([^)"']+\.(?:png|webp|jpe?g|gif))/,
+    tsx: /["'`](\/images\/[^"'`]+\.(?:png|webp|jpe?g|gif))/,
+    bad: (v) => !/\/images\/(systems|flags|pwa)\/|favicon|apple-touch|android-chrome/.test(v),
+  },
+  {
+    id: "blur",
+    why: "No blur (a raster effect). Dim what's behind with page colour instead.",
+    css: /(?:backdrop-)?filter\s*:[^;]*blur\(\s*([^)]+)\)/,
+    tsx: /(?:backdropFilter|filter)\s*:[^,}]*blur\(([^)]*)\)/,
+    bad: (v) => !/^0(px|rem)?$/.test(v.trim()),
+  },
+  {
+    id: "nested-has",
+    why: ":has() inside :has() is invalid CSS; the browser drops the whole rule.",
+    css: /:has\((?:[^()]|\([^()]*\))*:has\(/,
+    bad: () => true,
+  },
+  {
+    id: "glow-level",
+    why: "Text glows use the three phosphor levels: var(--glow-1/2/3) or neon.glow (blur 0.3 / 0.55 / 0.8rem).",
+    css: /text-shadow:\s*0\s+0\s+([\d.]+(?:px|rem)?)/,
+    bad: (v) => !["0.3rem", "0.55rem", "0.8rem"].includes(v),
+  },
+  {
+    id: "icon-glow-level",
+    why: "Icon glows: drop-shadow 0.25rem (small) or 0.2rem + 0.6rem (large).",
+    css: /drop-shadow\(\s*0\s+0\s+([\d.]+(?:px|rem)?)/,
+    bad: (v) => !["0.25rem", "0.2rem", "0.6rem"].includes(v),
+  },
+  {
+    id: "scanline",
+    why: "No raster screen effects (use neon.raster for a local fill).",
+    css: /repeating-linear-gradient\(\s*(0deg|180deg|to bottom)/,
+    bad: () => true,
+  },
+];
+
+let count = 0;
+const byRule = {};
+for (const f of files) {
+  const isTsx = f.endsWith(".tsx");
+  const lines = readFileSync(ROOT + f, "utf8").split("\n");
+  lines.forEach((line, i) => {
+    if (/neon-ok/.test(line) || /^\s*(\/\/|\*|\/\*)/.test(line)) return;
+    for (const r of RULES) {
+      const re = isTsx ? r.tsx : r.css;
+      if (!re) continue;
+      const m = line.match(re);
+      if (m && r.bad(...m.slice(1))) {
+        count++;
+        (byRule[r.id] ||= []).push(`${f}:${i + 1}  ${line.trim().slice(0, 100)}`);
+      }
+    }
+  });
+}
+
+for (const r of RULES) {
+  const hits = byRule[r.id];
+  if (!hits) continue;
+  console.log(`\n✗ ${r.id} (${hits.length}) — ${r.why}`);
+  for (const h of hits) console.log("  " + h);
+}
+console.log(count ? `\n${count} problem(s). See DESIGN.md.` : "✓ neon lint clean");
+process.exitCode = count ? 1 : 0;
+void relative;
