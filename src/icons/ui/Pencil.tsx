@@ -1,19 +1,8 @@
+import BeamSVG from "../BeamSVG";
 export default function PencilSVG() {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="100%"
-      height="100%"
-      viewBox="0 0 24 24"
-      fill="none"
-    >
-      <path
-        stroke="var(--foreground-color)"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="2"
-        d="M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16v4zM13.5 6.5l4 4"
-      />
-    </svg>
+    <BeamSVG viewBox="0 0 24 24" color={"var(--foreground-color)"}>
+      <path d="M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16v4zM13.5 6.5l4 4" />
+    </BeamSVG>
   );
 }

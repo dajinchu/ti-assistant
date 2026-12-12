@@ -2,6 +2,7 @@
   position: relative;
   width: var(--size);
   height: var(--size);
+  container-type: inline-size;
 
   display: flex;
   justify-content: center;
@@ -9,11 +10,36 @@
   flex-shrink: 0;
 }
 
-// Several emblems are dark artwork that sinks into the dark UI. A thin light
-// halo traces their outline without changing the art.
-.FactionIcon > img,
-.FactionIcon > svg {
-  filter: brightness(1.3) saturate(1.1)
-    drop-shadow(0 0 0.5px rgba(255, 255, 255, 0.75))
-    drop-shadow(0 0 0.1em rgba(255, 255, 255, 0.25));
+// The emblem as glowing line art in the player's colour. Outside a game (no
+// colour published) it draws in ink. Paths carry vector-effect:
+// non-scaling-stroke, so the width is the beam width at every size.
+.Line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--emblem, var(--neon-ink));
+  stroke-width: var(--beam);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#phosphor);
+}
+
+// Small icons drop the detail layer rather than thickening lines.
+@container (max-width: 34px) {
+  .Detail {
+    display: none;
+  }
+  .Line {
+    filter: url(#phosphor);
+  }
+}
+
+// Inside a control the control itself blooms (neon.css); don't double it.
+:global(:is(button, label, a.primary, a.outline)) .Line,
+:global([class*="UpdateBoxElement"]) .Line,
+:global([class*="__Segment"]) .Line {
+  filter: none;
 }
