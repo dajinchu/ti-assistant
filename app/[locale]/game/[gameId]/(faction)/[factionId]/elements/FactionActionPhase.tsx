@@ -78,7 +78,8 @@ export default function FactionActionPhase({
             primaryOnly={true}
           />
         )}
-        <GiveNotes factionId={factionId} tile={tiles} />
+        {/* Give is the same one-line strip in every mode. */}
+        <GiveNotes factionId={factionId} />
       </div>
       {/* End Turn lives in the bottom dock (FactionContent). */}
     </>

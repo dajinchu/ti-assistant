@@ -97,3 +97,12 @@
   text-transform: uppercase;
   color: var(--neon-ink);
 }
+
+// Phone: a fixed-height header, so the faction page below can be exactly the
+// rest of the screen (FactionContent uses --phone-header-h).
+@media only screen and (max-width: 44rem) {
+  .NavBar {
+    height: var(--phone-header-h, 4rem);
+    box-sizing: border-box;
+  }
+}

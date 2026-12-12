@@ -18,15 +18,12 @@
 
 // Phone: the strip is pinned just above the tab bar, edge to edge.
 @media only screen and (max-width: 44rem) {
+  // In flow between the open tab and the tab bar (FactionContent).
   .Dock {
-    position: fixed;
-    z-index: 35;
-    left: 0;
-    right: 0;
-    bottom: var(
-      --nav-h,
-      calc(4.25rem + max(0.375rem, env(safe-area-inset-bottom)))
-    );
+    position: relative;
+    z-index: 2;
+    order: 1;
+    flex: none;
     display: flex;
     flex-direction: column;
     background-color: var(--panel-2);

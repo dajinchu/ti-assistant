@@ -265,3 +265,43 @@
     );
   }
 }
+
+// ===== Phone: the page is exactly one screen =====
+// Header (the site nav bar, 4rem), then the open tab, which takes whatever is
+// left and scrolls inside itself only if it must, then the dock (status strip
+// / End Turn), then the tab bar. Everything is in flow, so nothing is pinned
+// over content and the turn tab fits by construction, not by tuned sizes.
+@media only screen and (max-width: 44rem) {
+  .Content.Content,
+  .Content.Content.HasStrip,
+  .Content.HasStrip:has([class*="__DockActions"]:not(:empty)) {
+    position: fixed;
+    z-index: 1;
+    top: var(--phone-header-h, 4rem);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    gap: 0;
+    padding: 0;
+  }
+
+  .Panel {
+    order: 0;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.5rem 1rem 0.75rem;
+  }
+
+  .Panel > * {
+    flex: 1 0 auto;
+  }
+
+  .Nav.Nav {
+    position: relative;
+    order: 2;
+    flex: none;
+  }
+}
