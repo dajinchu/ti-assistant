@@ -275,7 +275,7 @@
   justify-self: start;
   width: 0;
   margin-left: -0.1875rem;
-  border-left: 2px solid var(--edge);
+  border-left: 2px solid var(--edge); // neon-ok: a divider line, not an accent
   opacity: 0.8;
   pointer-events: none;
 }
@@ -351,7 +351,7 @@
   min-width: 0;
   padding: 0.25rem 0.5rem 0.25rem 0.75rem;
   background-color: var(--panel-2);
-  box-shadow: inset var(--beam) 0 0 var(--fb);
+
   border-radius: 0;
 }
 
@@ -506,7 +506,7 @@ button.gVPButton[aria-expanded="true"] {
   justify-content: space-between;
   padding: 0.5rem 0.75rem 0.5rem 1rem;
   background-color: var(--panel-3);
-  box-shadow: inset var(--beam) 0 0 var(--fc);
+
   border-radius: 0;
 }
 
@@ -543,14 +543,6 @@ button.gVPButton[aria-expanded="true"] {
 
 .gHeader {
   box-shadow: inset 0 2px 0 var(--edge);
-}
-
-.gFaction {
-  box-shadow: inset 2px 0 0 var(--fb);
-}
-
-.vpCard {
-  box-shadow: inset 2px 0 0 var(--fc);
 }
 
 .scoreCell {

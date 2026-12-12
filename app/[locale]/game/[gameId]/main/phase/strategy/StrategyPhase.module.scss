@@ -82,7 +82,6 @@
   min-width: 0;
   padding: 0.25rem 0.375rem 0.25rem 0.625rem;
   background-color: var(--dark-hover-bg);
-  box-shadow: inset var(--beam-heavy) 0 0 var(--fb);
 }
 
 // Narrow cards drop the emblem so the faction name has room.
@@ -490,7 +489,10 @@
     }
 
     &.active {
-      box-shadow: inset var(--beam) 0 0 var(--neon-pink);
+      background-color: rgba(63, 230, 214, 0.035);
+      outline: var(--beam) solid
+        color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+      outline-offset: calc(-1 * var(--beam));
     }
 
     .NameTagPlayer {
@@ -540,8 +542,7 @@
     @include neon.tab;
     font-size: 0.55rem;
     color: var(--neon-pink);
-    text-shadow: 0 0 4.8px
-      color-mix(in srgb, var(--neon-pink) 75%, transparent);
+    text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-pink) 75%, transparent);
   }
 
   .PickNone {
@@ -596,8 +597,7 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--neon-pink);
-    text-shadow: 0 0 4.8px
-      color-mix(in srgb, var(--neon-pink) 75%, transparent);
+    text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-pink) 75%, transparent);
     cursor: pointer;
 
     &:disabled {

@@ -136,9 +136,7 @@ button.PromptUndo {
   box-sizing: border-box;
   padding: 0.5rem 0.5rem 0.5rem 1rem;
   background-color: var(--panel-2);
-  box-shadow:
-    inset var(--beam) 0 0 #d9534f,
-    inset 0 0 0 1px var(--panel-4);
+  box-shadow: inset 0 0 0 1px var(--panel-4);
   border-radius: 0;
 }
 
@@ -287,8 +285,6 @@ button.PromptUndo {
   row-gap: 0.1rem;
   min-width: 0;
   padding: 0.05rem 0 0.05rem 0.45rem;
-  box-shadow: inset var(--beam) 0 0
-    color-mix(in srgb, var(--fc) 70%, transparent);
 }
 
 .TableRow > :first-child {

@@ -167,7 +167,6 @@
   gap: 0.2rem;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--hidden-border);
-  border-left: var(--beam) solid var(--ivory, var(--foreground-color));
   background-color: var(--panel-2, var(--light-bg));
 }
 
@@ -185,8 +184,6 @@
   grid-template-columns: 2rem 1fr;
   padding: 0.5rem 0.75rem 0.5rem 0.5rem;
   border: 1px solid var(--hidden-border);
-  border-left: var(--beam) solid var(--hidden-border);
-  background-color: var(--panel-2, var(--light-bg));
 }
 
 .StepNumber {
@@ -221,7 +218,6 @@
 }
 
 .Hint {
-  border-left: var(--beam) solid var(--ivory, var(--foreground-color));
   font-weight: 700;
 }
 
@@ -337,7 +333,6 @@
 // Steps where something applies are lit; the rest stay dim.
 .Step:not(.empty) {
   border-color: color-mix(in srgb, var(--neon-cyan) 55%, transparent);
-  box-shadow: inset var(--beam) 0 0 var(--neon-cyan);
 }
 
 .Step.Step .StepNumber {
@@ -410,8 +405,7 @@
   font-family: var(--numeral-font) !important;
   font-size: 2rem !important;
   color: var(--neon-violet);
-  text-shadow: 0 0 4.8px
-    color-mix(in srgb, var(--neon-violet) 75%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-violet) 75%, transparent);
 }
 
 .UnitTable {

@@ -293,8 +293,6 @@ button.DoneButton.DoneButton {
   width: 2.75rem;
   height: calc(2.75rem - 2px);
   border: 0;
-  border-left: var(--beam) solid
-    color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
   border-radius: 0;
   background: transparent;
   box-shadow: none;

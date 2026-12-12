@@ -108,9 +108,8 @@
   width: calc(100% - 0.75rem);
   padding: 0.375rem 0.5rem 0.375rem 0.875rem;
   background-color: var(--light-bg);
-  box-shadow:
-    inset var(--beam) 0 0 var(--fc),
-    inset 0 0 0 0.125rem color-mix(in srgb, var(--fc) 45%, transparent);
+  box-shadow: inset 0 0 0 0.125rem
+    color-mix(in srgb, var(--fc) 45%, transparent);
   border-radius: 0;
   transition:
     transform 120ms,
@@ -121,9 +120,7 @@
 .InitiativeBlock.active {
   transform: translateX(0.75rem);
   background-color: var(--panel-4);
-  box-shadow:
-    inset var(--beam) 0 0 var(--fc),
-    inset 0 0 0 0.125rem var(--fc);
+  box-shadow: inset 0 0 0 0.125rem var(--fc);
 }
 
 .InitiativeBlock.passed {
@@ -381,7 +378,6 @@ button.SecCell {
   column-gap: 0.35rem;
   border: var(--beam) solid
     color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
-  border-left: 2px solid var(--fc);
   background: transparent;
   text-align: left;
 }
@@ -410,7 +406,6 @@ button.SecCell > :nth-child(2) {
 
 button.SecCell.done {
   @include neon.selected(var(--neon-cyan));
-  border-left: 2px solid var(--fc);
 }
 
 button.SecCell.done .SecMark {

@@ -36,7 +36,7 @@ button.ObjButton {
   text-align: left;
   font-weight: 500;
   background-color: var(--panel-2);
-  box-shadow: inset var(--beam) 0 0 var(--edge);
+
   border-radius: 0;
 }
 
@@ -118,7 +118,6 @@ button.SecretRow {
   border: var(--beam) solid
     color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
   border-radius: 0;
-  box-shadow: inset 2px 0 0 var(--edge, var(--neon-violet));
 }
 
 button.ObjButton:not(:disabled):hover,

@@ -104,6 +104,12 @@ const RULES = [
     bad: () => true,
   },
   {
+    id: "left-bar",
+    why: "No thick left-edge accent bars (an old-design holdover). Frame the whole box, or mark state with colour and glow.",
+    css: /inset\s+(var\(--beam[a-z-]*\)|[1-9][\d.]*(px|rem))\s+0\s+0\s|border-left:\s*(var\(--beam|[1-9])/,
+    bad: () => true,
+  },
+  {
     id: "scanline",
     why: "No raster screen effects (use neon.raster for a local fill).",
     css: /repeating-linear-gradient\(\s*(0deg|180deg|to bottom)/,

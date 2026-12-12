@@ -49,7 +49,9 @@
   grid-template-columns: 2.6rem minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.7rem;
-  padding: 0.25rem 0.6rem 0.25rem 0.75rem;
+  --row-pl: 0.75rem;
+  --row-pr: 0.6rem;
+  padding: 0.25rem var(--row-pr) 0.25rem var(--row-pl);
   border-bottom: 1px solid #1e1a3a;
   position: relative;
 }
@@ -119,7 +121,7 @@
   top: 0;
   bottom: 0;
   left: 0;
-  width: calc(0.75rem + 2.6rem + 0.35rem);
+  width: calc(var(--row-pl) + 2.6rem + 0.35rem);
   z-index: 2;
 }
 
@@ -264,8 +266,11 @@
     right bottom,
     right bottom;
   background-repeat: no-repeat;
-  margin-inline: -0.35rem;
-  padding-inline: 0.85rem 0.95rem;
+  // Brackets sit 0.35rem outside the row; the content stays put.
+  --bracket-out: 0.35rem;
+  margin-inline: calc(-1 * var(--bracket-out));
+  padding-inline: calc(var(--row-pl) + var(--bracket-out))
+    calc(var(--row-pr) + var(--bracket-out));
 }
 
 .Initiative.compact .Row {

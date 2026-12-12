@@ -238,7 +238,6 @@
   width: 100%;
   padding: 0.75rem 0.875rem;
   background-color: var(--panel-3);
-  border-left: var(--beam) solid var(--ivory);
   box-sizing: border-box;
 }
 
@@ -381,8 +380,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--neon-ink);
-  text-shadow: 0 0 4.8px
-    color-mix(in srgb, var(--neon-orange) 75%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-orange) 75%, transparent);
 }
 
 .ChosenKind {
@@ -477,7 +475,6 @@
 
 .Pick.Pick:not(:disabled):hover {
   border-color: var(--neon-cyan);
-  box-shadow: inset var(--beam) 0 0 var(--neon-cyan);
 }
 
 .Icon {

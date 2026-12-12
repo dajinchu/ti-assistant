@@ -293,7 +293,6 @@ button.Row {
 button.Row:not(:disabled):hover,
 button.Row:focus-visible {
   border-color: var(--neon-cyan);
-  box-shadow: inset var(--beam) 0 0 var(--neon-cyan);
 }
 
 button.Row:not(:disabled):active {
@@ -309,7 +308,7 @@ button.Row:not(:disabled):active {
 button.Trigger {
   border-radius: 0;
   background-color: transparent;
-  box-shadow: inset var(--beam) 0 0 var(--neon-cyan);
+
   border: var(--beam) solid
     color-mix(in srgb, var(--neon-cyan) 55%, transparent);
 }

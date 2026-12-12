@@ -130,7 +130,6 @@ a.Resume {
   border-radius: 0;
   background-color: var(--panel-2);
   border: 1px solid var(--hidden-border);
-  border-left: var(--beam) solid var(--resume-color);
   box-shadow: 0 0.1875rem 0 var(--ledge-color);
   color: var(--foreground-color);
   text-decoration: none;
@@ -265,7 +264,7 @@ button.ScanButton {
   padding: 0.6rem 0.9rem;
   border-radius: 0;
   background: var(--panel-2);
-  box-shadow: inset var(--beam-heavy) 0 0 #c0392b;
+
   text-align: center;
 }
 
