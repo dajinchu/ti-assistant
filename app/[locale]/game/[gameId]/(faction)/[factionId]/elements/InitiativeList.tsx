@@ -84,7 +84,7 @@ function InitiativeRow({
             time={turnTime.time}
             hideHours
             style={{
-              fontWeight: 800,
+              fontWeight: 700,
               color: turnTime.color,
               transition: "color 300ms",
             }}

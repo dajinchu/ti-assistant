@@ -10,6 +10,7 @@ import {
   useFactionColors,
   useFactionDisplayNameObject,
 } from "../../../../../../../src/context/factionDataHooks";
+import NeonWindow from "./NeonWindow";
 import styles from "./OffTurn.module.scss";
 
 function Opponent({ factionId }: { factionId: FactionId }) {
@@ -34,36 +35,80 @@ export default function CombatBanner({ factionId }: { factionId: FactionId }) {
   const faction = <Opponent factionId={opponent} />;
 
   return (
-    <div className={styles.Combat}>
-      <div className={styles.CombatText}>
-        <span className={styles.CombatType}>
-          <CombatTypeName type={combat.type} />
+    <NeonWindow
+      color="var(--neon-pink)"
+      label={<CombatTypeName type={combat.type} />}
+    >
+      <div className={styles.Versus}>
+        <Side factionId={combat.attacker} mine={attacking} attack />
+        <span className={styles.Vs}>
+          <FormattedMessage
+            id="neonVersus"
+            description="Between the two sides of a combat: versus."
+            defaultMessage="VS"
+          />
         </span>
-        <span className={styles.CombatLine}>
-          {attacking ? (
-            <FormattedMessage
-              id="GLSbgH"
-              description="Shows the viewing player is the attacker in the current combat."
-              defaultMessage="Attacking {faction}"
-              values={{ faction }}
-            />
-          ) : (
-            <FormattedMessage
-              id="opWnkD"
-              description="Shows the viewing player is the defender in the current combat."
-              defaultMessage="Defending against {faction}"
-              values={{ faction }}
-            />
-          )}
-        </span>
+        <Side factionId={combat.defender} mine={!attacking} />
       </div>
-      <button onClick={() => openModal(<CombatHelper />)}>
+      <span className={styles.CombatLine}>
+        {attacking ? (
+          <FormattedMessage
+            id="GLSbgH"
+            description="Shows the viewing player is the attacker in the current combat."
+            defaultMessage="Attacking {faction}"
+            values={{ faction }}
+          />
+        ) : (
+          <FormattedMessage
+            id="opWnkD"
+            description="Shows the viewing player is the defender in the current combat."
+            defaultMessage="Defending against {faction}"
+            values={{ faction }}
+          />
+        )}
+      </span>
+      <button
+        className={styles.HelperButton}
+        onClick={() => openModal(<CombatHelper />)}
+      >
         <FormattedMessage
           id="ajKJpO"
           description="Text on a button that opens the combat helper."
           defaultMessage="Combat Helper"
         />
       </button>
-    </div>
+    </NeonWindow>
+  );
+}
+
+// One side of the combat: its emblem over ATTACK / DEFEND.
+function Side({
+  factionId,
+  mine,
+  attack = false,
+}: {
+  factionId: FactionId;
+  mine: boolean;
+  attack?: boolean;
+}) {
+  return (
+    <span className={`${styles.Side} ${mine ? styles.mine : ""}`}>
+      <FactionIcon factionId={factionId} size={44} />
+      <span className={attack ? styles.Attack : styles.Defend}>
+        {attack ? (
+          <FormattedMessage
+            id="neonAttack"
+            description="Label under the attacker's emblem in a combat."
+            defaultMessage="Attack"
+          />
+        ) : (
+          <FormattedMessage
+            id="neonDefend"
+            description="Label under the defender's emblem in a combat."
+            defaultMessage="Defend"
+          />
+        )}
+      </span>
+    </span>
   );
 }

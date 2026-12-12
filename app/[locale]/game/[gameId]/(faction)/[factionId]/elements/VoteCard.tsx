@@ -1,6 +1,5 @@
 import { CSSProperties, ReactNode, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
-import Card from "../../../../../../../src/components/Card/Card";
 import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
 import {
@@ -30,6 +29,7 @@ import { hasTech } from "../../../../../../../src/util/api/techs";
 import { outcomeString } from "../../../../../../../src/util/strings";
 import { Optional } from "../../../../../../../src/util/types/types";
 import { InfluenceReadout } from "./InfluenceCard";
+import NeonWindow from "./NeonWindow";
 import styles from "./Vote.module.scss";
 
 export interface Target {
@@ -59,7 +59,7 @@ export function AgendaCard({
   const viewOnly = useViewOnly();
   const undoLabel = useUndoLabel();
   return (
-    <Card label={label} style={{ width: "100%" }}>
+    <NeonWindow label={label}>
       <div className={styles.AgendaBox}>
         <div className={styles.Agenda}>
           <span className={styles.AgendaName}>{agenda.name}</span>
@@ -91,7 +91,7 @@ export function AgendaCard({
           </button>
         ) : null}
       </div>
-    </Card>
+    </NeonWindow>
   );
 }
 
@@ -157,6 +157,7 @@ export function OutcomeOptions({
   options,
   selected,
   tally,
+  amount,
   disabled,
   onPick,
 }: {
@@ -164,9 +165,12 @@ export function OutcomeOptions({
   options: Target[];
   selected: Optional<string>;
   tally: Record<string, number>;
+  // For/Against: the votes a tap casts, shown on the tile instead of the tally.
+  amount?: number;
   disabled?: boolean;
   onPick: (id: string) => void;
 }) {
+  const forAgainst = agenda.elect === "For/Against";
   const layout =
     agenda.elect === "For/Against"
       ? styles.Two
@@ -189,10 +193,19 @@ export function OutcomeOptions({
           <Option
             key={t.id}
             selected={selected === t.id}
-            tally={tally[t.id] ?? 0}
+            tally={
+              forAgainst && amount !== undefined ? amount : (tally[t.id] ?? 0)
+            }
             disabled={disabled}
             onPick={() => onPick(t.id)}
-            className={agenda.elect === "For/Against" ? styles.Big : ""}
+            className={forAgainst ? styles.Big : ""}
+            color={
+              t.id === "For"
+                ? "var(--neon-cyan)"
+                : t.id === "Against"
+                  ? "var(--neon-pink)"
+                  : undefined
+            }
           >
             {t.name}
           </Option>
@@ -384,7 +397,9 @@ export function VoteCard({
   const abstained = target === "Abstain";
   const votable = !!target && !abstained;
   const settled = abstained || (votable && cast > 0);
-  const votes = draft ?? cast;
+  // One tap casts: the amount is set first (all available by default), then
+  // tapping an outcome casts that many votes for it. Undo is how to change.
+  const votes = draft ?? (cast > 0 ? cast : influence);
   const extra = factionVotes?.extraVotes ?? 0;
   const hacanCommander =
     factionId === "Emirates of Hacan" &&
@@ -394,9 +409,13 @@ export function VoteCard({
   function send(newTarget: Optional<string>, n: number, e: number) {
     dataUpdate(Events.CastVotesEvent(factionId, n, e, newTarget));
   }
-  function pick(id: string) {
+  function castFor(id: string) {
     setDraft(undefined);
-    send(target === id ? undefined : id, 0, 0);
+    if (id === "Abstain") {
+      send("Abstain", 0, 0);
+      return;
+    }
+    send(id, votes, extra);
   }
 
   const label = (
@@ -409,7 +428,7 @@ export function VoteCard({
 
   if (settled) {
     return (
-      <Card label={label} style={{ width: "100%" }}>
+      <NeonWindow label={label} color="var(--neon-cyan)">
         <div className={styles.Cast}>
           <span className={styles.CastText}>
             {abstained ? (
@@ -447,85 +466,92 @@ export function VoteCard({
             <UndoSVG />
           </button>
         </div>
-      </Card>
+        {votable ? (
+          <>
+            <button
+              className={styles.ExtraToggle}
+              aria-expanded={showExtras}
+              onClick={() => setShowExtras(!showExtras)}
+            >
+              <FormattedMessage
+                id="EYPr+f"
+                description="Button that opens extra vote sources such as action cards."
+                defaultMessage="Extra votes"
+              />
+            </button>
+            {showExtras ? (
+              <ExtraVotes
+                factionId={factionId}
+                votes={cast}
+                target={target as string}
+                extra={extra}
+              />
+            ) : null}
+          </>
+        ) : null}
+      </NeonWindow>
     );
   }
 
   const abstain = targets.find((t) => t.id === "Abstain");
   const options = targets.filter((t) => t.id !== "Abstain");
   return (
-    <Card label={label} style={{ width: "100%" }}>
+    <NeonWindow label={label} color="var(--neon-cyan)">
       <div className={styles.Vote}>
-        <InfluenceReadout
-          factionId={factionId}
-          extra={
-            <>
-              {extraVotes ? <span>+ {extraVotes}</span> : null}
-              {hacanCommander ? (
-                <span className={styles.Tg}>
-                  2x
-                  <span className={styles.TgIcon}>
-                    <TradeGoodSVG />
-                  </span>
-                </span>
-              ) : null}
-            </>
-          }
-          trailing={
-            votable ? (
-              <button
-                className={styles.ExtraToggle}
-                aria-expanded={showExtras}
-                onClick={() => setShowExtras(!showExtras)}
-              >
-                <FormattedMessage
-                  id="EYPr+f"
-                  description="Button that opens extra vote sources such as action cards."
-                  defaultMessage="Extra votes"
-                />
-              </button>
-            ) : undefined
-          }
-        />
-        <OutcomeOptions
-          agenda={agenda}
-          options={options}
-          selected={target}
-          tally={tally}
-          disabled={viewOnly}
-          onPick={pick}
-        />
-        {abstain ? (
+        <div className={styles.Stepper}>
           <button
-            className={styles.Abstain}
-            disabled={viewOnly}
-            onClick={() => pick("Abstain")}
+            aria-label="-1"
+            disabled={viewOnly || votes <= 0}
+            onClick={() => setDraft(votes - 1)}
           >
-            {abstain.name}
+            &minus;
           </button>
-        ) : null}
-        {votable ? (
-          <>
-            <div className={styles.Stepper}>
-              <button
-                aria-label="-1"
-                disabled={viewOnly || votes <= 0}
-                onClick={() => setDraft(votes - 1)}
-              >
-                &minus;
-              </button>
-              <span
-                className={`${styles.Count} ${votes > influence ? styles.over : ""}`}
-              >
-                {votes}
+          <span
+            className={`${styles.Count} ${votes > influence ? styles.over : ""}`}
+          >
+            {votes}
+          </span>
+          <button
+            aria-label="+1"
+            disabled={viewOnly || votes >= 99}
+            onClick={() => setDraft(votes + 1)}
+          >
+            +
+          </button>
+        </div>
+        <div className={styles.OfAvailable}>
+          <InfluenceReadout
+            factionId={factionId}
+            prefix={
+              <span className={styles.OfWord}>
+                <FormattedMessage
+                  id="neonVotesOf"
+                  description="Phone vote card: word before the player's available influence, as in 'of 10 available'."
+                  defaultMessage="of"
+                />
               </span>
-              <button
-                aria-label="+1"
-                disabled={viewOnly || votes >= 99}
-                onClick={() => setDraft(votes + 1)}
-              >
-                +
-              </button>
+            }
+            extra={
+              <>
+                {extraVotes ? <span>+ {extraVotes}</span> : null}
+                {hacanCommander ? (
+                  <span className={styles.Tg}>
+                    2x
+                    <span className={styles.TgIcon}>
+                      <TradeGoodSVG />
+                    </span>
+                  </span>
+                ) : null}
+                <span className={styles.OfWord}>
+                  <FormattedMessage
+                    id="neonVotesAvailable"
+                    description="Phone vote card: word after the player's available influence, as in 'of 10 available'."
+                    defaultMessage="available"
+                  />
+                </span>
+              </>
+            }
+            trailing={
               <button
                 className={styles.Max}
                 disabled={viewOnly}
@@ -537,33 +563,34 @@ export function VoteCard({
                   defaultMessage="Max"
                 />
               </button>
-            </div>
-            {showExtras ? (
-              <ExtraVotes
-                factionId={factionId}
-                votes={cast}
-                target={target as string}
-                extra={extra}
-              />
-            ) : null}
+            }
+          />
+        </div>
+        <div
+          className={`${styles.Choices} ${
+            agenda.elect === "For/Against" ? styles.Three : ""
+          }`}
+        >
+          <OutcomeOptions
+            agenda={agenda}
+            options={options}
+            selected={target}
+            tally={tally}
+            amount={votes}
+            disabled={viewOnly}
+            onPick={castFor}
+          />
+          {abstain ? (
             <button
-              className={styles.CastButton}
-              disabled={viewOnly || votes <= 0}
-              onClick={() => {
-                send(target, votes, extra);
-                setDraft(undefined);
-              }}
+              className={styles.Abstain}
+              disabled={viewOnly}
+              onClick={() => castFor("Abstain")}
             >
-              <FormattedMessage
-                id="uSODsX"
-                description="Button that casts the chosen number of votes."
-                defaultMessage="{count, plural, one {Cast # vote} other {Cast # votes}}"
-                values={{ count: votes }}
-              />
+              {abstain.name}
             </button>
-          </>
-        ) : null}
+          ) : null}
+        </div>
       </div>
-    </Card>
+    </NeonWindow>
   );
 }

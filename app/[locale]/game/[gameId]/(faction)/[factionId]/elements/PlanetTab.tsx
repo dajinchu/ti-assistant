@@ -69,10 +69,7 @@ export default function PlanetTab({
               />
             )}
           </h3>
-          <PlanetTotals
-            resources={totalResources}
-            influence={totalInfluence}
-          />
+          <PlanetTotals resources={totalResources} influence={totalInfluence} />
         </button>
         <button
           className={styles.HeadAction}

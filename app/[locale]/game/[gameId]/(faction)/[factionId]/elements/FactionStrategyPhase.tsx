@@ -20,6 +20,7 @@ import WaitingCard from "./WaitingCard";
 import tabs from "./Tabs.module.scss";
 import { FormattedMessage } from "react-intl";
 import { sortStrategyCards } from "../../../../../../../src/util/strategyCards";
+import { useFactions } from "../../../../../../../src/context/factionDataHooks";
 
 export default function FactionStrategyPhase({
   factionId,
@@ -33,6 +34,7 @@ export default function FactionStrategyPhase({
   const viewOnly = useViewOnly();
   const undoLabel = useUndoLabel();
   const strategyCards = useStrategyCards();
+  const numFactions = Object.keys(useFactions()).length;
 
   // ASSIGN_STRATEGY_CARD ends the turn, so the pick is the top of the log
   // rather than part of the current turn.
@@ -48,13 +50,40 @@ export default function FactionStrategyPhase({
   );
 
   if (factionId === activeFactionId) {
+    // Three and four player games pick two cards each.
+    const totalPicks =
+      numFactions === 3 || numFactions === 4 ? numFactions * 2 : numFactions;
+    const picked = Object.values(strategyCards).filter(
+      (card) => !!card.faction,
+    ).length;
     return (
       <div className="flexColumn" style={{ width: "100%", gap: rem(8) }}>
-        <TurnBanner factionId={factionId} mine />
-        <div
-          className="flexColumn "
-          style={{ alignItems: "stretch", width: "100%", gap: rem(4) }}
-        >
+        <TurnBanner
+          factionId={factionId}
+          mine
+          pick={
+            <FormattedMessage
+              id="neonPickNOfM"
+              description="Phone, strategy phase: which strategy card pick this is, e.g. Pick 3 of 6."
+              defaultMessage="Pick {n} of {total}"
+              values={{
+                n: Math.min(picked + 1, totalPicks),
+                total: totalPicks,
+              }}
+            />
+          }
+        />
+        <div className={styles.PickWindow}>
+          <span className="nf" aria-hidden>
+            <i />
+          </span>
+          <span className="nfTab">
+            <FormattedMessage
+              id="neonStrategyCards"
+              description="Phone, strategy phase: title over the list of strategy cards."
+              defaultMessage="Strategy cards"
+            />
+          </span>
           <StrategyCardSelectList mobile={true} />
         </div>
       </div>

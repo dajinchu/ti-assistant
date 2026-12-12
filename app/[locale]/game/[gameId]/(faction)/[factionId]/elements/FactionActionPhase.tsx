@@ -5,6 +5,7 @@ import GiveNotes from "./GiveNotes";
 import SecondaryPrompt, { isStrategyCardAction } from "./SecondaryPrompt";
 import StrategyPanels, { hasPhoneStrategyPanels } from "./StrategyPanels";
 import TurnBanner from "./TurnBanner";
+import turn from "./Turn.module.scss";
 import InitiativeList from "./InitiativeList";
 import WaitingCard from "./WaitingCard";
 import { useIsFactionPassed } from "../../../../../../../src/context/factionDataHooks";
@@ -33,8 +34,9 @@ export default function FactionActionPhase({
       isStrategyCardAction(selectedAction) && selectedAction ? (
         <SecondaryPrompt factionId={factionId} action={selectedAction} />
       ) : null;
-    // The secondary sits under the active player's card. Once passed, the
-    // long initiative list replaces that card, so the prompt goes first.
+    // The secondary sits under the active player's card, the round's order
+    // under that. Once passed, the list replaces the card and the prompt
+    // goes first.
     return (
       <>
         <CombatBanner factionId={factionId} />
@@ -46,22 +48,28 @@ export default function FactionActionPhase({
         ) : (
           <>
             <WaitingCard activeFactionId={activeFactionId} />
-            {prompt}
+            {/* The round's order fills the wait; during a strategy card the
+                secondary's own table already lists everyone. */}
+            {prompt ?? <InitiativeList activeFactionId={activeFactionId} />}
           </>
         )}
       </>
     );
   }
 
+  const panels =
+    !!selectedAction && hasPhoneStrategyPanels(selectedAction, factionId);
+  // Tactical: the steps as a 2x2 grid of big tiles, Give as the last tile.
+  const tiles = selectedAction === "Tactical";
+
   return (
     <>
       <TurnBanner factionId={factionId} mine />
-      <FactionActionButtons factionId={factionId} />
-      <div
-        className="flexColumn"
-        style={{ width: "95%", alignItems: "flex-start" }}
-      >
-        {selectedAction && hasPhoneStrategyPanels(selectedAction, factionId) ? (
+      <div className={turn.Modes}>
+        <FactionActionButtons factionId={factionId} />
+      </div>
+      <div className={tiles ? turn.Tiles : turn.Steps}>
+        {selectedAction && panels ? (
           <StrategyPanels factionId={factionId} action={selectedAction} />
         ) : (
           <AdditionalActions
@@ -70,7 +78,7 @@ export default function FactionActionPhase({
             primaryOnly={true}
           />
         )}
-        <GiveNotes factionId={factionId} />
+        <GiveNotes factionId={factionId} tile={tiles} />
       </div>
       {/* End Turn lives in the bottom dock (FactionContent). */}
     </>

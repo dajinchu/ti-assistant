@@ -1,3 +1,4 @@
+@use "../../../../../../../src/styles/neon";
 // The techs, objectives and players tabs of the faction page.
 
 .Stack {
@@ -11,7 +12,7 @@
 .GroupTitle {
   margin: 0.25rem 0 0;
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   font-stretch: 112%;
   font-size: 0.9375rem;
   letter-spacing: 0.06em;
@@ -19,7 +20,7 @@
 }
 
 .FactionWord {
-  font-weight: 800;
+  font-weight: 700;
   color: var(--fc);
 }
 
@@ -33,7 +34,7 @@
   text-transform: uppercase;
   color: var(--fc);
   border: 1px solid var(--fc);
-  border-radius: 0.125rem;
+  border-radius: 0;
 }
 
 // ---- Techs ----
@@ -42,7 +43,7 @@
   --fc: var(--foreground-color);
   padding: 0.5rem 0.625rem 0.625rem;
   background-color: var(--panel-2);
-  border-radius: 0.125rem;
+  border-radius: 0;
   min-width: 0;
 }
 
@@ -62,7 +63,7 @@
 }
 
 .Block.you {
-  box-shadow: inset 0.25rem 0 0 var(--fc);
+  box-shadow: inset var(--beam) 0 0 var(--fc);
   padding-left: 0.875rem;
 }
 
@@ -81,7 +82,7 @@
   align-items: center;
   flex: 1 1 auto;
   min-width: 0;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1.0625rem;
 }
 
@@ -143,7 +144,7 @@ button.HeadResearch {
   --edge: var(--panel-4);
   min-width: 0;
   color: var(--edge);
-  font-weight: 600;
+  font-weight: 700;
   margin: 0.1875rem 0;
   font-size: 0.9375rem;
   line-height: 1.2;
@@ -159,13 +160,13 @@ button.HeadResearch {
   align-items: start;
   padding: 0.625rem 0.625rem 0.625rem 0.875rem;
   background-color: var(--panel-2);
-  box-shadow: inset 0.25rem 0 0 var(--edge);
-  border-radius: 0.125rem;
+  box-shadow: inset var(--beam) 0 0 var(--edge);
+  border-radius: 0;
 }
 
 .ObjName {
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.125rem;
   line-height: 1.15;
 }
@@ -212,7 +213,7 @@ button.HeadResearch {
   display: inline-flex;
   flex: none;
   padding: 0.125rem;
-  border-radius: 0.1875rem;
+  border-radius: 0;
   background-color: var(--panel-1);
   opacity: 0.32;
   filter: grayscale(0.7);
@@ -233,14 +234,14 @@ button.HeadResearch {
   gap: 0.25rem 0.75rem;
   padding: 0.375rem 0.625rem 0.375rem 0.875rem;
   background-color: var(--panel-2);
-  box-shadow: inset 0.25rem 0 0 var(--edge);
-  border-radius: 0.125rem;
+  box-shadow: inset var(--beam) 0 0 var(--edge);
+  border-radius: 0;
 }
 
 .StripTitle {
   margin: 0;
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 0.9375rem;
   flex: 1 1 8rem;
 }
@@ -289,7 +290,7 @@ button.HeadResearch {
   min-height: 0;
   padding: 0.125rem 0.5rem;
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 700;
   background: transparent;
   color: var(--muted-text);
   box-shadow: none;
@@ -306,7 +307,7 @@ button.HeadResearch {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .VPRow {
@@ -317,14 +318,14 @@ button.HeadResearch {
   gap: 0.625rem;
   padding: 0.375rem 0.625rem 0.375rem 0.875rem;
   background-color: var(--panel-2);
-  box-shadow: inset 0.25rem 0 0 var(--fc);
-  border-radius: 0.125rem;
+  box-shadow: inset var(--beam) 0 0 var(--fc);
+  border-radius: 0;
 }
 
 .VPName {
   flex: 1 1 auto;
   min-width: 0;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1rem;
   overflow-wrap: anywhere;
 }
@@ -339,8 +340,8 @@ button.HeadResearch {
   gap: 0.75rem;
   padding: 0.5rem 0.5rem 0.5rem 0.875rem;
   background-color: var(--panel-2);
-  box-shadow: inset 0.25rem 0 0 var(--fc);
-  border-radius: 0.125rem;
+  box-shadow: inset var(--beam) 0 0 var(--fc);
+  border-radius: 0;
   cursor: pointer;
 }
 
@@ -371,7 +372,7 @@ button.HeadResearch {
   align-items: center;
   gap: 0.375rem;
   min-width: 0;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1rem;
 }
 
@@ -401,7 +402,7 @@ button.HeadResearch {
   letter-spacing: 0.03em;
   text-transform: uppercase;
   background-color: var(--panel-4);
-  border-radius: 0.125rem;
+  border-radius: 0;
 }
 
 .Totals {
@@ -419,14 +420,6 @@ button.HeadResearch {
 
 .Inf {
   color: #72d4f7;
-}
-
-:global(:root[data-theme="light"]) .Res {
-  color: #8a6a00;
-}
-
-:global(:root[data-theme="light"]) .Inf {
-  color: #006a94;
 }
 
 .Chevron {
@@ -474,8 +467,8 @@ button.HeadResearch {
   gap: 0.75rem;
   padding: 0.375rem 0.5rem 0.375rem 0.625rem;
   background-color: var(--panel-2);
-  box-shadow: inset 0.25rem 0 0 var(--fc);
-  border-radius: 0.125rem;
+  box-shadow: inset var(--beam) 0 0 var(--fc);
+  border-radius: 0;
 }
 
 .EditTitle {
@@ -483,7 +476,7 @@ button.HeadResearch {
   align-items: center;
   gap: 0.5rem;
   min-width: 0;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1.0625rem;
 }
 
@@ -507,7 +500,7 @@ button.HeadResearch {
 
 .EditActions > .PageLink {
   flex-basis: 100%;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 // Read-only player detail lines.
@@ -525,14 +518,14 @@ button.HeadResearch {
   gap: 0.625rem;
   padding: 0.4375rem 0.625rem 0.4375rem 0.875rem;
   background-color: var(--panel-2);
-  box-shadow: inset 0.25rem 0 0 var(--edge);
-  border-radius: 0.125rem;
+  box-shadow: inset var(--beam) 0 0 var(--edge);
+  border-radius: 0;
 }
 
 .DetailMain {
   flex: 1 1 auto;
   min-width: 0;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1rem;
   overflow-wrap: anywhere;
 }
@@ -572,12 +565,12 @@ button.HeadResearch {
   margin: 0;
   padding: 0 0.5rem;
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--muted-text);
   background: transparent;
   border: none;
   box-shadow: none;
-  border-radius: 0.125rem;
+  border-radius: 0;
 }
 
 .TechsToggle button.on {
@@ -591,7 +584,7 @@ button.HeadResearch {
   gap: 0.375rem 1rem;
   padding: 0.5rem 0.625rem;
   background-color: var(--panel-2);
-  border-radius: 0.125rem;
+  border-radius: 0;
   font-size: 0.9375rem;
 }
 
@@ -603,14 +596,14 @@ button.HeadResearch {
   gap: 0.5rem;
   padding: 0.375rem 0.625rem;
   background-color: var(--panel-2);
-  border-radius: 0.125rem;
+  border-radius: 0;
 }
 
 .TechOwnerName {
   flex: 1 1 auto;
   color: var(--edge);
   min-width: 0;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.9375rem;
   line-height: 1.2;
 }
@@ -658,7 +651,7 @@ button.HeadResearch {
   white-space: nowrap;
   text-overflow: ellipsis;
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.625rem;
   line-height: 1.1;
   color: var(--fc, var(--foreground-color));
@@ -705,8 +698,8 @@ button.HeadResearch {
   gap: 0.25rem;
   padding: 0.5rem 0.5rem 0.5rem 0.875rem;
   background-color: var(--panel-2);
-  box-shadow: inset 0.25rem 0 0 var(--edge);
-  border-radius: 0.125rem;
+  box-shadow: inset var(--beam) 0 0 var(--edge);
+  border-radius: 0;
   cursor: pointer;
 }
 
@@ -750,70 +743,7 @@ button.HeadResearch {
   justify-content: flex-start !important;
 }
 
-// As on the faction sheet: chamfered cells side by side, the value over a
-// rule with its label inside the bottom of the cell. The edge is the
-// cell's own fill showing around an inset copy of the same octagon.
-.StatLine [class*="__UnitStatsGrid"] {
-  gap: 0;
-}
-
-.StatLine [class$="__UnitStat"] {
-  --cut: 0.5rem;
-  --edge: var(--muted-text);
-  position: relative;
-  width: 3.25rem;
-  border: none;
-  border-radius: 0;
-  background-color: var(--edge);
-  clip-path: polygon(
-    var(--cut) 0,
-    calc(100% - var(--cut)) 0,
-    100% var(--cut),
-    100% calc(100% - var(--cut)),
-    calc(100% - var(--cut)) 100%,
-    var(--cut) 100%,
-    0 calc(100% - var(--cut)),
-    0 var(--cut)
-  );
-}
-
-.StatLine [class$="__UnitStat"]::before {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  background-color: var(--panel-2);
-  clip-path: polygon(
-    calc(var(--cut) - 0.4px) 0,
-    calc(100% - var(--cut) + 0.4px) 0,
-    100% calc(var(--cut) - 0.4px),
-    100% calc(100% - var(--cut) + 0.4px),
-    calc(100% - var(--cut) + 0.4px) 100%,
-    calc(var(--cut) - 0.4px) 100%,
-    0 calc(100% - var(--cut) + 0.4px),
-    0 calc(var(--cut) - 0.4px)
-  );
-}
-
-.StatLine [class$="__UnitStat"] > div {
-  position: relative;
-}
-
-.StatLine [class$="__UnitStat"] > div:first-child {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 2.125rem;
-  font-size: 1.5rem !important;
-  font-weight: 700;
-  border-bottom: 1px solid var(--edge) !important;
-}
-
-.StatLine [class$="__UnitStat"] > div:last-child {
-  padding: 0.125rem 0 0.25rem !important;
-  font-size: 0.5625rem !important;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-}
+// Cell styling comes from UnitStats itself (neon chamfered cells).
 
 // Hit marks stack tight beside the value.
 .StatLine [class$="__UnitStat"] span {
@@ -850,9 +780,9 @@ button.HeadResearch {
   margin: 0;
   padding: 0.375rem 0.375rem;
   background-color: var(--panel-1);
-  box-shadow: inset 0 -3px 0 var(--panel-4);
+  box-shadow: inset 0 calc(-1 * var(--beam-heavy)) 0 var(--panel-4);
   border: 1px solid var(--panel-4);
-  border-radius: 0.125rem;
+  border-radius: 0;
   text-align: left;
 }
 
@@ -869,5 +799,193 @@ button.HeadResearch {
   opacity: 1;
   background-color: var(--panel-3, var(--panel-2));
   border-color: var(--fc);
-  box-shadow: inset 0 -3px 0 var(--fc);
+  box-shadow: inset 0 calc(-1 * var(--beam-heavy)) 0 var(--fc);
+}
+
+// ===== Neon =====
+.ScoreButton.scored,
+.ScoreButton.scored:not(:disabled):hover,
+.EditActions > button.on {
+  @include neon.selected;
+}
+
+// ===================================================================
+// Neon pass: panels are outlined boxes (no fills), the side edge is a thin
+// line in its colour, headings are tab type with a rule, buttons are
+// outlined cells.
+// ===================================================================
+.GroupTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  @include neon.tab;
+  font-size: 0.68rem;
+  color: var(--neon-violet);
+
+  &::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--neon-line);
+  }
+}
+
+.YouMark {
+  border-radius: 0;
+  @include neon.tab;
+  font-size: 0.55rem;
+  padding: 0.15rem 0.4rem;
+}
+
+.Block,
+.ObjCard,
+.Strip,
+.VPRow,
+.PlayerRow,
+.EditHead,
+.DetailLine,
+.Legend,
+.TechOwnerRow,
+.InfoItem {
+  background-color: transparent;
+  border: 1px solid var(--neon-line);
+  border-radius: 0;
+}
+
+// The coloured side edge: a 2px line instead of a fat bar.
+.ObjCard,
+.Strip,
+.InfoItem,
+.DetailLine {
+  box-shadow: inset 2px 0 0 var(--edge);
+}
+
+.VPRow,
+.PlayerRow,
+.EditHead,
+.Block.you {
+  box-shadow: inset 2px 0 0 var(--fc);
+}
+
+.Block.you {
+  padding-left: 0.75rem;
+  border-color: color-mix(in srgb, var(--fc) 35%, var(--neon-line));
+}
+
+.PlayerRow:hover,
+.InfoItem:hover {
+  background-color: color-mix(in srgb, var(--neon-cyan) 5%, transparent);
+}
+
+.BlockHead {
+  border-bottom-color: var(--neon-line);
+}
+
+.Tag {
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid var(--neon-line);
+  @include neon.tab;
+  font-size: 0.55rem;
+  color: var(--neon-dim);
+}
+
+.StripTitle,
+.ObjName {
+  font-stretch: normal;
+}
+
+.Emblem {
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.HideButton {
+  border-radius: 0;
+  border: var(--beam) dashed
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
+  @include neon.tab;
+  font-size: 0.55rem;
+}
+
+// Buttons: outlined cells, uppercase.
+button.HeadResearch,
+.ScoreButton,
+.EditButton,
+.MapButton,
+.EditActions > button {
+  border-radius: 0;
+  background-color: transparent;
+  border: var(--beam) solid
+    color-mix(in srgb, var(--neon-cyan) 55%, transparent);
+  box-shadow: inset var(--beam) 0 0 var(--neon-cyan);
+  color: var(--neon-ink);
+  font-family: var(--main-font);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+button.HeadResearch {
+  font-size: 0.78rem;
+}
+
+.ScoreButton {
+  font-size: 0.9rem;
+  box-shadow: none;
+}
+
+.ScoreButton.scored,
+.ScoreButton.scored:not(:disabled):hover,
+.EditActions > button.on {
+  @include neon.lit(var(--neon-cyan));
+  color: var(--neon-ink);
+}
+
+// By faction / By tech: tab-type switch with a cyan underline.
+.TechsToggle button {
+  @include neon.tab;
+  font-size: 0.6rem;
+  border-radius: 0;
+}
+
+.TechsToggle button.on {
+  color: var(--neon-cyan);
+  box-shadow: inset 0 -1px 0 var(--neon-cyan);
+  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+}
+
+// Player sheet header.
+.FactionTitle {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 0.55rem
+    color-mix(in srgb, var(--fc, var(--neon-ink)) 60%, transparent);
+}
+
+.Tokens {
+  @include neon.tab;
+  font-size: 0.6rem;
+}
+
+.Tokens b {
+  font-weight: 500;
+}
+
+.ItemChevron,
+.Chevron {
+  color: var(--neon-dim);
+}
+
+// Player picker (Other tab): outlined cells, chosen one lit in its colour.
+.Chip {
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  border: var(--beam) solid
+    color-mix(in srgb, var(--fc, var(--neon-cyan)) 45%, transparent);
+}
+
+.Chip.on {
+  @include neon.selected(var(--fc, var(--neon-cyan)));
 }

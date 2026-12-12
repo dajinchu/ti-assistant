@@ -1,3 +1,4 @@
+@use "../../../../../../../src/styles/neon";
 // The active player's strategy card panels on the phone Turn tab.
 
 .Head {
@@ -12,7 +13,7 @@
 // A normal button: End Turn in the dock stays the one ivory call to action.
 button.DoneButton {
   width: 100%;
-  min-height: 2.75rem;
+  min-height: clamp(2.4rem, 6dvh, 2.75rem);
   justify-content: center;
   text-align: center;
   font-size: 1rem;
@@ -33,13 +34,13 @@ button.DoneButton:disabled {
   padding: 0 0.25rem 0 0.75rem;
   box-sizing: border-box;
   font-size: 0.875rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted-text);
   background-color: var(--panel-2);
   box-shadow: inset 0 0 0 1px var(--panel-4);
-  border-radius: 0.125rem;
+  border-radius: 0;
 }
 
 button.UndoButton {
@@ -64,7 +65,7 @@ button.UndoButton {
   box-sizing: border-box;
   padding: 0.375rem 0.375rem 0.375rem 0.625rem;
   background-color: var(--panel-2);
-  border-radius: 0.125rem;
+  border-radius: 0;
 }
 
 .Row > * {
@@ -154,7 +155,7 @@ button.StatusChip {
   width: 2.5rem;
   height: 2.5rem;
   background-color: var(--panel-3);
-  border-radius: 0.125rem;
+  border-radius: 0;
   box-shadow: inset 0 0 0 1px var(--panel-4);
 }
 
@@ -181,7 +182,7 @@ button.StatusChip:disabled {
   height: 1.125rem;
   border-radius: 50%;
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
 }
 
@@ -197,4 +198,135 @@ button.StatusChip:disabled {
 .skipped .StatusMark {
   color: var(--foreground-color);
   background-color: var(--panel-4);
+}
+
+// ===== Neon =====
+button.Choice.on,
+button.Choice.on:not(:disabled):hover {
+  @include neon.selected;
+}
+
+.done .StatusMark {
+  background-color: transparent;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+}
+
+.skipped .StatusMark {
+  background-color: transparent;
+  color: var(--muted-text);
+}
+
+// Neon window frame for the settled card.
+.Settled {
+  @include neon.frame(var(--neon-violet));
+}
+
+// ===== Neon: "TAP TO PICK" window around the strategy card list =====
+// The cards become open rows with hairline dividers; tapping a row picks it.
+.PickWindow {
+  --wc: var(--neon-violet);
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 1.25rem;
+  padding: 1.125rem 0.75rem 0.625rem;
+}
+
+.PickWindow > :not(:global(.nf)):not(:global(.nfTab)) {
+  position: relative;
+  z-index: 1;
+}
+
+.PickWindow > div {
+  gap: 0 !important;
+}
+
+.PickWindow > div > button,
+.PickWindow > div > div {
+  min-height: 3.375rem;
+  border: 0 !important;
+  border-bottom: 1px solid var(--neon-line) !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.PickWindow > div > :last-child {
+  border-bottom: 0 !important;
+}
+
+.PickWindow > div > button:not(:disabled):active {
+  background-color: color-mix(
+    in srgb,
+    var(--neon-cyan) 10%,
+    transparent
+  ) !important;
+}
+
+// A row already taken: dimmed.
+.PickWindow > div > button:disabled {
+  opacity: 0.55;
+}
+
+// ===== Neon: primary Done =====
+button.DoneButton.DoneButton {
+  @include neon.primary;
+  min-height: 3rem;
+  font-size: 1.1rem;
+  border-radius: 0;
+}
+
+.Settled.Settled {
+  min-height: 2.75rem;
+  padding: 0 0 0 0.75rem;
+  border: 1px solid var(--neon-line);
+  border-radius: 0;
+  background: transparent;
+  @include neon.tab;
+  font-size: 0.7rem;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+}
+
+.Settled button.UndoButton {
+  width: 2.75rem;
+  height: calc(2.75rem - 2px);
+  border: 0;
+  border-left: var(--beam) solid
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--neon-ink);
+}
+
+// Window titles: one line for every card name.
+.Head.Head {
+  font-size: 0.85rem;
+  line-height: 1.25;
+  letter-spacing: 0.1em;
+}
+
+// A primary with nothing to choose (Construction, Trade…): heading and Done
+// share one line, so the turn fits without scrolling.
+[class$="__Card"]:has(
+  > [class*="__CardBody"] > :is(button.DoneButton, .Settled):only-child
+) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(7rem, auto);
+  align-items: center;
+  column-gap: 0.75rem;
+
+  > label {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  > [class*="__CardBody"] {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0 !important;
+  }
 }

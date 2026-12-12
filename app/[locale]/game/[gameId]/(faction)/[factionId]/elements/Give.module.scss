@@ -1,3 +1,4 @@
+@use "../../../../../../../src/styles/neon";
 // Faction pickers for giving notes, and the "other" victory point controls.
 
 .Choices {
@@ -59,7 +60,7 @@
 .CardButton.open,
 .CardButton.open:not(:disabled):hover {
   background-color: var(--panel-4);
-  box-shadow: inset 0 -0.1875rem 0 var(--foreground-color);
+  box-shadow: inset 0 calc(-1 * var(--beam-heavy)) 0 var(--foreground-color);
 }
 
 .CardIcon {
@@ -95,8 +96,8 @@
   gap: 0.375rem;
   padding: 0.25rem 0.375rem 0.25rem 0.875rem;
   background-color: var(--panel-2);
-  box-shadow: inset 0.25rem 0 0 var(--edge, var(--panel-4));
-  border-radius: 0.125rem;
+  box-shadow: inset var(--beam) 0 0 var(--edge, var(--panel-4));
+  border-radius: 0;
 }
 
 .RowHead {
@@ -112,7 +113,7 @@
   flex: 1 1 6rem;
   min-width: 0;
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1rem;
 }
 
@@ -259,4 +260,170 @@ button.NoteChip.NoteChip > :last-child {
   width: 0.375rem;
   height: 0.375rem;
   margin-right: 0.125rem;
+}
+
+// ===== Neon: Give as a tile in the tactical grid =====
+.NotesTile {
+  --wc: var(--hue-act);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--tile-h, 8.25rem);
+  padding: clamp(0.5rem, 1.8dvh, 1rem) 0.625rem clamp(0.5rem, 1.4dvh, 0.75rem);
+}
+
+// Short screens: the icon sits beside the label, so the tile stays a tile.
+@media (max-height: 800px) {
+  .NotesTile .NotesLabel.NotesLabel {
+    flex-direction: row;
+  }
+
+  .NotesTile .NotesLabel.NotesLabel > svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+.NotesTile > :not(:global(.nf)) {
+  position: relative;
+  z-index: 1;
+}
+
+.NotesTile .NotesRow {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.375rem;
+}
+
+.NotesTile .NotesLabel {
+  flex-direction: column;
+  align-self: center;
+  gap: 0.375rem;
+  font-family: var(--main-font);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--neon-ink);
+}
+
+.NotesTile .NotesLabel > svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--hue-act);
+  filter: drop-shadow(
+    0 0 0.25rem color-mix(in srgb, var(--hue-act) 70%, transparent)
+  );
+}
+
+.NotesTile button.NoteChip.NoteChip {
+  justify-content: center;
+  min-height: 2rem;
+  width: 100%;
+  padding-inline: 0.375rem;
+  font-size: 0.75rem;
+  white-space: normal;
+  text-align: center;
+}
+
+.NotesTile .ConfirmRow {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+// ===== Neon: note chips are orange outlined cells, no chevron =====
+.NotesTile button.NoteChip.NoteChip,
+.NotesLine button.NoteChip.NoteChip {
+  flex: 1 1 0;
+  justify-content: center;
+  border-width: var(--beam);
+  border-radius: 0;
+  border-color: color-mix(in srgb, var(--hue-act) 55%, transparent);
+  color: var(--neon-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.NotesTile button.NoteChip.NoteChip:hover,
+.NotesLine button.NoteChip.NoteChip:hover {
+  border-color: var(--hue-act);
+}
+
+.NotesTile button.NoteChip.NoteChip > :last-child,
+.NotesLine button.NoteChip.NoteChip > :last-child {
+  display: none;
+}
+
+// Give as a line (non-tactical modes): an orange strip, not a loose row.
+.NotesLine {
+  padding: clamp(0.3rem, 0.9dvh, 0.5rem) 0.6rem;
+  border: var(--beam) solid color-mix(in srgb, var(--hue-act) 40%, transparent);
+  box-shadow: inset var(--beam) 0 0 var(--hue-act);
+}
+
+.NotesLine .NotesRow {
+  flex-wrap: nowrap;
+}
+
+.NotesLine .NotesLabel {
+  flex: none;
+  font-family: var(--tab-font);
+  font-weight: 500;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hue-act);
+  filter: drop-shadow(
+    0 0 0.25rem color-mix(in srgb, var(--hue-act) 70%, transparent)
+  );
+}
+
+// ===== Neon pass: other victory points =====
+.Row {
+  background-color: transparent;
+  border: 1px solid var(--neon-line);
+  border-radius: 0;
+  box-shadow: inset 2px 0 0 var(--edge, var(--neon-violet));
+}
+
+.RowTitle {
+  font-weight: 700;
+}
+
+.Caption {
+  @include neon.tab;
+  font-size: 0.58rem;
+}
+
+.Counter button,
+.Counter button:disabled,
+button.EditButton,
+.EditButton {
+  border-radius: 0;
+  background-color: transparent;
+  border: var(--beam) solid
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
+  box-shadow: none;
+  color: var(--neon-ink);
+}
+
+.Counter button:not(:disabled):hover,
+button.EditButton:not(:disabled):hover {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+}
+
+.Counter button:disabled {
+  opacity: 0.35;
+}
+
+.CounterValue {
+  font-weight: 500;
 }

@@ -15,7 +15,7 @@
   padding: 0.25rem;
   background-color: var(--panel-1);
   border: 1px solid var(--panel-3);
-  border-radius: 0.25rem;
+  border-radius: 0;
 }
 
 .NavItem {
@@ -33,7 +33,7 @@
   text-transform: uppercase;
   background-color: transparent;
   box-shadow: none;
-  border-radius: 0.1875rem;
+  border-radius: 0;
 }
 
 .NavItem:not(:disabled):hover {
@@ -49,7 +49,7 @@
 .NavItem.selected,
 .NavItem.selected:not(:disabled):hover {
   background-color: var(--panel-4);
-  box-shadow: inset 0 -0.1875rem 0 var(--foreground-color);
+  box-shadow: inset 0 calc(-1 * var(--beam-heavy)) 0 var(--foreground-color);
 }
 
 .NavIcon {
@@ -87,7 +87,7 @@
 
   // Room for the status strip above the tab bar.
   .Content.HasStrip {
-    padding-bottom: calc(8.25rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(7.5rem + env(safe-area-inset-bottom));
   }
 
   // A native-feeling tab bar: translucent, hairline top edge, plain items
@@ -103,11 +103,11 @@
     // whole column, home-indicator area included, is tappable.
     padding: 0 0.25rem;
     border-radius: 0;
-    border-width: 0.5px 0 0;
+    border-width: var(--beam-hair) 0 0;
     border-color: var(--panel-4);
     background-color: color-mix(in srgb, var(--panel-1) 82%, transparent);
-    -webkit-backdrop-filter: blur(1rem) saturate(1.4);
-    backdrop-filter: blur(1rem) saturate(1.4);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .NavItem {
@@ -116,7 +116,7 @@
     padding: 0.5625rem 0
       max(0.5rem, calc(env(safe-area-inset-bottom) + 0.125rem));
     font-size: 0.6875rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0;
     text-transform: none;
     color: var(--muted-text);
@@ -139,9 +139,9 @@
   .NavItem.selected,
   .NavItem.selected:not(:disabled):hover {
     background-color: var(--panel-3);
-    box-shadow: inset 0 0.1875rem 0 var(--ivory, var(--foreground-color));
+    box-shadow: inset 0 var(--beam) 0 var(--ivory, var(--foreground-color));
     color: var(--ivory, var(--foreground-color));
-    font-weight: 800;
+    font-weight: 700;
   }
 
   .NavItem.selected .NavIcon {
@@ -173,5 +173,95 @@
       background-color: var(--panel-1);
       pointer-events: none;
     }
+  }
+}
+
+// ===== Neon phone tab bar =====
+// Five framed cells, small icon over a label; the open tab is cyan with a ▶.
+@media only screen and (max-width: 44rem) {
+  .Nav {
+    gap: 0.375rem;
+    padding: 0.5rem 0.5rem max(0.5rem, env(safe-area-inset-bottom));
+    border: 0;
+    border-top: 1px solid var(--neon-line);
+    background-color: var(--background-color);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .Nav::after {
+    background-color: var(--background-color) !important;
+  }
+
+  .NavItem,
+  .NavItem:not(:disabled):hover {
+    position: relative;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 3.5rem;
+    padding: 0.375rem 0.125rem;
+    border: var(--beam) solid
+      color-mix(in srgb, var(--neon-cyan) 45%, transparent);
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--muted-text);
+  }
+
+  .NavItem .NavIcon,
+  .NavItem:not(.selected) .NavIcon {
+    width: 1rem;
+    height: 1rem;
+    opacity: 0.75;
+  }
+
+  .NavLabel {
+    font-family: var(--main-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .NavItem.selected,
+  .NavItem.selected:not(:disabled):hover {
+    color: var(--neon-cyan);
+    font-weight: 700;
+    border-color: var(--neon-cyan);
+    background-color: transparent;
+    text-shadow: 0 0 0.55rem
+      color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+    box-shadow:
+      0 0 0.6rem color-mix(in srgb, var(--neon-cyan) 45%, transparent),
+      inset 0 0 0 calc(var(--beam-heavy) - var(--beam)) var(--neon-cyan);
+  }
+
+  .NavItem.selected .NavIcon {
+    opacity: 1;
+  }
+
+  .NavItem.selected::before {
+    content: "";
+    position: absolute;
+    left: -0.0625rem;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-left: 0.5rem solid var(--neon-cyan); // neon-ok: triangle glyph
+    border-top: 0.3rem solid transparent; // neon-ok: triangle glyph
+    border-bottom: 0.3rem solid transparent; // neon-ok: triangle glyph
+    filter: drop-shadow(
+      0 0 0.25rem color-mix(in srgb, var(--neon-cyan) 70%, transparent)
+    );
+  }
+}
+
+@media only screen and (max-width: 44rem) {
+  // Room for the End Turn tiles pinned above the tab bar (their height
+  // tracks the tiles' clamp in Strip.module.scss).
+  .Content.HasStrip:has([class*="__DockActions"]:not(:empty)) {
+    padding-bottom: calc(
+      clamp(4rem, 11dvh, 5.5rem) + 5.5rem + env(safe-area-inset-bottom)
+    );
   }
 }

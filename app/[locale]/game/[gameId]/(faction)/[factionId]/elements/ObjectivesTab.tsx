@@ -2,9 +2,7 @@ import { CSSProperties } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
 import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
-import {
-  useViewOnly,
-} from "../../../../../../../src/context/dataHooks";
+import { useViewOnly } from "../../../../../../../src/context/dataHooks";
 import { useAllFactionColors } from "../../../../../../../src/context/factionDataHooks";
 import {
   useCompleteOrderedFactionIds,
@@ -261,7 +259,6 @@ export default function ObjectivesTab({ factionId }: { factionId: FactionId }) {
       <SecretTab factionId={factionId} />
 
       <OtherVPs factionId={factionId} />
-
     </div>
   );
 }

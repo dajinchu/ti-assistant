@@ -18,6 +18,7 @@ import {
   useFactionDisplayNameObject,
 } from "../../../../../../../src/context/factionDataHooks";
 import { usePhase } from "../../../../../../../src/context/stateDataHooks";
+import NeonWindow from "./NeonWindow";
 import styles from "./OffTurn.module.scss";
 
 function FactionWith({ factionId }: { factionId: FactionId }) {
@@ -127,8 +128,9 @@ function ActionLabel({ action }: { action: Action }) {
   return <span className={styles.With}>{label}</span>;
 }
 
-// Turn tab while someone else is up: whose turn it is, large and in their
-// colour, what they are doing, and how long they have had.
+// Turn tab while someone else is up: a window with who is up, in their
+// colour, what they are doing (a played strategy card large), and how long
+// they have had.
 export default function WaitingCard({
   activeFactionId,
 }: {
@@ -136,32 +138,79 @@ export default function WaitingCard({
 }) {
   const turnTime = useDisplayedTurnTime();
   const colors = useFactionColors(activeFactionId);
+  const names = useFactionDisplayNameObject(activeFactionId);
   const phase = usePhase();
+  const action = useSelectedAction();
+  const combat = useActiveCombat();
+  const strategyCards = useStrategyCards();
+  const card =
+    phase === "ACTION" &&
+    !combat &&
+    action &&
+    !["Tactical", "Component", "Pass"].includes(action)
+      ? strategyCards[action as StrategyCardId]
+      : undefined;
+
+  const tab = card ? (
+    <FormattedMessage
+      id="neonStrategicAction"
+      description="Phone, someone else's turn: title of the window when they played a strategy card."
+      defaultMessage="Strategic action"
+    />
+  ) : (
+    <FormattedMessage
+      id="neonNowUp"
+      description="Phone, someone else's turn: title of the window showing who is taking their turn."
+      defaultMessage="Now up"
+    />
+  );
 
   return (
-    <div
-      className={styles.Waiting}
-      style={{ "--fc": colors.color } as CSSProperties}
-    >
-      <div className={styles.WaitingWho}>
-        <FactionLabel factionId={activeFactionId} iconSize={36} />
+    <NeonWindow label={tab} color={colors.color}>
+      <div
+        className={styles.WaitingHead}
+        style={{ "--fc": colors.color } as CSSProperties}
+      >
+        <FactionIcon factionId={activeFactionId} size={36} />
+        <span className={styles.WaitingName}>
+          {names.playerName ?? names.shortName}
+        </span>
+        {names.playerName ? (
+          <span className={styles.WaitingShort}>{names.shortName}</span>
+        ) : null}
+        {card ? (
+          <span className={styles.WaitingState}>
+            <FormattedMessage
+              id="neonPlayed"
+              description="Phone, someone else's turn: shown after their name when they played a strategy card."
+              defaultMessage="Played"
+            />
+          </span>
+        ) : null}
+        {turnTime && phase !== "AGENDA" ? (
+          <TimerDisplay
+            time={turnTime.time}
+            hideHours
+            style={{
+              marginLeft: "auto",
+              fontSize: "1.75rem",
+              lineHeight: 1,
+              color: turnTime.color ?? "var(--neon-ink)",
+              transition: "color 300ms",
+            }}
+          />
+        ) : null}
       </div>
-      <div className={styles.Doing}>
-        <Doing activeFactionId={activeFactionId} />
-      </div>
-      {turnTime && phase !== "AGENDA" ? (
-        <TimerDisplay
-          time={turnTime.time}
-          hideHours
-          style={{
-            fontSize: "2.5rem",
-            fontWeight: 800,
-            lineHeight: 1,
-            color: turnTime.color,
-            transition: "color 300ms",
-          }}
-        />
-      ) : null}
-    </div>
+      {card ? (
+        <div className={styles.BigCard}>
+          <StrategyCardNumber number={strategyCardNumber(card)} />
+          <span>{card.name}</span>
+        </div>
+      ) : (
+        <div className={styles.Doing}>
+          <Doing activeFactionId={activeFactionId} />
+        </div>
+      )}
+    </NeonWindow>
   );
 }

@@ -15,6 +15,9 @@ import { Events } from "../../../../../../../src/util/api/events";
 import Conditional from "../../../../../../../src/components/Conditional/Conditional";
 import TechResearchSection from "../../../../../../../src/components/TechResearchSection/TechResearchSection";
 import StrategicActions from "../../../main/phase/action/StrategicActions/StrategicActions";
+import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
+import NeonWindow from "./NeonWindow";
+import SecondaryTable from "./SecondaryTable";
 import styles from "./OffTurn.module.scss";
 
 // Whether the selected action is a strategy card, whose secondary the other
@@ -77,86 +80,105 @@ export default function SecondaryPrompt({
   });
 
   return (
-    <div className={`${styles.Prompt} ${pending ? "" : styles.settled}`}>
-      <div className={styles.PromptHead}>
-        {card ? <StrategyCardMini number={strategyCardNumber(card)} height={32} /> : null}
-        <FormattedMessage
-          id="RnB2IL"
-          description="The secondary ability for a strategy card, including the card name."
-          defaultMessage="{cardName} Secondary"
-          values={{ cardName: card?.name }}
-        />
-        {pending ? null : (
-          <span className={styles.PromptState}>
-            {secondaryState === "DONE" ? (
-              <FormattedMessage
-                id="YaZIe9"
-                description="Shows the viewing player's strategy card secondary is completed."
-                defaultMessage="Completed"
-              />
-            ) : (
-              <FormattedMessage
-                id="UbdHz9"
-                description="Shows the viewing player's strategy card secondary was skipped."
-                defaultMessage="Skipped"
-              />
-            )}
-          </span>
-        )}
-        {pending ? null : (
-          <button
-            className={styles.PromptUndo}
-            disabled={viewOnly}
-            aria-label={undoLabel}
-            title={undoLabel}
-            onClick={() =>
-              dataUpdate(Events.MarkSecondaryEvent(factionId, "PENDING"))
-            }
-          >
-            <UndoSVG />
-          </button>
-        )}
-      </div>
-      {action === "Technology" && factionId !== "Nekro Virus" ? (
-        <Conditional appSection="TECHS">
-          <TechResearchSection
-            factionId={factionId}
-            numTechs={factionId === "Universities of Jol-Nar" ? 2 : 1}
-            hideWrapper
-            phone
+    <>
+      <NeonWindow
+        color={pending ? "var(--neon-cyan)" : "var(--neon-violet)"}
+        label={
+          <FormattedMessage
+            id="neonYourSecondary"
+            description="Phone: title of the window where the viewing player uses or skips another player's strategy card secondary."
+            defaultMessage="Your secondary"
           />
-        </Conditional>
-      ) : null}
-      <CardSecondary factionId={factionId} action={action} />
-      {pending ? (
-        <div className={styles.PromptButtons}>
-          <button
-            className={styles.Primary}
-            disabled={viewOnly}
-            onClick={() =>
-              dataUpdate(Events.MarkSecondaryEvent(factionId, "DONE"))
-            }
-          >
-            <FormattedMessage
-              id="G4Btu5"
-              description="Text on a button that marks the viewing player's strategy card secondary as completed."
-              defaultMessage="Mark Completed"
-            />
-          </button>
-          <button
-            disabled={viewOnly}
-            onClick={() =>
-              dataUpdate(Events.MarkSecondaryEvent(factionId, "SKIPPED"))
-            }
-          >
-            <FormattedMessage
-              id="+elobu"
-              description="Text on a button that skips the viewing player's strategy card secondary."
-              defaultMessage="Skip"
-            />
-          </button>
+        }
+      >
+        <div className={styles.PromptHead}>
+          {card ? (
+            <StrategyCardMini number={strategyCardNumber(card)} height={28} />
+          ) : null}
+          <FormattedMessage
+            id="RnB2IL"
+            description="The secondary ability for a strategy card, including the card name."
+            defaultMessage="{cardName} Secondary"
+            values={{ cardName: card?.name }}
+          />
+          {pending ? null : (
+            <span className={styles.PromptState}>
+              {secondaryState === "DONE" ? (
+                <FormattedMessage
+                  id="YaZIe9"
+                  description="Shows the viewing player's strategy card secondary is completed."
+                  defaultMessage="Completed"
+                />
+              ) : (
+                <FormattedMessage
+                  id="UbdHz9"
+                  description="Shows the viewing player's strategy card secondary was skipped."
+                  defaultMessage="Skipped"
+                />
+              )}
+            </span>
+          )}
+          {pending ? null : (
+            <button
+              className={styles.PromptUndo}
+              disabled={viewOnly}
+              aria-label={undoLabel}
+              title={undoLabel}
+              onClick={() =>
+                dataUpdate(Events.MarkSecondaryEvent(factionId, "PENDING"))
+              }
+            >
+              <UndoSVG />
+            </button>
+          )}
         </div>
-      ) : null}
-    </div>
+        {pending && card?.secondary ? (
+          <div className={styles.PromptText}>
+            <FormattedDescription description={card.secondary} />
+          </div>
+        ) : null}
+        {action === "Technology" && factionId !== "Nekro Virus" ? (
+          <Conditional appSection="TECHS">
+            <TechResearchSection
+              factionId={factionId}
+              numTechs={factionId === "Universities of Jol-Nar" ? 2 : 1}
+              hideWrapper
+              phone
+            />
+          </Conditional>
+        ) : null}
+        <CardSecondary factionId={factionId} action={action} />
+        {pending ? (
+          <div className={styles.PromptButtons}>
+            <button
+              className={styles.Primary}
+              disabled={viewOnly}
+              onClick={() =>
+                dataUpdate(Events.MarkSecondaryEvent(factionId, "DONE"))
+              }
+            >
+              <FormattedMessage
+                id="G4Btu5"
+                description="Text on a button that marks the viewing player's strategy card secondary as completed."
+                defaultMessage="Mark Completed"
+              />
+            </button>
+            <button
+              disabled={viewOnly}
+              onClick={() =>
+                dataUpdate(Events.MarkSecondaryEvent(factionId, "SKIPPED"))
+              }
+            >
+              <FormattedMessage
+                id="+elobu"
+                description="Text on a button that skips the viewing player's strategy card secondary."
+                defaultMessage="Skip"
+              />
+            </button>
+          </div>
+        ) : null}
+      </NeonWindow>
+      <SecondaryTable viewerId={factionId} />
+    </>
   );
 }

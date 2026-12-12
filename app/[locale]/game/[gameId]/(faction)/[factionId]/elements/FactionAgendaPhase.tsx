@@ -44,6 +44,7 @@ import { AgendaCard, VoteCard } from "./VoteCard";
 import WhensAfters from "./WhensAfters";
 import { useCurrentVoter } from "./turnOrder";
 import WaitingCard from "./WaitingCard";
+import VoteTally from "./VoteTally";
 
 function AgendaBody({ factionId }: { factionId: FactionId }) {
   const actionLog = useActionLog();
@@ -189,7 +190,14 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
     if (agenda.target || agenda.elect === "???") return;
     outcomes.add(agenda.elect);
   });
-  const label = agendaNum === 1 ? "FIRST AGENDA" : "SECOND AGENDA";
+  const label = (
+    <FormattedMessage
+      id="neonAgendaNofTwo"
+      description="Phone agenda phase: title of the window with the agenda being voted on, e.g. Agenda 1/2."
+      defaultMessage="Agenda {n}/2"
+      values={{ n: agendaNum }}
+    />
+  );
   const hasVotableTarget =
     !!factionVotes?.target && factionVotes?.target !== "Abstain";
   const items = Math.min((targets ?? []).length, 12);
@@ -266,6 +274,7 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
           </LabeledDiv>
         )
       ) : null}
+      <VoteTally agenda={localAgenda} targets={targets} tally={totalVotes} />
       <WhensAfters
         factionId={factionId}
         agenda={localAgenda}

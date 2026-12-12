@@ -123,10 +123,7 @@ export default function FactionStatusPhase({
             />
           </div>
         ) : publics.length === 0 ? (
-          <div
-            className={styles.Blocked}
-            title="No unscored Public Objectives"
-          >
+          <div className={styles.Blocked} title="No unscored Public Objectives">
             <FormattedMessage
               id="u0Xw3N"
               description="Short label in place of the Public button when a player has no public objective left to score."

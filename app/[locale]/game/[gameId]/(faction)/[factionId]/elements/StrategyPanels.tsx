@@ -13,14 +13,10 @@ import {
   useStrategyCards,
   useViewOnly,
 } from "../../../../../../../src/context/dataHooks";
-import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
-import {
-  useFactionDisplayNameObject,
-  useFactionSecondary,
-} from "../../../../../../../src/context/factionDataHooks";
+import SecondaryRows from "../../../../../../../src/components/SecondaryRows/SecondaryRows";
+import { useNewSpeaker } from "../../../../../../../src/context/actionLogDataHooks";
 import { useOrderedFactionIds } from "../../../../../../../src/context/gameDataHooks";
 import UndoSVG from "../../../../../../../src/icons/ui/Undo";
-import { FactionSecondaryTimer } from "../../../../../../../src/Timer";
 import { isPrimaryComplete } from "../../../../../../../src/util/actionLog";
 import { useDataUpdate } from "../../../../../../../src/util/api/dataUpdate";
 import { Events } from "../../../../../../../src/util/api/events";
@@ -52,6 +48,17 @@ export function hasPhoneStrategyPanels(
   }
   return !(action === "Technology" && factionId === "Nekro Virus");
 }
+
+// Cards whose primary has choices on the phone (see PrimaryBody).
+const PRIMARY_BODY_CARDS: Action[] = [
+  "Leadership",
+  "Lux",
+  "Technology",
+  "Politics",
+  "Diplomacy",
+  "Warfare",
+  "Imperial",
+];
 
 function PrimaryBody({
   action,
@@ -139,60 +146,6 @@ function Done({
   );
 }
 
-function SecondaryStatus({
-  factionId,
-  primaryCompleted,
-}: {
-  factionId: FactionId;
-  primaryCompleted: boolean;
-}) {
-  const state = useFactionSecondary(factionId);
-  const dataUpdate = useDataUpdate();
-  const viewOnly = useViewOnly();
-  const intl = useIntl();
-  const names = useFactionDisplayNameObject(factionId);
-  const stateLabel =
-    state === "DONE"
-      ? intl.formatMessage({
-          id: "YaZIe9",
-          description:
-            "Shows the viewing player's strategy card secondary is completed.",
-          defaultMessage: "Completed",
-        })
-      : state === "SKIPPED"
-        ? intl.formatMessage({
-            id: "+elobu",
-            description:
-              "Text on a button that skips the viewing player's strategy card secondary.",
-            defaultMessage: "Skip",
-          })
-        : "";
-  // Tap cycles: to choose -> done -> skipped -> to choose.
-  const next =
-    state === "DONE" ? "SKIPPED" : state === "SKIPPED" ? "PENDING" : "DONE";
-  return (
-    <button
-      type="button"
-      disabled={viewOnly}
-      onClick={() => dataUpdate(Events.MarkSecondaryEvent(factionId, next))}
-      className={`${styles.StatusChip} ${state === "DONE" ? styles.done : state === "SKIPPED" ? styles.skipped : ""}`}
-      title={`${names.name}${stateLabel ? ` · ${stateLabel}` : ""}`}
-    >
-      <FactionIcon factionId={factionId} size={24} />
-      <span className={styles.StatusMark} aria-hidden="true">
-        {state === "DONE" ? "\u2713" : state === "SKIPPED" ? "\u2013" : ""}
-      </span>
-      {/* Not shown; keeps this device counting their secondary time. */}
-      <span hidden>
-        <FactionSecondaryTimer
-          factionId={factionId}
-          active={primaryCompleted && state === "PENDING"}
-        />
-      </span>
-    </button>
-  );
-}
-
 // The active player's strategy card: a primary card with a real Done button,
 // and one secondary card with a row per other player. Same events as the main
 // screen's panels.
@@ -217,12 +170,24 @@ export default function StrategyPanels({
   const head = (message: ReactNode) => (
     <span className={styles.Head}>
       {card ? (
-        <StrategyCardMini number={strategyCardNumber(card)} height={32} />
+        <StrategyCardMini number={strategyCardNumber(card)} height={24} />
       ) : null}
       {message}
     </span>
   );
-  const body = <PrimaryBody action={action} factionId={factionId} />;
+  // So the turn fits on one screen: a primary's choices fold away once it is
+  // Done (undo brings them back), and the secondary row, whose timers only
+  // start then, appears after it.
+  const newSpeaker = useNewSpeaker();
+  const hasBody = PRIMARY_BODY_CARDS.includes(action);
+  // Politics can't end the turn without a new speaker, so its picker stays.
+  const folded =
+    primaryCompleted && !(action === "Politics" && !newSpeaker);
+  const body =
+    hasBody && !folded ? (
+      <PrimaryBody action={action} factionId={factionId} />
+    ) : null;
+  const showSecondary = primaryCompleted || !hasBody;
 
   return (
     <>
@@ -244,7 +209,7 @@ export default function StrategyPanels({
           onUndo={() => dataUpdate(Events.MarkPrimaryEvent(false))}
         />
       </Card>
-      {others.length > 0 ? (
+      {others.length > 0 && showSecondary ? (
         <Card
           label={head(
             <FormattedMessage
@@ -256,15 +221,11 @@ export default function StrategyPanels({
           )}
           innerStyle={{ gap: "0.5rem", padding: "0.25rem" }}
         >
-          <div className={styles.SecondaryStatus}>
-            {others.map((id) => (
-              <SecondaryStatus
-                key={id}
-                factionId={id}
-                primaryCompleted={primaryCompleted}
-              />
-            ))}
-          </div>
+          <SecondaryRows
+            factionIds={others}
+            primaryCompleted={primaryCompleted}
+            columns={3}
+          />
         </Card>
       ) : null}
     </>

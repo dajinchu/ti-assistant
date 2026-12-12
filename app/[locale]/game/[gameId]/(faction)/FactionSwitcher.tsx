@@ -4,11 +4,19 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Conditional from "../../../../../src/components/Conditional/Conditional";
-import { FormattedMessage } from "react-intl";
+import { FormattedMessage, useIntl } from "react-intl";
+import FactionIcon from "../../../../../src/components/FactionIcon/FactionIcon";
+import QRCodeButtonWrapper from "../../../../../src/components/QRCode/QRCodeButtonWrapper";
+import TimerDisplay from "../../../../../src/components/TimerDisplay/TimerDisplay";
+import { useActionLog, useTimers } from "../../../../../src/context/dataHooks";
+import { usePhase, useRound } from "../../../../../src/context/stateDataHooks";
+import { getNthMostRecentAction } from "../../../../../src/util/api/actionLog";
+import { phaseString } from "../../../../../src/util/strings";
 import FactionCircle from "../../../../../src/components/FactionCircle/FactionCircle";
 import { useGameId } from "../../../../../src/context/dataHooks";
 import {
   useFaction,
+  useFactionColors,
   useFactionDisplayNameObject,
 } from "../../../../../src/context/factionDataHooks";
 import { isFactionPath } from "../../../../../src/util/factionPath";
@@ -24,7 +32,54 @@ export default function FactionSwitcher() {
   if (!match || !match[1] || !isFactionPath(pathname)) {
     return null;
   }
-  return <Switcher current={decodeURIComponent(match[1]) as FactionId} />;
+  return (
+    <>
+      <Switcher current={decodeURIComponent(match[1]) as FactionId} />
+      <PhaseTag />
+    </>
+  );
+}
+
+// Phone top bar: "R2 · ACTION" with the phase clock under it.
+function PhaseTag() {
+  const actionLog = useActionLog();
+  const intl = useIntl();
+  const phase = usePhase();
+  const round = useRound();
+  const timers = useTimers();
+
+  const phaseStart = getNthMostRecentAction(actionLog, "ADVANCE_PHASE", 1);
+  const phaseSeconds = Math.max(
+    (timers.game ?? 0) - (phaseStart?.gameSeconds ?? 0),
+    0,
+  );
+  const showTimer = phase !== "SETUP" && phase !== "END";
+
+  return (
+    <div className={styles.PhaseTag}>
+      <span className={styles.PhaseName}>
+        {phase !== "SETUP" ? (
+          <>
+            <FormattedMessage
+              id="neonRoundShort"
+              description="Very short form of the current round number, e.g. R2."
+              defaultMessage="R{value}"
+              values={{ value: round }}
+            />
+            <span aria-hidden> · </span>
+          </>
+        ) : null}
+        {phaseString(phase, intl)}
+      </span>
+      {showTimer ? (
+        <TimerDisplay
+          time={phaseSeconds}
+          width={56}
+          style={{ fontSize: "0.6875rem", color: "var(--dimmed-text)" }}
+        />
+      ) : null}
+    </div>
+  );
 }
 
 function Switcher({ current }: { current: FactionId }) {
@@ -32,6 +87,7 @@ function Switcher({ current }: { current: FactionId }) {
   const orderedFactionIds = useFactionSwitcherOrder();
   const gameId = useGameId();
   const names = useFactionDisplayNameObject(current);
+  const colors = useFactionColors(current);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -65,14 +121,15 @@ function Switcher({ current }: { current: FactionId }) {
         aria-label="Play As"
         onClick={() => setOpen((o) => !o)}
       >
-        <FactionCircle
-          borderColor={getFactionBorder(currentFaction)}
-          factionId={current}
-          size={28}
-        />
-        <span className={styles.Name}>
+        <span className={styles.TriggerIcon}>
+          <FactionIcon factionId={current} size={26} />
+        </span>
+        <span className={styles.Name} style={{ color: colors.color }}>
           {names.playerName || names.shortName}
         </span>
+        {names.playerName ? (
+          <span className={styles.Short}>{names.shortName}</span>
+        ) : null}
         <span className={styles.Chevron} aria-hidden />
       </button>
       {open ? (
@@ -93,6 +150,9 @@ function Switcher({ current }: { current: FactionId }) {
             />
           ))}
           <div className={styles.Views}>
+            <span className={styles.ViewQR}>
+              <QRCodeButtonWrapper variant="icon" />
+            </span>
             <Link
               href={`/game/${gameId}/main`}
               className={styles.ViewLink}

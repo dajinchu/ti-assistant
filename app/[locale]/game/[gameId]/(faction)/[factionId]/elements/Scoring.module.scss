@@ -1,3 +1,4 @@
+@use "../../../../../../../src/styles/neon";
 // Status phase scoring card on the phone Turn tab.
 
 .Scoring {
@@ -12,7 +13,7 @@
 .Heading {
   margin-top: 0.25rem;
   font-size: 0.8125rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted-text);
@@ -33,15 +34,15 @@ button.ObjButton {
   gap: 0.1875rem;
   padding: 0.625rem 0.75rem 0.625rem 0.875rem;
   text-align: left;
-  font-weight: 400;
+  font-weight: 500;
   background-color: var(--panel-2);
-  box-shadow: inset 0.25rem 0 0 var(--edge);
-  border-radius: 0.125rem;
+  box-shadow: inset var(--beam) 0 0 var(--edge);
+  border-radius: 0;
 }
 
 .ObjName {
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.125rem;
   line-height: 1.15;
 }
@@ -96,8 +97,8 @@ button.Undo {
   box-sizing: border-box;
   min-height: 2.5rem;
   padding: 0.25rem 0.75rem;
-  border: 1.5px dashed var(--panel-4);
-  border-radius: 0.1875rem;
+  border: var(--beam) dashed var(--panel-4);
+  border-radius: 0;
   font-size: 1rem;
   font-weight: 700;
   color: var(--passed-text);
@@ -108,4 +109,38 @@ button.Undo {
   max-height: 15rem;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+// ===== Neon pass =====
+button.ObjButton,
+button.SecretRow {
+  background-color: transparent;
+  border: var(--beam) solid
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
+  border-radius: 0;
+  box-shadow: inset 2px 0 0 var(--edge, var(--neon-violet));
+}
+
+button.ObjButton:not(:disabled):hover,
+button.SecretRow:not(:disabled):hover {
+  border-color: var(--neon-cyan);
+}
+
+.ObjName {
+  font-stretch: normal;
+}
+
+.Blocked {
+  border: 1px dashed var(--neon-line);
+  border-radius: 0;
+  @include neon.tab;
+  font-size: 0.62rem;
+}
+
+button.Undo {
+  border-radius: 0;
+  background: transparent;
+  border: var(--beam) solid
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
+  box-shadow: none;
 }

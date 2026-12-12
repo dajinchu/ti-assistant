@@ -1,3 +1,4 @@
+@use "../../../../../../../src/styles/neon";
 // The status strip: one row above the tab bar. Colour means act now.
 
 .Strip {
@@ -10,9 +11,9 @@
   width: 100%;
   min-height: 3rem;
   padding: 0.375rem 0.875rem;
-  border-radius: 0.25rem;
+  border-radius: 0;
   font-size: 1.0625rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 // Phone: the strip is pinned just above the tab bar, edge to edge.
@@ -54,8 +55,9 @@
 
   // You're next: the whole dock takes the tint.
   .Dock:has(.next) {
-    background-color: color-mix(in srgb, var(--dock-fc) 20%, var(--panel-2));
-    border-top: 2px solid var(--dock-fc);
+    @include neon.raster(var(--dock-fc), 22%);
+    background-color: var(--background-color);
+    border-top: var(--beam) solid var(--dock-fc);
   }
 
   .Dock .quiet.next {
@@ -122,8 +124,8 @@ button.Strip:not(:disabled):active {
 
 // Next in line: the strip picks up your faction colour.
 .quiet.next {
-  background-color: color-mix(in srgb, var(--fc) 20%, var(--panel-2));
-  border-top: 2px solid var(--fc);
+  @include neon.raster(var(--fc), 22%);
+  border-top: var(--beam) solid var(--fc);
   color: var(--foreground-color);
 }
 
@@ -149,14 +151,18 @@ button.Strip:not(:disabled):active {
 }
 
 .Segment {
+
+  filter: url(#phosphor);
   --fc: var(--dimmed-text);
   display: inline-flex;
   flex: none;
   align-items: center;
   gap: 0.25rem;
   padding: 0.1875rem 0.375rem;
-  border-radius: 0.1875rem;
-  background-color: var(--panel-3);
+  border-radius: 0;
+  background-color: transparent;
+  border: var(--beam) solid
+    color-mix(in srgb, var(--fc, var(--neon-ink)) 35%, transparent);
   font-size: 0.8125rem;
   font-weight: 700;
   color: var(--dimmed-text);
@@ -172,8 +178,8 @@ button.Strip:not(:disabled):active {
 // Whoever is up now: their colour, so the strip reads as "their turn".
 .Segment.now {
   color: var(--foreground-color);
-  background-color: color-mix(in srgb, var(--fc) 30%, var(--panel-3));
-  box-shadow: inset 0.1875rem 0 0 var(--fc);
+  border-color: var(--fc);
+  @include neon.raster(var(--fc), 30%, 4px);
   padding-left: 0.5rem;
 }
 
@@ -186,7 +192,7 @@ button.Strip:not(:disabled):active {
 .Label {
   flex: none;
   font-size: 0.8125rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -238,5 +244,76 @@ button.Strip:not(:disabled):active {
 @media only screen and (min-width: 44.01rem) {
   .TopBar {
     display: none;
+  }
+}
+
+// ===== Neon =====
+.act,
+.act:not(:disabled):hover {
+  --fc: var(--neon-orange);
+  @include neon.selected(var(--neon-orange));
+}
+
+.turn,
+.turn:not(:disabled):hover {
+  --fc: var(--neon-cyan);
+  @include neon.selected;
+}
+
+// ===== Neon: your turn's End Turn / Take Another Action tiles =====
+// A small violet "Take another action" tile on the left, a huge cyan END TURN
+// tile on the right, pinned above the tab bar.
+@media only screen and (max-width: 44rem) {
+  .Dock:has(.DockActions:not(:empty)) {
+    background-color: var(--background-color);
+    border-top: 0;
+  }
+
+  .DockActions {
+    padding: 0.75rem 0.75rem 0.5rem 1.125rem;
+  }
+
+  .DockActions [class*="__NextRow"] {
+    flex-direction: row-reverse;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0.875rem !important;
+  }
+
+  .DockActions [class*="__NextRow"] > button {
+    min-height: clamp(4rem, 11dvh, 5.5rem);
+    white-space: normal;
+    line-height: 1.1;
+  }
+
+  .DockActions [class*="__NextRow"] > button:first-child {
+    flex: 2.3 1 0;
+    font-size: 1.875rem !important;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    @include neon.frame(var(--neon-cyan));
+    --frame-beam: var(--beam-heavy);
+    font-weight: 700;
+    -webkit-text-stroke: 1px currentColor;
+    color: var(--neon-cyan);
+    text-shadow:
+      0 0 0.8rem color-mix(in srgb, var(--neon-cyan) 70%, transparent),
+      0 0 2rem color-mix(in srgb, var(--neon-cyan) 30%, transparent);
+  }
+
+  .DockActions [class*="__NextRow"] > button:not(:first-child) {
+    flex: 1 1 0;
+    font-size: 0.875rem !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding-inline: 0.375rem !important;
+    @include neon.frame(var(--hue-frame));
+    color: var(--neon-ink);
+  }
+
+  // Skip Turn (before an action is picked) keeps the outline look, full width.
+  .DockActions button[class*="__EndTurnButton"]:global(.outline) {
+    width: 100%;
+    min-height: 3rem;
   }
 }

@@ -201,10 +201,12 @@ function InfluenceHex({
 // `extra` follows the hexagon; `trailing` sits at the end of the row.
 export function InfluenceReadout({
   factionId,
+  prefix,
   extra,
   trailing,
 }: {
   factionId: FactionId;
+  prefix?: ReactNode;
   extra?: ReactNode;
   trailing?: ReactNode;
 }) {
@@ -232,6 +234,7 @@ export function InfluenceReadout({
   return (
     <>
       <div className={vstyles.Available} data-influence="readout">
+        {prefix}
         <InfluenceHex
           factionId={factionId}
           editable={showControls}

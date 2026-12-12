@@ -94,10 +94,12 @@ export default function FactionSetupPhase({
                 defaultMessage="Reveal Objective"
               />
             }
-            items={sortObjectivesByName(availableObjectives).map((objective) => ({
-              id: objective.id,
-              label: objective.name,
-            }))}
+            items={sortObjectivesByName(availableObjectives).map(
+              (objective) => ({
+                id: objective.id,
+                label: objective.name,
+              }),
+            )}
             onSelect={(id) => dataUpdate(Events.RevealObjectiveEvent(id))}
             disabled={viewOnly}
           />

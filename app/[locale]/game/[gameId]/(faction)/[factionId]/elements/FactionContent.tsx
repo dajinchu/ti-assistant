@@ -16,12 +16,12 @@ import PlanetsTab from "./PlanetsTab";
 import TechsTab from "./TechsTab";
 import StatusStrip, { useStripState, visibleStrip } from "./StatusStrip";
 import { useWakeLock } from "../../../../../../../src/util/useWakeLock";
-import PhaseLine from "../../../../../../../src/components/PhaseLine/PhaseLine";
 import strip from "./Strip.module.scss";
 import { useGameClock } from "../../../../../../../src/components/GameTimer/GameTimer";
 import { usePhase } from "../../../../../../../src/context/stateDataHooks";
 import { useSelectedAction } from "../../../../../../../src/context/actionLogDataHooks";
 import { NextPlayerButtons } from "../../../main/phase/action/ActionPhase";
+import BeamSVG from "../../../../../../../src/icons/BeamSVG";
 
 function NavItem({
   id,
@@ -44,19 +44,17 @@ function NavItem({
       onClick={() => select(id)}
     >
       <span className={styles.NavIcon}>{icon}</span>
-      <span>{children}</span>
+      <span className={styles.NavLabel}>{children}</span>
     </button>
   );
 }
 
+// "More": the Other tab holds every faction and the rest of the game info.
 function PlayersIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-      <circle cx="12" cy="8" r="3.4" />
-      <path d="M5.5 20c0-3.6 2.9-6 6.5-6s6.500 2.400 6.500 6z" />
-      <circle cx="4.800" cy="9.500" r="2.300" opacity=".7" />
-      <circle cx="19.200" cy="9.500" r="2.300" opacity=".7" />
-    </svg>
+    <BeamSVG viewBox="0 0 24 24" width={null} height={null} aria-hidden>
+      <path d="M3 10h4v4H3zM10 10h4v4h-4zM17 10h4v4h-4z" />
+    </BeamSVG>
   );
 }
 
@@ -124,16 +122,12 @@ export default function FactionContent({
         navHeight ? ({ "--nav-h": `${navHeight}px` } as CSSProperties) : {}
       }
     >
-      {/* Phones: round, phase and game clock in a full-width bar on top. */}
-      <div className={strip.TopBar}>
-        <PhaseLine docked />
-      </div>
       <nav className={styles.Nav} ref={navRef}>
         <NavItem
           id="turn"
           selectedId={tabShown}
           select={setTabShown}
-          icon={<FactionIcon factionId={factionId} size={22} />}
+          icon={<FactionIcon factionId={factionId} size={16} />}
         >
           <FormattedMessage
             id="Hp1kqe"
@@ -160,7 +154,7 @@ export default function FactionContent({
             id="techs"
             selectedId={tabShown}
             select={setTabShown}
-            icon={<TechSkipIcon size={22} outline />}
+            icon={<TechSkipIcon size={16} outline />}
           >
             <FormattedMessage
               id="ys7uwX"
@@ -190,9 +184,9 @@ export default function FactionContent({
           icon={<PlayersIcon />}
         >
           <FormattedMessage
-            id="d3OfLj"
-            description="Label for the tab that shows each faction in the game."
-            defaultMessage="Factions"
+            id="neonNavOther"
+            description="Phone tab bar: label for the tab with every faction and other game info."
+            defaultMessage="Other"
           />
         </NavItem>
       </nav>

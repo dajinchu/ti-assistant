@@ -26,7 +26,13 @@ type Note = "support" | "alliance";
 // player. A card like the other turn sections; each note is a button that
 // opens the same faction sheet as Begin Combat. Giving Support scores it for them, as on the main
 // screen.
-export default function GiveNotes({ factionId }: { factionId: FactionId }) {
+export default function GiveNotes({
+  factionId,
+  tile = false,
+}: {
+  factionId: FactionId;
+  tile?: boolean;
+}) {
   const dataUpdate = useDataUpdate();
   const viewOnly = useViewOnly();
   const options = useOptions();
@@ -105,8 +111,14 @@ export default function GiveNotes({ factionId }: { factionId: FactionId }) {
 
   // A quiet reminder at the foot of the turn, not a step: notes can change
   // hands at any point and giving one is optional.
+  // `tile`: the last tile of the tactical action grid.
   return (
-    <div className={styles.NotesLine}>
+    <div className={tile ? styles.NotesTile : styles.NotesLine}>
+      {tile ? (
+        <span className="nf" aria-hidden>
+          <i />
+        </span>
+      ) : null}
       <div className={styles.NotesRow}>
         <span className={styles.NotesLabel}>
           <PromissoryMenuSVG color="currentColor" />

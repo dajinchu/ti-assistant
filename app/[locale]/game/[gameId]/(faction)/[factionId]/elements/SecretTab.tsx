@@ -137,4 +137,3 @@ export function SecretTab({ factionId }: { factionId: FactionId }) {
     </div>
   );
 }
-

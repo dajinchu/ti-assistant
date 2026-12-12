@@ -1,3 +1,4 @@
+@use "../../../../../../../src/styles/neon";
 // Off-turn Turn tab: the waiting card, the secondary prompt, the combat
 // banner and the "your turn" alert.
 
@@ -11,15 +12,15 @@
   box-sizing: border-box;
   padding: 1rem 0.75rem 1.125rem;
   background-color: color-mix(in srgb, var(--fc) 14%, var(--panel-2));
-  border-top: 0.25rem solid var(--fc);
-  border-radius: 0.125rem;
+  border-top: var(--beam) solid var(--fc);
+  border-radius: 0;
   text-align: center;
 }
 
 .WaitingWho {
   max-width: 100%;
   font-size: 1.375rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .Doing {
@@ -54,11 +55,16 @@
   padding: 0.625rem 0.75rem 0.75rem;
   background-color: var(--panel-2);
   box-shadow: inset 0 0 0 0.125rem var(--ivory);
-  border-radius: 0.125rem;
+  border-radius: 0;
 }
 
 .Prompt.settled {
   box-shadow: inset 0 0 0 1px var(--panel-4);
+}
+
+// The card is already named in the waiting card right above.
+:has(.WaitingHead) ~ * .PromptHead {
+  display: none;
 }
 
 .PromptHead {
@@ -67,7 +73,7 @@
   align-items: center;
   gap: 0.5rem;
   font-family: var(--main-font);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.125rem;
 }
 
@@ -131,9 +137,9 @@ button.PromptUndo {
   padding: 0.5rem 0.5rem 0.5rem 1rem;
   background-color: var(--panel-2);
   box-shadow:
-    inset 0.375rem 0 0 #d9534f,
+    inset var(--beam) 0 0 #d9534f,
     inset 0 0 0 1px var(--panel-4);
-  border-radius: 0.125rem;
+  border-radius: 0;
 }
 
 .CombatText {
@@ -169,4 +175,211 @@ button.PromptUndo {
   align-items: center;
   padding: 0 0.875rem;
   font-size: 0.9375rem;
+}
+
+// ===== Neon =====
+.PromptButtons > button.Primary,
+.PromptButtons > button.Primary:not(:disabled):hover {
+  @include neon.primary;
+}
+
+// Neon window frames.
+.Waiting {
+  @include neon.frame(var(--fc, var(--neon-violet)));
+}
+.Prompt {
+  @include neon.frame(var(--neon-cyan));
+  padding-top: 0.7rem;
+}
+.Prompt.settled {
+  @include neon.frame(var(--neon-violet));
+}
+.Combat {
+  @include neon.frame(var(--neon-pink));
+}
+
+// ===== Neon windows (off turn) =====
+.WaitingHead {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.WaitingName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--main-font);
+  font-weight: 700;
+  font-size: 1.625rem;
+  color: var(--fc);
+  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--fc) 60%, transparent);
+}
+
+.WaitingShort,
+.TableShort {
+  flex: none;
+  font-family: var(--main-font);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+}
+
+.WaitingState {
+  flex: none;
+  @include neon.tab;
+  font-size: 0.625rem;
+  color: var(--muted-text);
+}
+
+.BigCard {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--main-font);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 4dvh, 1.875rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neon-ink);
+}
+
+.BigCard > :first-child {
+  font-size: clamp(2rem, 5.5dvh, 2.75rem);
+}
+
+.Doing {
+  justify-content: flex-start;
+}
+
+.PromptText {
+  font-size: clamp(0.84rem, 2.2dvh, 0.9375rem);
+  line-height: 1.3;
+  color: var(--muted-text);
+}
+
+.PromptButtons > button {
+  min-height: clamp(2.75rem, 7dvh, 3.75rem);
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.Table {
+  // Three across so the whole table sits on screen without scrolling.
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem 0.4rem;
+}
+
+.TableRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 0.4rem;
+  row-gap: 0.1rem;
+  min-width: 0;
+  padding: 0.05rem 0 0.05rem 0.45rem;
+  box-shadow: inset var(--beam) 0 0
+    color-mix(in srgb, var(--fc) 70%, transparent);
+}
+
+.TableRow > :first-child {
+  grid-row: 1 / span 2;
+}
+
+.TableRow .TableShort {
+  display: none;
+}
+
+.TableName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--main-font);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--fc);
+}
+
+.TableState {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  @include neon.tab;
+  font-size: 0.55rem;
+  color: var(--muted-text);
+}
+
+.TableState.done {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+}
+
+.TableState.skipped {
+  color: var(--dimmed-text);
+}
+
+.TableState.deciding {
+  color: var(--neon-pink);
+  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-pink) 60%, transparent);
+}
+
+// ===== Neon combat window =====
+.Versus {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  gap: 0.75rem;
+}
+
+.Side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  opacity: 0.85;
+}
+
+.Side.mine {
+  opacity: 1;
+}
+
+.Attack,
+.Defend {
+  @include neon.tab;
+  font-size: 0.625rem;
+}
+
+.Attack {
+  color: var(--neon-pink);
+}
+
+.Defend {
+  color: var(--neon-blue);
+}
+
+.Vs {
+  font-family: var(--main-font);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--muted-text);
+}
+
+button.HelperButton {
+  width: 100%;
+  min-height: 3.5rem;
+  justify-content: center;
+  @include neon.primary;
+  font-size: 1.125rem;
 }
