@@ -24,9 +24,10 @@
      all lit text has; 2 marks names, numbers and selections; 3 is for hero
      numerals and titles. Coloured glows use the same blur and strength
      (see neon.glow in _neon.scss). */
-  --glow-1: 0 0 0.3rem color-mix(in srgb, currentColor 45%, transparent);
-  --glow-2: 0 0 0.55rem color-mix(in srgb, currentColor 60%, transparent);
-  --glow-3: 0 0 0.8rem color-mix(in srgb, currentColor 70%, transparent),
+  --glow-1: 0 0 4.8px color-mix(in srgb, currentColor 50%, transparent);
+  --glow-2: 0 0 4.8px color-mix(in srgb, currentColor 75%, transparent);
+  --glow-3:
+    0 0 0.8rem color-mix(in srgb, currentColor 70%, transparent),
     0 0 2rem color-mix(in srgb, currentColor 30%, transparent);
 
   --neon-ink: #ece8ff;
@@ -144,7 +145,10 @@ button {
   font-family: var(--main-font);
   font-weight: 700;
   letter-spacing: 0.02em;
-  transition: border-color 150ms, color 150ms, box-shadow 150ms,
+  transition:
+    border-color 150ms,
+    color 150ms,
+    box-shadow 150ms,
     background-color 150ms;
 }
 
@@ -163,16 +167,21 @@ button.selected:not(:disabled):hover {
   background-color: transparent;
   color: var(--neon-cyan);
   border-color: var(--neon-cyan);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
   /* Heavy beam: 1px border + inset line = --beam-heavy. */
-  box-shadow: 0 0 0.6rem rgba(63, 230, 214, 0.45),
+  box-shadow:
+    0 0 0.6rem rgba(63, 230, 214, 0.45),
     inset 0 0 0 calc(var(--beam-heavy) - var(--beam)) var(--neon-cyan);
 }
 
 button:disabled {
   background-color: transparent;
   color: var(--disabled-fg);
-  border-color: color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent);
+  border-color: color-mix(
+    in srgb,
+    var(--wc, var(--neon-cyan)) 22%,
+    transparent
+  );
   box-shadow: none;
 }
 
@@ -211,8 +220,9 @@ a.primary {
   border: var(--border-size) solid var(--neon-cyan);
   border-radius: 0;
   padding: 0.35em 0.9em;
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
-  box-shadow: 0 0 0.7rem rgba(63, 230, 214, 0.45),
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
+  box-shadow:
+    0 0 0.7rem rgba(63, 230, 214, 0.45),
     inset 0 0 0 calc(var(--beam-heavy) - 1px) var(--neon-cyan);
 }
 
@@ -233,7 +243,8 @@ button.primary:disabled {
 button.outline,
 a.outline {
   background-color: transparent;
-  border: var(--beam) solid color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
+  border: var(--beam) solid
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
   border-radius: 0;
   box-shadow: none;
 }
@@ -250,7 +261,8 @@ select,
 textarea {
   background-color: transparent;
   color: var(--neon-ink);
-  border: var(--beam) solid color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
+  border: var(--beam) solid
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
   border-radius: 0;
 }
 
@@ -278,7 +290,7 @@ button:focus-visible {
    (clip-path on pseudo-elements of .nf only), so menus inside the panel are
    never clipped. Colour comes from --wc. */
 .nf {
-  --k: 0.9rem;   /* corner cut */
+  --k: 0.9rem; /* corner cut */
   /* Line weight. A window sets --frame-beam to draw its frame heavier. */
   --t: var(--frame-beam, var(--beam));
   position: absolute;
@@ -286,7 +298,7 @@ button:focus-visible {
   z-index: 0;
   pointer-events: none;
   color: var(--wc, var(--neon-violet));
-  filter: drop-shadow(0 0 0.25rem color-mix(in srgb, currentColor 70%, transparent));
+  filter: url(#phosphor);
 }
 
 .nf::before,
@@ -301,9 +313,16 @@ button:focus-visible {
 .nf::before {
   clip-path: polygon(
     evenodd,
-    var(--k) 0, calc(100% - 3.75rem) 0, calc(100% - 3.2rem) 0.45rem,
-    calc(100% - 1.3rem) 0.45rem, calc(100% - 0.85rem) 0, 100% 0,
-    100% calc(100% - var(--k)), calc(100% - var(--k)) 100%, 0 100%, 0 var(--k),
+    var(--k) 0,
+    calc(100% - 3.75rem) 0,
+    calc(100% - 3.2rem) 0.45rem,
+    calc(100% - 1.3rem) 0.45rem,
+    calc(100% - 0.85rem) 0,
+    100% 0,
+    100% calc(100% - var(--k)),
+    calc(100% - var(--k)) 100%,
+    0 100%,
+    0 var(--k),
     var(--k) 0,
     calc(var(--k) + var(--t) * 0.42) var(--t),
     calc(var(--t)) calc(var(--k) + var(--t) * 0.42),
@@ -327,11 +346,19 @@ button:focus-visible {
   opacity: 0.4;
   clip-path: polygon(
     evenodd,
-    var(--ki) 0, 100% 0, 100% calc(100% - var(--ki)),
-    calc(100% - var(--ki)) 100%, 0 100%, 0 var(--ki), var(--ki) 0,
-    calc(var(--ki) + 0.5px) 1px, 1px calc(var(--ki) + 0.5px),
-    1px calc(100% - 1px), calc(100% - var(--ki) - 0.5px) calc(100% - 1px),
-    calc(100% - 1px) calc(100% - var(--ki) - 0.5px), calc(100% - 1px) 1px,
+    var(--ki) 0,
+    100% 0,
+    100% calc(100% - var(--ki)),
+    calc(100% - var(--ki)) 100%,
+    0 100%,
+    0 var(--ki),
+    var(--ki) 0,
+    calc(var(--ki) + 0.5px) 1px,
+    1px calc(var(--ki) + 0.5px),
+    1px calc(100% - 1px),
+    calc(100% - var(--ki) - 0.5px) calc(100% - 1px),
+    calc(100% - 1px) calc(100% - var(--ki) - 0.5px),
+    calc(100% - 1px) 1px,
     calc(var(--ki) + 0.5px) 1px
   );
 }
@@ -367,7 +394,8 @@ button:focus-visible {
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--wc, var(--neon-violet));
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--wc, var(--neon-violet)) 60%, transparent);
+  text-shadow: 0 0 4.8px
+    color-mix(in srgb, var(--wc, var(--neon-violet)) 75%, transparent);
   isolation: isolate;
 }
 
@@ -392,11 +420,16 @@ button:focus-visible {
 .nfTab::before {
   inset: 0;
   background-color: var(--wc, var(--neon-violet));
-  filter: drop-shadow(0 0 0.25rem color-mix(in srgb, var(--wc, var(--neon-violet)) 70%, transparent));
+  filter: url(#phosphor);
   clip-path: polygon(
-    0 100%, 0.6rem 0, calc(100% - 0.6rem) 0, 100% 100%,
-    calc(100% - 1.6px) 100%, calc(100% - 0.6rem - 0.5px) 1.5px,
-    calc(0.6rem + 0.5px) 1.5px, 1.6px 100%
+    0 100%,
+    0.6rem 0,
+    calc(100% - 0.6rem) 0,
+    100% 100%,
+    calc(100% - 1.6px) 100%,
+    calc(100% - 0.6rem - 0.5px) 1.5px,
+    calc(0.6rem + 0.5px) 1.5px,
+    1.6px 100%
   );
 }
 

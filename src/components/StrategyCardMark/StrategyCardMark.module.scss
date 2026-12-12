@@ -70,7 +70,7 @@
   font-weight: 500;
   line-height: 1;
   color: var(--cc);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--cc) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--cc) 75%, transparent);
 }
 
 .Mini.dim {
@@ -87,6 +87,6 @@
   font-family: var(--numeral-font);
   font-weight: 500;
   font-size: 1.15em;
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--cc) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--cc) 75%, transparent);
   clip-path: none;
 }

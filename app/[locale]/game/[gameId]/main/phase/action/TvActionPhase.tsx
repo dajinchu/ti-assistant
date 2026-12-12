@@ -188,7 +188,6 @@ function InitiativeRow({
   const isPassed = useIsFactionPassed(factionId);
   const speaker = useSpeaker();
   const options = useOptions();
-  const first = strategyCardNumber(cards[0]!);
 
   return (
     <div
@@ -197,7 +196,6 @@ function InitiativeRow({
       }`}
       style={{ "--fc": colors.color } as CSSProperties}
     >
-      <span className={styles.Index}>{String(first).padStart(2, "0")}</span>
       <span className={styles.Emblem}>
         <FactionIcon factionId={factionId} size="100%" />
       </span>

@@ -448,8 +448,8 @@ button.CastButton:not(:disabled):hover {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--neon-ink);
-  text-shadow: 0 0 0.55rem
-    color-mix(in srgb, var(--neon-violet) 60%, transparent);
+  text-shadow: 0 0 4.8px
+    color-mix(in srgb, var(--neon-violet) 75%, transparent);
 }
 
 .AgendaBox .AgendaText {
@@ -493,7 +493,7 @@ button.CastButton:not(:disabled):hover {
   font-size: 1.75rem;
   line-height: 1;
   color: var(--rc);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--rc) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--rc) 75%, transparent);
 }
 
 .Bar {

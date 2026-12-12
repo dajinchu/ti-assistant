@@ -46,10 +46,10 @@
   flex: 1 1 0;
   min-height: 3.6rem;
   display: grid;
-  grid-template-columns: 2rem 2.3rem minmax(0, 1fr) auto;
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.7rem;
-  padding: 0.25rem 0.6rem 0.25rem 0.5rem;
+  padding: 0.25rem 0.6rem 0.25rem 0.75rem;
   border-bottom: 1px solid #1e1a3a;
   position: relative;
 }
@@ -58,20 +58,12 @@
   border-bottom: none;
 }
 
-.Index {
-  font-family: var(--numeral-font);
-  font-size: 1.67rem;
-  color: var(--dimmed-text);
-  line-height: 1;
-}
-
 .Emblem {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.6rem;
+  height: 2.6rem;
   display: grid;
   place-items: center;
-  filter: drop-shadow(0 0 0.2rem var(--fc))
-    drop-shadow(0 0 0.6rem color-mix(in srgb, var(--fc) 60%, transparent));
+  filter: none;
 }
 
 .Who {
@@ -95,7 +87,7 @@
   font-size: 1.4rem;
   line-height: 1;
   color: var(--fc);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--fc) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--fc) 75%, transparent);
   overflow: hidden;
   text-overflow: ellipsis;
   // The player's name is kept whole; the faction name gives way first.
@@ -118,6 +110,35 @@
   font-size: 0.95rem;
   color: var(--dimmed-text);
   flex: none;
+}
+
+// The emblem opens the faction panel: the panel's trigger is stretched over
+// the emblem cell and its "i" glyph hidden.
+.Row > .Who .Info {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(0.75rem + 2.6rem + 0.35rem);
+  z-index: 2;
+}
+
+.Row > .Who .Info > :global(.popupIcon) {
+  width: 100%;
+  height: 100%;
+  font-size: 0;
+  color: transparent;
+  cursor: pointer;
+}
+
+.Row > .Who .Info > :global(.popupIcon) > *,
+.Row > .Who .Info > :global(.popupIcon)::before,
+.Row > .Who .Info > :global(.popupIcon)::after {
+  display: none;
+}
+
+.Row:has(.Info:hover) .Emblem {
+  transform: scale(1.06);
 }
 
 .CardLine {
@@ -193,27 +214,18 @@
 }
 
 .Speaker.Speaker {
-  position: absolute;
-  top: 0.3rem;
-  right: 0.35rem;
-  padding: 0.12rem 0.35rem;
-  font-size: 0.65rem;
-  // Outlined stamp, not a filled block.
+  // A status line like Now / Next, in the speaker's gold.
   color: var(--neon-yellow, #ffd84a);
-  background-color: transparent;
-  border: var(--beam) solid var(--neon-yellow, #ffd84a);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-gold) 60%, transparent);
-  box-shadow: 0 0 0.5rem rgba(255, 216, 74, 0.4);
 }
 
 .Now {
   color: var(--neon-cyan);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
 }
 
 .Next {
   color: var(--neon-pink);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-pink) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-pink) 75%, transparent);
 }
 
 .PassedTag {
@@ -222,11 +234,6 @@
 
 .Row.passed > :not(.Status) {
   opacity: 0.3;
-}
-
-.Row.active .Index {
-  color: var(--neon-cyan);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
 }
 
 // Cyan corner brackets around the active row.
@@ -264,10 +271,6 @@
 .Initiative.compact .Row {
   min-height: 2.8rem;
   gap: 0.5rem;
-}
-
-.Initiative.compact .Index {
-  font-size: 1.3rem;
 }
 
 .Initiative.compact .Emblem {
@@ -352,8 +355,7 @@
   margin-bottom: 0.4rem;
   // A coloured SVG background (not a mask) so the glow isn't clipped.
   background: var(--icon) center / contain no-repeat;
-  filter: drop-shadow(0 0 0.2rem var(--wc))
-    drop-shadow(0 0 0.6rem color-mix(in srgb, var(--wc) 60%, transparent));
+  filter: url(#phosphor);
 }
 
 // Give: the promissory note menu, its small trigger stretched over the tile.
@@ -401,7 +403,7 @@
 
 .GiveTile:hover .GiveFace {
   color: var(--hue-act);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--hue-act) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--hue-act) 75%, transparent);
 }
 
 // ===== Confirm =====
@@ -530,8 +532,7 @@
 .TurnEmblem {
   width: 2.9rem;
   height: 2.9rem;
-  filter: drop-shadow(0 0 0.2rem var(--fc))
-    drop-shadow(0 0 0.6rem color-mix(in srgb, var(--fc) 60%, transparent));
+  filter: none;
 }
 
 .Turn > [style*="numeral-font"],
@@ -540,8 +541,8 @@
   font-size: 4.6rem !important;
   font-weight: 700 !important;
   color: var(--neon-ink);
-  text-shadow: 0 0 0.55rem
-    color-mix(in srgb, var(--fc, var(--hue-act)) 60%, transparent);
+  text-shadow: 0 0 4.8px
+    color-mix(in srgb, var(--fc, var(--hue-act)) 75%, transparent);
 }
 
 .BigTotal > * {
@@ -838,4 +839,13 @@
 // the frame above.
 .Centre.Centre {
   gap: 1.6rem;
+}
+
+// Ellipsis boxes clip their own text glow into a visible rectangle: give the
+// glow room inside the clip box without moving the text.
+.Player,
+.FactionShort,
+.Cards {
+  padding: 0.4rem;
+  margin: -0.4rem;
 }

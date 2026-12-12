@@ -303,7 +303,7 @@
   @include neon.tab;
   font-size: 0.6rem;
   color: var(--rc);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--rc) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--rc) 75%, transparent);
 }
 
 .Role > :not(.RoleLabel) {
@@ -363,7 +363,7 @@
 
 .Step:not(.empty) .StepName {
   color: var(--neon-cyan);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
 }
 
 .RoundLabel.RoundLabel {
@@ -410,8 +410,8 @@
   font-family: var(--numeral-font) !important;
   font-size: 2rem !important;
   color: var(--neon-violet);
-  text-shadow: 0 0 0.55rem
-    color-mix(in srgb, var(--neon-violet) 60%, transparent);
+  text-shadow: 0 0 4.8px
+    color-mix(in srgb, var(--neon-violet) 75%, transparent);
 }
 
 .UnitTable {

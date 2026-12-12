@@ -93,15 +93,15 @@ const RULES = [
   },
   {
     id: "glow-level",
-    why: "Text glows use the three phosphor levels: var(--glow-1/2/3) or neon.glow (blur 0.3 / 0.55 / 0.8rem).",
+    why: "Text glows use the three phosphor levels: var(--glow-1/2/3) or neon.glow (one 4.8px bloom; 0.8rem only in level 3).",
     css: /text-shadow:\s*0\s+0\s+([\d.]+(?:px|rem)?)/,
-    bad: (v) => !["0.3rem", "0.55rem", "0.8rem"].includes(v),
+    bad: (v) => !["4.8px", "0.8rem"].includes(v),
   },
   {
     id: "icon-glow-level",
-    why: "Icon glows: drop-shadow 0.25rem (small) or 0.2rem + 0.6rem (large).",
-    css: /drop-shadow\(\s*0\s+0\s+([\d.]+(?:px|rem)?)/,
-    bad: (v) => !["0.25rem", "0.2rem", "0.6rem"].includes(v),
+    why: "Icons, lines and frames bloom with filter: url(#phosphor), the same bloom as text (--glow-1). No drop-shadow glows.",
+    css: /drop-shadow\(/,
+    bad: () => true,
   },
   {
     id: "scanline",

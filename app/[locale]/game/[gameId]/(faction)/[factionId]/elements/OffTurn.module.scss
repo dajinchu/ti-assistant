@@ -216,7 +216,7 @@ button.PromptUndo {
   font-weight: 700;
   font-size: 1.625rem;
   color: var(--fc);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--fc) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--fc) 75%, transparent);
 }
 
 .WaitingShort,
@@ -321,7 +321,7 @@ button.PromptUndo {
 
 .TableState.done {
   color: var(--neon-cyan);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
 }
 
 .TableState.skipped {
@@ -330,7 +330,7 @@ button.PromptUndo {
 
 .TableState.deciding {
   color: var(--neon-pink);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-pink) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-pink) 75%, transparent);
 }
 
 // ===== Neon combat window =====

@@ -275,7 +275,7 @@
   font-weight: 700;
   font-stretch: normal;
   letter-spacing: 0.08em;
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--fc) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--fc) 75%, transparent);
 }
 
 .Tag {
@@ -292,7 +292,7 @@
   font-family: var(--numeral-font);
   font-weight: 500;
   color: var(--neon-pink);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-pink) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-pink) 75%, transparent);
 }
 
 .SubTime {

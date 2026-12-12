@@ -311,7 +311,7 @@
     font-weight: 700;
     font-size: 1rem;
     color: var(--fc);
-    text-shadow: 0 0 0.55rem color-mix(in srgb, var(--fc) 60%, transparent);
+    text-shadow: 0 0 4.8px color-mix(in srgb, var(--fc) 75%, transparent);
     overflow: hidden;
     text-overflow: ellipsis;
     min-width: 3rem;
@@ -407,8 +407,8 @@
     flex: none;
     font-size: 3.7rem;
     color: var(--neon-ink);
-    text-shadow: 0 0 0.55rem
-      color-mix(in srgb, var(--fc, var(--hue-act)) 60%, transparent);
+    text-shadow: 0 0 4.8px
+      color-mix(in srgb, var(--fc, var(--hue-act)) 75%, transparent);
   }
 
   .TvSubTimer {
@@ -540,8 +540,8 @@
     @include neon.tab;
     font-size: 0.55rem;
     color: var(--neon-pink);
-    text-shadow: 0 0 0.55rem
-      color-mix(in srgb, var(--neon-pink) 60%, transparent);
+    text-shadow: 0 0 4.8px
+      color-mix(in srgb, var(--neon-pink) 75%, transparent);
   }
 
   .PickNone {
@@ -596,8 +596,8 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--neon-pink);
-    text-shadow: 0 0 0.55rem
-      color-mix(in srgb, var(--neon-pink) 60%, transparent);
+    text-shadow: 0 0 4.8px
+      color-mix(in srgb, var(--neon-pink) 75%, transparent);
     cursor: pointer;
 
     &:disabled {
@@ -609,8 +609,8 @@
 
     &:hover:not(:disabled) {
       color: var(--neon-cyan);
-      text-shadow: 0 0 0.55rem
-        color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+      text-shadow: 0 0 4.8px
+        color-mix(in srgb, var(--neon-cyan) 75%, transparent);
     }
   }
 

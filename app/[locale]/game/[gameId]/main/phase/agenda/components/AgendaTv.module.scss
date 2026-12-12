@@ -109,7 +109,7 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--neon-ink, #fff);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-violet) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-violet) 75%, transparent);
   overflow-wrap: break-word;
 }
 
@@ -187,7 +187,7 @@
   font-weight: 700;
   font-size: 1rem;
   color: var(--fc);
-  text-shadow: 0 0 0.3rem color-mix(in srgb, var(--fc) 45%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--fc) 50%, transparent);
 }
 
 .FactionShort {
@@ -251,7 +251,7 @@
   font-size: 2.4rem;
   line-height: 1;
   color: var(--neon-cyan);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
 }
 
 .Outcomes {

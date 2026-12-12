@@ -374,17 +374,15 @@
 
 .ChosenIcon {
   color: var(--neon-orange);
-  filter: drop-shadow(
-    0 0 0.25rem color-mix(in srgb, var(--neon-orange) 70%, transparent)
-  );
+  filter: url(#phosphor);
 }
 
 .ChosenName {
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--neon-ink);
-  text-shadow: 0 0 0.55rem
-    color-mix(in srgb, var(--neon-orange) 60%, transparent);
+  text-shadow: 0 0 4.8px
+    color-mix(in srgb, var(--neon-orange) 75%, transparent);
 }
 
 .ChosenKind {
@@ -484,9 +482,7 @@
 
 .Icon {
   color: var(--neon-cyan);
-  filter: drop-shadow(
-    0 0 0.25rem color-mix(in srgb, var(--neon-cyan) 70%, transparent)
-  );
+  filter: url(#phosphor);
 }
 
 .Desc,

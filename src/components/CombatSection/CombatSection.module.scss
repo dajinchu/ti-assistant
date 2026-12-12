@@ -74,7 +74,7 @@ button.OpponentRow {
   grid-area: 1 / 1;
   font-size: 0.62rem;
   color: var(--hue-frame);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--hue-frame) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--hue-frame) 75%, transparent);
 }
 
 // Attacker over defender, each marked with its side colour.
@@ -104,7 +104,7 @@ button.OpponentRow {
   font-family: var(--numeral-font) !important;
   font-size: 1.1rem !important;
   color: var(--neon-ink);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--hue-frame) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--hue-frame) 75%, transparent);
 }
 
 .ActiveButtons > .Helper {

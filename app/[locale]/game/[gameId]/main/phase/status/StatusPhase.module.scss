@@ -271,7 +271,7 @@
 
 .rowCurrent .RowInitiative {
   color: var(--neon-cyan);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
 }
 
 .RowSlot {
@@ -416,8 +416,8 @@
 
     .StepNum {
       color: var(--neon-cyan);
-      text-shadow: 0 0 0.55rem
-        color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+      text-shadow: 0 0 4.8px
+        color-mix(in srgb, var(--neon-cyan) 75%, transparent);
     }
 
     // Corner brackets: a border masked down to its four corners.
@@ -427,9 +427,7 @@
       inset: 0.15rem -0.2rem;
       pointer-events: none;
       border: 2px solid var(--neon-cyan);
-      filter: drop-shadow(
-        0 0 0.25rem color-mix(in srgb, var(--neon-cyan) 70%, transparent)
-      );
+      filter: url(#phosphor);
       $m:
         linear-gradient(#000 0 0) top left / 0.55rem 0.55rem no-repeat,
         linear-gradient(#000 0 0) top right / 0.55rem 0.55rem no-repeat,
@@ -478,14 +476,14 @@
 
     .headPublic {
       color: var(--neon-cyan);
-      text-shadow: 0 0 0.3rem
-        color-mix(in srgb, var(--neon-cyan) 45%, transparent);
+      text-shadow: 0 0 4.8px
+        color-mix(in srgb, var(--neon-cyan) 50%, transparent);
     }
 
     .headSecret {
       color: var(--neon-violet);
-      text-shadow: 0 0 0.3rem
-        color-mix(in srgb, var(--neon-violet) 45%, transparent);
+      text-shadow: 0 0 4.8px
+        color-mix(in srgb, var(--neon-violet) 50%, transparent);
     }
   }
 
@@ -538,7 +536,7 @@
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--fc);
-    text-shadow: 0 0 0.3rem color-mix(in srgb, var(--fc) 45%, transparent);
+    text-shadow: 0 0 4.8px color-mix(in srgb, var(--fc) 50%, transparent);
     overflow: hidden;
     text-overflow: ellipsis;
   }

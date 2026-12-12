@@ -78,7 +78,7 @@ button.Chip.selected::before {
 
 button.Chip.selected .Name {
   color: var(--fc);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--fc) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--fc) 75%, transparent);
 }
 
 button.Chip:disabled {

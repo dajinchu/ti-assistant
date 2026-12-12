@@ -74,7 +74,7 @@ button.Row:not(:disabled):hover {
 
 .done .State {
   color: var(--neon-cyan);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
 }
 
 .skipped > :first-child,

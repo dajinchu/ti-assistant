@@ -99,10 +99,10 @@ export default async function RootLayout({
             height="140%"
             colorInterpolationFilters="sRGB"
           >
-            <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2.4" />
             <feColorMatrix
               type="matrix"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.6 0"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.5 0"
             />
             <feMerge>
               <feMergeNode />

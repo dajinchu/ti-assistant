@@ -230,8 +230,8 @@
     font-weight: 700;
     border-color: var(--neon-cyan);
     background-color: transparent;
-    text-shadow: 0 0 0.55rem
-      color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+    text-shadow: 0 0 4.8px
+      color-mix(in srgb, var(--neon-cyan) 75%, transparent);
     box-shadow:
       0 0 0.6rem color-mix(in srgb, var(--neon-cyan) 45%, transparent),
       inset 0 0 0 calc(var(--beam-heavy) - var(--beam)) var(--neon-cyan);
@@ -250,9 +250,7 @@
     border-left: 0.5rem solid var(--neon-cyan); // neon-ok: triangle glyph
     border-top: 0.3rem solid transparent; // neon-ok: triangle glyph
     border-bottom: 0.3rem solid transparent; // neon-ok: triangle glyph
-    filter: drop-shadow(
-      0 0 0.25rem color-mix(in srgb, var(--neon-cyan) 70%, transparent)
-    );
+    filter: url(#phosphor);
   }
 }
 

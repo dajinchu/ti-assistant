@@ -24,7 +24,9 @@
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(0 0 0.2rem color-mix(in srgb, var(--vt-hue) 55%, transparent));
+  filter: drop-shadow( // neon-ok: map art / install pointer, own bloom
+    0 0 0.2rem color-mix(in srgb, var(--vt-hue) 55%, transparent)
+  );
 
   * {
     vector-effect: non-scaling-stroke;
@@ -240,6 +242,8 @@
     display: none;
   }
   .Svg {
-    filter: drop-shadow(0 0 1px color-mix(in srgb, var(--vt-hue) 55%, transparent)); // neon-ok: crisp map stroke
+    filter: drop-shadow( // neon-ok: map art / install pointer, own bloom
+      0 0 1px color-mix(in srgb, var(--vt-hue) 55%, transparent)
+    ); // neon-ok: crisp map stroke
   }
 }

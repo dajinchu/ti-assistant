@@ -124,7 +124,7 @@
   background-color: transparent;
   color: var(--neon-cyan);
   border-color: var(--neon-cyan);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
   box-shadow:
     0 0 0.5rem rgba(63, 230, 214, 0.4),
     inset 0 0 0 calc(var(--beam-heavy) - var(--beam)) var(--neon-cyan);

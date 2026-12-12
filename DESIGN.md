@@ -156,18 +156,21 @@ widths:
 - **Hero text is heavy beam.** The turn timer and END TURN add
   `-webkit-text-stroke: 1px currentColor` on top of 700, the type equivalent of
   `--beam-heavy`. Nothing else does.
-- **Phosphor glow has three levels, nothing in between.** All text inherits
-  `--glow-1` (a faint bloom in its own colour). `--glow-2` marks names,
-  numbers, selections and labels in a phosphor colour. `--glow-3` is for hero
-  numerals and titles. To glow in a colour other than the text's, use
-  `@include neon.glow(level, $c)`. Icons use `drop-shadow(0 0 .25rem …70%)`
-  (small) or `drop-shadow(0 0 .2rem c) drop-shadow(0 0 .6rem …60%)` (large).
-  The lint (`glow-level`, `icon-glow-level`) rejects other values.
-- **Every lit stroke blooms.** Controls (buttons, chips, inputs), emblems, VP
-  tracks and Update cells use `filter: url(#phosphor)` (the SVG bloom in the
-  root layout), so outline, icon and label glow in their own colours. Don't put
-  it on a container that already holds a lit control (it doubles); disabled
-  controls don't bloom. Divider lines (`--neon-line`) stay unlit.
+- **One bloom for everything.** Bloom size is a property of the screen, not of
+  the thing drawn: text, frames, lines, icons and emblems all bloom with the
+  same 4.8px blur. Text uses `--glow-1` (4.8px, 50%); everything else uses
+  `filter: url(#phosphor)` (the SVG filter in the root layout, tuned to the
+  same blur and strength). No `drop-shadow` glows; the lint
+  (`icon-glow-level`) rejects them.
+- **Emphasis is a brighter beam, not a bigger halo.** `--glow-2` is the same
+  4.8px blur at 75% for selections and live state (Now, the active row, a
+  selected tab). `--glow-3` (wide halo) is only for hero numerals and titles.
+  Use `@include neon.glow(level, $c)` for another colour.
+- **Bloom once.** Never put the filter on something inside an element that
+  already blooms (a lit control, an emblem inside a button); it doubles.
+  Disabled controls don't bloom. Divider lines (`--neon-line`) stay unlit.
+- **Don't clip a glow.** An `overflow: hidden` box (ellipsis text) cuts its
+  own glow into a visible rectangle. Give it `padding: 0.4rem; margin: -0.4rem`.
 - Labels and data only. **No instructional text** ("tap to…", "select a…").
 
 ## 5. States
@@ -340,9 +343,10 @@ player's control in the cell.
   `[class*="__Name"]`, or `[class$="__Name"]` when a substring would collide
   (`__Faction` vs `__FactionLabel`). Double the class (`.X.X`) to win
   specificity rather than using `!important`.
-- **Icons** are stroked SVG line art (§3) with a soft glow (`filter:
-  drop-shadow(0 0 .3rem currentColor)`). The info glyph is an outlined square
-  "i". Never add a PNG/WebP icon or a filled SVG.
+- **Icons** are stroked SVG line art (§3) with the shared bloom (`filter:
+  url(#phosphor)`). Never add a PNG/WebP icon or a filled SVG.
+- **No "i" buttons on lists of players.** The player's emblem opens their
+  faction panel.
 
 ## 11. Auditing
 

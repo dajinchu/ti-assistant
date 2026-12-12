@@ -209,7 +209,7 @@ button.Choice.on:not(:disabled):hover {
 .done .StatusMark {
   background-color: transparent;
   color: var(--neon-cyan);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
 }
 
 .skipped .StatusMark {
@@ -286,7 +286,7 @@ button.DoneButton.DoneButton {
   @include neon.tab;
   font-size: 0.7rem;
   color: var(--neon-cyan);
-  text-shadow: 0 0 0.55rem color-mix(in srgb, var(--neon-cyan) 60%, transparent);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
 }
 
 .Settled button.UndoButton {
