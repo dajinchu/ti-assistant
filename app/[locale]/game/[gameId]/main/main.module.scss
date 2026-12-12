@@ -78,6 +78,12 @@
     gap: 1.25rem;
   }
 
+  // One gutter: the fixed header band is 1.25rem from the screen edge, so the
+  // body is too (no extra page margin under it).
+  :global(body):has(.Main) {
+    margin-inline: 0;
+  }
+
   .Main > :nth-child(1) {
     flex: 1 1 auto;
     min-width: 0;
