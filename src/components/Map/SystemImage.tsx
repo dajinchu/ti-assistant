@@ -1,11 +1,9 @@
-import Image from "next/image";
-import Hexagon from "../../../public/images/systems/Hexagon.png";
 import { validSystemNumber } from "../../util/map";
 import { Optional } from "../../util/types/types";
-import { rem } from "../../util/util";
 import styles from "./GameMap.module.scss";
 import PlanetOverlay, { OverlayDetails } from "./PlanetOverlay";
 import { useSystem } from "../../context/dataHooks";
+import SystemTileArt from "./SystemTileArt";
 
 function getRotationClass(key: string) {
   switch (key) {
@@ -39,21 +37,18 @@ function getRotationClassFromNumber(key: number) {
   return undefined;
 }
 
-function EmptyHex() {
+// An empty map slot: a flat-topped hexagon drawn as a dim line (no fill).
+export function EmptyHex() {
   return (
-    <div
-      className="flexRow"
-      style={{ position: "relative", width: "100%", height: "100%" }}
+    <svg
+      className={styles.EmptyHex}
+      viewBox="-1 -1 102 88.6"
+      preserveAspectRatio="xMidYMid meet"
+      aria-label="System Tile"
+      role="img"
     >
-      <Image
-        src={Hexagon}
-        alt={`System Tile`}
-        sizes={rem(64)}
-        fill
-        style={{ opacity: "20%", objectFit: "contain" }}
-        priority
-      />
-    </div>
+      <polygon points="25,0 75,0 100,43.3 75,86.6 25,86.6 0,43.3" />
+    </svg>
   );
 }
 
@@ -99,13 +94,7 @@ export default function SystemImage({
           opacity: onClick && !selectable ? 0.25 : undefined,
         }}
       >
-        <Image
-          sizes={rem(256)}
-          src={`/images/systems/ST_${actualSystemNumber}.png`}
-          alt={`System ${actualSystemNumber} Tile`}
-          fill
-          style={{ objectFit: "contain" }}
-        />
+        <SystemTileArt systemNumber={actualSystemNumber} />
         <PlanetOverlay
           details={overlayDetails}
           planets={planets}
@@ -150,12 +139,8 @@ export default function SystemImage({
         onClick(systemNumber);
       }}
     >
-      <Image
-        src={`/images/systems/ST_${systemNumber}.png`}
-        alt={`System ${systemNumber} Tile`}
-        sizes={rem(256)}
-        fill
-        style={{ objectFit: "contain" }}
+      <SystemTileArt
+        systemNumber={systemNumber}
         priority={
           systemNumber === "299" ||
           systemNumber === "18" ||

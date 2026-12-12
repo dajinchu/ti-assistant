@@ -38,7 +38,7 @@ export default function OverlayLegend({
           <ChipGroup
             style={{
               flexDirection: "column",
-              borderRadius: "0.6em",
+              borderRadius: 0,
               gap: "0.125em",
             }}
           >

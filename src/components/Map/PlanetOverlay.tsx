@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ReactNode } from "react";
 import { useAttachments } from "../../context/dataHooks";
 import { useFactions } from "../../context/factionDataHooks";
@@ -9,10 +8,11 @@ import {
 } from "../../util/planets";
 import { getTechTypeColor } from "../../util/techs";
 import { Optional } from "../../util/types/types";
-import { rem } from "../../util/util";
 import FactionComponents from "../FactionComponents/FactionComponents";
 import PlanetIcon from "../PlanetIcon/PlanetIcon";
 import TechIcon from "../TechIcon/TechIcon";
+import CustodiansSVG from "../../icons/ui/Custodians";
+import DestroyedPlanetSVG from "../../icons/ui/DestroyedPlanet";
 
 const HEX_RATIO = 2 / Math.sqrt(3);
 
@@ -103,13 +103,7 @@ export default function PlanetOverlay({
                   marginTop: `${planet.position?.y}%`,
                 }}
               >
-                <Image
-                  src={`/images/destroyed.webp`}
-                  alt={`Destroyed Planet`}
-                  fill
-                  sizes={rem(144)}
-                  style={{ objectFit: "contain" }}
-                />
+                <DestroyedPlanetSVG />
               </div>
             </div>
           );
@@ -284,13 +278,7 @@ export default function PlanetOverlay({
             className="flexRow"
             style={{ position: "relative", width: "90%", height: "90%" }}
           >
-            <Image
-              sizes={rem(144)}
-              src={`/images/custodians.png`}
-              alt={`Custodians Token`}
-              fill
-              style={{ objectFit: "contain" }}
-            />
+            <CustodiansSVG />
           </div>
         </div>
       ) : null}

@@ -1,0 +1,245 @@
+// Vector system tiles (DESIGN.md §3): stroked line art at beam widths, glowing
+// in the tile's hue (--vt-hue). Detail drops out as tiles get small; lines
+// never thicken.
+
+.VectorTile {
+  --vt-cultural: var(--neon-blue);
+  --vt-hazardous: var(--neon-red);
+  --vt-industrial: var(--green-tech-color);
+  --vt-res: var(--gold-text);
+  --vt-inf: #72d4f7;
+
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.Svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 0.2rem color-mix(in srgb, var(--vt-hue) 55%, transparent));
+
+  * {
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+.Hex {
+  fill: none;
+  stroke: var(--vt-hue);
+  stroke-width: var(--beam);
+}
+
+.Inner {
+  fill: none;
+  stroke: color-mix(in srgb, var(--vt-hue) 40%, transparent);
+  stroke-width: var(--beam-hair);
+}
+
+// The neon.raster shading: close vertical sweeps at low strength.
+.Hatch {
+  fill: none;
+  stroke: color-mix(in srgb, var(--vt-hue) 18%, transparent);
+  stroke-width: var(--beam-hair);
+}
+
+// Plain systems: a dim line so the map's heavy hues stand out.
+.Blue .Hex {
+  stroke: color-mix(in srgb, var(--neon-violet) 62%, transparent);
+}
+
+.Red .Hex {
+  stroke: color-mix(in srgb, var(--neon-red) 70%, transparent);
+  stroke-width: var(--beam-hair);
+}
+
+.Nexus .Inner {
+  stroke-dasharray: 2 3;
+  stroke: color-mix(in srgb, var(--vt-hue) 70%, transparent);
+}
+
+.Hyperlane .Hex,
+.Placeholder .Hex {
+  stroke: color-mix(in srgb, var(--neon-dim) 55%, transparent);
+  stroke-width: var(--beam-hair);
+}
+
+.Lane path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--neon-blue) 55%, var(--neon-ink));
+  stroke-width: var(--beam);
+}
+
+.LaneEnd {
+  fill: none;
+  stroke: var(--neon-ink);
+  stroke-width: var(--beam);
+}
+
+.Seat circle {
+  fill: none;
+  stroke: color-mix(in srgb, var(--neon-dim) 70%, transparent);
+  stroke-width: var(--beam-hair);
+}
+
+// Planets: a ring per planet, coloured by trait.
+.Body {
+  fill: none;
+  stroke-width: var(--beam);
+}
+
+.Ring {
+  fill: none;
+  stroke-width: var(--beam-hair);
+}
+
+.Legend {
+  fill: none;
+  stroke: var(--neon-gold);
+  stroke-width: var(--beam-hair);
+  stroke-dasharray: 1.5 2.5;
+}
+
+.LegendStar {
+  fill: none;
+  stroke: var(--neon-gold);
+  stroke-width: var(--beam);
+}
+
+.Skip {
+  fill: none;
+  stroke-width: var(--beam);
+}
+
+.Values text {
+  font-family: var(--numeral-font);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  dominant-baseline: central;
+  stroke: none;
+}
+
+.Res {
+  fill: var(--vt-res);
+}
+
+.Inf {
+  fill: var(--vt-inf);
+}
+
+.Name {
+  display: none;
+  font-family: var(--tab-font);
+  font-weight: 700;
+  font-size: 3.6px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  fill: var(--neon-dim);
+  stroke: none;
+}
+
+// Wormholes: a Greek letter in a ring.
+.Wormhole {
+  --wh: var(--neon-ink);
+}
+
+.Wormhole[data-wormhole="ALPHA"] {
+  --wh: var(--neon-orange);
+}
+
+.Wormhole[data-wormhole="BETA"] {
+  --wh: var(--green-tech-color);
+}
+
+.Wormhole[data-wormhole="GAMMA"] {
+  --wh: var(--neon-violet);
+}
+
+.Wormhole[data-wormhole="DELTA"] {
+  --wh: var(--neon-blue);
+}
+
+.Wormhole[data-wormhole="EPSILON"] {
+  --wh: var(--neon-pink);
+}
+
+.WormholeRing {
+  fill: none;
+  stroke: var(--wh);
+  stroke-width: var(--beam);
+}
+
+.WormholeHalo {
+  fill: none;
+  stroke: color-mix(in srgb, var(--wh) 45%, transparent);
+  stroke-width: var(--beam-hair);
+  stroke-dasharray: 1.2 2.2;
+}
+
+.WormholeLetter {
+  font-family: var(--main-font);
+  font-weight: 700;
+  dominant-baseline: central;
+  fill: var(--wh);
+  stroke: none;
+}
+
+// Anomaly glyphs.
+.Glyph {
+  fill: none;
+  stroke: color-mix(in srgb, var(--neon-red) 85%, var(--neon-ink));
+  stroke-width: var(--beam-hair);
+
+  * {
+    fill: none;
+  }
+}
+
+.GlyphFaint {
+  opacity: 0.55;
+}
+
+.GlyphCore {
+  stroke-width: var(--beam);
+}
+
+.Emblem {
+  fill: none;
+  stroke: var(--emblem, var(--neon-ink));
+  stroke-width: var(--beam);
+}
+
+.EmblemDetail {
+  display: none;
+}
+
+// Large tiles: planet names and emblem detail.
+@container (min-width: 200px) {
+  .Name {
+    display: inline;
+  }
+  .EmblemDetail {
+    display: inline;
+  }
+}
+
+// Small tiles drop the numerals, hatching and halos; the lines stay.
+@container (max-width: 90px) {
+  .Values,
+  .Hatch,
+  .WormholeHalo,
+  .Inner,
+  .Legend {
+    display: none;
+  }
+  .Svg {
+    filter: drop-shadow(0 0 1px color-mix(in srgb, var(--vt-hue) 55%, transparent)); // neon-ok: crisp map stroke
+  }
+}
