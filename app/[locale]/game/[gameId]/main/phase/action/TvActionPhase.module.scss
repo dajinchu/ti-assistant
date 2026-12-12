@@ -4,7 +4,7 @@
 // there). Three columns: initiative | actions | turn timer.
 .Tv {
   display: grid;
-  grid-template-columns: minmax(0, 76fr) minmax(0, 56fr) minmax(0, 48fr);
+  grid-template-columns: minmax(0, 54fr) minmax(0, 80fr) minmax(0, 40fr);
   gap: 1.33rem;
   width: 100%;
   min-height: calc(100dvh - 9.8rem);
@@ -98,10 +98,17 @@
   text-shadow: 0 0 0.55rem color-mix(in srgb, var(--fc) 60%, transparent);
   overflow: hidden;
   text-overflow: ellipsis;
+  // The player's name is kept whole; the faction name gives way first.
+  flex: 0 0 auto;
+  max-width: 100%;
 }
 
 .FactionShort {
   @include neon.tab;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 0.72rem;
   color: var(--muted-text);
 }
@@ -110,6 +117,7 @@
   align-self: center;
   font-size: 0.95rem;
   color: var(--dimmed-text);
+  flex: none;
 }
 
 .CardLine {
