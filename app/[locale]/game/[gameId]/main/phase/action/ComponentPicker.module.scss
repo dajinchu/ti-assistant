@@ -587,3 +587,13 @@ button.Info.Info:hover {
     width: 100% !important; // neon-ok: beats the inline width set in TSX
   }
 }
+
+// Performance: dozens of rows each running the SVG phosphor filter (button,
+// icon and info button) made the list slow to open and scroll on phones, where
+// Safari renders SVG filters on the CPU. Rows keep their text-shadow glow.
+.Picker .Pick,
+.Picker .Icon,
+.Picker .Info,
+.Picker .Pick :global(svg) {
+  filter: none;
+}

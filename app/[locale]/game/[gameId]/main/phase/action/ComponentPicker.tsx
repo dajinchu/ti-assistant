@@ -1,6 +1,6 @@
 "use client";
 
-import React, { ReactNode, use, useState } from "react";
+import React, { ReactNode, use, useDeferredValue, useState } from "react";
 import {
   defineMessages,
   FormattedMessage,
@@ -616,7 +616,10 @@ export function ComponentPicker({
     },
   ];
 
-  const needle = query.trim().toLowerCase();
+  // Filter from a deferred copy so typing stays responsive on phones while
+  // the list catches up.
+  const deferredQuery = useDeferredValue(query);
+  const needle = deferredQuery.trim().toLowerCase();
   const visible = sections
     .map((section) => ({
       ...section,
