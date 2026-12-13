@@ -65,7 +65,14 @@ export default function BeamSVG({
   children: ReactNode;
 } & Omit<
   SVGProps<SVGSVGElement>,
-  "fill" | "stroke" | "color" | "width" | "height" | "viewBox" | "style" | "children"
+  | "fill"
+  | "stroke"
+  | "color"
+  | "width"
+  | "height"
+  | "viewBox"
+  | "style"
+  | "children"
 >) {
   return (
     <svg
@@ -77,8 +84,14 @@ export default function BeamSVG({
       stroke={color}
       strokeLinecap="round"
       strokeLinejoin="round"
-      style={{ strokeWidth: BEAM_WIDTH[beam], overflow: "visible", ...style }}
       {...rest}
+      className={`beamIcon ${rest.className ?? ""}`}
+      // --icon-beam-scale thins the line on small icons (neon.css).
+      style={{
+        strokeWidth: `calc(${BEAM_WIDTH[beam]} * var(--icon-beam-scale, 1))`,
+        overflow: "visible",
+        ...style,
+      }}
     >
       {withBeam(children)}
     </svg>

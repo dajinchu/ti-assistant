@@ -90,15 +90,9 @@
   padding: 0.06em 0 0.08em !important; // neon-ok: beats an inline style
 }
 
-// Hit marks: small, glowing, tight beside the value.
+// Hit marks: small outlines in the value's ink, tight beside it.
 .UnitStat span {
   display: block;
   line-height: 0;
-  color: var(--neon-pink);
   filter: url(#phosphor);
-}
-
-.UnitStat span {
-  // neon-ok: retints ink inside the stat block
-  --foreground-color: var(--neon-pink);
 }

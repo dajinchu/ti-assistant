@@ -365,6 +365,25 @@
     accent-color: var(--neon-cyan);
   }
 
+  /* Icon strokes (BeamSVG) run a little under the frame beam, and thinner
+   still as the icon shrinks, so small glyphs don't clog. The size steps
+   read the nearest icon container (TechIcon, FactionIcon...). */
+  .beamIcon {
+    --icon-beam-scale: 0.85;
+  }
+
+  @container (max-width: 39px) {
+    .beamIcon {
+      --icon-beam-scale: 0.7;
+    }
+  }
+
+  @container (max-width: 23px) {
+    .beamIcon {
+      --icon-beam-scale: 0.55;
+    }
+  }
+
   /* Line-art icons (DESIGN.md §3) mark fine strokes with .beamDetail. In a
    container under 24px they drop out rather than clog the glyph. */
   @container (max-width: 23px) {
