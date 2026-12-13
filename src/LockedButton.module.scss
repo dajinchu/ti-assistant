@@ -1,3 +1,4 @@
+@use "./styles/neon";
 // The padlock in front of guarded buttons (advance phase): an outlined neon
 // cell; pink while locked, cyan once unlocked.
 .Lock {
@@ -15,8 +16,14 @@
   cursor: pointer;
 }
 
-.Lock:hover {
+button.Lock:not(:disabled):hover {
   border-color: var(--neon-pink);
+  @include neon.hover-hatch(var(--neon-pink));
+}
+
+button.Lock.open:not(:disabled):hover {
+  border-color: var(--neon-cyan);
+  @include neon.hover-hatch(var(--neon-cyan));
 }
 
 .Lock.open {

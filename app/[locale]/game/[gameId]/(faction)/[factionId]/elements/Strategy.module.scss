@@ -191,6 +191,10 @@ button.DoneButton.DoneButton { // neon-ok: outranks another module's rule on the
   text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
 }
 
+.Settled button.UndoButton:not(:disabled):hover {
+  @include neon.hover-hatch;
+}
+
 .Settled button.UndoButton {
   width: 2.75rem;
   height: calc(2.75rem - 2px);
