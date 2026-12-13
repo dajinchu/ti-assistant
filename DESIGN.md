@@ -187,13 +187,15 @@ widths:
 | Hover / focus (control) | Edge goes to the full window hue, plus faint vertical beam hatching in that hue. Never a tint fill. | `@include neon.hover-hatch` |
 | Hover / focus (row in a list of choices: picker sheets, pick lists) | Cyan corner brackets and cyan type; the edge dims so the brackets read | `@include neon.list-hover` |
 
-Hover looks (hatching, corner brackets) only apply under `@media (hover: hover)`: on touch screens `:hover` sticks to the last thing tapped. The mixins and `public/states.css` already wrap themselves; a hand-written hover fill must do the same.
+| Pressed (touch) | **Flare and afterglow**: while pressed the control flares to `--flare` with a glow in its hue (`--flare-hue` to override), instantly; on release it decays over `--afterglow` (220ms). Colour, text-shadow, box-shadow and border-color only. The press uses `!important` (marked `neon-ok`) so it beats module colours and inline styles. | `public/states.css` |
 | Selected (the one choice picked from a set: mode tabs, radio chips, nav) | Cyan heavy-beam outline, glowing text, optional `▸` marker | `@include neon.selected` |
 | On (independent toggles / checkboxes; many can be on at once) | Cyan standard-beam outline, glowing text | `@include neon.on` |
 | Primary (one per screen) | Big bold spaced uppercase in a heavy-beam frame | `@include neon.primary` |
 | Filled in / scored | Text-free areas (track cells, icon grids, map tiles): outline plus **hatched** tint. Anything with text: full-hue outline and glow, plus a lamp if needed | `@include neon.lit($c)` / `neon.lamp($c)` |
 | Done / passed | Dimmed to `--passed-text`, no glow | — |
 | Disabled | `--disabled-fg`, no edge glow | — |
+
+Hover looks (hatching, corner brackets) only apply under `@media (hover: hover)`: on touch screens `:hover` sticks to the last thing tapped. The mixins and `public/states.css` already wrap themselves; a hand-written hover fill must do the same.
 
 **Score tracks are beam-edged cells.** One cell per point, `--beam` edge in the
 owner's colour — scored cells full colour with `neon.raster` hatching and a
@@ -260,8 +262,19 @@ area densely. They're rare on purpose.
 - **TV** (≥ `68.76rem`, the `useIsTV()` query) is a 1920×1080 dashboard that
   must fit **one screen without scrolling**. Check every TV change at 1920×1080.
 - **Phone** is a single column that also fits one screen on the turn tab
-  (checked at 390×664, 740 and 844). Choices open the slide-up **PickerSheet**
-  (`PhonePickerProvider` / `usePhonePicker()`), not hover menus.
+  (checked at 390×664, 740 and 844). Choices open a **PickerSheet**
+  (`PhonePickerProvider` / `usePhonePicker()`), not hover menus. A long,
+  searchable picker is a full **page** (a lit title line with a ‹ back key);
+  short ones stay bottom sheets.
+- **Phone grammar: a menu page with one commit.** Every element is a window,
+  a row or text. Steps are rows on hairlines (label, count, `›`); the chosen
+  mode gets corner brackets, not a box; nothing is framed inside a window.
+  Each screen has **one** lit commit (End Turn); its companions are quiet.
+- **The game calls you without a banner.** When something needs you on
+  another tab, the screen's edge and the Turn key light in the alert colour
+  and breathe (faction for your turn, the card for a secondary, red for
+  combat, gold for influence or scoring). Who is up lives in the header
+  readout as a word plus a **dot track** (filled = now, ringed = you).
 - Density is high: shrink before adding padding.
 - **One gutter per device.** Every window, strip, button row, header item and
   nav item starts and ends on the same line: 1rem from the screen edge on

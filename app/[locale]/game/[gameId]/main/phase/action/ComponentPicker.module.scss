@@ -629,3 +629,17 @@ button.Info.Info:hover {
     top: 0.5rem;
   }
 }
+
+// Phone: inside the chosen card's frame, Change is quiet text, not a box.
+@media only screen and (max-width: 44rem) {
+  .ChosenHead > button,
+  .ChosenHead > button:not(:disabled):hover {
+    border: 0;
+    background-color: transparent;
+    box-shadow: none;
+    text-shadow: none;
+    color: var(--dimmed-text);
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+  }
+}

@@ -295,8 +295,11 @@ button.Row:focus-visible {
   @include neon.list-hover;
 }
 
-button.Row:not(:disabled):active {
-  @include neon.selected;
+// Touch uses the shared flare (states.css) instead.
+@media (hover: hover) and (pointer: fine) {
+  button.Row:not(:disabled):active {
+    @include neon.selected;
+  }
 }
 
 .Secondary {
@@ -452,5 +455,23 @@ button.Trigger .Chevron {
     font-size: 1.75rem;
     line-height: 1;
     color: var(--neon-cyan);
+  }
+}
+
+// Phone: a trigger is a row that opens a page, like the turn's step rows:
+// label left, a › at the right, no box (the section's own rules frame it).
+@media only screen and (max-width: 44rem) {
+  button.Trigger,
+  button.Trigger:not(:disabled):hover {
+    border: 0;
+    background-color: transparent;
+    box-shadow: none;
+    padding-inline: 0.25rem;
+    color: var(--neon-ink);
+  }
+
+  button.Trigger .Chevron {
+    transform: rotate(-45deg);
+    border-width: 0 var(--beam) var(--beam) 0;
   }
 }

@@ -264,21 +264,17 @@ export function TurnReadout({ factionId }: { factionId: FactionId }) {
     case "secondary": {
       const card = strategyCards[state.action];
       text = (
-        <FormattedMessage
-          id="RnB2IL"
-          description="The secondary ability for a strategy card, including the card name."
-          defaultMessage="{cardName} Secondary"
-          values={{ cardName: card?.name }}
-        />
+        // The card's colour says "secondary"; the header has room for a word.
+        <>{card?.name}</>
       );
       break;
     }
     case "combat":
       text = (
         <FormattedMessage
-          id="neonCombatVs"
-          description="Phone header status: the viewing player is in combat with another player."
-          defaultMessage="Combat vs {faction}"
+          id="neonVsShort"
+          description="Phone header status, very short: the viewing player is in combat with another player."
+          defaultMessage="vs {faction}"
           values={{ faction: <ShortName factionId={state.opponent} /> }}
         />
       );
@@ -286,18 +282,18 @@ export function TurnReadout({ factionId }: { factionId: FactionId }) {
     case "influence":
       text = (
         <FormattedMessage
-          id="I6Ero5"
-          description="Status strip prompt asking the player to enter their influence."
-          defaultMessage="Enter your influence"
+          id="neonInfluenceShort"
+          description="Phone header status, one word: the player needs to enter their influence for the agenda vote."
+          defaultMessage="Influence"
         />
       );
       break;
     case "score":
       text = (
         <FormattedMessage
-          id="WHJC8f"
-          description="Text telling the players to score objectives."
-          defaultMessage="Score Objectives"
+          id="neonScoreShort"
+          description="Phone header status, one word: the player needs to score objectives."
+          defaultMessage="Score"
         />
       );
       break;

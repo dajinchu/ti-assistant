@@ -54,8 +54,8 @@
 }
 
 // ===== Neon: your turn's End Turn / Take Another Action tiles =====
-// A small violet "Take another action" tile on the left, a huge cyan END TURN
-// tile on the right, pinned above the tab bar.
+// A quiet "Take another action" on the left, the lit END TURN on the right,
+// pinned above the tab bar.
 @media only screen and (max-width: 44rem) {
   .Dock:has(.DockActions:not(:empty)) {
     background-color: var(--background-color);
@@ -104,8 +104,13 @@
     font-weight: 700;
     text-transform: uppercase;
     padding-inline: 0.25rem !important; // neon-ok: beats an inline style
-    @include neon.frame(var(--hue-frame));
-    color: var(--neon-ink);
+    // Quiet: End Turn is the one lit control on the page.
+    border: var(--beam) solid
+      color-mix(in srgb, var(--hue-frame) 28%, transparent);
+    background-color: transparent;
+    box-shadow: none;
+    text-shadow: none;
+    color: var(--dimmed-text);
   }
 
   // Skip Turn (before an action is picked) keeps the outline look, full width.
@@ -128,7 +133,7 @@
   max-width: 100%;
   font-family: var(--tab-font);
   font-size: 0.625rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--muted-text);
