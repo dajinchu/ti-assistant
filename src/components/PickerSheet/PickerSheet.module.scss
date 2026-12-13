@@ -386,3 +386,71 @@ button.Trigger .Chevron {
     filter: drop-shadow(0 0 0.15rem color-mix(in srgb, var(--wc) 70%, transparent)); // neon-ok: SVG filter re-renders on the CPU each keyboard frame in Safari
   }
 }
+
+// ===== Phone: a long picker is a page, not a sheet =====
+// The tall (searchable) sheet replaces the display: full height, page
+// colour, no frame. The title is a lit line along the top with a ‹ back key
+// before it (the ✕ box goes). Short pickers stay bottom sheets.
+@media only screen and (max-width: 44rem) {
+  .Overlay:has(> .tall) {
+    background-color: var(--background-color);
+  }
+
+  .Sheet.tall {
+    max-width: none;
+    height: 100%;
+    max-height: 100%;
+    margin-top: 0;
+    padding: max(0.5rem, env(safe-area-inset-top)) 1rem
+      max(0.75rem, env(safe-area-inset-bottom));
+    box-shadow: none;
+  }
+
+  .Sheet.tall > :global(.nf) {
+    display: none;
+  }
+
+  .Sheet.tall .Header {
+    justify-content: flex-start;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    margin-inline: -1rem;
+    padding-inline: 0.25rem 1rem;
+    border-bottom: var(--beam) solid var(--neon-cyan);
+    box-shadow: 0 0.0625rem 0.4rem
+      color-mix(in srgb, var(--neon-cyan) 35%, transparent);
+  }
+
+  .Sheet.tall .Title {
+    position: static;
+    order: 1;
+    transform: none;
+    padding: 0;
+    max-width: none;
+    font-size: 0.8125rem;
+    letter-spacing: 0.24em;
+    text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
+  }
+
+  .Sheet.tall .Title::before,
+  .Sheet.tall .Title::after {
+    display: none;
+  }
+
+  .Sheet.tall button.Close {
+    position: static;
+    order: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 0;
+    border: 0;
+    background-color: transparent;
+  }
+
+  .Sheet.tall button.Close::before {
+    content: "‹";
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--neon-cyan);
+  }
+}

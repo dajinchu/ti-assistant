@@ -597,3 +597,35 @@ button.Info.Info:hover {
 .Picker .Pick :global(svg) {
   filter: none;
 }
+
+// ===== Phone: the picker is a page, so its rows are lines, not boxes =====
+// No frame inside the page: each component is a row on a hairline, the
+// search is a lit underline, and the info key is a bare glyph.
+@media only screen and (max-width: 44rem) {
+  .inSheet .Search {
+    border-width: 0 0 var(--beam);
+    border-color: var(--neon-line);
+  }
+
+  .inSheet .Search:focus-visible {
+    border-color: var(--neon-cyan);
+    box-shadow: none;
+  }
+
+  .inSheet .Grid {
+    gap: 0;
+  }
+
+  .inSheet .Pick {
+    border-width: 0 0 var(--beam-hair);
+    border-color: var(--neon-faint);
+    padding-block: 0.625rem;
+  }
+
+  .inSheet button.Info.Info {
+    // neon-ok: outranks the neon Info rule above on the same element
+    border: 0;
+    color: var(--neon-cyan);
+    top: 0.5rem;
+  }
+}
