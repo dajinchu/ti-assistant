@@ -115,14 +115,11 @@
   flex: none;
 }
 
-// The emblem opens the faction panel: the panel's trigger is stretched over
-// the emblem cell and its "i" glyph hidden.
+// The whole row opens the faction panel: the panel's trigger is stretched
+// over the row and its "i" glyph hidden. (Nothing else in a row is clickable.)
 .Row > .Who .Info {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: calc(var(--row-pl) + 2.6rem + 0.35rem);
+  inset: 0;
   z-index: 2;
 }
 
@@ -138,6 +135,10 @@
 .Row > .Who .Info > :global(.popupIcon)::before,
 .Row > .Who .Info > :global(.popupIcon)::after {
   display: none;
+}
+
+.Row:has(.Info:hover) {
+  background-color: var(--hovered-bg);
 }
 
 .Row:has(.Info:hover) .Emblem {
