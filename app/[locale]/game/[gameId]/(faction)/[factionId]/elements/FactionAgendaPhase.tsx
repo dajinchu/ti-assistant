@@ -44,6 +44,7 @@ import { AgendaCard, VoteCard } from "./VoteCard";
 import WhensAfters from "./WhensAfters";
 import { useCurrentVoter } from "./turnOrder";
 import WaitingCard from "./WaitingCard";
+import styles from "./Vote.module.scss";
 import VoteTally from "./VoteTally";
 
 function AgendaBody({ factionId }: { factionId: FactionId }) {
@@ -88,7 +89,7 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
     });
     if (!isSpeaker) {
       return (
-        <div className="flexRow" style={{ opacity: 0.7 }}>
+        <div className={styles.Waiting}>
           <FormattedMessage
             id="oGilkZ"
             description="Shown to a player other than the speaker while the speaker has not revealed an agenda."
@@ -274,12 +275,6 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
           </LabeledDiv>
         )
       ) : null}
-      <VoteTally agenda={localAgenda} targets={targets} tally={totalVotes} />
-      <WhensAfters
-        factionId={factionId}
-        agenda={localAgenda}
-        targets={targets}
-      />
       <div
         className="flexColumn"
         style={{ alignItems: "stretch", width: "100%" }}
@@ -303,6 +298,12 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
             factionVotes={factionVotes}
           />
         )}
+        <VoteTally agenda={localAgenda} targets={targets} tally={totalVotes} />
+        <WhensAfters
+          factionId={factionId}
+          agenda={localAgenda}
+          targets={targets}
+        />
         {isTie && (isSpeaker || tieBreak) ? (
           !tieBreak ? (
             <LabeledDiv
@@ -362,9 +363,22 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
             className="flexRow"
             style={{ width: "100%", justifyContent: "center" }}
           >
-            <button onClick={completeAgenda} disabled={viewOnly}>
-              Resolve with target:{" "}
-              {selectedTargets.length === 1 ? selectedTargets[0] : tieBreak}
+            <button
+              className={styles.Resolve}
+              onClick={completeAgenda}
+              disabled={viewOnly}
+            >
+              <FormattedMessage
+                id="neonResolveWithTarget"
+                description="Phone agenda phase, speaker: button that resolves the agenda with the winning outcome."
+                defaultMessage="Resolve: {target}"
+                values={{
+                  target:
+                    selectedTargets.length === 1
+                      ? selectedTargets[0]
+                      : tieBreak,
+                }}
+              />
             </button>
           </div>
         ) : null}

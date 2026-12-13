@@ -189,6 +189,7 @@ export default function VoteTally({
 
   return (
     <NeonWindow
+      compact
       color="var(--neon-pink)"
       label={
         <FormattedMessage

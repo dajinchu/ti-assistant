@@ -1,6 +1,5 @@
-import { CSSProperties, ReactNode } from "react";
+import { ReactNode } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
-import Card from "../../../../../../../src/components/Card/Card";
 import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
 import { useViewOnly } from "../../../../../../../src/context/dataHooks";
 import {
@@ -11,6 +10,7 @@ import UndoSVG from "../../../../../../../src/icons/ui/Undo";
 import { useDataUpdate } from "../../../../../../../src/util/api/dataUpdate";
 import { Events } from "../../../../../../../src/util/api/events";
 import { useStatusScoring } from "./scoring";
+import NeonWindow from "./NeonWindow";
 import styles from "./Scoring.module.scss";
 
 // A compact line for something already scored, with a way to take it back.
@@ -33,14 +33,7 @@ function ScoredRow({
   return (
     <div className={styles.Scored}>
       <span className={styles.ScoredText}>
-        <FormattedMessage
-          id="zP93Lx"
-          description="Shows which objective the viewing player scored."
-          defaultMessage="Scored: {objective}"
-          values={{
-            objective: <strong>{objective?.name ?? objectiveId}</strong>,
-          }}
-        />
+        {objective?.name ?? objectiveId}
       </span>
       <button
         className={styles.Undo}
@@ -91,7 +84,8 @@ export default function FactionStatusPhase({
   }
 
   return (
-    <Card
+    <NeonWindow
+      compact
       label={
         <FormattedMessage
           id="WHJC8f"
@@ -99,7 +93,6 @@ export default function FactionStatusPhase({
           defaultMessage="Score Objectives"
         />
       }
-      style={{ width: "100%" }}
     >
       <div className={styles.Scoring}>
         <Heading>
@@ -112,10 +105,7 @@ export default function FactionStatusPhase({
         {scoredPublic ? (
           <ScoredRow factionId={factionId} objectiveId={scoredPublic} />
         ) : blocked ? (
-          <div
-            className={styles.Blocked}
-            title="Cannot score Public Objectives"
-          >
+          <div className={styles.Blocked}>
             <FormattedMessage
               id="aFq9Zr"
               description="Short label in place of the Public button when a player cannot score a public objective."
@@ -123,7 +113,7 @@ export default function FactionStatusPhase({
             />
           </div>
         ) : publics.length === 0 ? (
-          <div className={styles.Blocked} title="No unscored Public Objectives">
+          <div className={styles.Blocked}>
             <FormattedMessage
               id="u0Xw3N"
               description="Short label in place of the Public button when a player has no public objective left to score."
@@ -136,12 +126,6 @@ export default function FactionStatusPhase({
               <button
                 key={objective.id}
                 className={styles.ObjButton}
-                style={
-                  {
-                    "--edge":
-                      objective.type === "STAGE ONE" ? "orange" : "royalblue",
-                  } as CSSProperties
-                }
                 disabled={viewOnly}
                 onClick={() => score(objective.id)}
               >
@@ -177,6 +161,6 @@ export default function FactionStatusPhase({
           </div>
         )}
       </div>
-    </Card>
+    </NeonWindow>
   );
 }

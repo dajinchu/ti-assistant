@@ -59,7 +59,7 @@ export function AgendaCard({
   const viewOnly = useViewOnly();
   const undoLabel = useUndoLabel();
   return (
-    <NeonWindow label={label}>
+    <NeonWindow compact label={label}>
       <div className={styles.AgendaBox}>
         <div className={styles.Agenda}>
           <span className={styles.AgendaName}>{agenda.name}</span>
@@ -418,6 +418,12 @@ export function VoteCard({
     send(id, votes, extra);
   }
 
+  const voteCountLabel = useIntl().formatMessage({
+    id: "neonVoteCount",
+    description:
+      "Phone vote card: label for the field holding how many votes to cast.",
+    defaultMessage: "Votes",
+  });
   const label = (
     <FormattedMessage
       id="nQZLn+"
@@ -428,7 +434,7 @@ export function VoteCard({
 
   if (settled) {
     return (
-      <NeonWindow label={label} color="var(--neon-cyan)">
+      <NeonWindow compact label={label} color="var(--neon-cyan)">
         <div className={styles.Cast}>
           <span className={styles.CastText}>
             {abstained ? (
@@ -496,75 +502,70 @@ export function VoteCard({
   const abstain = targets.find((t) => t.id === "Abstain");
   const options = targets.filter((t) => t.id !== "Abstain");
   return (
-    <NeonWindow label={label} color="var(--neon-cyan)">
+    <NeonWindow compact label={label} color="var(--neon-cyan)">
       <div className={styles.Vote}>
-        <div className={styles.Stepper}>
-          <button
-            aria-label="-1"
-            disabled={viewOnly || votes <= 0}
-            onClick={() => setDraft(votes - 1)}
-          >
-            &minus;
-          </button>
-          <span
-            className={`${styles.Count} ${votes > influence ? styles.over : ""}`}
-          >
-            {votes}
-          </span>
-          <button
-            aria-label="+1"
-            disabled={viewOnly || votes >= 99}
-            onClick={() => setDraft(votes + 1)}
-          >
-            +
-          </button>
-        </div>
-        <div className={styles.OfAvailable}>
-          <InfluenceReadout
-            factionId={factionId}
-            prefix={
-              <span className={styles.OfWord}>
-                <FormattedMessage
-                  id="neonVotesOf"
-                  description="Phone vote card: word before the player's available influence, as in 'of 10 available'."
-                  defaultMessage="of"
-                />
-              </span>
-            }
-            extra={
-              <>
-                {extraVotes ? <span>+ {extraVotes}</span> : null}
-                {hacanCommander ? (
-                  <span className={styles.Tg}>
-                    2x
-                    <span className={styles.TgIcon}>
-                      <TradeGoodSVG />
+        <div className={styles.VoteRow}>
+          <div className={styles.Stepper}>
+            <button
+              aria-label="-1"
+              disabled={viewOnly || votes <= 0}
+              onClick={() => setDraft(votes - 1)}
+            >
+              &minus;
+            </button>
+            <input
+              className={`${styles.Count} ${votes > influence ? styles.over : ""}`}
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              aria-label={voteCountLabel}
+              disabled={viewOnly}
+              value={votes}
+              onFocus={(e) => e.currentTarget.select()}
+              onChange={(e) => {
+                const digits = e.target.value.replace(/\D/g, "").slice(0, 2);
+                setDraft(digits === "" ? 0 : parseInt(digits));
+              }}
+            />
+            <button
+              aria-label="+1"
+              disabled={viewOnly || votes >= 99}
+              onClick={() => setDraft(votes + 1)}
+            >
+              +
+            </button>
+          </div>
+          <div className={styles.OfAvailable}>
+            <InfluenceReadout
+              factionId={factionId}
+              extra={
+                <>
+                  {extraVotes ? <span>+ {extraVotes}</span> : null}
+                  {hacanCommander ? (
+                    <span className={styles.Tg}>
+                      2x
+                      <span className={styles.TgIcon}>
+                        <TradeGoodSVG />
+                      </span>
                     </span>
-                  </span>
-                ) : null}
-                <span className={styles.OfWord}>
+                  ) : null}
+                </>
+              }
+              trailing={
+                <button
+                  className={styles.Max}
+                  disabled={viewOnly}
+                  onClick={() => setDraft(influence)}
+                >
                   <FormattedMessage
-                    id="neonVotesAvailable"
-                    description="Phone vote card: word after the player's available influence, as in 'of 10 available'."
-                    defaultMessage="available"
+                    id="U0PpbH"
+                    description="Button that fills in the largest number allowed."
+                    defaultMessage="Max"
                   />
-                </span>
-              </>
-            }
-            trailing={
-              <button
-                className={styles.Max}
-                disabled={viewOnly}
-                onClick={() => setDraft(influence)}
-              >
-                <FormattedMessage
-                  id="U0PpbH"
-                  description="Button that fills in the largest number allowed."
-                  defaultMessage="Max"
-                />
-              </button>
-            }
-          />
+                </button>
+              }
+            />
+          </div>
         </div>
         <div
           className={`${styles.Choices} ${

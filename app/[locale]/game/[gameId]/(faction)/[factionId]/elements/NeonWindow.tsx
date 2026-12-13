@@ -6,17 +6,21 @@ export default function NeonWindow({
   label,
   color = "var(--neon-violet)",
   className = "",
+  compact,
   style,
   children,
 }: PropsWithChildren<{
   label?: ReactNode;
   color?: string;
   className?: string;
+  // Denser padding for windows stacked several deep on a phone.
+  compact?: boolean;
   style?: CSSProperties;
 }>) {
   return (
     <div
       className={`${styles.Window} ${label ? styles.Tabbed : ""} ${className}`}
+      data-compact={compact ? "" : undefined}
       style={{ "--wc": color, ...style } as CSSProperties}
     >
       <span className="nf" aria-hidden>

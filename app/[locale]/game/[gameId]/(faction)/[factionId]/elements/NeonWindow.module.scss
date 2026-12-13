@@ -18,3 +18,16 @@
   gap: 0.625rem;
   min-width: 0;
 }
+
+.Window[data-compact] {
+  padding: 0.75rem 0.75rem 0.625rem;
+}
+
+.Window.Tabbed[data-compact] {
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+}
+
+.Window[data-compact] .Body {
+  gap: 0.5rem;
+}

@@ -409,21 +409,21 @@ export default function InfluenceCard({ factionId }: { factionId: FactionId }) {
             </button>
           </span>
         ) : null}
+        {needed ? (
+          <button
+            className={styles.Confirm}
+            disabled={viewOnly}
+            onClick={confirm}
+          >
+            <FormattedMessage
+              id="qvYmsr"
+              description="Button confirming the shown influence is correct. Includes the number."
+              defaultMessage="Confirm {influence}"
+              values={{ influence }}
+            />
+          </button>
+        ) : null}
       </div>
-      {needed ? (
-        <button
-          className={styles.Confirm}
-          disabled={viewOnly}
-          onClick={confirm}
-        >
-          <FormattedMessage
-            id="qvYmsr"
-            description="Button confirming the shown influence is correct. Includes the number."
-            defaultMessage="Confirm {influence}"
-            values={{ influence }}
-          />
-        </button>
-      ) : null}
     </div>
   );
 }

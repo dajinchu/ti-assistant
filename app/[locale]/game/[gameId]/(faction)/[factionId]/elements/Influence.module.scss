@@ -1,21 +1,19 @@
 @use "../../../../../../../src/styles/neon";
-// "Your influence" on the agenda Turn tab. Amber outline while the player
-// still has to enter it.
+// "Your influence" on the agenda Turn tab. Gold frame while the player still
+// has to enter it.
 
 .Card {
+  @include neon.frame(var(--neon-violet));
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   width: 100%;
   box-sizing: border-box;
-  padding: 0.625rem 0.75rem 0.75rem;
-  background-color: var(--panel-2);
-  box-shadow: inset 0 0 0 1px var(--panel-4);
-  border-radius: 0;
+  padding: 0.75rem 0.75rem 0.75rem;
 }
 
 .Card.needed {
-  box-shadow: inset 0 0 0 0.125rem #ffb81c;
+  @include neon.frame(var(--neon-gold));
 }
 
 .Head {
@@ -23,18 +21,22 @@
   flex-direction: row;
   align-items: center;
   gap: 0.5rem;
-  min-height: 2rem;
+  min-height: 2.25rem;
 }
 
 .Title {
   flex: 1 1 auto;
-  font-family: var(--main-font);
-  font-weight: 700;
-  font-size: 1.125rem;
+  @include neon.tab;
+  font-size: 0.6875rem;
+  color: var(--muted-text);
+}
+
+.needed .Value {
+  display: none;
 }
 
 .needed .Title {
-  color: var(--amber-text);
+  color: var(--neon-gold);
 }
 
 .Tools {
@@ -45,7 +47,7 @@
 .Tools button.Small {
   min-height: 2.25rem;
   padding: 0 0.75rem;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 700;
 }
 
@@ -58,8 +60,8 @@
 
 .Symbol {
   flex: none;
-  width: 3.5rem;
-  height: 3.9rem;
+  width: 3.25rem;
+  height: 3.6rem;
 }
 
 .Value {
@@ -89,7 +91,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 3.25rem;
+  min-width: 3rem;
   min-height: 3rem;
   padding: 0;
   font-size: 1.5rem;
@@ -98,18 +100,16 @@
 
 .Counter button:disabled {
   opacity: 0.5;
-  color: var(--foreground-color);
-  background-color: var(--panel-2);
-  border: 1px solid var(--panel-4);
 }
 
 button.Confirm,
 button.Confirm:not(:disabled):hover {
+  @include neon.primary;
+  flex: 1 1 auto;
+  min-width: 0;
   min-height: 3rem;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 700;
-  color: #1a1305;
-  background-color: #ffb81c;
 }
 
 .Tools button.Icon {
@@ -136,10 +136,10 @@ button.Confirm:not(:disabled):hover {
   transform: translate(-50%, -46%);
   padding: 0;
   border: none;
-  border-bottom: 2px dashed var(--muted-text);
+  border-bottom: var(--beam) dashed var(--muted-text);
   border-radius: 0;
   background: transparent;
-  color: var(--foreground-color);
+  color: var(--neon-ink);
   font-family: var(--main-font);
   font-size: 1rem;
   line-height: 1.2;
@@ -152,20 +152,5 @@ button.Confirm:not(:disabled):hover {
 }
 
 .HexEdit input:focus {
-  border-bottom-color: var(--gold, #ffb81c);
-}
-
-// ===== Neon =====
-button.Confirm,
-button.Confirm:not(:disabled):hover {
-  @include neon.primary(var(--neon-orange));
-}
-
-// Neon window frame (blue; orange while influence is still needed).
-.Card {
-  @include neon.frame(var(--neon-blue));
-  padding-top: 0.7rem;
-}
-.Card.needed {
-  @include neon.frame(var(--neon-orange));
+  border-bottom-color: var(--neon-gold);
 }
