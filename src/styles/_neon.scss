@@ -222,3 +222,22 @@
   border: 0;
   border-radius: 0;
 }
+
+// Lamp: the "filled in" mark for something that carries text. Raster never
+// sits behind letters (DESIGN.md §5), so the hatching goes in a small
+// text-free square drawn on ::before. The element must be a flex row: the
+// lamp is its first item, at the left edge. Pair it with a full-hue outline
+// and glow on the element itself.
+@mixin lamp($c, $size: 0.875rem) {
+  &::before {
+    content: "";
+    flex: none;
+    align-self: center;
+    box-sizing: border-box;
+    width: $size;
+    height: $size;
+    border: var(--beam) solid $c;
+    @include raster($c, 75%, 4px);
+    box-shadow: 0 0 0.4rem color-mix(in srgb, #{$c} 60%, transparent);
+  }
+}

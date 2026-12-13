@@ -731,10 +731,10 @@ button.HeadResearch,
   box-shadow: none;
 }
 
+// Scored: lit outline and glowing type beside the ✓; no hatching behind it.
 .ScoreButton.scored,
 .ScoreButton.scored:not(:disabled):hover {
-  @include neon.lit(var(--neon-cyan));
-  color: var(--neon-ink);
+  @include neon.on(var(--neon-cyan));
 }
 
 // By faction / By tech: tab-type switch with a cyan underline.

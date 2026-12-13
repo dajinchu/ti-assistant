@@ -75,16 +75,19 @@ button.SecretRow:not(:disabled):hover {
   border-color: var(--neon-cyan);
 }
 
-// Scored: outline plus hatching, with the way to take it back.
+// Scored: full-hue outline and glow, a lamp at the left (no hatching behind
+// the name), with the way to take it back.
 .Scored {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.625rem;
   padding: 0 0 0 0.75rem;
   color: var(--neon-cyan);
   border: var(--beam) solid var(--neon-cyan);
-  @include neon.raster(var(--neon-cyan), 14%);
+  background: transparent;
+  box-shadow: 0 0 0.6rem color-mix(in srgb, var(--neon-cyan) 45%, transparent);
+  @include neon.lamp(var(--neon-cyan));
 }
 
 .ScoredText {

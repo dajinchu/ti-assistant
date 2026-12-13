@@ -221,7 +221,25 @@
 .slotScored {
   // neon-ok: retints muted text on a coloured fill
   --muted-text: color-mix(in srgb, var(--fc) 70%, var(--neon-ink));
-  @include neon.lit(var(--fc));
+  // Full-hue outline and glow; the hatching lives in the lamp, never behind
+  // the objective's name.
+  justify-content: flex-start;
+  gap: 0.5rem;
+  color: var(--fc);
+  border: 1px solid var(--fc);
+  background: transparent;
+  box-shadow: 0 0 0.6rem color-mix(in srgb, var(--fc) 55%, transparent);
+  @include neon.lamp(var(--fc));
+}
+
+// The legacy dark-on-colour text would vanish on the open cell.
+.slotScored [class*="SelectableRow"] {
+  color: var(--neon-ink);
+  border-color: color-mix(in srgb, var(--fc) 40%, transparent);
+}
+
+.slotScored button[class*="negative"] {
+  color: inherit;
 }
 
 // Rows are open lines; the player being scored gets cyan brackets-style
@@ -579,6 +597,11 @@
   .slotScored {
     background-image: none;
     color: inherit;
+  }
+
+  // ScoredCell draws its own marker here.
+  .slotScored::before {
+    content: none;
   }
 
   .RowSlot .wideOnly {

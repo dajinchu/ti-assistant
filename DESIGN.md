@@ -191,7 +191,7 @@ Hover looks (hatching, corner brackets) only apply under `@media (hover: hover)`
 | Selected (the one choice picked from a set: mode tabs, radio chips, nav) | Cyan heavy-beam outline, glowing text, optional `▸` marker | `@include neon.selected` |
 | On (independent toggles / checkboxes; many can be on at once) | Cyan standard-beam outline, glowing text | `@include neon.on` |
 | Primary (one per screen) | Big bold spaced uppercase in a heavy-beam frame | `@include neon.primary` |
-| Filled in / scored | Outline plus **hatched** tint (beam shading) | `@include neon.lit($c)` |
+| Filled in / scored | Text-free areas (track cells, icon grids, map tiles): outline plus **hatched** tint. Anything with text: full-hue outline and glow, plus a lamp if needed | `@include neon.lit($c)` / `neon.lamp($c)` |
 | Done / passed | Dimmed to `--passed-text`, no glow | — |
 | Disabled | `--disabled-fg`, no edge glow | — |
 
@@ -214,6 +214,15 @@ sweeping close parallel lines (`@include neon.raster($c, $strength)`, lines at
 committed vote. Keep it to things whose *state* is filled, never as panel
 decoration, and don't stack it with a heavy beam on the same element unless
 it's the single most important thing on screen.
+
+**Raster never sits behind text.** Hatching fights letterforms. A filled-in
+thing that carries text (a scored row, a chosen outcome, a SCORED button) gets
+its outline at full hue plus glow. If that isn't enough, add a **lamp**: a
+small hatched square at the element's left edge (it may hold a line-art glyph
+or ✓), with the text on clear background beside it (`@include
+neon.lamp($c)`, drawn on `::before` of a flex row). Hatching across a whole
+area is for text-free things only: VP track cells, the objective score grid of
+faction icons, map tiles.
 
 The only solid fills allowed are **tiny stamps** (the SPEAKER tag) and full
 **takeovers** (the phone's YOUR TURN screen), where the beam has painted the

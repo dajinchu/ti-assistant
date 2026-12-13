@@ -298,9 +298,11 @@
     box-shadow: none;
   }
 
+  // Chosen: heavy beam and glowing type, hatching only in the lamp.
   &.selected,
   &.selected:not(:disabled):hover {
-    @include neon.lit(var(--oc));
+    @include neon.selected(var(--oc));
+    @include neon.lamp(var(--oc));
   }
 }
 
