@@ -98,6 +98,9 @@
     --beam-heavy: 3.5px;
     /* TV header windows (Session, Update, Sys) share one height. */
     --tv-band-window-h: 5.875rem;
+    /* TV: space between the header band and the first row of phase windows,
+       the same on every phase. */
+    --tv-phase-top: 0.9rem;
 
     /* ----- Game colours (not part of the neon palette) ----- */
     --speaker-color: #d8343b;

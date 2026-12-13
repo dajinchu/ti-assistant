@@ -102,7 +102,7 @@
     position: static;
     margin: 0;
     gap: 1.3rem;
-    padding-top: 0.6rem;
+    padding-top: var(--tv-phase-top);
     min-height: calc(100dvh - 10.3rem);
   }
 
@@ -110,7 +110,7 @@
     // neon-ok: outranks another module's rule on the same element
     order: 1;
     flex: 1 1 0;
-    padding-top: 0.6rem;
+    padding-top: var(--tv-phase-top);
     min-height: calc(100dvh - 10.6rem);
   }
 

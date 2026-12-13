@@ -335,7 +335,8 @@
     // neon-ok: outranks the shared hover/base rule
     flex: none;
     width: 19.6rem;
-    height: calc(100dvh - 9.65rem);
+    height: calc(100dvh - 9.65rem - var(--tv-phase-top));
+    margin-top: var(--tv-phase-top);
     box-sizing: border-box;
     padding: 1.1rem 0.85rem 0.7rem;
     gap: 0;
@@ -411,7 +412,7 @@
   .MainColumn {
     height: calc(100dvh - 9.65rem);
     min-height: 0;
-    padding-top: 0;
+    padding-top: var(--tv-phase-top);
     gap: 1rem;
   }
 
