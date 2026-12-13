@@ -494,3 +494,38 @@ button.SecCell.skipped {
     display: none;
   }
 }
+
+// ===== Phone, nothing picked yet: the choices are a menu =====
+// Before an action is chosen the three are full-width rows with a ›, like
+// the tactical steps, so they read as things to press. Once one is picked
+// they fold back into the one-line picker above.
+@media only screen and (max-width: 44rem) {
+  :global([data-ctx="modes"]) .ActionPicker:not(:has(input:checked)) > label {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0 0.25rem;
+    font-size: 0.9375rem;
+    letter-spacing: 0.12em;
+    color: var(--neon-ink);
+    border-bottom: var(--beam-hair) solid var(--neon-line);
+  }
+
+  :global([data-ctx="modes"])
+    .ActionPicker:not(:has(input:checked))
+    > label:last-child {
+    border-bottom: 0;
+  }
+
+  :global([data-ctx="modes"])
+    .ActionPicker:not(:has(input:checked))
+    > label::after {
+    content: "›";
+    margin-left: auto;
+    padding-right: 0.25rem;
+    font-size: 1.375rem;
+    line-height: 1;
+    color: var(--hue-act);
+  }
+}
