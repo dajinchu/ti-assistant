@@ -393,7 +393,8 @@
 
 .Hint.Hint:hover {
   // neon-ok: outranks the shared hover/base rule
-  box-shadow: 0 0 0.5rem color-mix(in srgb, var(--hc) 55%, transparent);
+  border-color: var(--hc);
+  @include neon.hover-hatch(var(--hc));
 }
 
 .UnknownBadge.UnknownBadge {

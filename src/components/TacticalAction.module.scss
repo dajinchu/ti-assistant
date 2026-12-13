@@ -318,6 +318,7 @@
 
 :global([data-ctx="tiles"]) .Rows > .Plain button:not(:disabled):hover {
   border-color: var(--tc);
+  @include neon.hover-hatch(var(--tc));
 }
 
 :global([data-ctx="tiles"])

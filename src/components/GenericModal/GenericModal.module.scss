@@ -88,5 +88,5 @@
 .Modal .Button.Button:hover {
   // neon-ok: outranks the shared hover/base rule
   border-color: var(--hue-act);
-  box-shadow: 0 0 0.5rem color-mix(in srgb, var(--hue-act) 50%, transparent);
+  @include neon.hover-hatch(var(--hue-act));
 }

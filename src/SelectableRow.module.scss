@@ -1,3 +1,4 @@
+@use "./styles/neon";
 .SelectableRow {
   display: flex;
   flex-direction: row;
@@ -32,5 +33,5 @@
 
 .SelectableRow > button:global(.iconButton):not(:disabled):hover {
   border-color: var(--ic);
-  box-shadow: 0 0 0.4rem color-mix(in srgb, var(--ic) 55%, transparent);
+  @include neon.hover-hatch(var(--ic));
 }

@@ -92,7 +92,6 @@ button.StrategyCardElement.StrategyCardElement:not(:disabled):hover {
   // neon-ok: outranks another module's rule on the same element
   @include neon.hover-hatch;
   border-color: var(--neon-cyan);
-  box-shadow: 0 0 0.6rem rgba(63, 230, 214, 0.35);
 }
 
 .StrategyCardElement.StrategyCardElement:disabled {
