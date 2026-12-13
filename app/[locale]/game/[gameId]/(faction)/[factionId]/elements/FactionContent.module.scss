@@ -321,3 +321,8 @@
     padding-inline: 0.125rem;
   }
 }
+
+// The Turn tab's emblem: hairline strokes, like the line icons beside it.
+.NavIcon [data-faction] svg {
+  stroke-width: var(--beam-hair);
+}

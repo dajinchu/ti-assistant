@@ -127,7 +127,7 @@ export default function FactionContent({
           id="turn"
           selectedId={tabShown}
           select={setTabShown}
-          icon={<FactionIcon factionId={factionId} size={16} />}
+          icon={<FactionIcon factionId={factionId} size="100%" />}
         >
           <FormattedMessage
             id="Hp1kqe"
