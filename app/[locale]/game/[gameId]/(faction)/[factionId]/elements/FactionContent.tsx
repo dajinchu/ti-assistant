@@ -1,5 +1,7 @@
 import { CSSProperties, ReactNode, useEffect, useRef, useState } from "react";
 import { FormattedMessage } from "react-intl";
+// @ts-ignore -- @types/react-dom is not installed.
+import { createPortal } from "react-dom";
 import Conditional from "../../../../../../../src/components/Conditional/Conditional";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
 import TechSkipIcon from "../../../../../../../src/components/TechSkipIcon/TechSkipIcon";
@@ -111,6 +113,8 @@ export default function FactionContent({
   // When the game needs you on another tab, the screen's edge and the Turn
   // key light up in the alert colour (a master-caution light, not a banner).
   const alertColor = useAlertColor(factionId, stripState);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const alerting =
     tabShown !== "turn" && stripLeadsToTurn(stripState) && !!alertColor;
 
@@ -132,13 +136,19 @@ export default function FactionContent({
         } as CSSProperties
       }
     >
-      {alerting ? (
-        <div
-          className={styles.Caution}
-          data-alert={stripState?.kind}
-          aria-hidden
-        />
-      ) : null}
+      {alerting && mounted
+        ? // On the body: the page's fixed content is its own stacking
+          // context, so the header would cover the light from inside it.
+          createPortal(
+            <div
+              className={styles.Caution}
+              data-alert={stripState?.kind}
+              style={{ "--alert": alertColor } as CSSProperties}
+              aria-hidden
+            />,
+            document.body,
+          )
+        : null}
       <nav className={styles.Nav} ref={navRef}>
         <NavItem
           id="turn"
