@@ -193,7 +193,10 @@ export function FactionTechBlock({
       <header className={styles.BlockHead}>
         <FactionIcon factionId={factionId} size={28} />
         <div className={styles.BlockTitle}>
-          <FactionLabel factionId={factionId} />
+          <FactionLabel
+            factionId={factionId}
+            layout={isYou && phone ? "stacked" : "inline"}
+          />
           {isYou ? (
             <span className={styles.YouMark}>
               <FormattedMessage
@@ -233,7 +236,7 @@ export function FactionTechBlock({
           </button>
         </div>
       ) : null}
-      <div className={styles.TechGrid}>
+      <div className={`${styles.TechGrid} ${isYou ? styles.mine : ""}`}>
         {ordered.map((tech) => (
           <div
             key={tech.id}

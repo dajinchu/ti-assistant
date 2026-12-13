@@ -175,8 +175,8 @@
 // Five framed cells, small icon over a label; the open tab is cyan with a ▶.
 @media only screen and (max-width: 44rem) {
   .Nav {
-    gap: 0.25rem;
-    padding: 0.5rem 0.5rem max(0.5rem, env(safe-area-inset-bottom));
+    gap: 0.125rem;
+    padding: 0.5rem 0.125rem max(0.5rem, env(safe-area-inset-bottom));
     border: 0;
     border-top: 1px solid var(--neon-line);
     background-color: var(--background-color);
@@ -188,11 +188,12 @@
     background-color: var(--background-color);
   }
 
-  // Cells size to their label (Objectives is the long one), then share what
-  // is left, so no label touches its frame at 375px.
+  // Five equal cells, like a native tab bar. The label is tight enough for
+  // Objectives to sit inside its frame at 375px.
   .NavItem,
   .NavItem:not(:disabled):hover {
-    flex: 1 1 auto;
+    flex: 1 1 0;
+    min-width: 0;
     position: relative;
     justify-content: center;
     gap: 0.25rem;
@@ -215,9 +216,9 @@
 
   .NavLabel {
     font-family: var(--main-font);
-    font-size: 0.625rem;
+    font-size: 0.5625rem;
     font-weight: 700;
-    letter-spacing: 0.02em;
+    letter-spacing: 0;
     text-transform: uppercase;
     white-space: nowrap;
   }
@@ -300,6 +301,6 @@
     position: relative;
     order: 2;
     flex: none;
-    padding-inline: 1rem;
+    padding-inline: 0.125rem;
   }
 }
