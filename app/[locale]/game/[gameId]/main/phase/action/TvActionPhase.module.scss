@@ -140,17 +140,6 @@
   display: none;
 }
 
-// Hover: the row's edge is drawn in the window hue (DESIGN.md §5), no fill.
-// (On its own layer so only the edge blooms, not the row's text twice.)
-.Row:has(.Info:hover)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border: var(--beam) solid var(--wc, var(--hue-frame));
-  filter: url(#phosphor);
-}
-
 .Row:has(.Info:hover) .Emblem {
   transform: scale(1.06);
 }
