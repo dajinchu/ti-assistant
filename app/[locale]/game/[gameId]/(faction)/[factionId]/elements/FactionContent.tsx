@@ -16,7 +16,12 @@ import { getRememberedTab, setRememberedTab } from "./tabState";
 import PhaseSection from "./PhaseSection";
 import PlanetsTab from "./PlanetsTab";
 import TechsTab from "./TechsTab";
-import { stripLeadsToTurn, useAlertColor, useStripState } from "./StatusStrip";
+import {
+  StripState,
+  stripLeadsToTurn,
+  useAlertColor,
+  useStripState,
+} from "./StatusStrip";
 import { useWakeLock } from "../../../../../../../src/util/useWakeLock";
 import strip from "./Strip.module.scss";
 import { useGameClock } from "../../../../../../../src/components/GameTimer/GameTimer";
@@ -37,15 +42,16 @@ function NavItem({
   selectedId: string;
   select: (id: string) => void;
   icon: ReactNode;
-  // A lit key: the game needs you on this tab.
-  lit?: boolean;
+  // A lit key: the game needs you on this tab. "alarm" blinks until the
+  // call has been seen; "steady" stays lit after.
+  lit?: "alarm" | "steady";
   children: ReactNode;
 }) {
   const selected = selectedId === id;
   return (
     <button
       className={`${styles.NavItem} ${selected ? styles.selected : ""} ${
-        lit ? styles.lit : ""
+        lit ? `${styles.lit} ${styles[lit]}` : ""
       }`}
       aria-pressed={selected}
       onClick={() => select(id)}
@@ -63,6 +69,18 @@ function PlayersIcon() {
       <path d="M3 10h4v4H3zM10 10h4v4h-4zM17 10h4v4h-4z" />
     </BeamSVG>
   );
+}
+
+// Identifies one call to act, so acknowledging it doesn't silence the next.
+function alertKeyOf(state: StripState | undefined) {
+  switch (state?.kind) {
+    case "secondary":
+      return `secondary:${state.action}`;
+    case "combat":
+      return `combat:${state.opponent}`;
+    default:
+      return state?.kind;
+  }
 }
 
 export default function FactionContent({
@@ -115,8 +133,23 @@ export default function FactionContent({
   const alertColor = useAlertColor(factionId, stripState);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  const alerting =
-    tabShown !== "turn" && stripLeadsToTurn(stripState) && !!alertColor;
+  // Opening the Turn tab acknowledges the call: after that you may browse
+  // other tabs without the alarm, and the Turn key just stays lit. A new
+  // call (the turn ends and comes back, a secondary, a combat) alarms again.
+  const alertKey =
+    stripLeadsToTurn(stripState) && alertColor
+      ? alertKeyOf(stripState)
+      : undefined;
+  const [acknowledged, setAcknowledged] = useState<string>();
+  useEffect(() => {
+    if (!alertKey) {
+      setAcknowledged(undefined);
+    } else if (tabShown === "turn") {
+      setAcknowledged(alertKey);
+    }
+  }, [alertKey, tabShown]);
+  const called = tabShown !== "turn" && !!alertKey;
+  const alerting = called && acknowledged !== alertKey;
 
   // On your own turn End Turn docks above the tab bar, so it is always in
   // reach however long the page is.
@@ -155,7 +188,7 @@ export default function FactionContent({
           selectedId={tabShown}
           select={setTabShown}
           icon={<FactionIcon factionId={factionId} size="100%" />}
-          lit={alerting}
+          lit={called ? (alerting ? "alarm" : "steady") : undefined}
         >
           <FormattedMessage
             id="Hp1kqe"

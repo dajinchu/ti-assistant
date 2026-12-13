@@ -360,14 +360,18 @@ $pulse: 1s;
     text-shadow: 0 0 4.8px color-mix(in srgb, var(--alert) 75%, transparent);
   }
 
-  .NavItem.lit .NavIcon,
-  .NavItem.lit .NavLabel {
+  .NavItem.alarm .NavIcon,
+  .NavItem.alarm .NavLabel {
     animation: alarm $pulse linear infinite;
+  }
+
+  .NavItem.steady .NavIcon {
+    opacity: 1;
   }
 
   // A caret over the key, pointing down at it; it drops onto the key while
   // lit.
-  .NavItem.lit::before {
+  .NavItem.alarm::before {
     content: "";
     position: absolute;
     top: -0.5rem;
@@ -412,9 +416,9 @@ $pulse: 1s;
 
 @media (prefers-reduced-motion: reduce) {
   .Caution,
-  .NavItem.lit::before,
-  .NavItem.lit .NavIcon,
-  .NavItem.lit .NavLabel {
+  .NavItem.alarm::before,
+  .NavItem.alarm .NavIcon,
+  .NavItem.alarm .NavLabel {
     animation: none;
   }
 }

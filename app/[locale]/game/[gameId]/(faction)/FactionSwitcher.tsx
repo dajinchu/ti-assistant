@@ -129,12 +129,15 @@ function Switcher({ current }: { current: FactionId }) {
         <span className={styles.TriggerIcon}>
           <FactionIcon factionId={current} size={26} />
         </span>
-        <span className={styles.Name} style={{ color: colors.color }}>
-          {names.playerName || names.shortName}
+        {/* Player over faction: two short lines leave the header room. */}
+        <span className={styles.TriggerNames}>
+          <span className={styles.Name} style={{ color: colors.color }}>
+            {names.playerName || names.shortName}
+          </span>
+          {names.playerName ? (
+            <span className={styles.Short}>{names.shortName}</span>
+          ) : null}
         </span>
-        {names.playerName ? (
-          <span className={styles.Short}>{names.shortName}</span>
-        ) : null}
         <span className={styles.Chevron} aria-hidden />
       </button>
       {open ? (

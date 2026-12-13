@@ -427,3 +427,20 @@ button.Trigger .Short {
 .PhaseTag {
   gap: 0.25rem;
 }
+
+// Player name over faction name, so the switcher is as narrow as the longer
+// of the two instead of both side by side.
+.TriggerNames {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  line-height: 1.05;
+}
+
+@media only screen and (max-width: 44rem) {
+  button.Trigger .TriggerNames .Short {
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+  }
+}
