@@ -37,7 +37,42 @@ interface Row {
   segments: Segment[];
 }
 
-const MAX_CELLS = 32;
+// Tables can have 90+ votes in play, so a cell stands for several votes once
+// the total passes this; the cells stay big enough to read on a phone.
+const MAX_CELLS = 20;
+
+// How many cells each voter gets: the row's share of the bar, split by largest
+// remainder, and never zero for someone who has votes (so a 1-vote player
+// doesn't vanish from a 90-vote tally).
+function allocate(segments: Segment[], cells: number, perCell: number) {
+  const voters = segments.filter((s) => s.votes > 0);
+  const total = voters.reduce((sum, s) => sum + s.votes, 0);
+  const n = Math.min(
+    cells,
+    Math.max(voters.length, Math.round(total / perCell)),
+  );
+  const exact = voters.map((s) => (total ? (s.votes / total) * n : 0));
+  const counts = exact.map((x) => Math.max(1, Math.floor(x)));
+  let left = n - counts.reduce((a, b) => a + b, 0);
+  const order = exact
+    .map((x, i) => ({ i, r: x - Math.floor(x) }))
+    .sort((a, b) => b.r - a.r);
+  for (let k = 0; left > 0 && order.length > 0; k++, left--) {
+    const at = order[k % order.length];
+    if (at) counts[at.i] = (counts[at.i] ?? 0) + 1;
+  }
+  // Too many forced minimums: take back from the largest.
+  while (left < 0) {
+    let big = 0;
+    counts.forEach((c, i) => {
+      if (c > (counts[big] ?? 0)) big = i;
+    });
+    if ((counts[big] ?? 0) <= 1) break;
+    counts[big] = (counts[big] ?? 0) - 1;
+    left++;
+  }
+  return voters.map((s, i) => ({ color: s.color, cells: counts[i] ?? 0 }));
+}
 
 // One bar: a row of cells, filled in each voter's colour, then empty.
 function Bar({
@@ -50,13 +85,9 @@ function Bar({
   perCell: number;
 }) {
   const filled: string[] = [];
-  let sum = 0;
-  for (const segment of segments) {
-    const start = Math.round(sum / perCell);
-    sum += segment.votes;
-    const end = Math.round(sum / perCell);
-    for (let i = start; i < end && filled.length < cells; i++) {
-      filled.push(segment.color);
+  for (const part of allocate(segments, cells, perCell)) {
+    for (let i = 0; i < part.cells && filled.length < cells; i++) {
+      filled.push(part.color);
     }
   }
   return (
@@ -186,7 +217,6 @@ export default function VoteTally({
   const grand = rows.reduce((sum, row) => sum + row.total, 0);
   const cells = Math.max(12, Math.min(MAX_CELLS, grand));
   const perCell = Math.max(1, grand / cells);
-
   return (
     <NeonWindow
       compact

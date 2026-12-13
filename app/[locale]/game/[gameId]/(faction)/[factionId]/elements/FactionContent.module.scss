@@ -172,13 +172,15 @@
 }
 
 // ===== Neon phone tab bar =====
-// Five framed cells, small icon over a label; the open tab is cyan with a ▶.
+// One open bar, not five boxes: a beam along the top edge, dim icon-over-label
+// items, and the open tab lit — a bright bracket hangs from the beam above it
+// (the same tab shape the windows use) and its icon and label glow cyan.
 @media only screen and (max-width: 44rem) {
   .Nav {
-    gap: 0.125rem;
-    padding: 0.5rem 0.125rem max(0.5rem, env(safe-area-inset-bottom));
+    gap: 0;
+    padding: 0 0.25rem max(0.375rem, env(safe-area-inset-bottom));
     border: 0;
-    border-top: 1px solid var(--neon-line);
+    border-top: var(--beam-hair) solid var(--neon-line);
     background-color: var(--background-color);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -188,19 +190,16 @@
     background-color: var(--background-color);
   }
 
-  // Five equal cells, like a native tab bar. The label is tight enough for
-  // Objectives to sit inside its frame at 375px.
   .NavItem,
   .NavItem:not(:disabled):hover {
     flex: 1 1 0;
     min-width: 0;
     position: relative;
     justify-content: center;
-    gap: 0.25rem;
+    gap: 0.3125rem;
     min-height: 3.5rem;
-    padding: 0.375rem 0;
-    border: var(--beam) solid
-      color-mix(in srgb, var(--neon-cyan) 45%, transparent);
+    padding: 0.625rem 0 0.375rem;
+    border: 0;
     border-radius: 0;
     background-color: transparent;
     box-shadow: none;
@@ -209,16 +208,16 @@
 
   .NavItem .NavIcon,
   .NavItem:not(.selected) .NavIcon {
-    width: 1rem;
-    height: 1rem;
-    opacity: 0.75;
+    width: 1.375rem;
+    height: 1.375rem;
+    opacity: 0.6;
   }
 
   .NavLabel {
     font-family: var(--main-font);
-    font-size: 0.5625rem;
+    font-size: 0.625rem;
     font-weight: 700;
-    letter-spacing: 0;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     white-space: nowrap;
   }
@@ -226,29 +225,34 @@
   .NavItem.selected,
   .NavItem.selected:not(:disabled):hover {
     color: var(--neon-cyan);
-    font-weight: 700;
-    border-color: var(--neon-cyan);
     background-color: transparent;
+    border: 0;
+    box-shadow: none;
     text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
-    box-shadow:
-      0 0 0.6rem color-mix(in srgb, var(--neon-cyan) 45%, transparent),
-      inset 0 0 0 calc(var(--beam-heavy) - var(--beam)) var(--neon-cyan);
   }
 
   .NavItem.selected .NavIcon {
     opacity: 1;
+    filter: url(#phosphor);
   }
 
+  // The lit bracket: a heavy beam over the tab with short legs at each end,
+  // sitting on the bar's top rule.
   .NavItem.selected::before {
     content: "";
     position: absolute;
-    left: -0.0625rem;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    border-left: 0.5rem solid var(--neon-cyan); // neon-ok: triangle glyph
-    border-top: 0.3rem solid transparent; // neon-ok: triangle glyph
-    border-bottom: 0.3rem solid transparent; // neon-ok: triangle glyph
+    top: calc(-1 * var(--beam-hair));
+    left: 18%;
+    right: 18%;
+    height: 0.3125rem;
+    border: var(--beam-heavy) solid var(--neon-cyan);
+    border-bottom: 0;
     filter: url(#phosphor);
+    pointer-events: none;
+  }
+
+  .NavItem:not(.selected):active {
+    color: var(--foreground-color);
   }
 }
 
