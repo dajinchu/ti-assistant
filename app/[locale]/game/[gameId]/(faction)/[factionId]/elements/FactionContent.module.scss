@@ -334,10 +334,10 @@
 // becomes a lit key. Both breathe together; opacity only, so it stays cheap.
 @media only screen and (max-width: 44rem) {
   // One continuous beam with chamfered corners, drawn like a window frame
-  // (a clipped ring, so the diagonals are lit too). The chamfer roughly
-  // follows a phone's rounded screen corner without crossing the header.
+  // (a clipped ring, so the diagonals are lit too), with the windows' small
+  // chamfer.
   .Caution {
-    --k: 2rem;
+    --k: 0.75rem;
     --b: var(--beam-heavy);
     position: fixed;
     inset: 0.125rem;
