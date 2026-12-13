@@ -340,3 +340,45 @@ button.Trigger .Short {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+
+// ===== Phone header, narrow: the faction name is shown in full; the phase tag
+// (which can shorten) gives way, never the switcher. =====
+@media only screen and (max-width: 44rem) {
+  .Switcher {
+    flex: 0 0 auto;
+    max-width: none;
+  }
+
+  button.Trigger .Short {
+    flex: none;
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+  }
+
+  .PhaseTag {
+    padding-inline: 0.375rem 0;
+  }
+
+  .PhaseName {
+    letter-spacing: 0.02em;
+  }
+}
+
+// Settings gear: 44px touch target, drawn size unchanged.
+@media only screen and (max-width: 44rem) {
+  :global(html):has(.Switcher)
+    [data-part="nav-bar"]
+    > :not(:has(.Switcher))
+    button:global(.iconButton):not([aria-label]) {
+    position: relative;
+  }
+
+  :global(html):has(.Switcher)
+    [data-part="nav-bar"]
+    > :not(:has(.Switcher))
+    button:global(.iconButton):not([aria-label])::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.375rem;
+  }
+}

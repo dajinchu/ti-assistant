@@ -1,6 +1,6 @@
 import { ReactNode, useEffect, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
-import Card from "../../../../../../../src/components/Card/Card";
+import NeonWindow from "./NeonWindow";
 import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import {
   canFactionPredict,
@@ -188,7 +188,8 @@ export default function WhensAfters({
   );
 
   return (
-    <Card
+    <NeonWindow
+      compact
       label={
         <FormattedMessage
           id="R3+xwd"
@@ -196,7 +197,6 @@ export default function WhensAfters({
           defaultMessage="Riders and cards"
         />
       }
-      style={{ width: "100%" }}
     >
       <div className={styles.Vote} data-plays="card">
         {doneRiders.map((r) => (
@@ -297,7 +297,7 @@ export default function WhensAfters({
           </PlayedRow>
         ) : null}
         {showPlays ? (
-          <>
+          <div className={styles.Plays}>
             <div className={styles.Timing}>
               <span className={styles.TimingLabel}>
                 <FormattedMessage
@@ -406,7 +406,7 @@ export default function WhensAfters({
                   : null}
               </div>
             </div>
-          </>
+          </div>
         ) : null}
         {showPlays && canRider && choosingRider ? (
           <div className={styles.Extras}>
@@ -450,6 +450,6 @@ export default function WhensAfters({
           </div>
         ) : null}
       </div>
-    </Card>
+    </NeonWindow>
   );
 }

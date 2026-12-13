@@ -453,6 +453,19 @@ export function VoteCard({
               </span>
             </>
           )}
+          {votable ? (
+            <button
+              className={styles.ExtraToggle}
+              aria-expanded={showExtras}
+              onClick={() => setShowExtras(!showExtras)}
+            >
+              <FormattedMessage
+                id="EYPr+f"
+                description="Button that opens extra vote sources such as action cards."
+                defaultMessage="Extra votes"
+              />
+            </button>
+          ) : null}
           <button
             className={styles.Undo}
             disabled={viewOnly}
@@ -470,28 +483,13 @@ export function VoteCard({
             <UndoSVG />
           </button>
         </div>
-        {votable ? (
-          <>
-            <button
-              className={styles.ExtraToggle}
-              aria-expanded={showExtras}
-              onClick={() => setShowExtras(!showExtras)}
-            >
-              <FormattedMessage
-                id="EYPr+f"
-                description="Button that opens extra vote sources such as action cards."
-                defaultMessage="Extra votes"
-              />
-            </button>
-            {showExtras ? (
-              <ExtraVotes
-                factionId={factionId}
-                votes={cast}
-                target={target as string}
-                extra={extra}
-              />
-            ) : null}
-          </>
+        {votable && showExtras ? (
+          <ExtraVotes
+            factionId={factionId}
+            votes={cast}
+            target={target as string}
+            extra={extra}
+          />
         ) : null}
       </NeonWindow>
     );

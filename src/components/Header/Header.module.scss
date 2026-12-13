@@ -85,9 +85,10 @@
 @media only screen and (max-width: 68.75rem) {
   // Tablet: the same top bar as the desktop, tucked between the home link
   // and the buttons on the right.
+  // Clear of the game code chip (to 12.5rem) and the undo button.
   .TopBar {
-    left: 9rem;
-    right: 10.5rem;
+    left: 15rem;
+    right: 6.5rem;
     gap: 0.75rem;
   }
 
@@ -109,6 +110,20 @@
 
 @media only screen and (max-width: 56.25rem) {
   .PhaseTimer {
+    display: none;
+  }
+
+  // Phase over round, so the title fits beside the clock.
+  .PhaseTitle {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .Round {
+    gap: 0.25rem;
+  }
+
+  .RoundDot {
     display: none;
   }
 }
@@ -354,5 +369,41 @@
     border: var(--beam) solid
       color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent) !important; // neon-ok: beats an inline style
     color: var(--hue-act);
+  }
+}
+
+// ===== Touch targets (phones and tablets; the TV band is not touched) =====
+// The drawn size stays; an invisible hit area brings each control to 44px.
+@media only screen and (max-width: 68.75rem) {
+  :global([data-part="nav-bar"]) button,
+  :global([data-part="clock-row"]) button {
+    position: relative;
+  }
+
+  :global([data-part="nav-bar"]) button::after,
+  :global([data-part="clock-row"]) button::after {
+    content: "";
+    position: absolute;
+    inset: -0.375rem -0.1875rem;
+  }
+
+  // The back chevron is narrow: widen its hit area to match.
+  :global([data-part="nav-bar"]) button[aria-label="Switch view"]::after {
+    inset: -0.375rem -0.5rem;
+  }
+}
+
+// Tablet: the phase name is set smaller than the wide-screen one (after the
+// Neon block above, which sets its size and spacing).
+@media only screen and (max-width: 68.75rem) {
+  .PhaseName {
+    font-size: 1.125rem;
+    letter-spacing: 0.2em;
+  }
+}
+
+@media only screen and (max-width: 56.25rem) {
+  .PhaseName {
+    font-size: 0.9375rem;
   }
 }

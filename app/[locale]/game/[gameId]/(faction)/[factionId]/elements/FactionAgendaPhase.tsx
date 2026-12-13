@@ -276,7 +276,7 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
         )
       ) : null}
       <div
-        className="flexColumn"
+        className={`flexColumn ${styles.VoteStack}`}
         style={{ alignItems: "stretch", width: "100%" }}
       >
         {!canFactionVote(faction, agendas, state, currentTurn, leaders) ? (
