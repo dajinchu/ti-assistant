@@ -304,3 +304,13 @@ button.HelperButton {
   @include neon.primary;
   font-size: 1.125rem;
 }
+
+// ===== Phone: one frame depth =====
+// Inside the secondary window the commit (Primary) keeps its lit frame;
+// the alternative (Skip) is quiet type with no box of its own.
+@media only screen and (max-width: 44rem) {
+  .PromptButtons > button:not(.Primary) {
+    border-width: 0;
+    color: var(--dimmed-text);
+  }
+}

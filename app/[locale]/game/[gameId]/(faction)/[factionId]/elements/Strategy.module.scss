@@ -159,18 +159,23 @@ button.Choice.on:not(:disabled):hover {
   border-bottom: 0 !important; // neon-ok: beats an inline style
 }
 
-.PickWindow > div > button:not(:disabled):active {
-  background-color: color-mix(
-    in srgb,
-    var(--neon-cyan) 10%,
-    transparent
-  ) !important; // neon-ok: beats an inline style
-}
+// Wider screens: a card still on the table is an outlined tile; the taken
+// ones stay open rows. On a phone every card is a row (no boxes inside the
+// window): the ones still on the table read by their bright type, and a
+// press flares (states.css).
+@media only screen and (min-width: 44.0625rem) {
+  .PickWindow > div > button:not(:disabled):active {
+    background-color: color-mix(
+      in srgb,
+      var(--neon-cyan) 10%,
+      transparent
+    ) !important; // neon-ok: beats an inline style
+  }
 
-// A card still on the table: an outlined tile; the taken ones stay open rows.
-.PickWindow > div > button:not(:disabled) {
-  border: var(--beam) solid
-    color-mix(in srgb, var(--neon-cyan) 50%, transparent) !important; // neon-ok: beats an inline style
+  .PickWindow > div > button:not(:disabled) {
+    border: var(--beam) solid
+      color-mix(in srgb, var(--neon-cyan) 50%, transparent) !important; // neon-ok: beats an inline style
+  }
 }
 
 // A row already taken: secondary but readable (muted type, no extra fade).
@@ -246,5 +251,27 @@ button.DoneButton.DoneButton { // neon-ok: outranks another module's rule on the
     grid-column: 2;
     grid-row: 1;
     padding: 0 !important; // neon-ok: beats an inline style
+  }
+}
+
+// ===== Phone: one frame depth, one lit control =====
+// End Turn (the dock) is the page's one lit frame. Inside the strategy card's
+// window Done is lit type with no box of its own, and a settled card is a
+// plain row rather than a framed box.
+@media only screen and (max-width: 44rem) {
+  button.DoneButton.DoneButton { // neon-ok: outranks the primary Done above
+    border: 0;
+    box-shadow: none;
+    -webkit-text-stroke: 0;
+  }
+
+  .Settled.Settled { // neon-ok: outranks the settled rule above
+    border: 0;
+    border-bottom: var(--beam-hair) solid var(--neon-line);
+  }
+
+  .Settled::before,
+  .Settled::after {
+    display: none;
   }
 }

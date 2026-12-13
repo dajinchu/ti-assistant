@@ -6,6 +6,7 @@ import "../../public/neon.css";
 import "../../public/states.css";
 import { getMessages } from "../../src/util/server";
 import { InnerLayout, LoadingLayout } from "./inner-layout";
+import TouchActive from "../../src/components/TouchActive/TouchActive";
 import { Finlandica, Jura } from "next/font/google";
 import localFont from "next/font/local";
 
@@ -112,6 +113,7 @@ export default async function RootLayout({
             </feMerge>
           </filter>
         </svg>
+        <TouchActive />
         <Suspense fallback={<LoadingLayout />}>
           <InnerLayout locale={locale} messagePromise={messagePromise}>
             {children}

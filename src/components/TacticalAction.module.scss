@@ -248,10 +248,18 @@
   display: none;
 }
 
-:global([data-ctx="tiles"])
-  .RowBody
-  button[data-part="trigger"]:not(:disabled):active {
-  background-color: color-mix(in srgb, var(--tc) 12%, transparent);
+// Pressed: a faint tint with a mouse; on touch the shared flare (states.css)
+// in the step's own colour.
+@media (hover: hover) and (pointer: fine) {
+  :global([data-ctx="tiles"])
+    .RowBody
+    button[data-part="trigger"]:not(:disabled):active {
+    background-color: color-mix(in srgb, var(--tc) 12%, transparent);
+  }
+}
+
+:global([data-ctx="tiles"]) .RowBody button[data-part="trigger"] {
+  --flare-hue: var(--tc);
 }
 
 // A step with results (a combat chosen, planets taken, objectives scored):

@@ -50,3 +50,17 @@
     inset: -14px -10px; // neon-ok: a 15px glyph gets a ~44px tap area
   }
 }
+
+// Touch: the squares flare like every control (states.css). Their glyph's
+// text-shadow is switched off inline, so the flare glows on the edge instead.
+@media (hover: none), (pointer: coarse) {
+  .SelectableRow > button:global(.iconButton) {
+    --flare-hue: var(--ic);
+  }
+
+  .SelectableRow > button:global(.iconButton):not(:disabled):active {
+    color: var(--flare);
+    border-color: var(--flare);
+    box-shadow: 0 0 0.5rem color-mix(in srgb, var(--ic) 70%, transparent);
+  }
+}

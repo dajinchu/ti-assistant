@@ -154,3 +154,15 @@ button.Confirm:not(:disabled):hover {
 .HexEdit input:focus {
   border-bottom-color: var(--neon-gold);
 }
+
+// ===== Phone: one frame depth =====
+// − and + are thin glyphs over a hairline inside the window, not boxes;
+// Confirm stays the one lit control.
+@media only screen and (max-width: 44rem) {
+  .Counter button,
+  .Counter button:disabled {
+    border: 0;
+    border-bottom: var(--beam-hair) solid var(--neon-line);
+    color: var(--neon-cyan);
+  }
+}

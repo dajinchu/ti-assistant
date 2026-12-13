@@ -27,8 +27,10 @@ button:focus-visible {
   }
 }
 
-button:not(:disabled):active {
-  filter: brightness(0.9);
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled):active {
+    filter: brightness(0.9);
+  }
 }
 
 @media (hover: hover) {
@@ -75,8 +77,10 @@ button.iconButton:not(:disabled):active {
   }
 }
 
-button.outline:not(:disabled):active {
-  filter: brightness(0.9);
+@media (hover: hover) and (pointer: fine) {
+  button.outline:not(:disabled):active {
+    filter: brightness(0.9);
+  }
 }
 
 input[type="textbox"]:focus-visible {
@@ -96,8 +100,10 @@ input[type="textbox"]:focus-visible {
   }
 }
 
-button:not(:disabled):active {
-  filter: brightness(1.25);
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled):active {
+    filter: brightness(1.25);
+  }
 }
 
 @media (hover: hover) {
@@ -163,4 +169,50 @@ a:focus-visible,
 button:focus-visible {
   outline: var(--border-size) solid var(--neon-cyan);
   outline-offset: 0.15rem;
+}
+
+/* ===== Touch: flare + afterglow =====
+   On a touch screen there is no hover, and a pressed look that just sits
+   there reads as stuck. Instead a press flares the control: its type and
+   edges jump to the tube's white with a glow in the control's hue, instantly.
+   On release they decay back over ~220ms, like phosphor persistence. Only
+   colour, text-shadow, box-shadow and border-color move (no filters, no
+   layout), so it stays cheap. A component can set --flare-hue to glow in its
+   own colour. iOS fires :active only with a touchstart listener on the page
+   (TouchActive in the root layout). */
+@media (hover: none), (pointer: coarse) {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a[href],
+  label,
+  summary,
+  [role="button"],
+  [role="tab"],
+  [role="option"] {
+    transition:
+      color var(--afterglow),
+      text-shadow var(--afterglow),
+      box-shadow var(--afterglow),
+      border-color var(--afterglow);
+  }
+
+  button:not(:disabled):active,
+  a[href]:active,
+  label:not(:has(> input:disabled)):active,
+  summary:active,
+  [role="button"]:not([aria-disabled="true"]):active,
+  [role="tab"]:active,
+  [role="option"]:not([aria-disabled="true"]):active {
+    /* The press is a moment, not a look: it wins over every resting style,
+       including a component's own colours and inline styles. */
+    transition: none !important; /* neon-ok: the press flare outranks every resting look */
+    color: var(--flare) !important; /* neon-ok: the press flare outranks every resting look */
+    border-color: var(--flare) !important; /* neon-ok: the press flare outranks every resting look */
+    text-shadow:
+      0 0 4.8px var(--flare-hue, var(--wc, var(--neon-cyan))),
+      0 0 0.75rem color-mix(in srgb, var(--flare-hue, var(--wc, var(--neon-cyan))) 60%, transparent) !important; /* neon-ok: the press flare outranks every resting look */
+  }
 }

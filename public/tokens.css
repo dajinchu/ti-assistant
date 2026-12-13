@@ -42,6 +42,10 @@
     /* Text is blue-white phosphor (a monochrome vector tube's white), never
        neutral grey; the dimmer tones are the same phosphor at lower beam. */
     --neon-ink: #c4eaff;
+    /* Touch flare: a pressed control's lines and type at full beam, the
+       tube's tinted white (states.css). */
+    --flare: #eef9ff;
+    --afterglow: 220ms ease-out;
     --neon-dim: #8a84b8;
     --neon-line: #2e2a52;
     --neon-faint: #1e1a3a;

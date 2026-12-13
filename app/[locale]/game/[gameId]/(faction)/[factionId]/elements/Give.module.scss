@@ -418,7 +418,7 @@ button.EditButton:not(:disabled):hover {
 }
 
 // Phone: Give is not a tactical step. It sits apart under the turn as a
-// quiet line: no box, a hairline above, small outlined pickers.
+// data line: no box, a hairline above, the notes as dotted links.
 @media only screen and (max-width: 44rem) {
   .NotesLine {
     margin-top: 0.5rem;
@@ -434,10 +434,18 @@ button.EditButton:not(:disabled):hover {
     color: var(--muted-text);
   }
 
+  .NotesLine .NotesRow {
+    gap: 1.125rem;
+  }
+
   .NotesLine button.NoteChip.NoteChip.NoteChip { // neon-ok: outranks the neon chip rule above
+    flex: none;
     min-height: 2.5rem;
-    border-width: var(--beam-hair);
-    border-color: var(--neon-line);
+    padding-inline: 0;
+    border: 0;
     color: var(--foreground-color);
+    text-decoration: underline dotted
+      color-mix(in srgb, var(--hue-act) 70%, transparent);
+    text-underline-offset: 0.4em;
   }
 }

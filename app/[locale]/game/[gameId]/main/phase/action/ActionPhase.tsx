@@ -1561,6 +1561,7 @@ export function NextPlayerButtons({
             onClick={() =>
               dataUpdate(Events.EndTurnEvent({ samePlayer: true }))
             }
+            data-part="another-action"
             disabled={viewOnly}
             style={{ fontSize: rem(18), padding: `${rem(8)} ${rem(14)}` }}
           >

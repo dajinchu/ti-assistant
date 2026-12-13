@@ -436,15 +436,18 @@ button.SecCell.skipped {
   filter: url(#phosphor);
 }
 
-// Phone: the action choice is one control (as on the previous design): a
-// single hairline box, your strategy card across the top, Tactical and
-// Component sharing the row below. Segments have no frames of their own; the
-// chosen one lights up (in the card's colour for a strategy card).
+// Phone: the action choice is a scale, not a set of boxes: your strategy card
+// across the top, Tactical and Component sharing the row below, hairlines
+// above and below. The chosen one lights up and gets designation brackets
+// (in the card's colour for a strategy card); End Turn stays the one lit
+// frame on the page.
 @media only screen and (max-width: 44rem) {
   :global([data-ctx="modes"]) .ActionPicker {
     flex-wrap: wrap;
     gap: 0;
-    border: var(--beam-hair) solid var(--neon-line);
+    border: 0;
+    border-top: var(--beam-hair) solid var(--neon-line);
+    border-bottom: var(--beam-hair) solid var(--neon-line);
   }
 
   :global([data-ctx="modes"]) .ActionPicker > label {
@@ -469,7 +472,20 @@ button.SecCell.skipped {
   }
 
   :global([data-ctx="modes"]) .ActionPicker > label:has(input:checked) {
-    @include neon.selected(var(--tab));
+    border-color: var(--neon-line);
+    box-shadow: none;
+    text-shadow: none;
+    color: var(--tab);
+    @include neon.corners(var(--tab), 0.55rem, var(--beam));
+    background-origin: content-box;
+    padding: 0.375rem 0.75rem;
+  }
+
+  // A strategy card keeps ink type; its colour is in the number and the
+  // brackets, which close in on the name across the full-width row.
+  :global([data-ctx="modes"]) .ActionPicker > label:has(.CardChip):has(input:checked) {
+    color: var(--neon-ink);
+    padding-inline: 18%;
   }
 
   // No ▶ markers: the lit segment marks the choice.
