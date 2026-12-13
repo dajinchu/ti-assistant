@@ -372,12 +372,14 @@ button.Trigger .Chevron {
 // the visual viewport, so it resizes every frame of the keyboard's slide.
 // Safari renders SVG filters on the CPU, so the frame's phosphor filter and a
 // big blurred shadow re-rendering per frame made the open stutter. On touch:
-// a plain CSS glow on the frame, no big shadow, and a transform-only rise.
+// a plain CSS glow on the frame and no big shadow.
+// It also fades in where it will sit rather than sliding: a sliding sheet
+// raced the keyboard, since focusing a search field that is still below the
+// screen makes iOS scroll to reveal it. The keyboard's slide is the motion.
 @media (pointer: coarse) {
   .Sheet {
     box-shadow: none;
-    animation: rise 0.18s ease-out;
-    will-change: transform;
+    animation: fadeIn 0.14s ease-out;
   }
 
   .Sheet > :global(.nf) {

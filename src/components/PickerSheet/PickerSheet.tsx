@@ -250,7 +250,8 @@ export function SheetTrigger({
         '[role="dialog"] input[type="search"]',
       );
       if (search || tries > 60) {
-        search?.focus();
+        // Don't let iOS scroll the page to the field mid-open.
+        search?.focus({ preventScroll: true });
         standIn.current?.remove();
         standIn.current = null;
         return;
