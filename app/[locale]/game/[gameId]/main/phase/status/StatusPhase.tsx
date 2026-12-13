@@ -1198,10 +1198,6 @@ export default function StatusPhase() {
     .filter((logEntry) => logEntry.data.action === "REVEAL_OBJECTIVE")
     .map((logEntry) => (logEntry.data as RevealObjectiveData).event.objective);
   const revealedObjective = revealedObjectives[0];
-  const type = round < 4 ? "STAGE ONE" : "STAGE TWO";
-  const availableObjectives = Object.values(objectives).filter((objective) => {
-    return objective.type === type && !objective.selected;
-  });
 
   const nextPhaseButtons = [];
   if (options.expansions.includes("TWILIGHTS FALL")) {
@@ -1656,52 +1652,38 @@ export default function StatusPhase() {
           </div>
         </div>
         <div className={styles.BottomBar}>
-          <div className={`${styles.RevealWindow} ${styles.wideOnly}`}>
-            <span className="nf" aria-hidden>
-              <i />
-            </span>
-            <div className={styles.RevealBody}>
-              <Conditional
-                appSection="OBJECTIVES"
-                fallback={
-                  <span className={styles.RevealText}>{revealLabel}</span>
-                }
-              >
-                <span className={styles.RevealSpeaker} title={speaker}>
-                  <FactionComponents.Icon factionId={speaker} size="100%" />
-                </span>
-                {revealedObjective ? (
-                  <div className={styles.Revealed}>
-                    <ObjectiveCard
-                      objectiveId={revealedObjective}
-                      removeObjective={() =>
-                        dataUpdate(Events.HideObjectiveEvent(revealedObjective))
-                      }
-                    />
-                  </div>
-                ) : view === "reveal" ? (
-                  <span className={styles.RevealText}>{revealLabel}</span>
-                ) : (
-                  <div className={styles.RevealButton}>
-                    <ObjectiveSelectHoverMenu
-                      action={(objectiveId) =>
-                        dataUpdate(Events.RevealObjectiveEvent(objectiveId))
-                      }
-                      label={revealLabel}
-                      objectives={Object.values(availableObjectives).filter(
-                        (objective) => {
-                          return (
-                            objective.type ===
-                            (round > 3 ? "STAGE TWO" : "STAGE ONE")
-                          );
-                        },
-                      )}
-                    />
-                  </div>
-                )}
-              </Conditional>
+          {/* Only once there is something to show: revealing is step 02. */}
+          {revealedObjective || hideObjectives ? (
+            <div className={`${styles.RevealWindow} ${styles.wideOnly}`}>
+              <span className="nf" aria-hidden>
+                <i />
+              </span>
+              <div className={styles.RevealBody}>
+                <Conditional
+                  appSection="OBJECTIVES"
+                  fallback={
+                    <span className={styles.RevealText}>{revealLabel}</span>
+                  }
+                >
+                  <span className={styles.RevealSpeaker} title={speaker}>
+                    <FactionComponents.Icon factionId={speaker} size="100%" />
+                  </span>
+                  {revealedObjective ? (
+                    <div className={styles.Revealed}>
+                      <ObjectiveCard
+                        objectiveId={revealedObjective}
+                        removeObjective={() =>
+                          dataUpdate(
+                            Events.HideObjectiveEvent(revealedObjective),
+                          )
+                        }
+                      />
+                    </div>
+                  ) : null}
+                </Conditional>
+              </div>
             </div>
-          </div>
+          ) : null}
           <div className={styles.AdvanceWindow}>
             <span className="nf" aria-hidden>
               <i />

@@ -739,6 +739,12 @@
     flex-grow: 1.15;
   }
 
+  // Before anything is revealed the advance window keeps its place on the right.
+  .BottomBar > .AdvanceWindow:only-child {
+    flex: 0 1 50%;
+    margin-left: auto;
+  }
+
   .AdvanceBody :global(button) {
     font-size: 0.72rem;
     letter-spacing: 0.06em;
