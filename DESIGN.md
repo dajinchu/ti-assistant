@@ -274,10 +274,13 @@ area densely. They're rare on purpose.
   another tab, the screen's edge glows and a caret points at the Turn key,
   both in the alert colour and breathing (faction for your turn, the card for
   a secondary, red for combat, gold for influence or scoring). The edge glow
-  is the **one sanctioned exception** to "everything is a beam line": a
-  diffuse inward bloom with no drawn edge, because a line can't follow a
-  phone's rounded glass and the browser can't report its curve. Don't reuse
-  it for anything else. Who is up lives in the header
+  is the **one sanctioned exception** to "everything is a beam line",
+  because it isn't *in* the display: it's light leaking from behind and
+  around the glass, like a warning lamp in the bezel or backlight bleed, so
+  it is diffuse with no drawn edge (which also means it never has to fit a
+  phone's rounded corners, whose curve the browser can't report). Anything
+  drawn *on* the display still follows the beam rules; don't reuse the glow
+  for anything else. Who is up lives in the header
   readout as a word plus a **dot track** (filled = now, ringed = you).
 - Density is high: shrink before adding padding.
 - **One gutter per device.** Every window, strip, button row, header item and
