@@ -140,7 +140,8 @@ export function SheetFrame({
     // iOS Safari does not shrink the layout viewport for the keyboard, so fit
     // the overlay to the visual viewport instead.
     const viewport = window.visualViewport;
-    const fit = () => {
+    const apply = () => {
+      frame = 0;
       const overlay = overlayRef.current;
       if (!viewport || !overlay) {
         return;
@@ -148,10 +149,18 @@ export function SheetFrame({
       overlay.style.setProperty("--vv-top", `${viewport.offsetTop}px`);
       overlay.style.setProperty("--vv-height", `${viewport.height}px`);
     };
-    fit();
+    // The keyboard's slide fires many events per frame; apply once a frame.
+    let frame = 0;
+    const fit = () => {
+      if (!frame) {
+        frame = requestAnimationFrame(apply);
+      }
+    };
+    apply();
     viewport?.addEventListener("resize", fit);
     viewport?.addEventListener("scroll", fit);
     return () => {
+      cancelAnimationFrame(frame);
       viewport?.removeEventListener("resize", fit);
       viewport?.removeEventListener("scroll", fit);
       document.body.style.overflow = previous;

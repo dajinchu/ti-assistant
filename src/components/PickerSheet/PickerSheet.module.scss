@@ -366,3 +366,21 @@ button.Trigger .Chevron {
     opacity: 1;
   }
 }
+
+// ===== Touch: keep the open smooth on phones =====
+// Opening a searchable sheet raises the iOS keyboard, and the sheet follows
+// the visual viewport, so it resizes every frame of the keyboard's slide.
+// Safari renders SVG filters on the CPU, so the frame's phosphor filter and a
+// big blurred shadow re-rendering per frame made the open stutter. On touch:
+// a plain CSS glow on the frame, no big shadow, and a transform-only rise.
+@media (pointer: coarse) {
+  .Sheet {
+    box-shadow: none;
+    animation: rise 0.18s ease-out;
+    will-change: transform;
+  }
+
+  .Sheet > :global(.nf) {
+    filter: drop-shadow(0 0 0.15rem color-mix(in srgb, var(--wc) 70%, transparent)); // neon-ok: SVG filter re-renders on the CPU each keyboard frame in Safari
+  }
+}
