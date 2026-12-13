@@ -297,19 +297,45 @@ export function TurnReadout({ factionId }: { factionId: FactionId }) {
         />
       );
       break;
-    case "waiting":
+    case "waiting": {
+      // The track shows who is up (the filled dot); the words say how far
+      // away your turn is.
       track = state.queue;
-      text = (
-        // The filled dot says "now"; the name says who.
-        <ShortName factionId={state.queue[0]!} />
-      );
+      const turns = state.queue.length - 1;
+      text =
+        turns === 1 ? (
+          <FormattedMessage
+            id="neonOnDeck"
+            description="Phone header status: the viewing player's turn is next."
+            defaultMessage="On deck"
+          />
+        ) : (
+          <FormattedMessage
+            id="hwMqQe"
+            description="Shows how many turns before the viewing player's turn, counting only players who have not passed."
+            defaultMessage="{count, plural, one {# turn away} other {# turns away}}"
+            values={{ count: turns }}
+          />
+        );
       break;
+    }
     case "watching":
+      // No turn left for you this phase: who is up, and why you're out.
       track = [state.active];
-      text = (
-        // The filled dot says "now"; the name says who.
-        <ShortName factionId={state.active} />
-      );
+      text =
+        state.phase === "STRATEGY" ? (
+          <FormattedMessage
+            id="VNy2ze"
+            description="Phone status strip: the player has picked all their strategy cards this round."
+            defaultMessage="Done picking"
+          />
+        ) : state.phase === "AGENDA" ? (
+          <FormattedMessage
+            id="IJp26X"
+            description="Phone status strip: the player has cast their votes on the current agenda."
+            defaultMessage="Voted"
+          />
+        ) : null;
       break;
     case "passed":
       track = state.active ? [state.active] : undefined;
