@@ -271,9 +271,13 @@ area densely. They're rare on purpose.
   mode gets corner brackets, not a box; nothing is framed inside a window.
   Each screen has **one** lit commit (End Turn); its companions are quiet.
 - **The game calls you without a banner.** When something needs you on
-  another tab, the screen's edge and the Turn key light in the alert colour
-  and breathe (faction for your turn, the card for a secondary, red for
-  combat, gold for influence or scoring). Who is up lives in the header
+  another tab, the screen's edge glows and a caret points at the Turn key,
+  both in the alert colour and breathing (faction for your turn, the card for
+  a secondary, red for combat, gold for influence or scoring). The edge glow
+  is the **one sanctioned exception** to "everything is a beam line": a
+  diffuse inward bloom with no drawn edge, because a line can't follow a
+  phone's rounded glass and the browser can't report its curve. Don't reuse
+  it for anything else. Who is up lives in the header
   readout as a word plus a **dot track** (filled = now, ringed = you).
 - Density is high: shrink before adding padding.
 - **One gutter per device.** Every window, strip, button row, header item and
