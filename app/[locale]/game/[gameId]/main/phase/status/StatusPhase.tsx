@@ -298,7 +298,6 @@ function ActionCardDraws({ large = false }: { large?: boolean }) {
 
 function FactionRow({
   factionId,
-  initiative,
   current,
   done,
   publicScored,
@@ -308,7 +307,6 @@ function FactionRow({
   secretNode,
 }: {
   factionId: FactionId;
-  initiative: number;
   current: boolean;
   done: boolean;
   publicScored: boolean;
@@ -327,9 +325,6 @@ function FactionRow({
       style={{ "--fc": colors[factionId]?.color } as CSSProperties}
     >
       <div className={styles.RowHead} title={names.name}>
-        <span className={styles.RowInitiative}>
-          {String(initiative).padStart(2, "0")}
-        </span>
         <span className={styles.RowIcon}>
           <FactionComponents.Icon factionId={factionId} size="100%" />
         </span>
@@ -741,7 +736,6 @@ function MiddleColumn({ embedded = false }: { embedded?: boolean }) {
           <FactionRow
             key={card.id}
             factionId={factionId}
-            initiative={card.order}
             current={factionId === currentFactionId}
             done={finished(factionId)}
             publicScored={!!scoredPublics[0]}
@@ -1216,16 +1210,12 @@ export default function StatusPhase() {
     start: 1,
     score: base + 1,
     reveal: base + 2,
-    draw: base + 3,
-    remove: base + 4,
-    gain: base + 5,
-    ready: base + 6,
-    repair: base + 7,
-    ret: base + 8,
-    end: base + 9,
+    // Steps 3-8 happen together, in any order, so they share one number.
+    cleanup: base + 3,
+    end: base + 4,
   };
   const scoring = !revealedObjective && !options.hide?.includes("OBJECTIVES");
-  const currentStep = scoring ? stepNum.score : stepNum.draw;
+  const currentStep = scoring ? stepNum.score : stepNum.cleanup;
   const revealLabel = (
     <FormattedMessage
       id="lDBTCO"
@@ -1440,80 +1430,59 @@ export default function StatusPhase() {
           </div>
         </Step>
         <Step
-          num={stepNum.draw}
-          current={currentStep === stepNum.draw}
-          done={currentStep > stepNum.draw}
+          num={stepNum.cleanup}
+          current={currentStep === stepNum.cleanup}
+          done={currentStep > stepNum.cleanup}
         >
-          <FormattedMessage
-            id="xtgxwA"
-            description="Instruction telling players to draw action cards."
-            defaultMessage="Draw Action Cards"
-          />
-          {revealedObjective ? (
-            <div className={styles.EmbeddedObjectives}>
-              <ActionCardDraws />
-            </div>
-          ) : null}
-        </Step>
-        <Step
-          num={stepNum.remove}
-          current={currentStep === stepNum.remove}
-          done={currentStep > stepNum.remove}
-        >
-          <FormattedMessage
-            id="Jdx9F+"
-            description="Instruction telling players to remove command tokens."
-            defaultMessage="Remove Command Tokens"
-          />
-        </Step>
-        <Step
-          num={stepNum.gain}
-          current={currentStep === stepNum.gain}
-          done={currentStep > stepNum.gain}
-        >
-          <FormattedMessage
-            id="YotjeE"
-            description="Instruction telling players to gain and redistribute Tokens."
-            defaultMessage="Gain and Redistribute Tokens"
-          />
-          {revealedObjective ? (
-            <div className={styles.EmbeddedObjectives}>
-              <CommandTokenGains />
-            </div>
-          ) : null}
-        </Step>
-        <Step
-          num={stepNum.ready}
-          current={currentStep === stepNum.ready}
-          done={currentStep > stepNum.ready}
-        >
-          <FormattedMessage
-            id="OVn1wE"
-            description="Instruction telling players to ready cards."
-            defaultMessage="Ready Cards"
-          />
-        </Step>
-        <Step
-          num={stepNum.repair}
-          current={currentStep === stepNum.repair}
-          done={currentStep > stepNum.repair}
-        >
-          <FormattedMessage
-            id="xhMq82"
-            description="Instruction telling players to repair units."
-            defaultMessage="Repair Units"
-          />
-        </Step>
-        <Step
-          num={stepNum.ret}
-          current={currentStep === stepNum.ret}
-          done={currentStep > stepNum.ret}
-        >
-          <FormattedMessage
-            id="0NYmNN"
-            description="Instruction telling players to return strategy cards."
-            defaultMessage="Return Strategy Cards"
-          />
+          <ul className={styles.Cleanup}>
+            <li>
+              <span className={revealedObjective ? styles.wideOnly : undefined}>
+                <FormattedMessage
+                  id="xtgxwA"
+                  description="Instruction telling players to draw action cards."
+                  defaultMessage="Draw Action Cards"
+                />
+              </span>
+              {revealedObjective ? (
+                <div className={styles.EmbeddedObjectives}>
+                  <ActionCardDraws />
+                </div>
+              ) : null}
+            </li>
+            <li>
+              <span className={revealedObjective ? styles.wideOnly : undefined}>
+                <FormattedMessage
+                  id="YotjeE"
+                  description="Instruction telling players to gain and redistribute Tokens."
+                  defaultMessage="Gain and Redistribute Tokens"
+                />
+              </span>
+              {revealedObjective ? (
+                <div className={styles.EmbeddedObjectives}>
+                  <CommandTokenGains />
+                </div>
+              ) : null}
+            </li>
+            <li className={styles.CleanupQuiet}>
+              <FormattedMessage
+                id="OVn1wE"
+                description="Instruction telling players to ready cards."
+                defaultMessage="Ready Cards"
+              />
+              {" · "}
+              <FormattedMessage
+                id="xhMq82"
+                description="Instruction telling players to repair units."
+                defaultMessage="Repair Units"
+              />
+              {" · "}
+              <FormattedMessage
+                id="0NYmNN"
+                description="Instruction telling players to return strategy cards."
+                defaultMessage="Return Strategy Cards"
+              />
+            </li>
+          </ul>
         </Step>
         {!hasEndOfStatusPhaseAbilities() ? null : (
           <Step
@@ -1600,11 +1569,19 @@ export default function StatusPhase() {
                 defaultMessage="Score Objectives"
               />
             ) : (
-              <FormattedMessage
-                id="xtgxwA"
-                description="Instruction telling players to draw action cards."
-                defaultMessage="Draw Action Cards"
-              />
+              <>
+                <FormattedMessage
+                  id="xtgxwA"
+                  description="Instruction telling players to draw action cards."
+                  defaultMessage="Draw Action Cards"
+                />
+                {" / "}
+                <FormattedMessage
+                  id="YotjeE"
+                  description="Instruction telling players to gain and redistribute Tokens."
+                  defaultMessage="Gain and Redistribute Tokens"
+                />
+              </>
             )}
           </span>
           <div className={styles.MainWindowBody}>

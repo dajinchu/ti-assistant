@@ -133,16 +133,6 @@
   font-weight: 700;
 }
 
-.RowInitiative {
-  flex: none;
-  min-width: 2rem;
-  text-align: center;
-  font-family: var(--numeral-font);
-  font-size: 2.5rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--ivory, var(--foreground-color));
-}
 
 .RowIcon {
   position: relative;
@@ -253,15 +243,7 @@
   font-weight: 700;
 }
 
-.RowInitiative {
-  font-weight: 500;
-  color: var(--neon-dim);
-}
 
-.rowCurrent .RowInitiative {
-  color: var(--neon-cyan);
-  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
-}
 
 .RowSlot {
   background-color: transparent;
@@ -495,11 +477,6 @@
     gap: 0.75rem;
   }
 
-  .RowInitiative {
-    min-width: 1.5rem;
-    font-size: 1.25rem;
-    text-align: left;
-  }
 
   .RowIcon {
     width: 2.1rem;
@@ -768,5 +745,28 @@
     text-transform: uppercase;
     white-space: nowrap;
     padding: 0.55rem 0.7rem;
+  }
+}
+
+// Steps 3-8 share one number: players do them together, in any order.
+.Cleanup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.CleanupQuiet {
+  font-size: 0.8em;
+  white-space: normal;
+  color: var(--neon-dim);
+}
+
+@media only screen and (min-width: 68.76rem) {
+  .Step:has(.Cleanup) {
+    flex-grow: 2;
+    max-height: 7rem;
   }
 }
