@@ -94,7 +94,8 @@
   }
 
   // Beats `.Main > :nth-child(1)` from the page shell.
-  div.LeftColumn.LeftColumn { // neon-ok: outranks another module's rule on the same element
+  div.LeftColumn.LeftColumn {
+    // neon-ok: outranks another module's rule on the same element
     order: 2;
     flex: 0 0 40%;
     width: auto;
@@ -105,7 +106,8 @@
     min-height: calc(100dvh - 10.3rem);
   }
 
-  div.MainColumn.MainColumn { // neon-ok: outranks another module's rule on the same element
+  div.MainColumn.MainColumn {
+    // neon-ok: outranks another module's rule on the same element
     order: 1;
     flex: 1 1 0;
     padding-top: 0.6rem;
@@ -152,7 +154,7 @@
     }
 
     &.pickable:hover {
-      background: color-mix(in srgb, var(--neon-cyan) 5%, transparent);
+      @include neon.list-hover;
     }
 
     &.dim > :not(.TvCardRight) {

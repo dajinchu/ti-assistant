@@ -1,3 +1,4 @@
+@use "../../styles/neon";
 .Modal {
   position: fixed;
   left: 0;
@@ -50,7 +51,7 @@
 }
 
 .Modal .Button:hover {
-  background-color: var(--hovered-bg);
+  @include neon.hover-hatch;
 }
 
 .Modal .Button div {

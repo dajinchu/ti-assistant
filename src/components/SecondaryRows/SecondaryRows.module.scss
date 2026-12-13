@@ -29,7 +29,7 @@ button.Row > :first-child {
 }
 
 button.Row:not(:disabled):hover {
-  background-color: color-mix(in srgb, var(--neon-cyan) 6%, transparent);
+  @include neon.list-hover;
 }
 
 .Name {

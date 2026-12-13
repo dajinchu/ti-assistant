@@ -292,7 +292,7 @@ button.Row {
 
 button.Row:not(:disabled):hover,
 button.Row:focus-visible {
-  border-color: var(--neon-cyan);
+  @include neon.list-hover;
 }
 
 button.Row:not(:disabled):active {

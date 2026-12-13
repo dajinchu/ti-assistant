@@ -1,3 +1,4 @@
+@use "../../styles/neon";
 .hoverParent {
   position: relative;
 }
@@ -120,7 +121,7 @@
 }
 
 .factionSelect:hover {
-  background-color: var(--light-bg);
+  @include neon.hover-hatch;
 }
 
 .centerCircle {

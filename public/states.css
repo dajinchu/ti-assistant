@@ -16,7 +16,13 @@ button:focus-visible {
 }
 
 button:not(:disabled):hover {
-  background-color: var(--hovered-bg);
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
+      var(--beam),
+    transparent var(--beam) 5px
+  );
 }
 
 button:not(:disabled):active {
@@ -28,7 +34,13 @@ button.selected:not(:disabled):hover {
 }
 
 button.iconButton:not(:disabled):hover {
-  background-color: var(--light-bg);
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
+      var(--beam),
+    transparent var(--beam) 5px
+  );
 }
 
 button.iconButton:not(:disabled):active {
@@ -44,7 +56,13 @@ a.primary:hover {
 
 button.outline:not(:disabled):hover,
 a.outline:hover {
-  background-color: var(--hovered-bg);
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
+      var(--beam),
+    transparent var(--beam) 5px
+  );
 }
 
 button.outline:not(:disabled):active {
@@ -56,7 +74,13 @@ input[type="textbox"]:focus-visible {
 }
 
 button:not(:disabled):hover {
-  background-color: var(--hovered-bg);
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
+      var(--beam),
+    transparent var(--beam) 5px
+  );
   border-color: var(--wc, var(--neon-cyan));
 }
 
@@ -77,18 +101,36 @@ button.selected:not(:disabled):hover {
 }
 
 button.iconButton:not(:disabled):hover {
-  background-color: var(--hovered-bg);
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
+      var(--beam),
+    transparent var(--beam) 5px
+  );
 }
 
 button.primary:not(:disabled):hover,
 a.primary:hover {
-  background-color: rgba(63, 230, 214, 0.08);
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
+      var(--beam),
+    transparent var(--beam) 5px
+  );
   filter: none;
 }
 
 button.outline:not(:disabled):hover,
 a.outline:hover {
-  background-color: var(--hovered-bg);
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
+      var(--beam),
+    transparent var(--beam) 5px
+  );
 }
 
 input[type="textbox"]:focus-visible,

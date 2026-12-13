@@ -40,7 +40,7 @@
 }
 
 .ToggleContainer:hover {
-  background-color: var(--dark-hover-bg);
+  @include neon.hover-hatch;
 }
 
 .ToggleContainer.disabled,

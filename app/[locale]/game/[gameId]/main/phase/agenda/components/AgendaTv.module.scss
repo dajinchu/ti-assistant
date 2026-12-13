@@ -389,7 +389,7 @@
   box-sizing: border-box;
 
   &:hover {
-    background-color: color-mix(in srgb, var(--neon-blue) 8%, transparent);
+    @include neon.hover-hatch;
   }
 
   &.current {

@@ -652,7 +652,7 @@ button.HeadResearch {
 }
 
 .InfoItem:hover {
-  background-color: color-mix(in srgb, var(--neon-cyan) 5%, transparent);
+  @include neon.hover-hatch;
 }
 
 .BlockHead {

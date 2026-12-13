@@ -474,7 +474,7 @@
 }
 
 .Pick:not(:disabled):hover {
-  border-color: var(--neon-cyan);
+  @include neon.list-hover;
 }
 
 .Icon {
@@ -502,7 +502,8 @@
   color: var(--neon-dim);
 }
 
-button.Info.Info { // neon-ok: outranks another module's rule on the same element
+button.Info.Info {
+  // neon-ok: outranks another module's rule on the same element
   top: 0.4rem;
   right: 0.4rem;
   width: 1.4rem;
@@ -519,7 +520,8 @@ button.Info.Info { // neon-ok: outranks another module's rule on the same elemen
   color: var(--neon-dim);
 }
 
-button.Info.Info:hover { // neon-ok: outranks another module's rule on the same element
+button.Info.Info:hover {
+  // neon-ok: outranks another module's rule on the same element
   border-color: var(--neon-cyan);
   color: var(--neon-cyan);
 }

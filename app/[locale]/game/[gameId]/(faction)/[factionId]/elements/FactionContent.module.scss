@@ -1,3 +1,4 @@
+@use "../../../../../../../src/styles/neon";
 .Content {
   display: flex;
   flex-direction: column;
@@ -37,7 +38,7 @@
 }
 
 .NavItem:not(:disabled):hover {
-  background-color: var(--panel-3);
+  @include neon.hover-hatch;
 }
 
 // Tabs switch instantly; no button press dip.

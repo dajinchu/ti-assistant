@@ -418,7 +418,7 @@ button.gVPButton[aria-expanded="true"] {
 @media (hover: hover) and (pointer: fine) {
   .scoreCell:not(.viewOnly):not(.scored):hover {
     border-color: var(--fb);
-    background-color: var(--panel-3);
+    @include neon.hover-hatch;
   }
 
   .scoreCell:not(.viewOnly):not(.scored):hover > :first-child {

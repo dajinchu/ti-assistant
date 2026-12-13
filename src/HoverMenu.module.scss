@@ -1,3 +1,4 @@
+@use "styles/neon";
 // Dropdown triggers read as ordinary buttons: filled, with the dark ledge
 // underneath. A non-default border colour (faction, tech type...) becomes a
 // coloured edge on the left instead of an outline.
@@ -27,7 +28,7 @@
 }
 
 .hoverLabel:hover {
-  background-color: var(--hovered-bg);
+  @include neon.hover-hatch;
 }
 
 .hoverLabel:active {
@@ -69,6 +70,6 @@
 }
 
 .hoverLabel:hover {
-  background-color: var(--hovered-bg);
+  @include neon.hover-hatch;
   border-color: color-mix(in srgb, var(--neon-cyan) 60%, var(--neon-line));
 }

@@ -437,7 +437,7 @@
 }
 
 .EndTurn:not(:disabled):hover {
-  background-color: var(--hovered-bg);
+  @include neon.hover-hatch;
 }
 
 .EndTurn.Skip {

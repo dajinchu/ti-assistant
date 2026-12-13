@@ -1,3 +1,4 @@
+@use "../styles/neon";
 .hoverMenu {
   background-color: var(--background-color);
   overflow: visible;
@@ -45,5 +46,5 @@
 }
 
 .oldFactionSelect:hover {
-  background-color: var(--hovered-bg);
+  @include neon.hover-hatch;
 }

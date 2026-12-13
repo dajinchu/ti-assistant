@@ -129,7 +129,7 @@ a.Resume {
 }
 
 a.Resume:hover {
-  background-color: var(--panel-3);
+  @include neon.hover-hatch;
 }
 
 .ResumeText {

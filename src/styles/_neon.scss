@@ -51,6 +51,53 @@
   );
 }
 
+// Hover on a control or row: the beam sweeps faint vertical lines in the
+// element's hue instead of a tint fill.
+@mixin hover-hatch($c: var(--wc, var(--neon-cyan))) {
+  @include raster($c, 22%);
+}
+
+// Four corner brackets drawn on the element's own background (no
+// pseudo-element), over the corners of its border. Used to mark the row in
+// focus in a list.
+@mixin corners($c: var(--neon-cyan), $len: 0.6rem, $w: var(--beam)) {
+  background-image:
+    linear-gradient(#{$c}, #{$c}), linear-gradient(#{$c}, #{$c}),
+    linear-gradient(#{$c}, #{$c}), linear-gradient(#{$c}, #{$c}),
+    linear-gradient(#{$c}, #{$c}), linear-gradient(#{$c}, #{$c}),
+    linear-gradient(#{$c}, #{$c}), linear-gradient(#{$c}, #{$c});
+  background-size:
+    #{$len} #{$w},
+    #{$w} #{$len},
+    #{$len} #{$w},
+    #{$w} #{$len},
+    #{$len} #{$w},
+    #{$w} #{$len},
+    #{$len} #{$w},
+    #{$w} #{$len};
+  background-position:
+    left top,
+    left top,
+    right top,
+    right top,
+    left bottom,
+    left bottom,
+    right bottom,
+    right bottom;
+  background-repeat: no-repeat;
+  background-origin: border-box;
+}
+
+// Hover on a row in a list of choices (picker sheets, pick lists): cyan
+// corner brackets and cyan type, no fill.
+@mixin list-hover($c: var(--neon-cyan)) {
+  background-color: transparent;
+  // The edge stays at rest so the brackets read as the highlight.
+  border-color: color-mix(in srgb, var(--wc, #{$c}) 22%, transparent);
+  color: $c;
+  @include corners($c, 0.85rem, var(--beam-heavy));
+}
+
 @mixin lit($c) {
   color: $c;
   border: 1px solid $c;

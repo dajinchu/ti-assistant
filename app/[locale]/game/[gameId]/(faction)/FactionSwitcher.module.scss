@@ -1,3 +1,4 @@
+@use "../../../../../src/styles/neon";
 .Switcher {
   position: relative;
   min-width: 0;
@@ -22,7 +23,7 @@ button.Trigger {
 
 button.Trigger:not(:disabled):hover,
 button.Trigger[aria-expanded="true"] {
-  background-color: var(--panel-2);
+  @include neon.hover-hatch;
 }
 
 .Name {
