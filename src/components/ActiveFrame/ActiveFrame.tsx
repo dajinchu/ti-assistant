@@ -27,6 +27,7 @@ export default function ActiveFrame({
   subTime,
   children,
   compact = false,
+  hideInfo = false,
   style,
 }: PropsWithChildren<{
   factionId: FactionId;
@@ -36,6 +37,8 @@ export default function ActiveFrame({
   subTime?: ReactNode;
   // Narrow variant for the left column: time moves under the name.
   compact?: boolean;
+  // No faction-sheet button (strategy phase).
+  hideInfo?: boolean;
   style?: CSSProperties;
 }>) {
   const colors = useFactionColors(factionId);
@@ -70,9 +73,11 @@ export default function ActiveFrame({
           <div className={styles.Who}>
             <div className={styles.Name} style={{ fontSize: `${nameSize}rem` }}>
               {names.name}
-              <span className={styles.Info}>
-                <FactionPanel factionId={factionId} options={options} />
-              </span>
+              {hideInfo ? null : (
+                <span className={styles.Info}>
+                  <FactionPanel factionId={factionId} options={options} />
+                </span>
+              )}
             </div>
             <div className={styles.Sub}>
               {names.playerName ? <span>{names.playerName}</span> : null}

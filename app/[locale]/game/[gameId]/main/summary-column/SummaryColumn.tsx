@@ -61,8 +61,7 @@ export default function SummaryColumn() {
 
   // During setup the starting-component cards are in speaker order and carry
   // the speaker token, so the column would only repeat them.
-  // Strategy phase: the card list already shows who holds what.
-  if (phase === "SETUP" || phase === "STRATEGY") {
+  if (phase === "SETUP") {
     return null;
   }
 
@@ -166,6 +165,7 @@ function FactionRowName({
   factionId: FactionId;
   options: Options;
 }) {
+  const phase = usePhase();
   return (
     <div className={styles.Name}>
       <FactionLabel
@@ -173,7 +173,10 @@ function FactionRowName({
         iconSize={22}
         className={styles.Label}
       />
-      <FactionPanel factionId={factionId} options={options} />
+      {/* Nothing to look up while picking strategy cards. */}
+      {phase === "STRATEGY" ? null : (
+        <FactionPanel factionId={factionId} options={options} />
+      )}
     </div>
   );
 }

@@ -555,6 +555,7 @@ function PickerFrame({
       <ActiveFrame
         factionId={activeFactionId}
         compact
+        hideInfo
         time={
           turnTime ? (
             <TimerDisplay

@@ -1,7 +1,6 @@
 // TV layout for the strategy phase (wide screens only; see the module's
 // media queries). Cards window on the left; picking window, pick order and the
 // advance button on the right. Same events as StrategyCardSelectList.
-import dynamic from "next/dynamic";
 import { CSSProperties, ReactNode } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
@@ -15,7 +14,6 @@ import TimerDisplay from "../../../../../../../src/components/TimerDisplay/Timer
 import { useDisplayedTurnTime } from "../../../../../../../src/components/TurnTimer/TurnTimer";
 import {
   useAgenda,
-  useOptions,
   useStrategyCards,
   useViewOnly,
 } from "../../../../../../../src/context/dataHooks";
@@ -38,14 +36,6 @@ import { sortStrategyCards } from "../../../../../../../src/util/strategyCards";
 import { phaseString } from "../../../../../../../src/util/strings";
 import styles from "./StrategyPhase.module.scss";
 import { LockGlyph } from "../../../../../../../src/LockedButton";
-
-const FactionPanel = dynamic(
-  () => import("../../../../../../../src/components/FactionPanel"),
-  {
-    loading: () => <div className="popupIcon">&#x24D8;</div>,
-    ssr: false,
-  },
-);
 
 function wc(color: string) {
   return { "--wc": color } as CSSProperties;
@@ -78,15 +68,6 @@ function NameTag({
       {names.playerName ? (
         <span className={styles.NameTagFaction}>{names.shortName}</span>
       ) : null}
-    </span>
-  );
-}
-
-function FactionInfo({ factionId }: { factionId: FactionId }) {
-  const options = useOptions();
-  return (
-    <span className={styles.Info}>
-      <FactionPanel factionId={factionId} options={options} />
     </span>
   );
 }
@@ -251,7 +232,6 @@ export function TvPickingWindow() {
             <div className={styles.TvPickingWho}>
               <span className={styles.TvPickingName}>
                 <NameTag factionId={activeFactionId} iconSize={0} size="lg" />
-                <FactionInfo factionId={activeFactionId} />
               </span>
               <span className={styles.TvPickCount}>
                 <FormattedMessage
@@ -334,7 +314,6 @@ function PickOrderRow({
         {(index + 1).toString().padStart(2, "0")}
       </span>
       <NameTag factionId={factionId} iconSize={30} />
-      <FactionInfo factionId={factionId} />
       {speaker === factionId ? <SpeakerToken height={20} /> : null}
       <span className={styles.PickRight}>
         {cards.map((card) => (
