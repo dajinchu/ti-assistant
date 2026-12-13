@@ -748,6 +748,11 @@
   }
 }
 
+// Lets long step text wrap instead of widening the column.
+.Step {
+  max-width: 100%;
+}
+
 // Steps 3-8 share one number: players do them together, in any order.
 .Cleanup {
   display: flex;
