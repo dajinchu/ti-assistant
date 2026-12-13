@@ -35,7 +35,6 @@ button.Step {
   -webkit-tap-highlight-color: transparent;
 }
 
-button.Step:hover:not(:disabled),
 button.Step:focus-visible:not(:disabled) {
   color: var(--foreground-color);
   border-color: var(--foreground-color);
@@ -46,22 +45,33 @@ button.Step:disabled {
   cursor: default;
 }
 
-// Neon: square beam-edged cells, quieter than the scoring buttons.
+// Neon: a manual override, so it whispers. VPs come from what was scored;
+// this is the escape hatch for when the accounting is wrong. No frames, dim
+// glyphs, and a touch area bigger than what's drawn.
 .VPAdjust button,
 button.Step.Step { // neon-ok: outranks another module's rule on the same element
+  position: relative;
+  width: 1.25rem;
+  height: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 0;
   border-radius: 0;
-  border-color: color-mix(
-    in srgb,
-    var(--wc, var(--neon-cyan)) 50%,
-    transparent
-  );
+  color: color-mix(in srgb, var(--muted-text) 70%, transparent);
 }
 
-// Phone: roomier correction steps (the TV keeps the small ones).
-@media (max-width: 68.75rem) {
-  button.Step.Step { // neon-ok: outranks the shared Step rule above
-    width: 2.5rem;
-    height: 2.25rem;
-    font-size: 1.125rem;
+button.Step.Step::after { // neon-ok: outranks the shared Step rule above
+  content: "";
+  position: absolute;
+  inset: -0.625rem -0.25rem;
+}
+
+@media (hover: hover) {
+  button.Step.Step:hover:not(:disabled) { // neon-ok: outranks the shared Step rule above
+    color: var(--foreground-color);
   }
+}
+
+button.Step.Step:disabled { // neon-ok: outranks the shared Step rule above
+  opacity: 0.25;
 }

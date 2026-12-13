@@ -10,7 +10,6 @@ import {
   useScoredFactionVPs,
 } from "../../../../../../../src/context/gameDataHooks";
 import { VPNumeral } from "../../../../../../../src/FactionSummary";
-import VPAdjust from "../../../../../../../src/components/VPAdjust/VPAdjust";
 import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import {
   useObjectiveRevealOrder,
@@ -151,12 +150,12 @@ function VPRow({ factionId }: { factionId: FactionId }) {
       <Emblem factionId={factionId} lit size={24} />
       <FactionLabel factionId={factionId} className={styles.VPName} />
       <VPNumeral value={manual + scored} size={28} />
-      <VPAdjust factionId={factionId} />
     </div>
   );
 }
 
-// Everyone's victory points, with the manual correction control.
+// Everyone's victory points, derived from what they scored. The manual
+// correction lives on the main screen's Objectives page only.
 function VictoryPoints({ order }: { order: FactionId[] }) {
   return (
     <div className={styles.Stack} style={{ gap: "0.25rem" }}>

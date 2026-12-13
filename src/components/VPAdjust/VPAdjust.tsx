@@ -8,8 +8,9 @@ import { useDataUpdate } from "../../util/api/dataUpdate";
 import { Events } from "../../util/api/events";
 import styles from "./VPAdjust.module.scss";
 
-// Manual victory point correction for one faction. This is the only place the
-// app offers it: the Objectives page and the phone Objectives tab.
+// Manual victory point correction for one faction. VPs are derived from what
+// was scored; this is the quiet override, offered only on the main screen's
+// Objectives page (never on a player's phone).
 export default function VPAdjust({
   factionId,
   showLabel = false,

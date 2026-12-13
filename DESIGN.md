@@ -331,6 +331,11 @@ player's control in the cell.
 - **One tap, no confirms.** Undo exists. Only Advance Phase is guarded (the lock).
 - Respect existing wrap behaviour on narrow screens, e.g. the action picker's
   mode tabs wrap on phone.
+- **Derived first, override quietly.** Totals such as VPs come from their
+  sources (scored objectives, cards, etc.). The app is an accounting aid, so a
+  manual override must exist, but it is subtle: no frames, dim glyphs, tucked
+  behind a tap. The VP override lives only on the main screen's Objectives
+  page, never on a player's phone.
 
 ## 10. Implementation toolkit
 
