@@ -805,3 +805,9 @@ button.HeadResearch,
 .Tag {
   font-size: 0.66rem;
 }
+
+// Factions tab: techs read in their tech colour, like everywhere else.
+.InfoItem.tinted .DetailMain {
+  color: var(--edge);
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--edge) 60%, transparent);
+}

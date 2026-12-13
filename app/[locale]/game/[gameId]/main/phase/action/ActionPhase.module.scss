@@ -435,3 +435,35 @@ button.SecCell.skipped {
   border-bottom: 0.3rem solid transparent; // neon-ok: triangle glyph
   filter: url(#phosphor);
 }
+
+// Phone: your strategy card is its own row, framed in the card's colour with
+// the number large, so it reads as the card rather than a cramped third tab.
+// Tactical and Component share the row below.
+@media only screen and (max-width: 44rem) {
+  :global([data-ctx="modes"]) .ActionPicker {
+    flex-wrap: wrap;
+  }
+
+  :global([data-ctx="modes"]) .ActionPicker > label:has(.CardChip) {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    padding-inline: 0.875rem;
+    font-size: 0.875rem;
+    letter-spacing: 0.12em;
+    color: var(--foreground-color);
+    border-color: color-mix(in srgb, var(--scc) 60%, transparent);
+  }
+
+  :global([data-ctx="modes"]) .ActionPicker > label:has(.CardChip):has(input:checked) {
+    @include neon.selected(var(--scc));
+  }
+
+  :global([data-ctx="modes"]) .ActionPicker > label:has(.CardChip) .CardChip {
+    gap: 0.75rem;
+  }
+
+  :global([data-ctx="modes"]) .ActionPicker > label:has(.CardChip) .CardChip > :first-child {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+}

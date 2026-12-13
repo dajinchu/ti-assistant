@@ -221,7 +221,7 @@ export function TacticalAction({
     />
   );
   const frontierExploration = (
-    <FrontierExploration factionId={activeFactionId} />
+    <FrontierExploration factionId={activeFactionId} collapsible={!!rows} />
   );
   const martyr = <BecomeAMartyr conqueredPlanets={conqueredPlanets} />;
 

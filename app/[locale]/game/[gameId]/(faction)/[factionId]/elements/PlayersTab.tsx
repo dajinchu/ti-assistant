@@ -417,7 +417,7 @@ function InfoItem({
   }
   return (
     <div
-      className={`${styles.InfoItem} ${dim ? styles.dimmed : ""}`}
+      className={`${styles.InfoItem} ${dim ? styles.dimmed : ""} ${edge ? styles.tinted : ""}`}
       style={edge ? ({ "--edge": edge } as CSSProperties) : undefined}
       role="button"
       tabIndex={0}

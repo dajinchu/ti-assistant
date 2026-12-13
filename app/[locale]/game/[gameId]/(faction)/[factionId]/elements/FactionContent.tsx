@@ -184,9 +184,9 @@ export default function FactionContent({
           icon={<PlayersIcon />}
         >
           <FormattedMessage
-            id="neonNavOther"
-            description="Phone tab bar: label for the tab with every faction and other game info."
-            defaultMessage="Other"
+            id="d3OfLj"
+            description="Label for the tab that shows each faction in the game."
+            defaultMessage="Factions"
           />
         </NavItem>
       </nav>

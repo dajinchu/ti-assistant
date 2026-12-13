@@ -169,7 +169,12 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
             fontSize={chipFont}
             toggleFn={() => toggleAction(card.id)}
             disabled={viewOnly}
-            style={cardSpan}
+            style={
+              {
+                ...cardSpan,
+                "--scc": `var(--sc-${strategyCardNumber(card)})`,
+              } as CSSProperties
+            }
           >
             <span className={styles.CardChip}>
               <StrategyCardNumber number={strategyCardNumber(card)} />

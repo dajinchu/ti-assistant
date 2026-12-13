@@ -225,10 +225,41 @@ button.Strip:not(:disabled):active {
   @include neon.selected(var(--neon-orange));
 }
 
+// Your turn: framed in your faction colour, breathing like the TV's ambient
+// glow for the active player.
 .turn,
 .turn:not(:disabled):hover {
-  --fc: var(--neon-cyan);
-  @include neon.selected;
+  --fc: var(--pc, var(--neon-cyan));
+  @include neon.selected(var(--pc, var(--neon-cyan)));
+  position: relative;
+}
+
+.turn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    0 0 1rem 0.125rem color-mix(in srgb, var(--pc, var(--neon-cyan)) 55%, transparent),
+    inset 0 0 1rem color-mix(in srgb, var(--pc, var(--neon-cyan)) 35%, transparent);
+  animation: turnBreathe 4.5s ease-in-out infinite;
+}
+
+@keyframes turnBreathe {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn::after {
+    animation: none;
+    opacity: 0.6;
+  }
 }
 
 // ===== Neon: your turn's End Turn / Take Another Action tiles =====

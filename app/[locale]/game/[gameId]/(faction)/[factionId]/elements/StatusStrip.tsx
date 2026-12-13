@@ -330,6 +330,7 @@ export default function StatusStrip({
         <button
           data-strip={state.kind}
           className={`${styles.Strip} ${styles.turn}`}
+          style={{ "--pc": colors.color } as CSSProperties}
           onClick={goToTurn}
         >
           <FactionIcon factionId={factionId} size={28} />
