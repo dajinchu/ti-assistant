@@ -10,7 +10,9 @@ import IconDiv from "../../../../../../../src/components/LabeledDiv/IconDiv";
 import PhaseFrame from "../../../../../../../src/components/PhaseFrame/PhaseFrame";
 import LabeledDiv from "../../../../../../../src/components/LabeledDiv/LabeledDiv";
 import ObjectiveCard from "../../../../../../../src/components/ObjectiveRow/ObjectiveCard";
-import ObjectiveSelectHoverMenu from "../../../../../../../src/components/ObjectiveSelectHoverMenu/ObjectiveSelectHoverMenu";
+import ObjectiveSelectHoverMenu, {
+  sortObjectivesByName,
+} from "../../../../../../../src/components/ObjectiveSelectHoverMenu/ObjectiveSelectHoverMenu";
 import { Selector } from "../../../../../../../src/components/Selector/Selector";
 import VPTrack from "../../../../../../../src/components/VPTrack/VPTrack";
 import TechResearchSection from "../../../../../../../src/components/TechResearchSection/TechResearchSection";
@@ -38,7 +40,6 @@ import {
 import { useObjectives } from "../../../../../../../src/context/objectiveDataHooks";
 import {
   useAgendaUnlocked,
-  useRound,
   useSpeaker,
   useTyrant,
 } from "../../../../../../../src/context/stateDataHooks";
@@ -895,6 +896,9 @@ function NextStepButton({ onClick }: { onClick: () => void }) {
 
 type StatusView = "score" | "reveal" | "cleanup";
 
+// Public objectives dealt to the stage I deck at setup.
+const STAGE_ONE_DECK_SIZE = 5;
+
 export function statusPhaseComplete(currentTurn: ActionLog) {
   const revealedObjectives = currentTurn.filter(
     (logEntry) => logEntry.data.action === "REVEAL_OBJECTIVE",
@@ -928,7 +932,6 @@ export default function StatusPhase() {
   const agendaUnlocked = useAgendaUnlocked();
   const initiativeOrderedFactionIds =
     useCompleteOrderedFactionIds("INITIATIVE");
-  const round = useRound();
   const speaker = useSpeaker();
   const tyrant = useTyrant();
   const viewOnly = useViewOnly();
@@ -1264,21 +1267,62 @@ export default function StatusPhase() {
   const isDone = (v: StatusView) =>
     viewOrder.indexOf(v) < viewOrder.indexOf(view);
 
-  const stageObjectives = (stage: "STAGE ONE" | "STAGE TWO") =>
-    Object.values(objectives).filter(
-      (objective) => objective.type === stage && !objective.selected,
-    );
-  const stageLabel = (stage: "STAGE ONE" | "STAGE TWO") => (
+  // Rules: the speaker reveals a stage II only once all five stage I
+  // objectives are faceup. Anything unusual is done from the objectives page.
+  // The objective revealed this phase does not count, so the label holds.
+  const stageOneRevealed = Object.values(objectives).filter(
+    (objective) =>
+      objective.type === "STAGE ONE" &&
+      objective.selected &&
+      objective.id !== revealedObjective,
+  ).length;
+  const revealStage =
+    stageOneRevealed >= STAGE_ONE_DECK_SIZE ? "STAGE TWO" : "STAGE ONE";
+  const revealLabel = (
     <FormattedMessage
       id="lDBTCO"
       description="Instruction telling the speaker to reveal objectives."
       defaultMessage="Reveal {count, number} {type} {count, plural, one {objective} other {objectives}}"
-      values={{ count: 1, type: objectiveTypeString(stage, intl) }}
+      values={{
+        count: 1,
+        type: objectiveTypeString(revealStage, intl),
+      }}
     />
   );
-  // The usual stage for this round first; some groups reveal stage IIs early.
-  const stages: ("STAGE ONE" | "STAGE TWO")[] =
-    round > 3 ? ["STAGE TWO", "STAGE ONE"] : ["STAGE ONE", "STAGE TWO"];
+  const revealChoices = sortObjectivesByName(
+    Object.values(objectives).filter(
+      (objective) => objective.type === revealStage && !objective.selected,
+    ),
+  );
+  // TV: the reveal step has the whole window, so the choices are laid out
+  // in it rather than behind a menu.
+  const revealGrid = revealedObjective ? (
+    <div className={styles.RevealedLarge}>
+      <ObjectiveCard
+        objectiveId={revealedObjective}
+        removeObjective={() =>
+          dataUpdate(Events.HideObjectiveEvent(revealedObjective))
+        }
+      />
+    </div>
+  ) : (
+    <div className={styles.RevealGrid}>
+      {revealChoices.map((objective) => (
+        <button
+          key={objective.id}
+          type="button"
+          className={styles.RevealChoice}
+          disabled={viewOnly}
+          onClick={() => dataUpdate(Events.RevealObjectiveEvent(objective.id))}
+        >
+          <span className={styles.RevealChoiceName}>{objective.name}</span>
+          <span className={styles.RevealChoiceText}>
+            {objective.description}
+          </span>
+        </button>
+      ))}
+    </div>
+  );
   const revealPickers = revealedObjective ? (
     <ObjectiveCard
       objectiveId={revealedObjective}
@@ -1288,34 +1332,21 @@ export default function StatusPhase() {
     />
   ) : (
     <div className={styles.RevealPickers}>
-      {stages.map((stage) => (
-        <ObjectiveSelectHoverMenu
-          key={stage}
-          action={(objectiveId) =>
-            dataUpdate(Events.RevealObjectiveEvent(objectiveId))
-          }
-          label={stageLabel(stage)}
-          objectives={stageObjectives(stage)}
-        />
-      ))}
+      <ObjectiveSelectHoverMenu
+        action={(objectiveId) =>
+          dataUpdate(Events.RevealObjectiveEvent(objectiveId))
+        }
+        label={revealLabel}
+        objectives={revealChoices}
+      />
     </div>
   );
 
-  const revealLabel = (
-    <FormattedMessage
-      id="lDBTCO"
-      description="Instruction telling the speaker to reveal objectives."
-      defaultMessage="Reveal {count, number} {type} {count, plural, one {objective} other {objectives}}"
-      values={{
-        count: 1,
-        type:
-          round > 3
-            ? objectiveTypeString("STAGE TWO", intl)
-            : objectiveTypeString("STAGE ONE", intl),
-      }}
-    />
-  );
-
+  // Reaching steps 3-8 means the group is done with scoring and revealing,
+  // unless a faction still has an end-of-phase ability to resolve.
+  const advanceUnlocked =
+    statusPhaseComplete(currentTurn) ||
+    (view === "cleanup" && !hasEndOfStatusPhaseAbilities());
   const cleanupLabel = (
     <span className={styles.SubSteps}>
       <SubStep num={3}>
@@ -1498,7 +1529,7 @@ export default function StatusPhase() {
           label={revealLabel}
           onSelect={() => setView("reveal")}
         >
-          <div className={`largeFont ${styles.narrowOnly}`}>
+          <div className={`largeFont ${styles.narrowOnly} ${styles.phoneOnly}`}>
             <Conditional appSection="OBJECTIVES" fallback={null}>
               <FactionCard factionId={speaker} style={{ fontSize: "1rem" }}>
                 {revealPickers}
@@ -1589,7 +1620,7 @@ export default function StatusPhase() {
         )}
         <div className={styles.EmbeddedObjectives}>
           <LockedButtons
-            unlocked={statusPhaseComplete(currentTurn)}
+            unlocked={advanceUnlocked}
             buttons={nextPhaseButtons}
             viewOnly={viewOnly}
           />
@@ -1631,10 +1662,15 @@ export default function StatusPhase() {
                     <span className={styles.RevealText}>{revealLabel}</span>
                   }
                 >
-                  <span className={styles.RevealScreenSpeaker} title={speaker}>
-                    <FactionComponents.Icon factionId={speaker} size="100%" />
-                  </span>
-                  {revealPickers}
+                  {revealedObjective ? (
+                    <span
+                      className={styles.RevealScreenSpeaker}
+                      title={speaker}
+                    >
+                      <FactionComponents.Icon factionId={speaker} size="100%" />
+                    </span>
+                  ) : null}
+                  {revealGrid}
                 </Conditional>
               </div>
             ) : (
@@ -1690,7 +1726,7 @@ export default function StatusPhase() {
             </span>
             <div className={styles.AdvanceBody}>
               <LockedButtons
-                unlocked={statusPhaseComplete(currentTurn)}
+                unlocked={advanceUnlocked}
                 buttons={nextPhaseButtons}
                 viewOnly={viewOnly}
               />

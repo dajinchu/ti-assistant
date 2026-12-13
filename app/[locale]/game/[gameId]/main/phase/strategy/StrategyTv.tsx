@@ -157,6 +157,18 @@ export function TvCardsWindow({
                 pick ? styles.pickable : ""
               }`}
               onClick={pick}
+              role={pick ? "button" : undefined}
+              tabIndex={pick ? 0 : undefined}
+              onKeyDown={
+                pick
+                  ? (e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        pick();
+                      }
+                    }
+                  : undefined
+              }
             >
               <span className={styles.TvCardNumber}>
                 <StrategyCardMini
@@ -184,22 +196,7 @@ export function TvCardsWindow({
                   <NameTag factionId={card.faction} iconSize={36} />
                 ) : !activeFactionId ? null : checksAndBalances ? (
                   checksAndBalancesMenu(card.id)
-                ) : (
-                  <button
-                    className={styles.PickButton}
-                    disabled={!pick}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      pick?.();
-                    }}
-                  >
-                    <FormattedMessage
-                      id="neonPick"
-                      description="Button that assigns a strategy card to the player who is picking."
-                      defaultMessage="Pick"
-                    />
-                  </button>
-                )}
+                ) : null}
               </span>
             </div>
           );

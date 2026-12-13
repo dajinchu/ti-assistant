@@ -153,8 +153,10 @@
       cursor: pointer;
     }
 
-    &.pickable:hover {
+    &.pickable:hover,
+    &.pickable:focus-visible {
       @include neon.list-hover;
+      outline: none;
     }
 
     &.dim > :not(.TvCardRight) {
@@ -200,31 +202,6 @@
     align-items: center;
     gap: 0.75rem;
     min-width: 0;
-  }
-
-  .PickButton {
-    height: 2.2rem;
-    width: 6.25rem;
-    padding: 0;
-    justify-content: center;
-    text-align: center;
-    font-family: var(--tab-font);
-    font-weight: 700;
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--neon-cyan);
-    background: transparent;
-    border: 1px solid rgba(63, 230, 214, 0.5);
-    border-radius: 0;
-
-    &:hover:not(:disabled) {
-      @include neon.selected;
-    }
-
-    &:disabled {
-      opacity: 0.35;
-    }
   }
 
   // Emblem + player + faction

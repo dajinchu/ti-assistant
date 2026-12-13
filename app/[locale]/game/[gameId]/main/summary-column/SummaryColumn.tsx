@@ -61,7 +61,8 @@ export default function SummaryColumn() {
 
   // During setup the starting-component cards are in speaker order and carry
   // the speaker token, so the column would only repeat them.
-  if (phase === "SETUP") {
+  // Strategy phase: the card list already shows who holds what.
+  if (phase === "SETUP" || phase === "STRATEGY") {
     return null;
   }
 
