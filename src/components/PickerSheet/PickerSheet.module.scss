@@ -321,6 +321,15 @@ button.Trigger .Chevron {
   border-color: var(--neon-cyan);
 }
 
+// Phone: the Header sits at the sheet's padding edge, so the button's foot
+// lands on the content's top edge and the first row or search field is never
+// under it.
+@media only screen and (max-width: 68.75rem) {
+  button.Close {
+    top: -1.5rem;
+  }
+}
+
 // TV / wide screens: a window in the middle of the screen, not a bottom sheet.
 @media only screen and (min-width: 68.76rem) {
   .Overlay {

@@ -64,7 +64,7 @@
 
   .ActivePlayerColumn {
     padding-top: 0;
-    width: calc(100vw - 1.25rem);
+    width: 100%;
 
     height: calc(100dvh - 8.125rem);
   }
@@ -217,6 +217,11 @@
     flex-wrap: wrap;
     align-items: stretch;
     width: 100%;
+  }
+
+  .NextRow > button,
+  .EndTurnButton {
+    min-height: 2.75rem;
   }
 
   .NextRow > button {
@@ -387,7 +392,7 @@ button.SecCell.skipped {
 }
 
 :global([data-ctx="modes"]) .ActionPicker > label {
-  flex: 1 1 28%;
+  flex: 1 1 auto;
   min-width: 0;
   min-height: clamp(2.5rem, 6.2dvh, 3.25rem);
   justify-content: center;
@@ -395,7 +400,9 @@ button.SecCell.skipped {
   padding-inline: 0.25rem;
   overflow: hidden;
   font-family: var(--main-font);
-  letter-spacing: 0.02em;
+  // Sized so COMPONENT still fits a third with its ▶ marker.
+  font-size: min(0.8125rem, 3.25vw);
+  letter-spacing: 0;
 }
 
 // The chosen mode: a ▶ before the label, as on the tab bar.
@@ -416,7 +423,7 @@ button.SecCell.skipped {
   display: inline-block;
   width: 0;
   height: 0;
-  margin: 0 0.5rem 0 0;
+  margin: 0 0.3rem 0 0;
   border-left: 0.45rem solid currentColor; // neon-ok: triangle glyph
   border-top: 0.3rem solid transparent; // neon-ok: triangle glyph
   border-bottom: 0.3rem solid transparent; // neon-ok: triangle glyph

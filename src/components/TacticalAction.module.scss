@@ -340,6 +340,17 @@
   min-height: 0;
 }
 
+// Phone: every button in an extra row is one height, picker triggers
+// included (the generic tile rule above zeroes their min-height).
+@media only screen and (max-width: 68.75rem) {
+  :global([data-ctx="tiles"]) .Rows > .Plain .RowBody button {
+    align-items: center;
+    justify-content: center;
+    min-height: 2.25rem;
+    padding: 0.2rem 0.75rem;
+  }
+}
+
 :global([data-ctx="tiles"]) .Rows > .Plain .RowBody > * {
   justify-content: flex-start;
 }

@@ -59,6 +59,8 @@ function capitalizeFirstLetter(string: string) {
 
 function ComponentDetails({ factionId }: { factionId: FactionId }) {
   const currentTurn = useCurrentTurn();
+  // On a phone what the component asks for runs the full width.
+  const phone = usePhonePicker();
 
   const defaultLabel = (
     <FormattedMessage
@@ -530,7 +532,7 @@ function ComponentDetails({ factionId }: { factionId: FactionId }) {
           /> */}
           <div
             className="flexColumn"
-            style={{ alignItems: "flex-start", width: "100%" }}
+            style={{ alignItems: phone ? "stretch" : "flex-start", width: "100%" }}
           >
             {innerContent}
           </div>
@@ -555,7 +557,7 @@ function ComponentDetails({ factionId }: { factionId: FactionId }) {
       ) : null}
       <div
         className="flexColumn"
-        style={{ alignItems: "flex-start", width: "100%" }}
+        style={{ alignItems: phone ? "stretch" : "flex-start", width: "100%" }}
       >
         {innerContent}
       </div>
@@ -823,7 +825,11 @@ export function ComponentAction({
       />
       <div
         className="flexColumn"
-        style={{ width: "100%", alignItems: "flex-start", gap: rem(8) }}
+        style={{
+          width: "100%",
+          alignItems: phone ? "stretch" : "flex-start",
+          gap: rem(8),
+        }}
       >
         {component.id === "Ssruu" ? (
           <div className="flexRow" style={{ paddingLeft: rem(16) }}>

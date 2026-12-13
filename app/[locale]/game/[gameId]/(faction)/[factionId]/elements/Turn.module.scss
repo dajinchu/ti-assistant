@@ -92,6 +92,33 @@
   letter-spacing: 0.04em;
 }
 
+// Phone: the turn banner is always the compact one-row window (clock left,
+// game total right), so the modes and steps below keep their room.
+@media only screen and (max-width: 44rem) {
+  .Banner:not(.Pick) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.125rem;
+    padding: 0.875rem 1.25rem 0.625rem;
+  }
+
+  .Banner:not(.Pick) .Big {
+    font-size: clamp(2.5rem, 6.5dvh, 3.5rem);
+  }
+
+  .Banner:not(.Pick) .Total {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.15rem;
+    font-size: 0.7rem;
+  }
+
+  .Banner:not(.Pick) .Total > span[aria-hidden] {
+    display: none;
+  }
+}
+
 .Total {
   display: flex;
   flex-direction: row;
@@ -164,9 +191,10 @@
 .Steps {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  width: 95%;
-  align-self: center;
+  align-items: stretch;
+  width: 100%;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
 }
 
 // Tactical: big framed tiles, two to a row. The shared tactical list's rows

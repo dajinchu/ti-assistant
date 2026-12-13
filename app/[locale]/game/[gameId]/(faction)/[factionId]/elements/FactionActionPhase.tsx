@@ -50,7 +50,12 @@ export default function FactionActionPhase({
             <WaitingCard activeFactionId={activeFactionId} />
             {/* The round's order fills the wait; during a strategy card the
                 secondary's own table already lists everyone. */}
-            {prompt ?? <InitiativeList activeFactionId={activeFactionId} />}
+            {prompt ?? (
+              <InitiativeList
+                activeFactionId={activeFactionId}
+                showTime={false}
+              />
+            )}
           </>
         )}
       </>

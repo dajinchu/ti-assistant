@@ -135,5 +135,9 @@ export default function GainRelic({
     );
   }
 
-  return <div style={{ width: "fit-content" }}>{innerContent}</div>;
+  return (
+    <div data-part="field" style={{ width: "fit-content" }}>
+      {innerContent}
+    </div>
+  );
 }

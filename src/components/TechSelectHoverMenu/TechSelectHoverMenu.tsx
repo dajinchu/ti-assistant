@@ -25,6 +25,8 @@ import UnitIcon from "../Units/Icons";
 import TechPrereqDots from "./TechPrereqDots";
 import styles from "./TechSelectHoverMenu.module.scss";
 import TechIcon from "../TechIcon/TechIcon";
+import { usePhonePicker } from "../PickerSheet/PickerSheet";
+import PhoneTechPicker from "../TechResearchSection/PhoneTechPicker";
 
 interface InnerTechSelectHoverMenuProps {
   factionId: FactionId;
@@ -131,7 +133,17 @@ interface TechSelectHoverMenuProps {
   selectTech: (tech: Tech) => void;
 }
 
-export default function TechSelectHoverMenu({
+// On a phone the hover menu becomes the slide-up tech sheet.
+export default function TechSelectHoverMenu(props: TechSelectHoverMenuProps) {
+  const phone = usePhonePicker();
+  return phone ? (
+    <PhoneTechPicker {...props} />
+  ) : (
+    <HoverTechSelectMenu {...props} />
+  );
+}
+
+function HoverTechSelectMenu({
   factionId,
   ignorePrereqs = false,
   techs,

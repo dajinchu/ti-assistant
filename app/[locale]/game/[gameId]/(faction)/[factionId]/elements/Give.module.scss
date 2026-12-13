@@ -383,6 +383,11 @@ button.EditButton:not(:disabled):hover {
   margin-top: 0;
 }
 
+// Steps stack with their own gap; the Give strip adds none of its own.
+:global([data-ctx="steps"]) > .NotesLine {
+  margin-top: 0;
+}
+
 // Short screens: a slimmer Give line in a turn step.
 @media (max-height: 760px) {
   :global([data-ctx="steps"]) .NotesLine button.NoteChip {
