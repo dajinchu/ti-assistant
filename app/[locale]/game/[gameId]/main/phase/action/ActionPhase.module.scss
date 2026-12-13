@@ -385,24 +385,26 @@ button.SecCell.skipped {
 :global([data-ctx="modes"]) .ActionPicker {
   display: flex;
   flex-direction: row;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.5rem;
   width: 100%;
   max-width: 100%;
 }
 
 :global([data-ctx="modes"]) .ActionPicker > label {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-width: 0;
-  min-height: clamp(2.5rem, 6.2dvh, 3.25rem);
+  min-height: clamp(2.5rem, 5.5dvh, 2.75rem);
   justify-content: center;
   gap: 0.3rem;
   padding-inline: 0.25rem;
   overflow: hidden;
   font-family: var(--main-font);
   // Sized so COMPONENT still fits a third with its ▶ marker.
-  font-size: min(0.8125rem, 3.25vw);
+  font-size: min(0.75rem, 3.05vw);
   letter-spacing: 0;
+  gap: 0.25rem;
+  padding-inline: 0.125rem;
 }
 
 // The chosen mode: a ▶ before the label, as on the tab bar.
@@ -413,9 +415,13 @@ button.SecCell.skipped {
 
 // Long card names (Construction, Leadership) shrink to fit a third.
 :global([data-ctx="modes"]) .ActionPicker > label:has(.CardChip) {
-  font-size: min(0.9375rem, 3.05vw);
+  font-size: min(0.6875rem, 2.85vw);
   letter-spacing: 0;
-  flex-basis: 36%;
+}
+
+// No room for the ▶ beside a badge and a long name: the lit frame marks it.
+:global([data-ctx="modes"]) .ActionPicker > label:has(.CardChip):has(input:checked) > input {
+  display: none;
 }
 
 :global([data-ctx="modes"]) .ActionPicker > label:has(input:checked) > input {

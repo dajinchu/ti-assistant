@@ -241,27 +241,27 @@ button.Strip:not(:disabled):active {
   }
 
   .DockActions {
-    padding: 0.75rem 1rem 0.5rem;
+    padding: 0.5rem 1rem;
   }
 
   .DockActions [data-part="next-row"] {
     flex-direction: row-reverse;
     flex-wrap: nowrap;
     align-items: stretch;
-    gap: 0.875rem !important; // neon-ok: beats an inline style
+    gap: 0.625rem !important; // neon-ok: beats an inline style
   }
 
   .DockActions [data-part="next-row"] > button {
-    min-height: clamp(4rem, 11dvh, 5.5rem);
-    white-space: normal;
+    min-height: 0;
+    height: 3.25rem;
+    white-space: nowrap;
     line-height: 1.1;
   }
 
   .DockActions [data-part="next-row"] > button:first-child {
-    flex: 2.3 1 0;
-    font-size: 1.875rem !important; // neon-ok: beats an inline style
+    flex: 1 1 0;
+    font-size: 1.5rem !important; // neon-ok: beats an inline style
     letter-spacing: 0.1em;
-    white-space: nowrap;
     @include neon.frame(var(--neon-cyan));
     --frame-beam: var(--beam-heavy);
     font-weight: 700;
@@ -273,11 +273,15 @@ button.Strip:not(:disabled):active {
   }
 
   .DockActions [data-part="next-row"] > button:not(:first-child) {
-    flex: 1 1 0;
-    font-size: 0.875rem !important; // neon-ok: beats an inline style
+    flex: 1.2 1 0;
+    min-width: 0;
+    white-space: normal;
+    text-wrap: balance;
+    font-size: min(0.6875rem, 2.9vw) !important; // neon-ok: beats an inline style
+    letter-spacing: 0.04em;
     font-weight: 700;
     text-transform: uppercase;
-    padding-inline: 0.375rem !important; // neon-ok: beats an inline style
+    padding-inline: 0.25rem !important; // neon-ok: beats an inline style
     @include neon.frame(var(--hue-frame));
     color: var(--neon-ink);
   }
@@ -285,7 +289,8 @@ button.Strip:not(:disabled):active {
   // Skip Turn (before an action is picked) keeps the outline look, full width.
   .DockActions button[data-part="end-turn"]:global(.outline) {
     width: 100%;
-    min-height: 3rem;
+    min-height: 0;
+    height: 3.25rem;
   }
 }
 

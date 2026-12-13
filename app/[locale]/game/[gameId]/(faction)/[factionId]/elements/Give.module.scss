@@ -327,6 +327,28 @@ button.NoteChip.NoteChip > :last-child { // neon-ok: outranks another module's r
   filter: url(#phosphor);
 }
 
+@media only screen and (max-width: 44rem) {
+  // Give strip: label plus chips on one row, chips one height, sized to their
+  // text so "Support for the Throne" stays on one line.
+  .NotesLine .NotesRow {
+    align-items: stretch;
+    gap: 0.375rem;
+  }
+
+  .NotesLine .NotesRow > .NotesLabel {
+    align-items: center;
+  }
+
+  .NotesLine button.NoteChip.NoteChip { // neon-ok: outranks another module's rule on the same element
+    flex: 1 1 auto;
+    min-height: 2.25rem;
+    padding-inline: 0.25rem;
+    white-space: nowrap;
+    font-size: min(0.6875rem, 2.9vw);
+    letter-spacing: 0.02em;
+  }
+}
+
 // ===== Neon pass: other victory points =====
 .Row {
   background-color: transparent;
