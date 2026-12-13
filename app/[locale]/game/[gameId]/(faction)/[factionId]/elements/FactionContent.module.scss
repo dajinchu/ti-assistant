@@ -333,26 +333,66 @@
 // secondary, red for combat, gold for influence and scoring) and the Turn key
 // becomes a lit key. Both breathe together; opacity only, so it stays cheap.
 @media only screen and (max-width: 44rem) {
+  // One continuous beam with chamfered corners, drawn like a window frame
+  // (a clipped ring, so the diagonals are lit too). The chamfer roughly
+  // follows a phone's rounded screen corner without crossing the header.
   .Caution {
+    --k: 2rem;
+    --b: var(--beam-heavy);
     position: fixed;
     inset: 0.125rem;
     z-index: 3000;
     pointer-events: none;
-    border: var(--beam-heavy) solid var(--alert);
-    box-shadow:
-      0 0 0.5rem var(--alert),
-      inset 0 0 1.25rem color-mix(in srgb, var(--alert) 55%, transparent);
-    clip-path: polygon(
-      0.875rem 0,
-      calc(100% - 0.875rem) 0,
-      100% 0.875rem,
-      100% calc(100% - 0.875rem),
-      calc(100% - 0.875rem) 100%,
-      0.875rem 100%,
-      0 calc(100% - 0.875rem),
-      0 0.875rem
-    );
     animation: caution 4.5s ease-in-out infinite;
+  }
+
+  .Caution::before,
+  .Caution::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  // The beam.
+  .Caution::before {
+    background-color: var(--alert);
+    clip-path: polygon(
+      evenodd,
+      var(--k) 0,
+      calc(100% - var(--k)) 0,
+      100% var(--k),
+      100% calc(100% - var(--k)),
+      calc(100% - var(--k)) 100%,
+      var(--k) 100%,
+      0 calc(100% - var(--k)),
+      0 var(--k),
+      var(--k) 0,
+      calc(var(--k) + var(--b) * 0.4) var(--b),
+      var(--b) calc(var(--k) + var(--b) * 0.4),
+      var(--b) calc(100% - var(--k) - var(--b) * 0.4),
+      calc(var(--k) + var(--b) * 0.4) calc(100% - var(--b)),
+      calc(100% - var(--k) - var(--b) * 0.4) calc(100% - var(--b)),
+      calc(100% - var(--b)) calc(100% - var(--k) - var(--b) * 0.4),
+      calc(100% - var(--b)) calc(var(--k) + var(--b) * 0.4),
+      calc(100% - var(--k) - var(--b) * 0.4) var(--b),
+      calc(var(--k) + var(--b) * 0.4) var(--b)
+    );
+  }
+
+  // Its glow, falling inward, cut to the same outline.
+  .Caution::after {
+    box-shadow: inset 0 0 1.25rem
+      color-mix(in srgb, var(--alert) 55%, transparent);
+    clip-path: polygon(
+      var(--k) 0,
+      calc(100% - var(--k)) 0,
+      100% var(--k),
+      100% calc(100% - var(--k)),
+      calc(100% - var(--k)) 100%,
+      var(--k) 100%,
+      0 calc(100% - var(--k)),
+      0 var(--k)
+    );
   }
 
   .NavItem.lit,
