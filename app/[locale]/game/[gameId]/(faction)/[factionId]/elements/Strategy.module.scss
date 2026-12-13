@@ -130,7 +130,7 @@ button.Choice.on:not(:disabled):hover {
   position: relative;
   width: 100%;
   box-sizing: border-box;
-  margin-top: 1.25rem;
+  margin-top: 1.125rem;
   padding: 1.125rem 0.75rem 0.625rem;
 }
 
@@ -146,7 +146,8 @@ button.Choice.on:not(:disabled):hover {
 
 .PickWindow > div > button,
 .PickWindow > div > div {
-  min-height: clamp(2.25rem, 5.6dvh, 3rem);
+  height: clamp(2.25rem, 6dvh, 3rem); // beats the shared 3rem row
+  min-height: 0;
   border: 0 !important; // neon-ok: beats an inline style
   border-bottom: 1px solid var(--neon-line) !important; // neon-ok: beats an inline style
   border-radius: 0 !important; // neon-ok: beats an inline style
@@ -172,9 +173,14 @@ button.Choice.on:not(:disabled):hover {
     color-mix(in srgb, var(--neon-cyan) 50%, transparent) !important; // neon-ok: beats an inline style
 }
 
-// A row already taken: dimmed.
+// A row already taken: secondary but readable (muted type, no extra fade).
 .PickWindow > div > button:disabled {
-  opacity: 0.55;
+  opacity: 1;
+  color: var(--muted-text);
+}
+
+.PickWindow > div > button:disabled > div:nth-child(2) {
+  color: var(--muted-text) !important; // neon-ok: beats an inline style
 }
 
 // ===== Neon: primary Done =====

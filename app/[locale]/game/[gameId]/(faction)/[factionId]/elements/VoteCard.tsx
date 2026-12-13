@@ -436,25 +436,23 @@ export function VoteCard({
     return (
       <NeonWindow compact label={label} color="var(--neon-cyan)">
         <div className={styles.Cast}>
-          <span className={styles.CastText}>
-            {abstained ? (
+          {abstained ? (
+            <span className={styles.CastOutcome}>
               <FormattedMessage
                 id="uCcpFD"
                 description="Shows the viewing player abstained from the agenda vote."
                 defaultMessage="You abstained"
               />
-            ) : (
-              <FormattedMessage
-                id="xpaaYT"
-                description="Shows how many votes the viewing player cast, and for which outcome."
-                defaultMessage="You voted {votes} for {outcome}"
-                values={{
-                  votes: <strong className={styles.Num}>{cast}</strong>,
-                  outcome: <strong>{targetName}</strong>,
-                }}
-              />
-            )}
-          </span>
+            </span>
+          ) : (
+            <>
+              <span className={styles.CastOutcome}>{targetName}</span>
+              <span className={styles.CastCount}>
+                <strong className={styles.Num}>{cast}</strong>
+                <span className={styles.CastUnit}>{voteCountLabel}</span>
+              </span>
+            </>
+          )}
           <button
             className={styles.Undo}
             disabled={viewOnly}
