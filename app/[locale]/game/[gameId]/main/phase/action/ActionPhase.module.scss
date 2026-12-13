@@ -529,3 +529,10 @@ button.SecCell.skipped {
     color: var(--hue-act);
   }
 }
+
+// Inside the Action window the frame bounds the rows; no rules of its own.
+@media only screen and (max-width: 44rem) {
+  :global([data-ctx="modes"]) .ActionPicker:not(:has(input:checked)) {
+    border: 0;
+  }
+}

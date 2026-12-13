@@ -300,23 +300,15 @@ export function TurnReadout({ factionId }: { factionId: FactionId }) {
     case "waiting":
       track = state.queue;
       text = (
-        <FormattedMessage
-          id="neonNowUp"
-          description="Phone header status: which player is taking their turn now."
-          defaultMessage="Now {faction}"
-          values={{ faction: <ShortName factionId={state.queue[0]!} /> }}
-        />
+        // The filled dot says "now"; the name says who.
+        <ShortName factionId={state.queue[0]!} />
       );
       break;
     case "watching":
       track = [state.active];
       text = (
-        <FormattedMessage
-          id="neonNowUp"
-          description="Phone header status: which player is taking their turn now."
-          defaultMessage="Now {faction}"
-          values={{ faction: <ShortName factionId={state.active} /> }}
-        />
+        // The filled dot says "now"; the name says who.
+        <ShortName factionId={state.active} />
       );
       break;
     case "passed":
@@ -337,8 +329,9 @@ export function TurnReadout({ factionId }: { factionId: FactionId }) {
       data-strip={state.kind}
       style={alert ? ({ "--ac": alert } as CSSProperties) : undefined}
     >
-      {track ? <DotTrack queue={track} factionId={factionId} /> : null}
+      {/* Name first, so it sits beside its filled dot at the head of the track. */}
       <span className={styles.ReadoutText}>{text}</span>
+      {track ? <DotTrack queue={track} factionId={factionId} /> : null}
     </span>
   );
 }

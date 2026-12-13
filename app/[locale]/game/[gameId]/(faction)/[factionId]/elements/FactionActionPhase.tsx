@@ -1,3 +1,4 @@
+import { FormattedMessage } from "react-intl";
 import { useSelectedAction } from "../../../../../../../src/context/actionLogDataHooks";
 import { useActiveFactionId } from "../../../../../../../src/context/gameDataHooks";
 import CombatBanner from "./CombatBanner";
@@ -5,6 +6,7 @@ import GiveNotes from "./GiveNotes";
 import SecondaryPrompt, { isStrategyCardAction } from "./SecondaryPrompt";
 import StrategyPanels, { hasPhoneStrategyPanels } from "./StrategyPanels";
 import TurnBanner from "./TurnBanner";
+import NeonWindow from "./NeonWindow";
 import turn from "./Turn.module.scss";
 import InitiativeList from "./InitiativeList";
 import WaitingCard from "./WaitingCard";
@@ -70,9 +72,29 @@ export default function FactionActionPhase({
   return (
     <>
       <TurnBanner factionId={factionId} mine />
-      <div className={turn.Modes} data-ctx="modes">
-        <FactionActionButtons factionId={factionId} />
-      </div>
+      {selectedAction ? (
+        <div className={turn.Modes} data-ctx="modes">
+          <FactionActionButtons factionId={factionId} />
+        </div>
+      ) : (
+        // Nothing picked yet: the choice is the turn's one job, so it gets
+        // a window in the act colour; once picked it folds into one line.
+        <NeonWindow
+          label={
+            <FormattedMessage
+              id="neonActionWindow"
+              description="Title of the phone window where the player picks which kind of action to take this turn."
+              defaultMessage="Action"
+            />
+          }
+          color="var(--neon-cyan)"
+          compact
+        >
+          <div className={turn.Modes} data-ctx="modes">
+            <FactionActionButtons factionId={factionId} />
+          </div>
+        </NeonWindow>
+      )}
       <div
         className={tiles ? turn.Tiles : turn.Steps}
         data-ctx={tiles ? "tiles" : "steps"}
