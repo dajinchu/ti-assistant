@@ -520,3 +520,40 @@
     transform: scale(1);
   }
 }
+
+// ===== Phone: thumb-sized targets, readable labels =====
+@media (max-width: 700px) {
+  .Role .RoleLabel,
+  .Steps .RoundLabel,
+  .UnitTable th {
+    font-size: 0.7rem; // neon-ok: 11.2px, above the 10.5px phone floor
+  }
+
+  // Tighter tracking keeps long faction names inside their window at 375.
+  .Role [data-part="label-faction"] {
+    font-size: 0.66rem; // neon-ok: 10.6px, above the 10.5px phone floor
+    letter-spacing: 0.08em;
+  }
+
+  .Hint.Hint {
+    min-height: 2.25rem; // neon-ok: secondary chips are at least 36px
+    padding-block: 0.3rem;
+  }
+
+  .HintList {
+    gap: 0.3rem 0.5rem;
+  }
+
+  .FactionLabel {
+    padding-top: 0.5rem;
+  }
+
+  .Toggles [class*="ChipContainer"] {
+    min-height: 2.4rem;
+    padding-inline: 1rem;
+  }
+
+  .Footer.Footer :global(.primary) {
+    min-height: 2.75rem; // neon-ok: primary control, at least 44px
+  }
+}

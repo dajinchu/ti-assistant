@@ -64,6 +64,7 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
   const strategyCards = useStrategyCards();
   const techs = useTechs();
   const viewOnly = useViewOnly();
+  const influenceNeeded = useNeedsInfluence(factionId);
 
   async function completeAgenda() {
     const tieBreak = getSpeakerTieBreak(currentTurn);
@@ -276,7 +277,9 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
         )
       ) : null}
       <div
-        className={`flexColumn ${styles.VoteStack}`}
+        className={`flexColumn ${styles.VoteStack} ${
+          influenceNeeded ? styles.influenceNeeded : ""
+        }`}
         style={{ alignItems: "stretch", width: "100%" }}
       >
         {!canFactionVote(faction, agendas, state, currentTurn, leaders) ? (
@@ -405,12 +408,12 @@ export default function FactionAgendaPhase({
   const standalone = needsInfluence || !hasAgenda;
   const currentVoter = useCurrentVoter();
   return (
-    <>
+    <div className={styles.AgendaPhase}>
       {currentVoter && currentVoter !== factionId ? (
         <WaitingCard activeFactionId={currentVoter} />
       ) : null}
       {standalone ? <InfluenceCard factionId={factionId} /> : null}
       <AgendaBody factionId={factionId} />
-    </>
+    </div>
   );
 }

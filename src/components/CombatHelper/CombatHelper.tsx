@@ -188,7 +188,10 @@ export default function CombatHelper() {
             <CombatParticipant factionId={activeCombat.defender} />
           </div>
         </div>
-        <div className="flexRow" style={{ gap: rem(8), flexWrap: "wrap" }}>
+        <div
+          className={`flexRow ${styles.Toggles}`}
+          style={{ gap: rem(8), flexWrap: "wrap" }}
+        >
           <ChipGroup>
             <Chip
               selected={tab === "STEPS"}

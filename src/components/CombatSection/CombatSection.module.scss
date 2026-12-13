@@ -202,3 +202,15 @@ button.OpponentRow {
   font-size: 0.85rem !important; // neon-ok: beats an inline style
   color: var(--neon-ink);
 }
+
+// ===== Phone: thumb-sized buttons, readable labels =====
+@media (max-width: 700px) {
+  .ActiveButtons button {
+    min-height: 2.75rem; // neon-ok: primary controls, at least 44px
+  }
+
+  .ActiveType,
+  .FinishedType {
+    font-size: 0.7rem; // neon-ok: above the 10.5px phone floor
+  }
+}

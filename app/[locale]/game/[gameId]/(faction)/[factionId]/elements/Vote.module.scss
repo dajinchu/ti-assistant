@@ -686,8 +686,11 @@ button.Resolve:not(:disabled):hover {
 
 // ===== Neon: compact voted state (fits a 375x667 phone without scrolling) =====
 // Long agenda text scrolls inside its window instead of growing it.
+// The window takes whatever height is left on the screen (see AgendaPhase
+// below) and never less than three lines.
 .AgendaBox .AgendaText {
-  max-height: 3.75em;
+  flex: 0 1 auto;
+  min-height: 3.75em;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -863,4 +866,56 @@ button.Resolve:not(:disabled):hover {
 
 .Vote {
   padding: 0.125rem;
+}
+
+// The agenda window flexes: the text shows in full while the screen has room,
+// and shrinks (scrolling inside) down to three lines when it does not.
+.AgendaPhase {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.AgendaPhase > * {
+  flex: none;
+}
+
+.AgendaPhase > .AgendaWindow {
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.AgendaWindow > div {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+.AgendaWindow .AgendaBox {
+  align-items: stretch;
+  min-height: 0;
+}
+
+.AgendaWindow .Agenda {
+  min-height: 0;
+}
+
+.AgendaWindow button.Undo {
+  align-self: flex-start;
+}
+
+:global(.flexColumn):has(> .AgendaPhase) {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+// Short phones: until influence is confirmed the prompt takes the vote
+// card's place, so the whole turn still fits without scrolling.
+@media (max-height: 720px) {
+  .VoteStack.influenceNeeded > :first-child {
+    display: none;
+  }
 }

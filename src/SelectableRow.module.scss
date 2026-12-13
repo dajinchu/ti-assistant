@@ -37,15 +37,16 @@
 }
 
 // Touch: the remove / add squares stay small, but their tap area grows to
-// about 44px (no visual change).
+// about 44px tall (no visual change).
 @media (pointer: coarse) {
   .SelectableRow > button:global(.iconButton) {
     position: relative;
+    z-index: 1; // above the row text, so the grown tap area wins
   }
 
   .SelectableRow > button:global(.iconButton)::after {
     content: "";
     position: absolute;
-    inset: -0.9em -0.6em;
+    inset: -14px -10px; // neon-ok: a 15px glyph gets a ~44px tap area
   }
 }

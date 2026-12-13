@@ -59,7 +59,7 @@ export function AgendaCard({
   const viewOnly = useViewOnly();
   const undoLabel = useUndoLabel();
   return (
-    <NeonWindow compact label={label}>
+    <NeonWindow compact label={label} className={styles.AgendaWindow}>
       <div className={styles.AgendaBox}>
         <div className={styles.Agenda}>
           <span className={styles.AgendaName}>{agenda.name}</span>
