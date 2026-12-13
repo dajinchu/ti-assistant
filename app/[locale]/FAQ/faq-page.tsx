@@ -91,7 +91,7 @@ export default function FAQPage({ intl }: { intl: IntlShape }) {
             >
               The assistant locks the button to prevent accidental clicks before
               the phase is completed. If you&apos;d like to move on without
-              recording what happened, click the &#128274; to unlock the button.
+              recording what happened, click the padlock to unlock the button.
             </div>
           </div>
         </div>

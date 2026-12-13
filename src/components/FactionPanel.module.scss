@@ -23,3 +23,19 @@
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
 }
+
+// Leader / breakthrough lock state: the line-art padlock (open when unlocked).
+.LockIcon {
+  display: inline-flex;
+  color: var(--dimmed-text);
+  filter: url(#phosphor);
+}
+
+.LockIcon svg {
+  width: 0.85rem;
+  height: 1.02rem;
+}
+
+:hover > .LockIcon {
+  color: var(--neon-cyan);
+}

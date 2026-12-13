@@ -35,6 +35,7 @@ import UnitIcon from "./Units/Icons";
 import UnitStats from "./UnitStats/UnitStats";
 import AbilitySVG from "../icons/twilightsfall/ability";
 import FactionIcon from "./FactionIcon/FactionIcon";
+import { LockGlyph } from "../LockedButton";
 import UpgradeSVG from "../icons/twilightsfall/upgrade";
 import GenomeSVG from "../icons/twilightsfall/genome";
 import ParadigmSVG from "../icons/twilightsfall/paradigm";
@@ -680,7 +681,9 @@ function FactionPanelContent({
                             );
                           }}
                         >
-                          &#128275;
+                          <span className={styles.LockIcon}>
+                            <LockGlyph open />
+                          </span>
                         </div>
                       ) : undefined;
                     break;
@@ -699,7 +702,9 @@ function FactionPanelContent({
                           );
                         }}
                       >
-                        &#128274;
+                        <span className={styles.LockIcon}>
+                          <LockGlyph />
+                        </span>
                       </div>
                     );
                     break;
@@ -1179,9 +1184,13 @@ function FactionBreakthrough({
             >
               {!faction.breakthrough.state ||
               faction.breakthrough.state === "locked" ? (
-                <>&#128274;</>
+                <span className={styles.LockIcon}>
+                  <LockGlyph />
+                </span>
               ) : (
-                <>&#128275;</>
+                <span className={styles.LockIcon}>
+                  <LockGlyph open />
+                </span>
               )}
             </div>
           ) : null}
