@@ -53,8 +53,12 @@
 
 // Hover on a control or row: the beam sweeps faint vertical lines in the
 // element's hue instead of a tint fill.
+// Only where there is a real pointer: on touch screens :hover sticks to the
+// last thing tapped.
 @mixin hover-hatch($c: var(--wc, var(--neon-cyan))) {
-  @include raster($c, 22%);
+  @media (hover: hover) {
+    @include raster($c, 22%);
+  }
 }
 
 // Four corner brackets drawn on the element's own background (no
@@ -91,11 +95,13 @@
 // Hover on a row in a list of choices (picker sheets, pick lists): cyan
 // corner brackets and cyan type, no fill.
 @mixin list-hover($c: var(--neon-cyan)) {
-  background-color: transparent;
-  // The edge stays at rest so the brackets read as the highlight.
-  border-color: color-mix(in srgb, var(--wc, #{$c}) 22%, transparent);
-  color: $c;
-  @include corners($c, 0.85rem, var(--beam-heavy));
+  @media (hover: hover) {
+    background-color: transparent;
+    // The edge stays at rest so the brackets read as the highlight.
+    border-color: color-mix(in srgb, var(--wc, #{$c}) 22%, transparent);
+    color: $c;
+    @include corners($c, 0.85rem, var(--beam-heavy));
+  }
 }
 
 @mixin lit($c) {

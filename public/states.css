@@ -15,32 +15,38 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-button:not(:disabled):hover {
-  background-color: transparent;
-  background-image: repeating-linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
-      var(--beam),
-    transparent var(--beam) 5px
-  );
+@media (hover: hover) {
+  button:not(:disabled):hover {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
+        var(--beam),
+      transparent var(--beam) 5px
+    );
+  }
 }
 
 button:not(:disabled):active {
   filter: brightness(0.9);
 }
 
-button.selected:not(:disabled):hover {
-  background-color: var(--on-bg);
+@media (hover: hover) {
+  button.selected:not(:disabled):hover {
+    background-color: var(--on-bg);
+  }
 }
 
-button.iconButton:not(:disabled):hover {
-  background-color: transparent;
-  background-image: repeating-linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
-      var(--beam),
-    transparent var(--beam) 5px
-  );
+@media (hover: hover) {
+  button.iconButton:not(:disabled):hover {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
+        var(--beam),
+      transparent var(--beam) 5px
+    );
+  }
 }
 
 button.iconButton:not(:disabled):active {
@@ -48,21 +54,25 @@ button.iconButton:not(:disabled):active {
   box-shadow: none;
 }
 
-button.primary:not(:disabled):hover,
-a.primary:hover {
-  background-color: var(--primary-bg);
-  filter: brightness(0.92);
+@media (hover: hover) {
+  button.primary:not(:disabled):hover,
+  a.primary:hover {
+    background-color: var(--primary-bg);
+    filter: brightness(0.92);
+  }
 }
 
-button.outline:not(:disabled):hover,
-a.outline:hover {
-  background-color: transparent;
-  background-image: repeating-linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
-      var(--beam),
-    transparent var(--beam) 5px
-  );
+@media (hover: hover) {
+  button.outline:not(:disabled):hover,
+  a.outline:hover {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
+        var(--beam),
+      transparent var(--beam) 5px
+    );
+  }
 }
 
 button.outline:not(:disabled):active {
@@ -73,64 +83,74 @@ input[type="textbox"]:focus-visible {
   border: var(--border-size) solid var(--accent-color);
 }
 
-button:not(:disabled):hover {
-  background-color: transparent;
-  background-image: repeating-linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
-      var(--beam),
-    transparent var(--beam) 5px
-  );
-  border-color: var(--wc, var(--neon-cyan));
+@media (hover: hover) {
+  button:not(:disabled):hover {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
+        var(--beam),
+      transparent var(--beam) 5px
+    );
+    border-color: var(--wc, var(--neon-cyan));
+  }
 }
 
 button:not(:disabled):active {
   filter: brightness(1.25);
 }
 
-button.selected:not(:disabled):hover {
-  position: relative;
-  background-color: transparent;
-  color: var(--neon-cyan);
-  border-color: var(--neon-cyan);
-  text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
-  /* Heavy beam: 1px border + inset line = --beam-heavy. */
-  box-shadow:
-    0 0 0.6rem rgba(63, 230, 214, 0.45),
-    inset 0 0 0 calc(var(--beam-heavy) - var(--beam)) var(--neon-cyan);
+@media (hover: hover) {
+  button.selected:not(:disabled):hover {
+    position: relative;
+    background-color: transparent;
+    color: var(--neon-cyan);
+    border-color: var(--neon-cyan);
+    text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
+    /* Heavy beam: 1px border + inset line = --beam-heavy. */
+    box-shadow:
+      0 0 0.6rem rgba(63, 230, 214, 0.45),
+      inset 0 0 0 calc(var(--beam-heavy) - var(--beam)) var(--neon-cyan);
+  }
 }
 
-button.iconButton:not(:disabled):hover {
-  background-color: transparent;
-  background-image: repeating-linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
-      var(--beam),
-    transparent var(--beam) 5px
-  );
+@media (hover: hover) {
+  button.iconButton:not(:disabled):hover {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
+        var(--beam),
+      transparent var(--beam) 5px
+    );
+  }
 }
 
-button.primary:not(:disabled):hover,
-a.primary:hover {
-  background-color: transparent;
-  background-image: repeating-linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
-      var(--beam),
-    transparent var(--beam) 5px
-  );
-  filter: none;
+@media (hover: hover) {
+  button.primary:not(:disabled):hover,
+  a.primary:hover {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
+        var(--beam),
+      transparent var(--beam) 5px
+    );
+    filter: none;
+  }
 }
 
-button.outline:not(:disabled):hover,
-a.outline:hover {
-  background-color: transparent;
-  background-image: repeating-linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
-      var(--beam),
-    transparent var(--beam) 5px
-  );
+@media (hover: hover) {
+  button.outline:not(:disabled):hover,
+  a.outline:hover {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
+        var(--beam),
+      transparent var(--beam) 5px
+    );
+  }
 }
 
 input[type="textbox"]:focus-visible,

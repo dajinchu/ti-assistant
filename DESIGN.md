@@ -186,6 +186,8 @@ widths:
 | Idle control | Transparent, `--beam` edge in the window hue at 50% (`color-mix(in srgb, var(--wc) 50%, transparent)`), ink text. No grey hairlines. | default `button` in `neon.css` |
 | Hover / focus (control) | Edge goes to the full window hue, plus faint vertical beam hatching in that hue. Never a tint fill. | `@include neon.hover-hatch` |
 | Hover / focus (row in a list of choices: picker sheets, pick lists) | Cyan corner brackets and cyan type; the edge dims so the brackets read | `@include neon.list-hover` |
+
+Hover looks (hatching, corner brackets) only apply under `@media (hover: hover)`: on touch screens `:hover` sticks to the last thing tapped. The mixins and `public/states.css` already wrap themselves; a hand-written hover fill must do the same.
 | Selected (the one choice picked from a set: mode tabs, radio chips, nav) | Cyan heavy-beam outline, glowing text, optional `▸` marker | `@include neon.selected` |
 | On (independent toggles / checkboxes; many can be on at once) | Cyan standard-beam outline, glowing text | `@include neon.on` |
 | Primary (one per screen) | Big bold spaced uppercase in a heavy-beam frame | `@include neon.primary` |
