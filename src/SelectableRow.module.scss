@@ -35,3 +35,17 @@
   border-color: var(--ic);
   @include neon.hover-hatch(var(--ic));
 }
+
+// Touch: the remove / add squares stay small, but their tap area grows to
+// about 44px (no visual change).
+@media (pointer: coarse) {
+  .SelectableRow > button:global(.iconButton) {
+    position: relative;
+  }
+
+  .SelectableRow > button:global(.iconButton)::after {
+    content: "";
+    position: absolute;
+    inset: -0.9em -0.6em;
+  }
+}

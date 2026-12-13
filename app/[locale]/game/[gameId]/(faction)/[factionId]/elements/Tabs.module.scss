@@ -754,3 +754,15 @@ button.HeadResearch {
 .Chip.on {
   @include neon.selected(var(--fc, var(--neon-cyan)));
 }
+
+// ===== Phone pass: readable labels and tap targets =====
+.TechsToggle button {
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  font-size: 0.7rem;
+}
+
+.YouMark,
+.Tag {
+  font-size: 0.66rem;
+}

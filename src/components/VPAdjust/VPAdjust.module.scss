@@ -56,3 +56,12 @@ button.Step.Step { // neon-ok: outranks another module's rule on the same elemen
     transparent
   );
 }
+
+// Phone: roomier correction steps (the TV keeps the small ones).
+@media (max-width: 68.75rem) {
+  button.Step.Step { // neon-ok: outranks the shared Step rule above
+    width: 2.5rem;
+    height: 2.25rem;
+    font-size: 1.125rem;
+  }
+}
