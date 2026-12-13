@@ -96,6 +96,17 @@ function getNumButtons(
 
 // The faction page has its own Players tab for everything the phone menu held,
 // so it asks for the menu (and its button) to be left out.
+// A press that starts on a cell but ends off its button (pressing changes
+// the button's filter, which shrinks its full-cell hit area) lands on the
+// cell; pass it on so the whole cell is the button.
+function clickCellButton(e: React.MouseEvent<HTMLElement>) {
+  const button =
+    e.currentTarget.querySelector<HTMLButtonElement>(":scope > button");
+  if (button && !button.contains(e.target as Node)) {
+    button.click();
+  }
+}
+
 export default function Footer({
   hideMobileMenu = false,
 }: {
@@ -349,7 +360,11 @@ export default function Footer({
           </div>
         ) : null}
         <Conditional appSection="TECHS">
-          <div className={styles.UpdateBoxElement} style={{ gap: 0 }}>
+          <div
+            className={styles.UpdateBoxElement}
+            style={{ gap: 0 }}
+            onClick={clickCellButton}
+          >
             <button
               className="flexRow iconButton"
               onClick={() => openModal(<TechModalContent />)}
@@ -394,7 +409,11 @@ export default function Footer({
           </div>
         </Conditional>
         <Conditional appSection="OBJECTIVES">
-          <div className={styles.UpdateBoxElement} style={{ gap: 0 }}>
+          <div
+            className={styles.UpdateBoxElement}
+            style={{ gap: 0 }}
+            onClick={clickCellButton}
+          >
             <button
               className="iconButton"
               onClick={() => openModal(<ObjectiveModalContent />)}
@@ -427,7 +446,11 @@ export default function Footer({
           </div>
         </Conditional>
         <Conditional appSection="PLANETS">
-          <div className={styles.UpdateBoxElement} style={{ gap: 0 }}>
+          <div
+            className={styles.UpdateBoxElement}
+            style={{ gap: 0 }}
+            onClick={clickCellButton}
+          >
             <button
               className="iconButton"
               onClick={() => openModal(<PlanetModal />)}
@@ -462,7 +485,11 @@ export default function Footer({
         {(options.expansions.includes("THUNDERS EDGE") ||
           options.expansions.includes("POK")) &&
         !hideThundersEdgeModalButton ? (
-          <div className={styles.UpdateBoxElement} style={{ gap: 0 }}>
+          <div
+            className={styles.UpdateBoxElement}
+            style={{ gap: 0 }}
+            onClick={clickCellButton}
+          >
             <button
               className="iconButton"
               onClick={() => openModal(<OtherModalContent />)}
