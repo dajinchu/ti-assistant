@@ -326,3 +326,72 @@
 .NavIcon [data-faction] svg {
   stroke-width: var(--beam-hair);
 }
+
+// ===== The game calls you: master caution, not a banner =====
+// When something needs you on another tab, the display's own edge lights in
+// the alert colour (--alert: your faction for your turn, the card for a
+// secondary, red for combat, gold for influence and scoring) and the Turn key
+// becomes a lit key. Both breathe together; opacity only, so it stays cheap.
+@media only screen and (max-width: 44rem) {
+  .Caution {
+    position: fixed;
+    inset: 0.125rem;
+    z-index: 3000;
+    pointer-events: none;
+    border: var(--beam-heavy) solid var(--alert);
+    box-shadow:
+      0 0 0.5rem var(--alert),
+      inset 0 0 1.25rem color-mix(in srgb, var(--alert) 55%, transparent);
+    clip-path: polygon(
+      0.875rem 0,
+      calc(100% - 0.875rem) 0,
+      100% 0.875rem,
+      100% calc(100% - 0.875rem),
+      calc(100% - 0.875rem) 100%,
+      0.875rem 100%,
+      0 calc(100% - 0.875rem),
+      0 0.875rem
+    );
+    animation: caution 4.5s ease-in-out infinite;
+  }
+
+  .NavItem.lit,
+  .NavItem.lit:not(:disabled):hover {
+    color: var(--alert);
+    font-weight: 700;
+    text-shadow: 0 0 4.8px color-mix(in srgb, var(--alert) 75%, transparent);
+  }
+
+  .NavItem.lit .NavIcon {
+    opacity: 1;
+  }
+
+  .NavItem.lit::before {
+    content: "";
+    position: absolute;
+    inset: 0.25rem 10% 0.125rem;
+    border: var(--beam) solid var(--alert);
+    box-shadow:
+      0 0 0.4rem var(--alert),
+      inset 0 0 0.4rem color-mix(in srgb, var(--alert) 40%, transparent);
+    pointer-events: none;
+    animation: caution 4.5s ease-in-out infinite;
+  }
+}
+
+@keyframes caution {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Caution,
+  .NavItem.lit::before {
+    animation: none;
+  }
+}

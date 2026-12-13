@@ -14,7 +14,7 @@ import { getRememberedTab, setRememberedTab } from "./tabState";
 import PhaseSection from "./PhaseSection";
 import PlanetsTab from "./PlanetsTab";
 import TechsTab from "./TechsTab";
-import StatusStrip, { useStripState, visibleStrip } from "./StatusStrip";
+import { stripLeadsToTurn, useAlertColor, useStripState } from "./StatusStrip";
 import { useWakeLock } from "../../../../../../../src/util/useWakeLock";
 import strip from "./Strip.module.scss";
 import { useGameClock } from "../../../../../../../src/components/GameTimer/GameTimer";
@@ -28,18 +28,23 @@ function NavItem({
   selectedId,
   select,
   icon,
+  lit,
   children,
 }: {
   id: string;
   selectedId: string;
   select: (id: string) => void;
   icon: ReactNode;
+  // A lit key: the game needs you on this tab.
+  lit?: boolean;
   children: ReactNode;
 }) {
   const selected = selectedId === id;
   return (
     <button
-      className={`${styles.NavItem} ${selected ? styles.selected : ""}`}
+      className={`${styles.NavItem} ${selected ? styles.selected : ""} ${
+        lit ? styles.lit : ""
+      }`}
       aria-pressed={selected}
       onClick={() => select(id)}
     >
@@ -73,8 +78,8 @@ export default function FactionContent({
   // Keep this device's clocks running, not just jumping on the TV's saves.
   useGameClock();
 
-  // The status strip pins to the top of the phone tab bar. Measure the bar so
-  // the two meet exactly, whatever the safe area or font size.
+  // The docked End Turn pins to the top of the phone tab bar. Measure the bar
+  // so the two meet exactly, whatever the safe area or font size.
   const navRef = useRef<HTMLElement>(null);
   const [navHeight, setNavHeight] = useState<number>();
   useEffect(() => {
@@ -103,8 +108,14 @@ export default function FactionContent({
     setTabState(tab);
   }
 
-  // On your own turn the Turn tab's strip is empty: End Turn takes its place,
-  // so it is always in reach however long the page is.
+  // When the game needs you on another tab, the screen's edge and the Turn
+  // key light up in the alert colour (a master-caution light, not a banner).
+  const alertColor = useAlertColor(factionId, stripState);
+  const alerting =
+    tabShown !== "turn" && stripLeadsToTurn(stripState) && !!alertColor;
+
+  // On your own turn End Turn docks above the tab bar, so it is always in
+  // reach however long the page is.
   const dockTurnActions =
     tabShown === "turn" &&
     stripState?.kind === "turn" &&
@@ -113,21 +124,28 @@ export default function FactionContent({
 
   return (
     <div
-      className={`${styles.Content} ${
-        visibleStrip(stripState, tabShown === "turn") || dockTurnActions
-          ? styles.HasStrip
-          : ""
-      }`}
+      className={`${styles.Content} ${dockTurnActions ? styles.HasStrip : ""}`}
       style={
-        navHeight ? ({ "--nav-h": `${navHeight}px` } as CSSProperties) : {}
+        {
+          ...(navHeight ? { "--nav-h": `${navHeight}px` } : {}),
+          ...(alertColor ? { "--alert": alertColor } : {}),
+        } as CSSProperties
       }
     >
+      {alerting ? (
+        <div
+          className={styles.Caution}
+          data-alert={stripState?.kind}
+          aria-hidden
+        />
+      ) : null}
       <nav className={styles.Nav} ref={navRef}>
         <NavItem
           id="turn"
           selectedId={tabShown}
           select={setTabShown}
           icon={<FactionIcon factionId={factionId} size="100%" />}
+          lit={alerting}
         >
           <FormattedMessage
             id="Hp1kqe"
@@ -221,12 +239,6 @@ export default function FactionContent({
         className={strip.Dock}
         style={{ "--dock-fc": factionColors.color } as CSSProperties}
       >
-        <StatusStrip
-          factionId={factionId}
-          state={stripState}
-          goToTurn={() => setTabShown("turn")}
-          onTurnTab={tabShown === "turn"}
-        />
         {dockTurnActions ? (
           <div className={strip.DockActions} data-part="dock-actions">
             <NextPlayerButtons activeFactionId={factionId} />

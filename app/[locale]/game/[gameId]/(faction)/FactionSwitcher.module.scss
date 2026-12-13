@@ -413,3 +413,17 @@ button.Trigger .Short {
     color: var(--muted-text);
   }
 }
+
+// "R2 · ACTION", the phase clock, then the status line (TurnReadout).
+.PhaseLine {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.125rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.PhaseTag {
+  gap: 0.25rem;
+}

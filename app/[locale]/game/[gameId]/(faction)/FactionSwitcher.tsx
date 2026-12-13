@@ -23,6 +23,7 @@ import { isFactionPath } from "../../../../../src/util/factionPath";
 import { getFactionBorder } from "../../../../../src/util/factions";
 import { useFactionSwitcherOrder } from "./factions-section";
 import styles from "./FactionSwitcher.module.scss";
+import { TurnReadout } from "./[factionId]/elements/StatusStrip";
 
 // Nav bar control on a faction page: the current faction's emblem, opening a
 // list of every faction. Renders nothing elsewhere.
@@ -35,13 +36,14 @@ export default function FactionSwitcher() {
   return (
     <>
       <Switcher current={decodeURIComponent(match[1]) as FactionId} />
-      <PhaseTag />
+      <PhaseTag factionId={decodeURIComponent(match[1]) as FactionId} />
     </>
   );
 }
 
-// Phone top bar: "R2 · ACTION" with the phase clock under it.
-function PhaseTag() {
+// Phone top bar: "R2 · ACTION", the phase clock, and the status line: what
+// the game wants from you, or who is up with the turn order as a dot track.
+function PhaseTag({ factionId }: { factionId: FactionId }) {
   const actionLog = useActionLog();
   const intl = useIntl();
   const phase = usePhase();
@@ -57,27 +59,30 @@ function PhaseTag() {
 
   return (
     <div className={styles.PhaseTag}>
-      <span className={styles.PhaseName}>
-        {phase !== "SETUP" ? (
-          <>
-            <FormattedMessage
-              id="neonRoundShort"
-              description="Very short form of the current round number, e.g. R2."
-              defaultMessage="R{value}"
-              values={{ value: round }}
-            />
-            <span aria-hidden> · </span>
-          </>
+      <span className={styles.PhaseLine}>
+        <span className={styles.PhaseName}>
+          {phase !== "SETUP" ? (
+            <>
+              <FormattedMessage
+                id="neonRoundShort"
+                description="Very short form of the current round number, e.g. R2."
+                defaultMessage="R{value}"
+                values={{ value: round }}
+              />
+              <span aria-hidden> · </span>
+            </>
+          ) : null}
+          {phaseString(phase, intl)}
+        </span>
+        {showTimer ? (
+          <TimerDisplay
+            time={phaseSeconds}
+            width={56}
+            style={{ fontSize: "0.6875rem", color: "var(--dimmed-text)" }}
+          />
         ) : null}
-        {phaseString(phase, intl)}
       </span>
-      {showTimer ? (
-        <TimerDisplay
-          time={phaseSeconds}
-          width={56}
-          style={{ fontSize: "0.6875rem", color: "var(--dimmed-text)" }}
-        />
-      ) : null}
+      <TurnReadout factionId={factionId} />
     </div>
   );
 }
