@@ -458,3 +458,122 @@
     text-align: left;
   }
 }
+
+// ===== Phone: the tactical steps are one list, not a wall of tiles =====
+// The grid's container draws the single frame (Turn.module.scss); each step
+// is a row: icon, label, chevron, hairline between. Rows open sheets, so they
+// read as a menu rather than a dozen buttons.
+@media only screen and (max-width: 44rem) {
+  :global([data-ctx="tiles"]) .Rows > .Row {
+    flex-direction: row;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 0 0 0.75rem;
+    border-top: var(--beam-hair) solid var(--neon-line);
+
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
+
+  :global([data-ctx="tiles"]) .Rows > .Row > .RowIcon {
+    position: static;
+    transform: none;
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  :global([data-ctx="tiles"]) .RowBody button[data-part="trigger"] {
+    min-height: 3rem;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0.875rem 0 0.625rem;
+    text-align: left;
+    font-size: 0.875rem;
+    letter-spacing: 0.06em;
+  }
+
+  :global([data-ctx="tiles"])
+    .RowBody
+    button[data-part="trigger"]
+    > [data-part="chevron"] {
+    display: inline-block;
+  }
+
+  // A step with results stacks them under its row.
+  :global([data-ctx="tiles"])
+    .Rows
+    > .Row:has(
+      [data-part="card-body"] > :nth-child(2),
+      [data-part="card-body"] > div > :nth-child(2)
+    ) {
+    align-items: flex-start;
+  }
+
+  :global([data-ctx="tiles"])
+    .Rows
+    > .Row:has(
+      [data-part="card-body"] > :nth-child(2),
+      [data-part="card-body"] > div > :nth-child(2)
+    )
+    > .RowIcon {
+    margin-top: 0.8125rem;
+  }
+
+  // Extra rows (frontier, relics, Nekro, Martyr) are rows like the rest.
+  :global([data-ctx="tiles"]) .Rows > .Plain {
+    padding: 0 0 0 0.75rem;
+  }
+
+  :global([data-ctx="tiles"]) .Rows > .Plain button,
+  :global([data-ctx="tiles"]) .RowBody button[data-part="trigger"] {
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+  }
+
+  :global([data-ctx="tiles"]) .RowBody button[data-part="trigger"] > span:first-child {
+    flex: 1 1 auto;
+    text-align: left;
+  }
+
+  :global([data-ctx="tiles"]) .Rows > .Plain button {
+    border: 0;
+    min-height: 3rem;
+    padding: 0 0.875rem 0 0.625rem;
+    font-size: 0.875rem;
+  }
+
+  :global([data-ctx="tiles"]) .Rows > .Plain .RowBody {
+    padding: 0;
+  }
+
+  :global([data-ctx="tiles"]) .Rows > .Plain .RowBody > * {
+    flex: 1;
+  }
+}
+
+// Phone list: undo the TV's wide third tile (icon inset, label padded right of
+// it) and its size containment, so every step row lines up the same.
+@media only screen and (max-width: 44rem) {
+  :global([data-ctx="tiles"]) .Rows > .Row:not(.Plain):not(:has([data-results])) {
+    container-type: normal;
+  }
+
+  :global([data-ctx="tiles"]:not(:has([data-results])))
+    .Rows
+    > .Row:not(.Plain):nth-child(3)
+    > .RowIcon {
+    position: static;
+    transform: none;
+  }
+
+  :global([data-ctx="tiles"]:not(:has([data-results])))
+    .Rows
+    > .Row:not(.Plain):nth-child(3)
+    .RowBody
+    button[data-part="trigger"] {
+    padding: 0 0.875rem 0 0.625rem;
+  }
+}

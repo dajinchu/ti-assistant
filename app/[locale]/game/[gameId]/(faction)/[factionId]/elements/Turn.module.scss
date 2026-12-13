@@ -248,3 +248,14 @@
     flex: none;
   }
 }
+
+// Phone: tactical steps are a list (rows styled in TacticalAction.module.scss)
+// with Give set apart below it, as on the previous design.
+@media only screen and (max-width: 44rem) {
+  .Tiles {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-bottom: var(--beam-hair) solid var(--neon-line);
+  }
+}

@@ -436,34 +436,45 @@ button.SecCell.skipped {
   filter: url(#phosphor);
 }
 
-// Phone: your strategy card is its own row, framed in the card's colour with
-// the number large, so it reads as the card rather than a cramped third tab.
-// Tactical and Component share the row below.
+// Phone: the action choice is one control (as on the previous design): a
+// single hairline box, your strategy card across the top, Tactical and
+// Component sharing the row below. Segments have no frames of their own; the
+// chosen one lights up (in the card's colour for a strategy card).
 @media only screen and (max-width: 44rem) {
   :global([data-ctx="modes"]) .ActionPicker {
     flex-wrap: wrap;
+    gap: 0;
+    border: var(--beam-hair) solid var(--neon-line);
+  }
+
+  :global([data-ctx="modes"]) .ActionPicker > label {
+    --tab: var(--neon-cyan);
+    min-height: 2.75rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
+    color: var(--muted-text);
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
   }
 
   :global([data-ctx="modes"]) .ActionPicker > label:has(.CardChip) {
+    --tab: var(--scc);
     flex: 1 1 100%;
-    justify-content: flex-start;
-    padding-inline: 0.875rem;
     font-size: 0.875rem;
-    letter-spacing: 0.12em;
     color: var(--foreground-color);
-    border-color: color-mix(in srgb, var(--scc) 60%, transparent);
+    border-bottom: var(--beam-hair) solid var(--neon-line);
   }
 
-  :global([data-ctx="modes"]) .ActionPicker > label:has(.CardChip):has(input:checked) {
-    @include neon.selected(var(--scc));
+  :global([data-ctx="modes"]) .ActionPicker > label:has(input:checked) {
+    @include neon.selected(var(--tab));
   }
 
-  :global([data-ctx="modes"]) .ActionPicker > label:has(.CardChip) .CardChip {
-    gap: 0.75rem;
-  }
-
-  :global([data-ctx="modes"]) .ActionPicker > label:has(.CardChip) .CardChip > :first-child {
-    font-size: 1.5rem;
-    line-height: 1;
+  // No ▶ markers: the lit segment marks the choice.
+  :global([data-ctx="modes"]) .ActionPicker > label > input,
+  :global([data-ctx="modes"]) .ActionPicker > label:has(input:checked) > input {
+    display: none;
   }
 }

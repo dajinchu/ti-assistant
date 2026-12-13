@@ -1,8 +1,9 @@
-import { useState } from "react";
 import { FormattedMessage } from "react-intl";
 import {
   useCurrentTurn,
+  useOptions,
   usePlanets,
+  useRelics,
   useViewOnly,
 } from "../../context/dataHooks";
 import { getClaimedPlanets, getGainedRelic } from "../../util/actionLog";
@@ -12,11 +13,12 @@ import { Optional } from "../../util/types/types";
 import GainRelic from "../Actions/GainRelic";
 import { ClaimedPlanetRow } from "../ClaimPlanetsSection/ClaimPlanetsSection";
 import Conditional from "../Conditional/Conditional";
+import { PickerSheet } from "../PickerSheet/PickerSheet";
 import { rem } from "../../util/util";
 
 // What exploring a frontier token can produce that the app records: a relic,
-// or the Mirage. `collapsible` (phone) hides both behind one Explore button so
-// the row doesn't read as two unexplained actions.
+// or the Mirage. `collapsible` (phone): one "Explore Frontier" row that opens
+// a sheet of what was found, instead of two bare buttons.
 export default function FrontierExploration({
   factionId,
   collapsible = false,
@@ -24,7 +26,8 @@ export default function FrontierExploration({
   factionId: FactionId;
   collapsible?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const options = useOptions();
+  const relics = useRelics();
   const currentTurn = useCurrentTurn();
   const dataUpdate = useDataUpdate();
   const planets = usePlanets();
@@ -48,20 +51,37 @@ export default function FrontierExploration({
   }
 
   const mirageFound = mirage?.owner;
-  if (collapsible && !open && !gainedRelic) {
+  if (collapsible && !gainedRelic) {
+    const found: { id: string; label: string }[] = [];
+    if (!mirageFound && !options.hide?.includes("PLANETS")) {
+      found.push({ id: "Mirage", label: "Mirage" });
+    }
+    if (!options.hide?.includes("RELICS")) {
+      Object.values(relics)
+        .filter((relic) => !relic.owner)
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .forEach((relic) => found.push({ id: relic.id, label: relic.name }));
+    }
+    if (found.length === 0) {
+      return null;
+    }
     return (
-      <button
-        className="outline"
-        data-part="explore-frontier"
-        onClick={() => setOpen(true)}
+      <PickerSheet
+        label={
+          <FormattedMessage
+            id="neonExploreFrontier"
+            description="Button on the tactical action that reveals what exploring a frontier token can produce (a relic or the Mirage)."
+            defaultMessage="Explore Frontier"
+          />
+        }
+        items={found}
+        onSelect={(id) =>
+          id === "Mirage"
+            ? dataUpdate(Events.ClaimPlanetEvent(factionId, "Mirage"))
+            : dataUpdate(Events.GainRelicEvent(factionId, id as RelicId))
+        }
         disabled={viewOnly}
-      >
-        <FormattedMessage
-          id="neonExploreFrontier"
-          description="Button on the tactical action that reveals what exploring a frontier token can produce (a relic or the Mirage)."
-          defaultMessage="Explore Frontier"
-        />
-      </button>
+      />
     );
   }
   return (
