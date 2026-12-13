@@ -382,3 +382,34 @@ button.Trigger .Short {
     inset: -0.75rem -0.375rem;
   }
 }
+
+// ===== Phone top bar: chrome stays quiet =====
+// The switcher, undo and settings are all chrome, so they share one quiet
+// treatment: no frames, no glow boxes. The switcher is your name in your
+// colour with a chevron; undo and settings are dim icons. Tap areas stay 44px.
+@media only screen and (max-width: 44rem) {
+  button.Trigger.Trigger, // neon-ok: outranks the framed switcher above
+  button.Trigger.Trigger:not(:disabled):hover, // neon-ok: outranks the framed switcher above
+  button.Trigger.Trigger[aria-expanded="true"] { // neon-ok: outranks the framed switcher above
+    border: 0;
+    box-shadow: none;
+    background-color: transparent;
+    padding-left: 0;
+  }
+
+  :global(html):has(.Switcher)
+    [data-part="nav-bar"]
+    > :not(:has(.Switcher))
+    button:global(.iconButton)[aria-label]:not([aria-label^="QR"]),
+  :global(html):has(.Switcher)
+    [data-part="nav-bar"]
+    > :not(:has(.Switcher))
+    button:global(.iconButton):not([aria-label]) {
+    width: 2.75rem !important; // neon-ok: beats an inline style
+    height: 2.75rem !important; // neon-ok: beats an inline style
+    border: 0;
+    box-shadow: none;
+    background-color: transparent;
+    color: var(--muted-text);
+  }
+}

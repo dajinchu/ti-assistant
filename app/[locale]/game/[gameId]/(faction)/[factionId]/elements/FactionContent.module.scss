@@ -236,18 +236,31 @@
     filter: url(#phosphor);
   }
 
-  // The lit bracket: a heavy beam over the tab with short legs at each end,
-  // sitting on the bar's top rule.
+  // The open tab: a lit beam on the bar's top rule, its glow falling softly
+  // into the tab (no hard edges, nothing clipped).
   .NavItem.selected::before {
     content: "";
     position: absolute;
     top: calc(-1 * var(--beam-hair));
-    left: 18%;
-    right: 18%;
-    height: 0.3125rem;
-    border: var(--beam-heavy) solid var(--neon-cyan);
-    border-bottom: 0;
-    filter: url(#phosphor);
+    left: 14%;
+    right: 14%;
+    height: var(--beam-heavy);
+    background-color: var(--neon-cyan);
+    box-shadow:
+      0 0 0.375rem color-mix(in srgb, var(--neon-cyan) 80%, transparent),
+      0 0 0.875rem color-mix(in srgb, var(--neon-cyan) 40%, transparent);
+    pointer-events: none;
+  }
+
+  .NavItem.selected::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0;
+    background: radial-gradient(
+      ellipse 60% 70% at 50% 0%,
+      color-mix(in srgb, var(--neon-cyan) 16%, transparent),
+      transparent 100%
+    );
     pointer-events: none;
   }
 

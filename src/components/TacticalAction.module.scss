@@ -523,6 +523,7 @@
 
   // Extra rows (frontier, relics, Nekro, Martyr) are rows like the rest.
   :global([data-ctx="tiles"]) .Rows > .Plain {
+    --tc: var(--hue-act);
     padding: 0 0 0 0.75rem;
   }
 
