@@ -249,7 +249,7 @@ button.Trigger[aria-expanded="true"] {
     > :not(:has(.Switcher))
     button:global(.iconButton):not([aria-label]) {
     width: 1.75rem !important; // neon-ok: beats an inline style
-    opacity: 0.6;
+    color: var(--dimmed-text);
   }
 }
 
@@ -302,8 +302,11 @@ button.Trigger[aria-expanded="true"] {
   }
 
   // The body is inset 0.5rem: header content lands on the 1rem gutter.
+  // The hairline under it spans the same gutter.
   :global(html):has(.Switcher) [data-part="nav-bar"] {
-    padding-inline: 0.5rem;
+    width: auto;
+    margin-inline: 0.5rem;
+    padding-inline: 0;
   }
 }
 

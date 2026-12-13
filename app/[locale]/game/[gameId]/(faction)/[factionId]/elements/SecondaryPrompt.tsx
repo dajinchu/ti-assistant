@@ -15,7 +15,6 @@ import { Events } from "../../../../../../../src/util/api/events";
 import Conditional from "../../../../../../../src/components/Conditional/Conditional";
 import TechResearchSection from "../../../../../../../src/components/TechResearchSection/TechResearchSection";
 import StrategicActions from "../../../main/phase/action/StrategicActions/StrategicActions";
-import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
 import NeonWindow from "./NeonWindow";
 import SecondaryTable from "./SecondaryTable";
 import styles from "./OffTurn.module.scss";
@@ -92,15 +91,17 @@ export default function SecondaryPrompt({
         }
       >
         <div className={styles.PromptHead}>
-          {card ? (
-            <StrategyCardMini number={strategyCardNumber(card)} height={28} />
-          ) : null}
-          <FormattedMessage
-            id="RnB2IL"
-            description="The secondary ability for a strategy card, including the card name."
-            defaultMessage="{cardName} Secondary"
-            values={{ cardName: card?.name }}
-          />
+          <span className={styles.PromptCard}>
+            {card ? (
+              <StrategyCardMini number={strategyCardNumber(card)} height={28} />
+            ) : null}
+            <FormattedMessage
+              id="RnB2IL"
+              description="The secondary ability for a strategy card, including the card name."
+              defaultMessage="{cardName} Secondary"
+              values={{ cardName: card?.name }}
+            />
+          </span>
           {pending ? null : (
             <span className={styles.PromptState}>
               {secondaryState === "DONE" ? (
@@ -132,11 +133,6 @@ export default function SecondaryPrompt({
             </button>
           )}
         </div>
-        {pending && card?.secondary ? (
-          <div className={styles.PromptText}>
-            <FormattedDescription description={card.secondary} />
-          </div>
-        ) : null}
         {action === "Technology" && factionId !== "Nekro Virus" ? (
           <Conditional appSection="TECHS">
             <TechResearchSection

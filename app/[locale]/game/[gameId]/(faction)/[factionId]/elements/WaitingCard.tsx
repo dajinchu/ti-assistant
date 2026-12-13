@@ -178,15 +178,6 @@ export default function WaitingCard({
         {names.playerName ? (
           <span className={styles.WaitingShort}>{names.shortName}</span>
         ) : null}
-        {card ? (
-          <span className={styles.WaitingState}>
-            <FormattedMessage
-              id="neonPlayed"
-              description="Phone, someone else's turn: shown after their name when they played a strategy card."
-              defaultMessage="Played"
-            />
-          </span>
-        ) : null}
         {turnTime && phase !== "AGENDA" ? (
           <TimerDisplay
             time={turnTime.time}

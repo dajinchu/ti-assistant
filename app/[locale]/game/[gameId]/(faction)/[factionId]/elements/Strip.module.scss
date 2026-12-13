@@ -26,8 +26,8 @@
     flex: none;
     display: flex;
     flex-direction: column;
-    background-color: var(--panel-2);
-    border-top: 1px solid var(--panel-4);
+    background-color: var(--background-color);
+    border-top: 1px solid var(--neon-line);
   }
 
   .Strip {
@@ -39,11 +39,12 @@
     border-top: none;
   }
 
-  // You're next: the whole dock takes the tint.
+  // You're next: a brighter rule in your colour over the dock. No fill: a
+  // hatched bar would read as something to do.
   .Dock:has(.next) {
-    @include neon.raster(var(--dock-fc), 22%);
     background-color: var(--background-color);
-    border-top: var(--beam) solid var(--dock-fc);
+    border-top: var(--beam) solid
+      color-mix(in srgb, var(--dock-fc) 70%, transparent);
   }
 
   .Dock .quiet.next {
@@ -104,8 +105,6 @@ button.Strip:not(:disabled):active {
 
 // Next in line: the strip picks up your faction colour.
 .quiet.next {
-  @include neon.raster(var(--fc), 22%);
-  border-top: var(--beam) solid var(--fc);
   color: var(--foreground-color);
 }
 
@@ -156,16 +155,15 @@ button.Strip:not(:disabled):active {
 
 // Whoever is up now: their colour, so the strip reads as "their turn".
 .Segment.now {
-  color: var(--foreground-color);
+  color: var(--neon-ink);
   border-color: var(--fc);
-  @include neon.raster(var(--fc), 30%, 4px);
   padding-left: 0.5rem;
 }
 
+// You: your own colour, the same outline as the active player's.
 .Segment.mine {
-  --fc: var(--foreground-color);
-  color: var(--foreground-color);
-  box-shadow: inset 0 0 0 2px var(--ivory);
+  color: var(--neon-ink);
+  border-color: var(--fc);
 }
 
 .Label {
@@ -289,4 +287,12 @@ button.Strip:not(:disabled):active {
     width: 100%;
     min-height: 3rem;
   }
+}
+
+// ===== Neon: the wait =====
+// How far away your turn is: quiet outlined chips, with the count as a lit
+// label only when you are next.
+.quiet.next .Label {
+  color: var(--neon-ink);
+  text-shadow: var(--glow-2);
 }

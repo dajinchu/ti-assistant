@@ -23,8 +23,11 @@ type CardWithFaction = StrategyCard & { faction: FactionId };
 // strategy card(s) at the right edge and the turn timer on whoever is up.
 export default function InitiativeList({
   activeFactionId,
+  showTime = true,
 }: {
   activeFactionId: Optional<FactionId>;
+  // Off turn the waiting card above already shows the active player's clock.
+  showTime?: boolean;
 }) {
   const strategyCards = useStrategyCards();
   const cardsByFaction: Partial<Record<FactionId, CardWithFaction[]>> = {};
@@ -44,6 +47,7 @@ export default function InitiativeList({
           factionId={factionId as FactionId}
           cards={cards}
           isActive={factionId === activeFactionId}
+          showTime={showTime}
         />
       ))}
     </div>
@@ -54,10 +58,12 @@ function InitiativeRow({
   factionId,
   cards,
   isActive,
+  showTime,
 }: {
   factionId: FactionId;
   cards: CardWithFaction[];
   isActive: boolean;
+  showTime: boolean;
 }) {
   const colors = useFactionColors(factionId);
   const passed = useIsFactionPassed(factionId);
@@ -79,7 +85,7 @@ function InitiativeRow({
         className={styles.Who}
       />
       <span className={styles.Time}>
-        {isActive && turnTime ? (
+        {showTime && isActive && turnTime ? (
           <TimerDisplay
             time={turnTime.time}
             hideHours

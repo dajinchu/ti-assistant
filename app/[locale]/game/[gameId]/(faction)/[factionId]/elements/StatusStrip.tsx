@@ -185,7 +185,9 @@ function Segment({
       className={`${styles.Segment} ${mine ? styles.mine : ""} ${
         now ? styles.now : ""
       }`}
-      style={now ? ({ "--fc": colors.color } as CSSProperties) : undefined}
+      style={
+        now || mine ? ({ "--fc": colors.color } as CSSProperties) : undefined
+      }
     >
       {showName && !mine ? (
         <FactionLabel

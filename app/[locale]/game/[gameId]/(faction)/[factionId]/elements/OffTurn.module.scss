@@ -39,11 +39,6 @@
   color: var(--muted-text);
 }
 
-// The card is already named in the waiting card right above.
-:has(.WaitingHead) ~ * .PromptHead {
-  display: none;
-}
-
 .PromptHead {
   display: flex;
   flex-direction: row;
@@ -52,6 +47,23 @@
   font-family: var(--main-font);
   font-weight: 700;
   font-size: 1.125rem;
+}
+
+.PromptCard {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+// The card is already named in the waiting card right above; the head stays
+// only for the state tag and its undo once the secondary is answered.
+:has(.WaitingHead) ~ * .PromptCard {
+  display: none;
+}
+
+:has(.WaitingHead) ~ * .PromptHead:not(:has(.PromptState)) {
+  display: none;
 }
 
 .PromptState {
@@ -126,7 +138,9 @@ button.PromptUndo {
 }
 
 .WaitingName {
+  flex: 0 1 auto;
   min-width: 0;
+  max-width: 70%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -139,19 +153,16 @@ button.PromptUndo {
 
 .WaitingShort,
 .TableShort {
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-family: var(--main-font);
   font-weight: 700;
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted-text);
-}
-
-.WaitingState {
-  flex: none;
-  @include neon.tab;
-  font-size: 0.625rem;
   color: var(--muted-text);
 }
 
@@ -174,12 +185,6 @@ button.PromptUndo {
 
 .Doing {
   justify-content: flex-start;
-}
-
-.PromptText {
-  font-size: clamp(0.84rem, 2.2dvh, 0.9375rem);
-  line-height: 1.3;
-  color: var(--muted-text);
 }
 
 .PromptButtons > button {
