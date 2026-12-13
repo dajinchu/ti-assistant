@@ -42,9 +42,17 @@
   .Main {
     flex-direction: column;
     justify-content: flex-start;
-    align-items: center;
+    align-items: stretch;
     gap: 0.5rem;
-    padding-bottom: 0.5rem;
+    // One gutter: the body margin (1rem) is the only inset, like the header.
+    padding-inline: 0;
+    // Clears the fixed Update menu button (3rem, 1rem from the bottom).
+    padding-bottom: 5rem;
+  }
+
+  .Main > * {
+    min-width: 0;
+    max-width: 100%;
   }
 }
 
@@ -66,6 +74,26 @@
   .Main [data-part="left-column"],
   .Main [data-part="summary-column"] {
     top: 4.4rem;
+  }
+}
+
+// Tablets (after the Neon offsets above): wrapped rows hug their content (no
+// stretched empty lines), and the speaker order follows the row above it with
+// no offset.
+@media only screen and (min-width: 37.51rem) and (max-width: 68.75rem) {
+  .Main {
+    align-content: flex-start;
+    // The speaker-order window has a tab above its top edge.
+    row-gap: 1.5rem;
+  }
+
+  .Main [data-part="summary-column"] {
+    top: 0;
+  }
+
+  // The status phase already lists every player in its scoring rows.
+  .Main:has(> [data-phase="status"]) > [data-part="summary-column"] {
+    display: none;
   }
 }
 

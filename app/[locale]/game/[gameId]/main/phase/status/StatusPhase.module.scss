@@ -769,6 +769,15 @@
   text-transform: inherit;
 }
 
+// Phone: the step heading is a full-height tap target.
+@media only screen and (max-width: 37.5rem) {
+  .LeftColumn button.StepButton {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
 .LeftColumn button.StepButton:not(:disabled):hover {
   color: var(--neon-cyan);
 }

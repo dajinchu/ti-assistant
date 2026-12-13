@@ -28,9 +28,14 @@
 
 @media only screen and (max-width: 37.5rem) {
   .LeftColumn {
-    padding-top: 1.25rem; // room for the agenda timer labels
+    padding: 1.25rem 0 0; // room for the agenda timer labels; one 1rem gutter
     position: static;
     width: 100%;
+  }
+
+  // Steps fill the column so they start and end on the page gutter.
+  .LeftColumn > * {
+    align-self: stretch;
   }
 
   .MiddleColumn {

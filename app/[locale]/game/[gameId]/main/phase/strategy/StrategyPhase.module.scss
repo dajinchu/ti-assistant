@@ -49,6 +49,12 @@
   color: var(--dimmed-text);
 }
 
+@media only screen and (max-width: 68.75rem) {
+  .MainColumn {
+    min-height: 0;
+  }
+}
+
 @media only screen and (max-width: 56.25rem) {
   .LeftColumn {
     position: static;

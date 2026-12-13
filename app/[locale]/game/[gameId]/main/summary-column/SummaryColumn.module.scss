@@ -115,7 +115,7 @@
   }
 
   .Heading,
-  .SummaryColumn > :not(.Row):not(.Heading) {
+  .SummaryColumn > :not(.Row):not(.Heading):not(:global(.nf)) {
     grid-column: 1 / -1;
   }
 }
