@@ -1,4 +1,4 @@
-import React, { CSSProperties, ReactNode } from "react";
+import React, { CSSProperties, ReactNode, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { FactionCard } from "../../../../../../../src/components/Card/Card";
 import Reminder, {
@@ -395,7 +395,13 @@ function ScoredCell({
   );
 }
 
-function MiddleColumn({ embedded = false }: { embedded?: boolean }) {
+function MiddleColumn({
+  embedded = false,
+  view,
+}: {
+  embedded?: boolean;
+  view: "score" | "cleanup";
+}) {
   const intl = useIntl();
   const actionLog = useActionLog();
   const dataUpdate = useDataUpdate();
@@ -751,7 +757,7 @@ function MiddleColumn({ embedded = false }: { embedded?: boolean }) {
 
   let innerContent = (
     <div className="flexColumn" style={{ width: "100%" }}>
-      {!revealedObjective && !hideObjectives ? (
+      {view === "score" && !hideObjectives ? (
         embedded ? (
           <PhaseFrame
             title={
@@ -813,32 +819,81 @@ function MiddleColumn({ embedded = false }: { embedded?: boolean }) {
 
 // One status step. On wide screens the number is drawn by the row itself and
 // the current step gets corner brackets; elsewhere it is a plain list item.
+// A step with onSelect shows that step's screen when its label is tapped.
 function Step({
   num,
   current,
   done,
+  label,
+  onSelect,
+  className = "",
   children,
 }: {
-  num: number;
+  num?: number;
   current: boolean;
   done: boolean;
-  children: ReactNode;
+  label: ReactNode;
+  onSelect?: () => void;
+  className?: string;
+  children?: ReactNode;
 }) {
   return (
     <li
+      value={num}
       className={`${styles.Step} ${current ? styles.stepCurrent : ""} ${
         done ? styles.stepDone : ""
-      }`}
+      } ${num ? "" : styles.stepUnnumbered} ${className}`}
     >
-      <span className={styles.StepNum} aria-hidden>
-        {String(num).padStart(2, "0")}
-      </span>
+      {num ? (
+        <span className={styles.StepNum} aria-hidden>
+          {String(num).padStart(2, "0")}
+        </span>
+      ) : null}
       <div className={styles.StepBody} style={{ fontWeight: "normal" }}>
+        {onSelect ? (
+          <button
+            type="button"
+            className={styles.StepButton}
+            aria-current={current ? "step" : undefined}
+            onClick={onSelect}
+          >
+            {label}
+          </button>
+        ) : (
+          label
+        )}
         {children}
       </div>
     </li>
   );
 }
+
+// One of rules steps 3-8, which players do together: its own rules number.
+function SubStep({ num, children }: { num: number; children: ReactNode }) {
+  return (
+    <span className={styles.SubStep}>
+      <span className={styles.SubNum} aria-hidden>
+        <span className={styles.wideOnly}>{String(num).padStart(2, "0")}</span>
+        <span className={styles.narrowOnly}>{num}.</span>
+      </span>
+      <span>{children}</span>
+    </span>
+  );
+}
+
+function NextStepButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button type="button" className={styles.NextStep} onClick={onClick}>
+      <FormattedMessage
+        id="neonStatusNextStep"
+        description="Button that moves the status phase screen on to its next step."
+        defaultMessage="Next Step"
+      />
+    </button>
+  );
+}
+
+type StatusView = "score" | "reveal" | "cleanup";
 
 export function statusPhaseComplete(currentTurn: ActionLog) {
   const revealedObjectives = currentTurn.filter(
@@ -1203,19 +1258,53 @@ export default function StatusPhase() {
     });
   }
 
-  // Step numbers as shown in the steps window. The start-of-phase reminder,
-  // when there is one, takes the first number.
-  const base = hasStartOfStatusPhaseAbilities() ? 1 : 0;
-  const stepNum = {
-    start: 1,
-    score: base + 1,
-    reveal: base + 2,
-    // Steps 3-8 happen together, in any order, so they share one number.
-    cleanup: base + 3,
-    end: base + 4,
-  };
-  const scoring = !revealedObjective && !options.hide?.includes("OBJECTIVES");
-  const currentStep = scoring ? stepNum.score : stepNum.cleanup;
+  // Which step's screen is showing. Until someone picks a step it follows the
+  // game: scoring until an objective is revealed, then clean-up.
+  const [pickedView, setView] = useState<StatusView>();
+  const hideObjectives = !!options.hide?.includes("OBJECTIVES");
+  const view: StatusView =
+    pickedView ?? (revealedObjective || hideObjectives ? "cleanup" : "score");
+  const viewOrder: StatusView[] = ["score", "reveal", "cleanup"];
+  const isDone = (v: StatusView) =>
+    viewOrder.indexOf(v) < viewOrder.indexOf(view);
+
+  const stageObjectives = (stage: "STAGE ONE" | "STAGE TWO") =>
+    Object.values(objectives).filter(
+      (objective) => objective.type === stage && !objective.selected,
+    );
+  const stageLabel = (stage: "STAGE ONE" | "STAGE TWO") => (
+    <FormattedMessage
+      id="lDBTCO"
+      description="Instruction telling the speaker to reveal objectives."
+      defaultMessage="Reveal {count, number} {type} {count, plural, one {objective} other {objectives}}"
+      values={{ count: 1, type: objectiveTypeString(stage, intl) }}
+    />
+  );
+  // The usual stage for this round first; some groups reveal stage IIs early.
+  const stages: ("STAGE ONE" | "STAGE TWO")[] =
+    round > 3 ? ["STAGE TWO", "STAGE ONE"] : ["STAGE ONE", "STAGE TWO"];
+  const revealPickers = revealedObjective ? (
+    <ObjectiveCard
+      objectiveId={revealedObjective}
+      removeObjective={() =>
+        dataUpdate(Events.HideObjectiveEvent(revealedObjective))
+      }
+    />
+  ) : (
+    <div className={styles.RevealPickers}>
+      {stages.map((stage) => (
+        <ObjectiveSelectHoverMenu
+          key={stage}
+          action={(objectiveId) =>
+            dataUpdate(Events.RevealObjectiveEvent(objectiveId))
+          }
+          label={stageLabel(stage)}
+          objectives={stageObjectives(stage)}
+        />
+      ))}
+    </div>
+  );
+
   const revealLabel = (
     <FormattedMessage
       id="lDBTCO"
@@ -1228,6 +1317,60 @@ export default function StatusPhase() {
             ? objectiveTypeString("STAGE TWO", intl)
             : objectiveTypeString("STAGE ONE", intl),
       }}
+    />
+  );
+
+  const cleanupLabel = (
+    <span className={styles.SubSteps}>
+      <SubStep num={3}>
+        <FormattedMessage
+          id="xtgxwA"
+          description="Instruction telling players to draw action cards."
+          defaultMessage="Draw Action Cards"
+        />
+      </SubStep>
+      <SubStep num={4}>
+        <FormattedMessage
+          id="Jdx9F+"
+          description="Instruction telling players to remove command tokens."
+          defaultMessage="Remove Command Tokens"
+        />
+      </SubStep>
+      <SubStep num={5}>
+        <FormattedMessage
+          id="YotjeE"
+          description="Instruction telling players to gain and redistribute Tokens."
+          defaultMessage="Gain and Redistribute Tokens"
+        />
+      </SubStep>
+      <SubStep num={6}>
+        <FormattedMessage
+          id="OVn1wE"
+          description="Instruction telling players to ready cards."
+          defaultMessage="Ready Cards"
+        />
+      </SubStep>
+      <SubStep num={7}>
+        <FormattedMessage
+          id="xhMq82"
+          description="Instruction telling players to repair units."
+          defaultMessage="Repair Units"
+        />
+      </SubStep>
+      <SubStep num={8}>
+        <FormattedMessage
+          id="0NYmNN"
+          description="Instruction telling players to return strategy cards."
+          defaultMessage="Return Strategy Cards"
+        />
+      </SubStep>
+    </span>
+  );
+  const scoreLabel = (
+    <FormattedMessage
+      id="WHJC8f"
+      description="Text telling the players to score objectives."
+      defaultMessage="Score Objectives"
     />
   );
 
@@ -1246,26 +1389,162 @@ export default function StatusPhase() {
         </span>
         {!hasStartOfStatusPhaseAbilities() ? null : (
           <Step
-            num={stepNum.start}
-            current={currentStep === stepNum.start}
-            done={currentStep > stepNum.start}
-          >
-            <ClientOnlyHoverMenu
-              label={
-                <FormattedMessage
-                  id="4PYolM"
-                  defaultMessage="Start of {phase} Phase"
-                  description="Text showing that something will occur at the start of a specific phase."
-                  values={{ phase: phaseString("STATUS", intl) }}
-                />
-              }
-            >
-              <div
-                className="flexRow"
-                style={{ padding: rem(8), alignItems: "flex-start" }}
+            current={false}
+            done={false}
+            label={
+              <ClientOnlyHoverMenu
+                label={
+                  <FormattedMessage
+                    id="4PYolM"
+                    defaultMessage="Start of {phase} Phase"
+                    description="Text showing that something will occur at the start of a specific phase."
+                    values={{ phase: phaseString("STATUS", intl) }}
+                  />
+                }
               >
-                <div className="flexColumn">
-                  {objectEntries(getStartOfStatusPhaseAbilities())
+                <div
+                  className="flexRow"
+                  style={{ padding: rem(8), alignItems: "flex-start" }}
+                >
+                  <div className="flexColumn">
+                    {objectEntries(getStartOfStatusPhaseAbilities())
+                      .sort((a, b) => {
+                        const initiativeA = getInitiativeForFaction(
+                          strategyCards,
+                          a[0] as FactionId,
+                        );
+                        const initiativeB = getInitiativeForFaction(
+                          strategyCards,
+                          b[0] as FactionId,
+                        );
+                        if (initiativeA > initiativeB) {
+                          return 1;
+                        }
+                        return -1;
+                      })
+                      .map(([factionId, abilities]) => {
+                        return (
+                          <FactionCard key={factionId} factionId={factionId}>
+                            <div
+                              className="flexColumn"
+                              style={{
+                                alignItems: "flex-start",
+                                fontSize: "0.875rem",
+                                gap: "0.25rem",
+                              }}
+                            >
+                              {abilities.map((ability) => {
+                                return (
+                                  <Reminder
+                                    text={ability.name}
+                                    type={ability.type}
+                                    subType={ability.subType}
+                                    onClick={ability.onClick}
+                                    used={ability.used}
+                                  />
+                                );
+                              })}
+                            </div>
+                          </FactionCard>
+                        );
+                      })}
+                  </div>
+                  {options.expansions.includes("THUNDERS EDGE") ? (
+                    <Conditional appSection="TECHS">
+                      <LabeledDiv
+                        label={
+                          <FormattedMessage
+                            id="hl6LkY"
+                            defaultMessage="Entropic Scar"
+                            description="Name of an amomaly that grants techs."
+                          />
+                        }
+                      >
+                        {initiativeOrderedFactionIds.map((factionId) => {
+                          return (
+                            <EntropicScarResearch
+                              key={factionId}
+                              factionId={factionId}
+                            />
+                          );
+                        })}
+                      </LabeledDiv>
+                    </Conditional>
+                  ) : null}
+                  <Conditional appSection="TECHS">
+                    <RadicalAdvancement />
+                  </Conditional>
+                </div>
+              </ClientOnlyHoverMenu>
+            }
+          />
+        )}
+        <Step
+          num={1}
+          current={view === "score"}
+          done={isDone("score")}
+          label={scoreLabel}
+          onSelect={() => setView("score")}
+        >
+          {view === "score" ? (
+            <div className={styles.EmbeddedObjectives}>
+              <MiddleColumn embedded view="score" />
+              <div className={styles.NextStepRow}>
+                <NextStepButton onClick={() => setView("reveal")} />
+              </div>
+            </div>
+          ) : null}
+        </Step>
+        <Step
+          num={2}
+          current={view === "reveal"}
+          done={isDone("reveal")}
+          label={revealLabel}
+          onSelect={() => setView("reveal")}
+        >
+          <div className={`largeFont ${styles.narrowOnly}`}>
+            <Conditional appSection="OBJECTIVES" fallback={null}>
+              <FactionCard factionId={speaker} style={{ fontSize: "1rem" }}>
+                {revealPickers}
+              </FactionCard>
+            </Conditional>
+            {view === "reveal" ? (
+              <div className={styles.NextStepRow}>
+                <NextStepButton onClick={() => setView("cleanup")} />
+              </div>
+            ) : null}
+          </div>
+        </Step>
+        <Step
+          current={view === "cleanup"}
+          done={false}
+          label={cleanupLabel}
+          onSelect={() => setView("cleanup")}
+          className={styles.CleanupStep}
+        >
+          {view === "cleanup" ? (
+            <div className={styles.EmbeddedObjectives}>
+              <MiddleColumn embedded view="cleanup" />
+            </div>
+          ) : null}
+        </Step>
+        {!hasEndOfStatusPhaseAbilities() ? null : (
+          <Step
+            current={false}
+            done={false}
+            label={
+              <ClientOnlyHoverMenu
+                label={
+                  <FormattedMessage
+                    id="CG2MQj"
+                    description="Text showing that something will occur at the end of a specific phase."
+                    defaultMessage="End of {phase} Phase"
+                    values={{ phase: phaseString("STATUS", intl) }}
+                  />
+                }
+              >
+                <div className="flexColumn" style={{ padding: rem(8) }}>
+                  {objectEntries(getEndOfStatusPhaseAbilities())
                     .sort((a, b) => {
                       const initiativeA = getInitiativeForFaction(
                         strategyCards,
@@ -1286,6 +1565,7 @@ export default function StatusPhase() {
                           <div
                             className="flexColumn"
                             style={{
+                              width: "100%",
                               alignItems: "flex-start",
                               fontSize: "0.875rem",
                               gap: "0.25rem",
@@ -1307,245 +1587,9 @@ export default function StatusPhase() {
                       );
                     })}
                 </div>
-                {options.expansions.includes("THUNDERS EDGE") ? (
-                  <Conditional appSection="TECHS">
-                    <LabeledDiv
-                      label={
-                        <FormattedMessage
-                          id="hl6LkY"
-                          defaultMessage="Entropic Scar"
-                          description="Name of an amomaly that grants techs."
-                        />
-                      }
-                    >
-                      {initiativeOrderedFactionIds.map((factionId) => {
-                        return (
-                          <EntropicScarResearch
-                            key={factionId}
-                            factionId={factionId}
-                          />
-                        );
-                      })}
-                    </LabeledDiv>
-                  </Conditional>
-                ) : null}
-                <Conditional appSection="TECHS">
-                  <RadicalAdvancement />
-                </Conditional>
-              </div>
-            </ClientOnlyHoverMenu>
-          </Step>
-        )}
-        <Step
-          num={stepNum.score}
-          current={currentStep === stepNum.score}
-          done={currentStep > stepNum.score}
-        >
-          <FormattedMessage
-            id="WHJC8f"
-            description="Text telling the players to score objectives."
-            defaultMessage="Score Objectives"
+              </ClientOnlyHoverMenu>
+            }
           />
-          {!revealedObjective ? (
-            <div className={styles.EmbeddedObjectives}>
-              <MiddleColumn embedded />
-            </div>
-          ) : null}
-        </Step>
-        <Step
-          num={stepNum.reveal}
-          current={currentStep === stepNum.reveal}
-          done={currentStep > stepNum.reveal}
-        >
-          <span className={styles.wideOnly}>{revealLabel}</span>
-          <div className={`largeFont ${styles.narrowOnly}`}>
-            <Conditional
-              appSection="OBJECTIVES"
-              fallback={
-                <FormattedMessage
-                  id="lDBTCO"
-                  description="Instruction telling the speaker to reveal objectives."
-                  defaultMessage="Reveal {count, number} {type} {count, plural, one {objective} other {objectives}}"
-                  values={{
-                    count: 1,
-                    type:
-                      round > 3
-                        ? objectiveTypeString("STAGE TWO", intl)
-                        : objectiveTypeString("STAGE ONE", intl),
-                  }}
-                />
-              }
-            >
-              <FactionCard
-                label={
-                  <FormattedMessage
-                    id="lDBTCO"
-                    description="Instruction telling the speaker to reveal objectives."
-                    defaultMessage="Reveal {count, number} {type} {count, plural, one {objective} other {objectives}}"
-                    values={{
-                      count: 1,
-                      type:
-                        round > 3
-                          ? objectiveTypeString("STAGE TWO", intl)
-                          : objectiveTypeString("STAGE ONE", intl),
-                    }}
-                  />
-                }
-                factionId={speaker}
-                style={{ fontSize: "1rem" }}
-              >
-                {revealedObjective ? (
-                  <ObjectiveCard
-                    objectiveId={revealedObjective}
-                    removeObjective={() =>
-                      dataUpdate(Events.HideObjectiveEvent(revealedObjective))
-                    }
-                  />
-                ) : (
-                  <div className="flexRow" style={{ whiteSpace: "nowrap" }}>
-                    <ObjectiveSelectHoverMenu
-                      action={(objectiveId) =>
-                        dataUpdate(Events.RevealObjectiveEvent(objectiveId))
-                      }
-                      label={
-                        <FormattedMessage
-                          id="6L07nG"
-                          description="Text telling the user to reveal an objective."
-                          defaultMessage="Reveal Objective"
-                        />
-                      }
-                      objectives={Object.values(availableObjectives).filter(
-                        (objective) => {
-                          return (
-                            objective.type ===
-                            (round > 3 ? "STAGE TWO" : "STAGE ONE")
-                          );
-                        },
-                      )}
-                    />
-                  </div>
-                )}
-              </FactionCard>
-            </Conditional>
-          </div>
-        </Step>
-        <Step
-          num={stepNum.cleanup}
-          current={currentStep === stepNum.cleanup}
-          done={currentStep > stepNum.cleanup}
-        >
-          <ul className={styles.Cleanup}>
-            <li>
-              <span className={revealedObjective ? styles.wideOnly : undefined}>
-                <FormattedMessage
-                  id="xtgxwA"
-                  description="Instruction telling players to draw action cards."
-                  defaultMessage="Draw Action Cards"
-                />
-              </span>
-              {revealedObjective ? (
-                <div className={styles.EmbeddedObjectives}>
-                  <ActionCardDraws />
-                </div>
-              ) : null}
-            </li>
-            <li>
-              <span className={revealedObjective ? styles.wideOnly : undefined}>
-                <FormattedMessage
-                  id="YotjeE"
-                  description="Instruction telling players to gain and redistribute Tokens."
-                  defaultMessage="Gain and Redistribute Tokens"
-                />
-              </span>
-              {revealedObjective ? (
-                <div className={styles.EmbeddedObjectives}>
-                  <CommandTokenGains />
-                </div>
-              ) : null}
-            </li>
-            <li className={styles.CleanupQuiet}>
-              <FormattedMessage
-                id="OVn1wE"
-                description="Instruction telling players to ready cards."
-                defaultMessage="Ready Cards"
-              />
-              {" · "}
-              <FormattedMessage
-                id="xhMq82"
-                description="Instruction telling players to repair units."
-                defaultMessage="Repair Units"
-              />
-              {" · "}
-              <FormattedMessage
-                id="0NYmNN"
-                description="Instruction telling players to return strategy cards."
-                defaultMessage="Return Strategy Cards"
-              />
-            </li>
-          </ul>
-        </Step>
-        {!hasEndOfStatusPhaseAbilities() ? null : (
-          <Step
-            num={stepNum.end}
-            current={currentStep === stepNum.end}
-            done={currentStep > stepNum.end}
-          >
-            <ClientOnlyHoverMenu
-              label={
-                <FormattedMessage
-                  id="CG2MQj"
-                  description="Text showing that something will occur at the end of a specific phase."
-                  defaultMessage="End of {phase} Phase"
-                  values={{ phase: phaseString("STATUS", intl) }}
-                />
-              }
-            >
-              <div className="flexColumn" style={{ padding: rem(8) }}>
-                {objectEntries(getEndOfStatusPhaseAbilities())
-                  .sort((a, b) => {
-                    const initiativeA = getInitiativeForFaction(
-                      strategyCards,
-                      a[0] as FactionId,
-                    );
-                    const initiativeB = getInitiativeForFaction(
-                      strategyCards,
-                      b[0] as FactionId,
-                    );
-                    if (initiativeA > initiativeB) {
-                      return 1;
-                    }
-                    return -1;
-                  })
-                  .map(([factionId, abilities]) => {
-                    return (
-                      <FactionCard key={factionId} factionId={factionId}>
-                        <div
-                          className="flexColumn"
-                          style={{
-                            width: "100%",
-                            alignItems: "flex-start",
-                            fontSize: "0.875rem",
-                            gap: "0.25rem",
-                          }}
-                        >
-                          {abilities.map((ability) => {
-                            return (
-                              <Reminder
-                                text={ability.name}
-                                type={ability.type}
-                                subType={ability.subType}
-                                onClick={ability.onClick}
-                                used={ability.used}
-                              />
-                            );
-                          })}
-                        </div>
-                      </FactionCard>
-                    );
-                  })}
-              </div>
-            </ClientOnlyHoverMenu>
-          </Step>
         )}
         <div className={styles.EmbeddedObjectives}>
           <LockedButtons
@@ -1561,15 +1605,13 @@ export default function StatusPhase() {
             <i />
           </span>
           <span className="nfTab">
-            {String(currentStep).padStart(2, "0")} &middot;{" "}
-            {scoring ? (
-              <FormattedMessage
-                id="WHJC8f"
-                description="Text telling the players to score objectives."
-                defaultMessage="Score Objectives"
-              />
+            {view === "score" ? (
+              <>01 &middot; {scoreLabel}</>
+            ) : view === "reveal" ? (
+              <>02 &middot; {revealLabel}</>
             ) : (
               <>
+                03&ndash;08 &middot;{" "}
                 <FormattedMessage
                   id="xtgxwA"
                   description="Instruction telling players to draw action cards."
@@ -1585,7 +1627,32 @@ export default function StatusPhase() {
             )}
           </span>
           <div className={styles.MainWindowBody}>
-            <MiddleColumn />
+            {view === "reveal" ? (
+              <div className={styles.RevealScreen}>
+                <Conditional
+                  appSection="OBJECTIVES"
+                  fallback={
+                    <span className={styles.RevealText}>{revealLabel}</span>
+                  }
+                >
+                  <span className={styles.RevealScreenSpeaker} title={speaker}>
+                    <FactionComponents.Icon factionId={speaker} size="100%" />
+                  </span>
+                  {revealPickers}
+                </Conditional>
+              </div>
+            ) : (
+              <MiddleColumn view={view} />
+            )}
+            {view !== "cleanup" ? (
+              <div className={styles.NextStepRow}>
+                <NextStepButton
+                  onClick={() =>
+                    setView(view === "score" ? "reveal" : "cleanup")
+                  }
+                />
+              </div>
+            ) : null}
           </div>
         </div>
         <div className={styles.BottomBar}>
@@ -1612,6 +1679,8 @@ export default function StatusPhase() {
                       }
                     />
                   </div>
+                ) : view === "reveal" ? (
+                  <span className={styles.RevealText}>{revealLabel}</span>
                 ) : (
                   <div className={styles.RevealButton}>
                     <ObjectiveSelectHoverMenu

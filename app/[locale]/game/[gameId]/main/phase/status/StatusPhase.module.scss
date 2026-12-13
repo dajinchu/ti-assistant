@@ -753,25 +753,177 @@
   max-width: 100%;
 }
 
-// Steps 3-8 share one number: players do them together, in any order.
-.Cleanup {
+// A step's label opens that step's screen.
+.LeftColumn button.StepButton {
+  all: unset;
+  display: block;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.LeftColumn button.StepButton:not(:disabled):hover {
+  color: var(--neon-cyan);
+}
+
+.LeftColumn button.StepButton:focus-visible {
+  outline: var(--beam) solid var(--neon-cyan);
+  outline-offset: 2px;
+}
+
+.NextStepRow {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+button.NextStep {
+  min-height: 2.75rem;
+  padding: 0.4rem 1.25rem;
+  border: var(--beam) solid
+    color-mix(in srgb, var(--neon-cyan) 55%, transparent);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--neon-cyan);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.EmbeddedObjectives:has(> .NextStepRow) {
+  flex-wrap: wrap;
+}
+
+.RevealPickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.RevealScreen {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  margin: 0;
-  padding: 0;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 2.5rem 1rem 1rem;
+}
+
+.RevealScreenSpeaker {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.RevealScreen .RevealPickers {
+  justify-content: center;
+}
+
+// Rules steps 3-8 are done together, in any order: one group, each line
+// keeping its rules number.
+.SubSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.SubStep {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.SubNum {
+  flex: none;
+}
+
+// Phone: the group and any unnumbered step drop the list marker; the
+// sub-steps carry their own numbers in the marker column.
+.CleanupStep,
+.stepUnnumbered {
   list-style: none;
 }
 
-.CleanupQuiet {
-  font-size: 0.8em;
-  white-space: normal;
-  color: var(--neon-dim);
+.CleanupStep .SubSteps .SubStep {
+  gap: 0.3rem;
+}
+
+.CleanupStep .SubNum {
+  min-width: 1.25rem;
+  margin-left: -1.55rem;
+  text-align: right;
+  color: var(--neon-violet);
 }
 
 @media only screen and (min-width: 68.76rem) {
-  .Step:has(.Cleanup) {
-    flex-grow: 2;
-    max-height: 7rem;
+  .LeftColumn button.StepButton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .Step:not(.stepCurrent):has(> .StepBody > .StepButton:hover) {
+    @include neon.list-hover;
+  }
+
+  .stepUnnumbered:not(.CleanupStep) {
+    padding-left: calc(0.55rem + 1.6rem + 0.65rem);
+  }
+
+  .Step.CleanupStep {
+    flex: none;
+    max-height: none;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .CleanupStep .SubSteps .SubStep {
+    gap: 0.65rem;
+  }
+
+  .CleanupStep .SubNum {
+    min-width: 1.6rem;
+    margin-left: 0;
+    text-align: left;
+    font-family: var(--numeral-font);
+    font-size: 1.25rem;
+    color: var(--neon-dim);
+  }
+
+  // The Next Step button sits at the foot of the window, under its content.
+  .MainWindow {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .MainWindowBody {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0.5rem;
+  }
+
+  .NextStepRow {
+    flex: none;
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+
+  .RevealScreen [class*="hoverLabel"] {
+    padding: 0.7rem 1.25rem;
+    font-size: 1rem !important; // neon-ok: beats an inline style
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--neon-ink);
+  }
+
+  .CleanupStep.stepCurrent .SubNum {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 4.8px
+      color-mix(in srgb, var(--neon-cyan) 75%, transparent);
   }
 }
