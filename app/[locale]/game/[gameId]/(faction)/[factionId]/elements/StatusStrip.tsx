@@ -355,9 +355,9 @@ export function TurnReadout({ factionId }: { factionId: FactionId }) {
       data-strip={state.kind}
       style={alert ? ({ "--ac": alert } as CSSProperties) : undefined}
     >
-      {/* Name first, so it sits beside its filled dot at the head of the track. */}
-      <span className={styles.ReadoutText}>{text}</span>
+      {/* The track runs from whoever is up to you; the words sit at your end. */}
       {track ? <DotTrack queue={track} factionId={factionId} /> : null}
+      <span className={styles.ReadoutText}>{text}</span>
     </span>
   );
 }
