@@ -76,7 +76,6 @@ import {
   rem,
 } from "../../../../../../../src/util/util";
 import styles from "./StatusPhase.module.scss";
-import dynamic from "next/dynamic";
 import { useCompleteOrderedFactionIds } from "../../../../../../../src/context/gameDataHooks";
 import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 
@@ -297,14 +296,6 @@ function ActionCardDraws({ large = false }: { large?: boolean }) {
   );
 }
 
-const FactionPanel = dynamic(
-  () => import("../../../../../../../src/components/FactionPanel"),
-  {
-    loading: () => <div className="popupIcon">&#x24D8;</div>,
-    ssr: false,
-  },
-);
-
 function FactionRow({
   factionId,
   initiative,
@@ -328,7 +319,6 @@ function FactionRow({
 }) {
   const colors = useAllFactionColors();
   const names = useFactionDisplayNameObject(factionId);
-  const options = useOptions();
   return (
     <div
       className={`${styles.FactionRow} ${current ? styles.rowCurrent : ""} ${
@@ -352,17 +342,13 @@ function FactionRow({
             <span className={styles.RowFaction}>{names.shortName}</span>
           ) : null}
         </span>
-        {done ? (
-          <span className={styles.RowCheck} aria-hidden>
-            &#x2713;
-          </span>
-        ) : null}
+        {/* Always present so the VP track sits at the same x on every row. */}
+        <span className={styles.RowCheck} aria-hidden>
+          {done ? <>&#x2713;</> : null}
+        </span>
         <span className={styles.RowVps}>
           <span className={styles.VpTrack}>
             <VPTrack factionId={factionId} />
-          </span>
-          <span className={styles.RowInfo}>
-            <FactionPanel factionId={factionId} options={options} />
           </span>
         </span>
       </div>

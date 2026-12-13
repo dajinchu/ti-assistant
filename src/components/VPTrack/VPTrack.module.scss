@@ -32,6 +32,14 @@
   color: var(--fc);
 }
 
+// A fixed-width numeral (room for two digits, right-aligned) so "0" and "1"
+// don't shift the track: every row's cells and VP line up.
+.Digits {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: right;
+}
+
 .Num > small {
   @include neon.tab;
   font-size: 0.7rem;

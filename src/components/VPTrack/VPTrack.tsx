@@ -44,7 +44,7 @@ export default function VPTrack({
       <span
         className={`${styles.Num} ${numClassName} ${fresh ? styles.fresh : ""}`}
       >
-        {vps}
+        <span className={styles.Digits}>{vps}</span>
         <small>
           <FormattedMessage
             id="neonVpShort"
