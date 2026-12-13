@@ -875,6 +875,7 @@ button.Resolve:not(:disabled):hover {
   flex-direction: column;
   gap: 0.75rem;
   flex: 1 1 auto;
+  align-self: stretch;
   min-height: 0;
 }
 

@@ -82,50 +82,23 @@ function AgendaBody({ factionId }: { factionId: FactionId }) {
   }
 
   if (!currentAgenda) {
-    const orderedAgendas = Object.values(agendas ?? {}).sort((a, b) => {
-      if (a.name < b.name) {
-        return -1;
-      }
-      return 1;
-    });
-    if (!isSpeaker) {
-      return (
-        <div className={styles.Waiting}>
+    // Revealing the agenda happens on the main screen; every phone waits.
+    return (
+      <div className={styles.Waiting}>
+        {isSpeaker ? (
+          <FormattedMessage
+            id="neonWaitingForAgenda"
+            description="Shown on the speaker's phone before the agenda is revealed on the main screen."
+            defaultMessage="Waiting for the agenda"
+          />
+        ) : (
           <FormattedMessage
             id="oGilkZ"
             description="Shown to a player other than the speaker while the speaker has not revealed an agenda."
             defaultMessage="Waiting for the speaker"
           />
-        </div>
-      );
-    }
-    return (
-      <LabeledDiv
-        label={
-          <FormattedMessage
-            id="5R8kPv"
-            description="Label for a section for actions by the speaker."
-            defaultMessage="Speaker Actions"
-          />
-        }
-        innerStyle={{ paddingTop: rem(12) }}
-      >
-        <PickerSheet
-          label={
-            <FormattedMessage
-              id="ZAYAbS"
-              description="Instruction telling the speaker to reveal an agenda."
-              defaultMessage="Reveal and Read one Agenda"
-            />
-          }
-          items={orderedAgendas.map((agenda) => ({
-            id: agenda.id,
-            label: agenda.name,
-          }))}
-          onSelect={(id) => dataUpdate(Events.RevealAgendaEvent(id))}
-          disabled={viewOnly}
-        />
-      </LabeledDiv>
+        )}
+      </div>
     );
   }
 
