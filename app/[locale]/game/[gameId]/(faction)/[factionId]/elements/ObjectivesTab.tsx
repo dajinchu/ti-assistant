@@ -103,26 +103,22 @@ function Standings({
   const target = options["victory-points"] || 10;
   return (
     <div className={ledger.Standings}>
-      <em className={ledger.WinLine} aria-hidden>
-        {target}
-      </em>
       {order.map((id) => {
         const vps = computeVPs(factions, id, objectives);
-        const fill = Math.max(0, Math.min(1, vps / target));
         return (
           <div
             key={id}
             className={ledger.Standing}
             data-you={id === factionId ? "" : undefined}
-            style={
-              { "--fc": colors[id]?.color, "--fill": fill } as CSSProperties
-            }
+            style={{ "--fc": colors[id]?.color } as CSSProperties}
           >
-            <div className={ledger.Column}>
-              <b>{vps}</b>
-              <i aria-hidden />
-            </div>
             <span>{name(id)}</span>
+            <span className={ledger.Cells} aria-hidden>
+              {Array.from({ length: Math.max(target, vps) }, (_, i) => (
+                <i key={i} data-on={i < vps ? "" : undefined} />
+              ))}
+            </span>
+            <b>{vps}</b>
           </div>
         );
       })}
@@ -258,15 +254,6 @@ function YourPoints({ factionId }: { factionId: FactionId }) {
             values={{ target: options["victory-points"] }}
           />
         </span>
-      </div>
-      <div
-        className={ledger.Meter}
-        style={{ "--fc": color } as CSSProperties}
-        aria-hidden
-      >
-        {Array.from({ length: target }, (_, i) => (
-          <i key={i} data-on={i < total ? "" : undefined} />
-        ))}
       </div>
       <div
         className={ledger.Breakdown}
