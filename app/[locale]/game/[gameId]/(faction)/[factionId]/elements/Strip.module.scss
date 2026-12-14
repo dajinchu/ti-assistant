@@ -183,3 +183,47 @@
   outline: var(--beam-hair) solid var(--c);
   outline-offset: 1px;
 }
+
+// ===== Phone: the header's rule is the track (option C, trial) =====
+// The status leaves the cramped right column and plots along the hairline
+// under the header: dots spaced out on the rule, the words at its far end.
+@media only screen and (max-width: 44rem) {
+  :global(html):has(.Readout) {
+    --phone-header-h: 4.5rem;
+  }
+
+  :global(html):has(.Readout) [data-part="nav-bar"] {
+    position: relative;
+  }
+
+  .Readout {
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: -0.375rem;
+    justify-content: space-between;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  .Track {
+    gap: 0.75rem;
+    padding: 0 0.5rem 0 0.125rem;
+    background-color: var(--background-color);
+  }
+
+  .Dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: var(--background-color);
+  }
+
+  .Dot.now {
+    background-color: var(--c);
+  }
+
+  .ReadoutText {
+    padding-left: 0.5rem;
+    background-color: var(--background-color);
+  }
+}

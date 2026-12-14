@@ -280,8 +280,9 @@ area densely. They're rare on purpose.
   it is diffuse with no drawn edge (which also means it never has to fit a
   phone's rounded corners, whose curve the browser can't report). Anything
   drawn *on* the display still follows the beam rules; don't reuse the glow
-  for anything else. Who is up lives in the header
-  readout as a word plus a **dot track** (filled = now, ringed = you).
+  for anything else. Turn order is a **dot track plotted along the
+  header's rule** (filled = now, ringed = you), with how far away your turn
+  is ("On deck", "3 turns away", "Your turn") at its right end.
 - Density is high: shrink before adding padding.
 - **One gutter per device.** Every window, strip, button row, header item and
   nav item starts and ends on the same line: 1rem from the screen edge on
