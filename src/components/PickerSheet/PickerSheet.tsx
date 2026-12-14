@@ -311,7 +311,8 @@ function Sheet<T extends string>({
   );
 }
 
-function SheetList<T extends string>({
+// The searchable list of a picker sheet, for pages that hold more than the list.
+export function SheetList<T extends string>({
   items,
   onSelect,
 }: {

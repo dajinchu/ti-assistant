@@ -1,26 +1,37 @@
-import { CSSProperties } from "react";
+import { CSSProperties, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
 import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
-import { useViewOnly } from "../../../../../../../src/context/dataHooks";
-import { useAllFactionColors } from "../../../../../../../src/context/factionDataHooks";
+import { useOptions } from "../../../../../../../src/context/dataHooks";
 import {
-  useCompleteOrderedFactionIds,
-  useManualFactionVPs,
-  useScoredFactionVPs,
-} from "../../../../../../../src/context/gameDataHooks";
-import { VPNumeral } from "../../../../../../../src/FactionSummary";
-import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
+  useAllFactionColors,
+  useFactions,
+} from "../../../../../../../src/context/factionDataHooks";
+import { useCompleteOrderedFactionIds } from "../../../../../../../src/context/gameDataHooks";
 import {
+  useObjective,
   useObjectiveRevealOrder,
   useObjectives,
 } from "../../../../../../../src/context/objectiveDataHooks";
 import { useDataUpdate } from "../../../../../../../src/util/api/dataUpdate";
 import { Events } from "../../../../../../../src/util/api/events";
+import { computeVPs } from "../../../../../../../src/util/factions";
 import { objectiveTypeString } from "../../../../../../../src/util/strings";
-import ObjectiveSymbol from "../../../../../../../src/components/ObjectiveSymbol/ObjectiveSymbol";
+import {
+  Dots,
+  LedgerPage,
+  LedgerRow,
+  PageText,
+  PickRow,
+  SectionLabel,
+  stagePoints,
+  usePlayerName,
+} from "./Ledger";
+import ledger from "./Ledger.module.scss";
+import NeonWindow from "./NeonWindow";
 import OtherVPs from "./OtherVPs";
 import { SecretTab } from "./SecretTab";
+import { SUPPORT } from "./notes";
 import styles from "./Tabs.module.scss";
 
 export function Emblem({
@@ -76,109 +87,250 @@ function canScore(objective: Objective, factionId: FactionId) {
   );
 }
 
-function ObjectiveCard({
-  objective,
-  factionId,
+// Everyone's total in one row, in speaker order; the viewer's lit.
+function Standings({
   order,
+  factionId,
 }: {
-  objective: Objective;
-  factionId: FactionId;
   order: FactionId[];
+  factionId: FactionId;
 }) {
-  const dataUpdate = useDataUpdate();
-  const viewOnly = useViewOnly();
-  const scorers = objective.scorers ?? [];
-  const scored = scorers.includes(factionId);
-  const edge = objective.type === "STAGE ONE" ? "orange" : "royalblue";
-
-  return (
-    <div className={styles.ObjCard} style={{ "--edge": edge } as CSSProperties}>
-      <div className={styles.ObjText}>
-        <div className={styles.ObjName}>{objective.name}</div>
-        <div className={styles.ObjDesc}>
-          <FormattedDescription description={objective.description} />
-        </div>
-      </div>
-      <div className={styles.ObjSide}>
-        <button
-          className={`${styles.ScoreButton} ${scored ? styles.scored : ""}`}
-          disabled={viewOnly || (!scored && !canScore(objective, factionId))}
-          onClick={() =>
-            dataUpdate(
-              scored
-                ? Events.UnscoreObjectiveEvent(factionId, objective.id)
-                : Events.ScoreObjectiveEvent(factionId, objective.id),
-            )
-          }
-        >
-          {scored ? (
-            <>
-              <span aria-hidden>&#x2713;</span>
-              <FormattedMessage
-                id="g2JV2t"
-                description="Label on a button that scores an objective, once the objective is scored."
-                defaultMessage="Scored"
-              />
-            </>
-          ) : (
-            <FormattedMessage
-              id="eyZlfZ"
-              description="Label on a button that scores an objective."
-              defaultMessage="Score"
-            />
-          )}
-        </button>
-        <div className={styles.EmblemRow}>
-          {order.map((id) => (
-            <Emblem key={id} factionId={id} lit={scorers.includes(id)} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function VPRow({ factionId }: { factionId: FactionId }) {
+  const factions = useFactions();
+  const objectives = useObjectives();
   const colors = useAllFactionColors();
-  const manual = useManualFactionVPs(factionId);
-  const scored = useScoredFactionVPs(factionId);
+  const name = usePlayerName();
   return (
-    <div
-      className={styles.VPRow}
-      style={{ "--fc": colors[factionId]?.color } as CSSProperties}
-    >
-      <Emblem factionId={factionId} lit size={24} />
-      <FactionLabel factionId={factionId} className={styles.VPName} />
-      <VPNumeral value={manual + scored} size={28} />
-    </div>
-  );
-}
-
-// Everyone's victory points, derived from what they scored. The manual
-// correction lives on the main screen's Objectives page only.
-function VictoryPoints({ order }: { order: FactionId[] }) {
-  return (
-    <div className={styles.Stack} style={{ gap: "0.25rem" }}>
-      <h3 className={styles.GroupTitle}>
-        <FormattedMessage
-          id="R06tnh"
-          description="A label for a selector specifying the number of victory points required."
-          defaultMessage="Victory Points"
-        />
-      </h3>
+    <div className={ledger.Standings}>
       {order.map((id) => (
-        <VPRow key={id} factionId={id} />
+        <div
+          key={id}
+          className={ledger.Standing}
+          data-you={id === factionId ? "" : undefined}
+          style={{ "--fc": colors[id]?.color } as CSSProperties}
+        >
+          <b>{computeVPs(factions, id, objectives)}</b>
+          <i aria-hidden />
+          <span>{name(id)}</span>
+        </div>
       ))}
     </div>
   );
 }
 
-// Everyone's objective status. The viewed faction scores from here.
+// The viewer's total and where it comes from. Derived only: the manual
+// correction lives on the main screen's Objectives page.
+function YourPoints({ factionId }: { factionId: FactionId }) {
+  const intl = useIntl();
+  const factions = useFactions();
+  const objectives = useObjectives();
+  const options = useOptions();
+  const colors = useAllFactionColors();
+  const color = colors[factionId]?.color ?? "var(--neon-violet)";
+
+  const total = computeVPs(factions, factionId, objectives);
+  const pointsFrom = (obj: Objective) =>
+    (obj.scorers ?? []).filter((id) => id === factionId).length * obj.points;
+  const sum = (filter: (obj: Objective) => boolean) =>
+    Object.values(objectives)
+      .filter(filter)
+      .reduce((total, obj) => total + pointsFrom(obj), 0);
+
+  const parts: { key: string; label: string; value: number }[] = [
+    {
+      key: "public",
+      label: intl.formatMessage({
+        id: "Q5RisO",
+        description: "Heading above the public objectives a player can score.",
+        defaultMessage: "Public",
+      }),
+      value: sum(
+        (obj) => obj.type === "STAGE ONE" || obj.type === "STAGE TWO",
+      ),
+    },
+    {
+      key: "secret",
+      label: intl.formatMessage({
+        id: "CGZwXC",
+        description: "Heading above the secret objectives a player can score.",
+        defaultMessage: "Secret",
+      }),
+      value: sum((obj) => obj.type === "SECRET"),
+    },
+  ];
+  if (objectives[SUPPORT]) {
+    parts.push({
+      key: "support",
+      label: intl.formatMessage({
+        id: "neonVpSupport",
+        description:
+          "Short label for victory points from Support for the Throne in a player's points breakdown.",
+        defaultMessage: "Support",
+      }),
+      value: sum((obj) => obj.id === SUPPORT),
+    });
+  }
+  if (objectives["Custodians Token"]) {
+    parts.push({
+      key: "custodians",
+      label: intl.formatMessage({
+        id: "neonVpCustodians",
+        description:
+          "Short label for the victory point from the Custodians token in a player's points breakdown.",
+        defaultMessage: "Custodians",
+      }),
+      value: sum((obj) => obj.id === "Custodians Token"),
+    });
+  }
+  if (objectives["Imperial Point"]) {
+    parts.push({
+      key: "imperial",
+      label: intl.formatMessage({
+        id: "neonVpImperial",
+        description:
+          "Short label for victory points from the Imperial strategy card in a player's points breakdown.",
+        defaultMessage: "Imperial",
+      }),
+      value: sum((obj) => obj.id === "Imperial Point"),
+    });
+  }
+  // Anything else the app counts (agendas, relics…), only when it counts.
+  for (const obj of Object.values(objectives)) {
+    if (
+      obj.type !== "OTHER" ||
+      obj.id === SUPPORT ||
+      obj.id === "Custodians Token" ||
+      obj.id === "Imperial Point"
+    ) {
+      continue;
+    }
+    const value = pointsFrom(obj);
+    if (value !== 0) {
+      parts.push({ key: obj.id, label: obj.name, value });
+    }
+  }
+  const manual = factions[factionId]?.vps ?? 0;
+  if (manual !== 0) {
+    parts.push({
+      key: "manual",
+      label: intl.formatMessage({
+        id: "neonVpAdjusted",
+        description:
+          "Short label for victory points added or removed by hand on the main screen, in a player's points breakdown.",
+        defaultMessage: "Adjusted",
+      }),
+      value: manual,
+    });
+  }
+
+  return (
+    <NeonWindow
+      compact
+      color={color}
+      label={
+        <FormattedMessage
+          id="neonYourPoints"
+          description="Title of the window showing the viewing player's victory points and where they came from."
+          defaultMessage="Your points"
+        />
+      }
+    >
+      <div className={ledger.Total} style={{ "--fc": color } as CSSProperties}>
+        <b>{total}</b>
+        <span>
+          <FormattedMessage
+            id="neonVpOf"
+            description="Shown after a player's victory point total: how many points win the game."
+            defaultMessage="of {target}"
+            values={{ target: options["victory-points"] }}
+          />
+        </span>
+      </div>
+      <div className={ledger.Breakdown}>
+        {parts.map((part) => (
+          <span key={part.key}>
+            {part.label} <em>{part.value}</em>
+          </span>
+        ))}
+      </div>
+    </NeonWindow>
+  );
+}
+
+// A page for one public objective: what it asks, and who has scored it.
+// Each player toggles with one tap.
+function ObjectivePage({
+  objectiveId,
+  order,
+  onClose,
+}: {
+  objectiveId: ObjectiveId;
+  order: FactionId[];
+  onClose: () => void;
+}) {
+  const intl = useIntl();
+  const dataUpdate = useDataUpdate();
+  const objective = useObjective(objectiveId);
+  if (!objective) {
+    return null;
+  }
+  const scorers = objective.scorers ?? [];
+  return (
+    <LedgerPage title={objective.name} onClose={onClose}>
+      <PageText>
+        <span className={ledger.Dim}>{stagePoints(objective, intl)}</span>
+        <span>
+          <FormattedDescription description={objective.description} />
+        </span>
+      </PageText>
+      <SectionLabel color="var(--neon-dim)">
+        <FormattedMessage
+          id="neonScoredBy"
+          description="Heading above the list of players who have scored an objective."
+          defaultMessage="Scored by"
+        />
+      </SectionLabel>
+      <div className={ledger.List}>
+        {order.map((id) => {
+          const scored = scorers.includes(id);
+          return (
+            <PickRow
+              key={id}
+              factionId={id}
+              on={scored}
+              disabled={!scored && !canScore(objective, id)}
+              state={
+                scored ? (
+                  <FormattedMessage
+                    id="neonScored"
+                    description="Small state word beside a player who has scored an objective."
+                    defaultMessage="Scored"
+                  />
+                ) : null
+              }
+              onClick={() =>
+                dataUpdate(
+                  scored
+                    ? Events.UnscoreObjectiveEvent(id, objective.id)
+                    : Events.ScoreObjectiveEvent(id, objective.id),
+                )
+              }
+            />
+          );
+        })}
+      </div>
+    </LedgerPage>
+  );
+}
+
+// The Objectives tab: a ledger of who has how many points and why. Scoring
+// happens in the status phase (and on Imperial); every row here opens a page
+// to correct it.
 export default function ObjectivesTab({ factionId }: { factionId: FactionId }) {
   const intl = useIntl();
   const objectives = useObjectives();
   const revealOrder = useObjectiveRevealOrder();
   const order = useCompleteOrderedFactionIds("SPEAKER");
+  const [open, setOpen] = useState<ObjectiveId>();
 
   const all = Object.values(objectives);
   const revealed = (type: ObjectiveType) =>
@@ -195,69 +347,68 @@ export default function ObjectivesTab({ factionId }: { factionId: FactionId }) {
         }
         return a.name.localeCompare(b.name);
       });
-  const stageOne = revealed("STAGE ONE");
-  const stageTwo = revealed("STAGE TWO");
-
-  const viewOnly = useViewOnly();
-
-  const secretsFor = (id: FactionId) =>
-    all.filter(
-      (obj) => obj.type === "SECRET" && (obj.scorers ?? []).includes(id),
-    ).length;
 
   return (
-    <div className={styles.Stack}>
-      <VictoryPoints order={order} />
+    <div className={ledger.Tab}>
+      <Standings order={order} factionId={factionId} />
+      <YourPoints factionId={factionId} />
       {[
-        { type: "STAGE ONE" as const, list: stageOne },
-        { type: "STAGE TWO" as const, list: stageTwo },
-      ].map(({ type, list }) =>
-        list.length === 0 ? null : (
-          <div key={type} className={styles.Stack} style={{ gap: "0.375rem" }}>
-            <h3 className={styles.GroupTitle}>
-              <span className={styles.TitleWithSymbol}>
-                <ObjectiveSymbol kind={type} size={22} />
-                {objectiveTypeString(type, intl)}
-              </span>
-            </h3>
-            {list.map((objective) => (
-              <ObjectiveCard
-                key={objective.id}
-                objective={objective}
-                factionId={factionId}
-                order={order}
-              />
-            ))}
-          </div>
-        ),
-      )}
-
-      <div
-        className={styles.Strip}
-        style={{ "--edge": "red" } as CSSProperties}
-      >
-        <h3 className={styles.StripTitle}>
-          <span className={styles.TitleWithSymbol}>
-            <ObjectiveSymbol kind="SECRET" size={22} />
-            <FormattedMessage
-              id="QrrIrN"
-              description="The title of secret objectives."
-              defaultMessage="Secrets"
-            />
-          </span>
-        </h3>
-        <div className={styles.StripValues}>
-          {order.map((id) => (
-            <span key={id} className={styles.CountItem}>
-              <Emblem factionId={id} lit size={22} />
-              {secretsFor(id)}
-            </span>
-          ))}
-        </div>
-      </div>
+        {
+          type: "STAGE ONE" as const,
+          color: "var(--neon-orange)",
+        },
+        {
+          type: "STAGE TWO" as const,
+          color: "var(--neon-blue)",
+        },
+      ].map(({ type, color }) => {
+        const list = revealed(type);
+        if (list.length === 0) {
+          return null;
+        }
+        return (
+          <section key={type} className={ledger.Section}>
+            <SectionLabel color={color}>
+              {objectiveTypeString(type, intl)}
+            </SectionLabel>
+            {list.map((objective) => {
+              const scorers = objective.scorers ?? [];
+              const mine = scorers.includes(factionId);
+              return (
+                <LedgerRow
+                  key={objective.id}
+                  mark={mine}
+                  lit={mine}
+                  title={objective.name}
+                  detail={
+                    <FormattedDescription
+                      description={objective.description}
+                    />
+                  }
+                  side={
+                    <Dots
+                      order={order}
+                      viewer={factionId}
+                      on={(id) => scorers.includes(id)}
+                    />
+                  }
+                  onClick={() => setOpen(objective.id)}
+                />
+              );
+            })}
+          </section>
+        );
+      })}
       <SecretTab factionId={factionId} />
-
       <OtherVPs factionId={factionId} />
+      {open ? (
+        <ObjectivePage
+          objectiveId={open}
+          order={order}
+          onClose={() => setOpen(undefined)}
+        />
+      ) : null}
     </div>
   );
 }
+

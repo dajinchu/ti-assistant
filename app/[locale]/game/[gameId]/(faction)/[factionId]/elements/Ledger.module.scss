@@ -1,0 +1,479 @@
+@use "../../../../../../../src/styles/neon";
+// The Objectives tab as a ledger: standings, your points, then sections of
+// read-only rows on hairlines. A row opens a page (PickerSheet's tall frame)
+// where the record is fixed.
+
+.Tab {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.875rem;
+  min-width: 0;
+}
+
+// ---- Standings: everyone's total in one row ----
+.Standings {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  padding-top: 0.25rem;
+}
+
+.Standing {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--fc);
+
+  b {
+    font-family: var(--numeral-font);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--neon-ink);
+  }
+
+  i {
+    width: 0.5rem;
+    height: 0.5rem;
+    box-sizing: border-box;
+    border: var(--beam) solid var(--fc);
+    border-radius: 50%;
+  }
+
+  span {
+    max-width: 100%;
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    // Room for the glow inside the clip.
+    padding: 0 0.2rem;
+  }
+}
+
+.Standing[data-you] {
+  b {
+    color: var(--fc);
+    @include neon.glow(2, var(--fc));
+  }
+
+  i {
+    background-color: var(--fc);
+    outline: var(--beam-hair) solid var(--fc);
+    outline-offset: 0.125rem;
+    box-shadow: 0 0 0.35rem var(--fc);
+  }
+
+  span {
+    font-weight: 700;
+    @include neon.glow(1, var(--fc));
+  }
+}
+
+// ---- Your points ----
+.Total {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+
+  b {
+    font-family: var(--numeral-font);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    font-size: 2.75rem;
+    line-height: 1;
+    color: var(--fc);
+    @include neon.glow(3, var(--fc));
+  }
+
+  span {
+    @include neon.tab;
+    font-weight: 500;
+    font-size: 0.75rem;
+    color: var(--neon-dim);
+  }
+}
+
+.Breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  font-family: var(--tab-font);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+
+  em {
+    font-style: normal;
+    font-family: var(--numeral-font);
+    font-variant-numeric: tabular-nums;
+    color: var(--neon-ink);
+  }
+}
+
+// ---- Sections and rows ----
+.Section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.Label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.25rem 0 0.125rem;
+  @include neon.tab;
+  font-size: 0.6875rem;
+  color: var(--lc);
+  @include neon.glow(1, var(--lc));
+
+  &::after {
+    content: "";
+    flex: 1;
+    border-top: var(--beam-hair) solid var(--neon-line);
+  }
+}
+
+// A row on a hairline. Buttons reset the base control look: a row is not a
+// framed control (phone grammar: windows, rows, text).
+.Row,
+button.Row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 3rem;
+  box-sizing: border-box;
+  padding: 0.375rem 0;
+  margin: 0;
+  text-align: left;
+  font-family: var(--primary-font);
+  font-weight: 500;
+  color: var(--neon-ink);
+  background-color: transparent;
+  border: 0;
+  border-bottom: var(--beam-hair) solid var(--neon-faint);
+  box-shadow: none;
+  filter: none;
+  text-transform: none;
+  letter-spacing: normal;
+  line-height: 1.25;
+}
+
+@media (hover: hover) {
+  button.Row:not(:disabled):hover {
+    background-color: transparent;
+    color: var(--neon-cyan);
+  }
+}
+
+.Mark {
+  flex: none;
+  width: 0.875rem;
+  font-size: 0.875rem;
+  color: var(--neon-cyan);
+  @include neon.glow(2, var(--neon-cyan));
+}
+
+.Text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.Name {
+  font-family: var(--main-font);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.Row[data-lit] .Name {
+  color: var(--neon-cyan);
+  @include neon.glow(2, var(--neon-cyan));
+}
+
+.Detail {
+  font-size: 0.75rem;
+  color: var(--muted-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0.2rem;
+  margin: -0.2rem;
+}
+
+.Chevron {
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin: 0 0.3rem 0 0.1rem;
+  border-right: var(--beam) solid
+    color-mix(in srgb, var(--neon-cyan) 70%, transparent);
+  border-bottom: var(--beam) solid
+    color-mix(in srgb, var(--neon-cyan) 70%, transparent);
+  transform: rotate(-45deg);
+}
+
+// One dot per player: ring at rest, filled when scored, ringed for you.
+.Dots {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  i {
+    width: 0.45rem;
+    height: 0.45rem;
+    box-sizing: border-box;
+    border: var(--beam-hair) solid
+      color-mix(in srgb, var(--fc) 55%, transparent);
+    border-radius: 50%;
+  }
+
+  i[data-on] {
+    background-color: var(--fc);
+    border-color: var(--fc);
+    box-shadow: 0 0 0.3rem var(--fc);
+  }
+
+  i[data-you] {
+    outline: var(--beam-hair) solid var(--fc);
+    outline-offset: 0.0625rem;
+  }
+}
+
+.Quiet {
+  font-family: var(--primary-font);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: var(--muted-text);
+}
+
+.Dim {
+  color: var(--muted-text);
+}
+
+// Key on the left, a sentence on the right.
+.KeyRow {
+  align-items: center;
+}
+
+.Key {
+  flex: none;
+  width: 7.25rem;
+  font-family: var(--tab-font);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--muted-text);
+}
+
+.Value {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: block;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+}
+
+.Line {
+  display: block;
+}
+
+.Who {
+  font-weight: 700;
+  color: var(--fc);
+}
+
+.Sep {
+  color: var(--passed-text);
+}
+
+.Count {
+  white-space: nowrap;
+  color: var(--fc);
+
+  em {
+    font-style: normal;
+    font-family: var(--numeral-font);
+    font-variant-numeric: tabular-nums;
+    color: var(--neon-ink);
+  }
+}
+
+// ---- Pages ----
+.Page {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.PageText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--neon-ink);
+}
+
+.List {
+  display: flex;
+  flex-direction: column;
+}
+
+// A player to pick on a page: ring (filled when on), name, state word.
+.Pick,
+button.Pick {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.25rem;
+  box-sizing: border-box;
+  padding: 0 0.125rem;
+  margin: 0;
+  text-align: left;
+  font-family: var(--main-font);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--neon-ink);
+  background-color: transparent;
+  border: 0;
+  border-bottom: var(--beam-hair) solid var(--neon-faint);
+  box-shadow: none;
+  filter: none;
+}
+
+button.Pick:disabled {
+  color: var(--passed-text);
+  border-bottom-color: var(--neon-faint);
+}
+
+.Ring {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  box-sizing: border-box;
+  border: var(--beam) solid var(--fc);
+  border-radius: 50%;
+}
+
+button.Pick[data-on] {
+  color: var(--fc);
+  @include neon.glow(1, var(--fc));
+
+  .Ring {
+    background-color: var(--fc);
+    box-shadow: 0 0 0.4rem var(--fc);
+  }
+}
+
+@media (hover: hover) {
+  button.Pick:not(:disabled):hover {
+    background-color: transparent;
+    color: var(--neon-cyan);
+  }
+}
+
+.PickName {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.PickFaction {
+  opacity: 0.85;
+}
+
+.State {
+  flex: none;
+  @include neon.tab;
+  font-size: 0.6875rem;
+  color: var(--neon-cyan);
+  @include neon.glow(1, var(--neon-cyan));
+}
+
+// A single action on a page (Unscore): a quiet row in the guarded colour.
+.Action,
+button.Action {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 3.25rem;
+  box-sizing: border-box;
+  padding: 0 0.125rem;
+  margin: 0;
+  font-family: var(--main-font);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--neon-red);
+  background-color: transparent;
+  border: 0;
+  border-top: var(--beam-hair) solid var(--neon-faint);
+  border-bottom: var(--beam-hair) solid var(--neon-faint);
+  box-shadow: none;
+  filter: none;
+  @include neon.glow(1, var(--neon-red));
+}
+
+// Imperial: your count with − and +, others' counts beneath.
+.CounterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  font-size: 1rem;
+  border-bottom: var(--beam-hair) solid var(--neon-faint);
+}
+
+.Counter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  button {
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 1.25rem;
+  }
+}
+
+.CounterValue {
+  min-width: 1.5rem;
+  text-align: center;
+  font-family: var(--numeral-font);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.25rem;
+}

@@ -1,10 +1,7 @@
-import { CSSProperties } from "react";
-import { useState } from "react";
-import { FormattedMessage, useIntl } from "react-intl";
-import ObjectiveSymbol from "../../../../../../../src/components/ObjectiveSymbol/ObjectiveSymbol";
-import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
+import { Fragment, useState } from "react";
+import { FormattedMessage } from "react-intl";
+import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
 import { useViewOnly } from "../../../../../../../src/context/dataHooks";
-import { useAllFactionColors } from "../../../../../../../src/context/factionDataHooks";
 import { useCompleteOrderedFactionIds } from "../../../../../../../src/context/gameDataHooks";
 import {
   useObjective,
@@ -12,269 +9,298 @@ import {
 } from "../../../../../../../src/context/objectiveDataHooks";
 import { useDataUpdate } from "../../../../../../../src/util/api/dataUpdate";
 import { Events } from "../../../../../../../src/util/api/events";
-import FactionChoices from "./FactionChoices";
-import styles from "./Give.module.scss";
-import tabStyles from "./Tabs.module.scss";
+import {
+  KeyRow,
+  LedgerPage,
+  PageText,
+  PickRow,
+  SectionLabel,
+  Who,
+} from "./Ledger";
+import ledger from "./Ledger.module.scss";
 import { SUPPORT, setSupportGiven, supportReceiver } from "./notes";
 
-function Holder({ factionId }: { factionId: FactionId }) {
-  const colors = useAllFactionColors();
+const CUSTODIANS = "Custodians Token";
+const IMPERIAL = "Imperial Point";
+const COVERED: string[] = [CUSTODIANS, IMPERIAL, SUPPORT];
+
+type Page = "support" | "custodians" | "imperial";
+
+function None() {
+  return <span className={ledger.Quiet}>&mdash;</span>;
+}
+
+function SupportTitle() {
   return (
-    <span
-      className={styles.Holder}
-      style={{ "--fc": colors[factionId]?.color } as CSSProperties}
-    >
-      <FactionIcon factionId={factionId} size={22} />
-    </span>
+    <FormattedMessage
+      id="Objectives.Support for the Throne.Title"
+      description="Title of Objective: Support for the Throne"
+      defaultMessage="Support for the Throne"
+    />
   );
 }
 
-// Custodians: one holder. Same events as the token on the main screen: the old
-// holder loses it as the new one scores it.
-function Custodians({ factionId }: { factionId: FactionId }) {
+// Support for the Throne: who holds yours (one pick), and whose you hold.
+function SupportPage({
+  factionId,
+  others,
+  onClose,
+}: {
+  factionId: FactionId;
+  others: FactionId[];
+  onClose: () => void;
+}) {
   const dataUpdate = useDataUpdate();
-  const viewOnly = useViewOnly();
-  const custodians = useObjective("Custodians Token");
+  const support = useObjective(SUPPORT);
+  const givenTo = supportReceiver(support, factionId);
+  const between: [FactionId, FactionId][] = [];
+  for (const giver of others) {
+    const receiver = supportReceiver(support, giver);
+    if (receiver && receiver !== factionId) {
+      between.push([giver, receiver]);
+    }
+  }
+  return (
+    <LedgerPage title={<SupportTitle />} onClose={onClose}>
+      <PageText>
+        <span className={ledger.Dim}>
+          <FormattedMessage
+            id="neonSupportExplain"
+            description="Under the Support for the Throne title: what the promissory note does."
+            defaultMessage="Your promissory note: +1 point to whoever holds it."
+          />
+        </span>
+      </PageText>
+      <SectionLabel color="var(--neon-dim)">
+        <FormattedMessage
+          id="neonSupportHeldBy"
+          description="Heading above the players who could hold the viewer's Support for the Throne."
+          defaultMessage="Yours is held by"
+        />
+      </SectionLabel>
+      <div className={ledger.List}>
+        {others.map((id) => (
+          <PickRow
+            key={id}
+            factionId={id}
+            on={givenTo === id}
+            onClick={() => {
+              setSupportGiven(dataUpdate, support, factionId, id);
+              onClose();
+            }}
+          />
+        ))}
+        <PickRow
+          on={!givenTo}
+          label={
+            <FormattedMessage
+              id="neonSupportNoOne"
+              description="Choice for nobody holding the viewer's Support for the Throne."
+              defaultMessage="No one (still yours)"
+            />
+          }
+          onClick={() => {
+            setSupportGiven(dataUpdate, support, factionId, undefined);
+            onClose();
+          }}
+        />
+      </div>
+      <SectionLabel color="var(--neon-dim)">
+        <FormattedMessage
+          id="neonSupportYouHold"
+          description="Heading above the players whose Support for the Throne the viewer may hold."
+          defaultMessage="You hold"
+        />
+      </SectionLabel>
+      <div className={ledger.List}>
+        {others.map((id) => {
+          const held = supportReceiver(support, id) === factionId;
+          return (
+            <PickRow
+              key={id}
+              factionId={id}
+              on={held}
+              onClick={() =>
+                setSupportGiven(
+                  dataUpdate,
+                  support,
+                  id,
+                  held ? undefined : factionId,
+                )
+              }
+            />
+          );
+        })}
+      </div>
+      {between.length > 0 ? (
+        <PageText>
+          {between.map(([giver, receiver]) => (
+            <span key={giver}>
+              <FormattedMessage
+                id="neonSupportBetween"
+                description="Read-only line: one player holds another player's Support for the Throne."
+                defaultMessage="{holder} holds {giver}'s"
+                values={{
+                  holder: <Who factionId={receiver} />,
+                  giver: <Who factionId={giver} />,
+                }}
+              />
+            </span>
+          ))}
+        </PageText>
+      ) : null}
+    </LedgerPage>
+  );
+}
+
+// Custodians: one holder. The old holder loses it as the new one scores it,
+// same events as the token on the main screen.
+function CustodiansPage({
+  order,
+  onClose,
+}: {
+  order: FactionId[];
+  onClose: () => void;
+}) {
+  const dataUpdate = useDataUpdate();
+  const custodians = useObjective(CUSTODIANS);
   if (!custodians) {
     return null;
   }
   const holder = (custodians.scorers ?? [])[0];
-  const mine = holder === factionId;
+  const pick = (id: FactionId | undefined) => {
+    if (holder && holder !== id) {
+      dataUpdate(Events.UnscoreObjectiveEvent(holder, CUSTODIANS));
+    }
+    if (id && id !== holder) {
+      dataUpdate(Events.ScoreObjectiveEvent(id, CUSTODIANS));
+    }
+    onClose();
+  };
   return (
-    <div className={styles.Row}>
-      <div className={styles.RowHead}>
-        <ObjectiveSymbol kind="CUSTODIANS" size={24} />
-        <div className={styles.RowTitle}>{custodians.name}</div>
-        {holder && !mine ? <Holder factionId={holder} /> : null}
-        <button
-          className={`${tabStyles.ScoreButton} ${mine ? tabStyles.scored : ""}`}
-          style={{ width: "7.5rem" }}
-          disabled={viewOnly}
-          onClick={() => {
-            if (holder) {
-              dataUpdate(
-                Events.UnscoreObjectiveEvent(holder, "Custodians Token"),
-              );
-            }
-            if (!mine) {
-              dataUpdate(
-                Events.ScoreObjectiveEvent(factionId, "Custodians Token"),
-              );
-            }
-          }}
-        >
-          {mine ? (
-            <>
-              <span aria-hidden>&#x2713;</span>
-              <FormattedMessage
-                id="g2JV2t"
-                description="Label on a button that scores an objective, once the objective is scored."
-                defaultMessage="Scored"
-              />
-            </>
-          ) : (
+    <LedgerPage title={custodians.name} onClose={onClose}>
+      {custodians.description ? (
+        <PageText>
+          <span className={ledger.Dim}>
+            <FormattedDescription description={custodians.description} />
+          </span>
+        </PageText>
+      ) : null}
+      <SectionLabel color="var(--neon-dim)">
+        <FormattedMessage
+          id="neonHeldBy"
+          description="Heading above the players who could hold a token such as the Custodians token."
+          defaultMessage="Held by"
+        />
+      </SectionLabel>
+      <div className={ledger.List}>
+        {order.map((id) => (
+          <PickRow
+            key={id}
+            factionId={id}
+            on={holder === id}
+            onClick={() => pick(id)}
+          />
+        ))}
+        <PickRow
+          on={!holder}
+          label={
             <FormattedMessage
-              id="eyZlfZ"
-              description="Label on a button that scores an objective."
-              defaultMessage="Score"
+              id="neonNoOne"
+              description="Choice for nobody holding a token."
+              defaultMessage="No one"
             />
-          )}
-        </button>
+          }
+          onClick={() => pick(undefined)}
+        />
       </div>
-    </div>
+    </LedgerPage>
   );
 }
 
-// Imperial points: any number, one at a time.
-function ImperialPoints({ factionId }: { factionId: FactionId }) {
+// Imperial points: any number, one at a time, for the viewer.
+function ImperialPage({
+  factionId,
+  order,
+  onClose,
+}: {
+  factionId: FactionId;
+  order: FactionId[];
+  onClose: () => void;
+}) {
   const dataUpdate = useDataUpdate();
   const viewOnly = useViewOnly();
-  const imperial = useObjective("Imperial Point");
+  const imperial = useObjective(IMPERIAL);
   if (!imperial) {
     return null;
   }
   const scorers = imperial.scorers ?? [];
-  const count = scorers.filter((id) => id === factionId).length;
-  // Everyone else's points, so each source is shown once.
-  const theirs = (Array.from(new Set(scorers)) as FactionId[])
-    .filter((id) => id !== factionId)
-    .map((id) => [id, scorers.filter((s) => s === id).length] as const);
+  const countFor = (id: FactionId) => scorers.filter((s) => s === id).length;
+  const count = countFor(factionId);
+  const theirs = order.filter((id) => id !== factionId && countFor(id) > 0);
   return (
-    <div className={styles.Row}>
-      <div className={styles.RowHead}>
-        <ObjectiveSymbol kind="IMPERIAL" size={24} />
-        <div className={styles.RowTitle}>{imperial.name}</div>
-        {theirs.map(([id, n]) => (
-          <span key={id} className={styles.Holder}>
-            <Holder factionId={id} />
-            <span className={styles.HolderCount}>&times;{n}</span>
-          </span>
-        ))}
-        <div className={styles.Counter}>
+    <LedgerPage title={imperial.name} onClose={onClose}>
+      <div className={ledger.CounterRow}>
+        <Who factionId={factionId} />
+        <div className={ledger.Counter}>
           <button
+            type="button"
             aria-label="-"
             disabled={viewOnly || count === 0}
             onClick={() =>
-              dataUpdate(
-                Events.UnscoreObjectiveEvent(factionId, "Imperial Point"),
-              )
+              dataUpdate(Events.UnscoreObjectiveEvent(factionId, IMPERIAL))
             }
           >
             &minus;
           </button>
-          <span className={styles.CounterValue}>{count}</span>
+          <span className={ledger.CounterValue}>{count}</span>
           <button
+            type="button"
             aria-label="+"
             disabled={viewOnly}
             onClick={() =>
-              dataUpdate(
-                Events.ScoreObjectiveEvent(factionId, "Imperial Point"),
-              )
+              dataUpdate(Events.ScoreObjectiveEvent(factionId, IMPERIAL))
             }
           >
             +
           </button>
         </div>
       </div>
-    </div>
-  );
-}
-
-function Caption({ children }: { children: React.ReactNode }) {
-  return <div className={styles.Caption}>{children}</div>;
-}
-
-// One line per promissory note: "[card] Support for the Throne -> [emblem]" and
-// an edit button that opens the given-to / received-from pickers. The notes
-// other players handed around are listed beneath, read only.
-function Note({
-  kind,
-  title,
-  others,
-  givenTo,
-  receivedFrom,
-  theirs,
-  open,
-  onToggle,
-  onGive,
-  onReceive,
-}: {
-  kind: "SUPPORT" | "ALLIANCE";
-  title: React.ReactNode;
-  others: FactionId[];
-  givenTo: FactionId | undefined;
-  receivedFrom: FactionId[];
-  theirs: [FactionId, FactionId][];
-  open: boolean;
-  onToggle: () => void;
-  onGive: (receiver: FactionId | undefined) => void;
-  onReceive: (giver: FactionId, received: boolean) => void;
-}) {
-  const intl = useIntl();
-  const viewOnly = useViewOnly();
-  return (
-    <div className={styles.Row}>
-      <div className={styles.RowHead}>
-        <ObjectiveSymbol kind={kind} size={22} />
-        <div className={styles.RowTitle}>{title}</div>
-        {givenTo ? (
-          <span className={styles.Holder}>
-            <span aria-hidden>&rarr;</span>
-            <Holder factionId={givenTo} />
-          </span>
-        ) : null}
-        {receivedFrom.length > 0 ? (
-          <span className={styles.Holder}>
-            <span aria-hidden>&larr;</span>
-            {receivedFrom.map((id) => (
-              <Holder key={id} factionId={id} />
-            ))}
-          </span>
-        ) : null}
-        <button
-          className={`${styles.EditButton} ${open ? styles.open : ""}`}
-          aria-expanded={open}
-          aria-label={intl.formatMessage({
-            id: "5kV8GC",
-            description:
-              "Label on a button that opens the controls for changing where a promissory note went.",
-            defaultMessage: "Edit",
-          })}
-          disabled={viewOnly}
-          onClick={onToggle}
-        >
-          <span aria-hidden>{open ? "\u2715" : "\u270E"}</span>
-        </button>
-      </div>
       {theirs.length > 0 ? (
-        <div className={styles.Theirs}>
-          {theirs.map(([giver, receiver]) => (
-            <span key={`${giver}-${receiver}`} className={styles.Holder}>
-              <Holder factionId={giver} />
-              <span aria-hidden>&rarr;</span>
-              <Holder factionId={receiver} />
-            </span>
+        <div className={ledger.List}>
+          {theirs.map((id) => (
+            <div key={id} className={ledger.CounterRow}>
+              <Who factionId={id} />
+              <span className={ledger.CounterValue}>{countFor(id)}</span>
+            </div>
           ))}
         </div>
       ) : null}
-      {open ? (
-        <>
-          <Caption>
-            <FormattedMessage
-              id="J4KbYG"
-              description="Caption above the player a promissory note was given to."
-              defaultMessage="Given to"
-            />
-          </Caption>
-          <FactionChoices
-            factions={others}
-            picked={givenTo}
-            disabled={viewOnly}
-            onPick={(id) => onGive(id === givenTo ? undefined : id)}
-          />
-          <Caption>
-            <FormattedMessage
-              id="WxUPw+"
-              description="Caption above the players that gave a promissory note to this player."
-              defaultMessage="Received from"
-            />
-          </Caption>
-          <FactionChoices
-            factions={others}
-            picked={receivedFrom}
-            disabled={viewOnly}
-            onPick={(id) => onReceive(id, !receivedFrom.includes(id))}
-          />
-        </>
-      ) : null}
-    </div>
+    </LedgerPage>
   );
 }
 
-const COVERED = ["Custodians Token", "Imperial Point", SUPPORT];
-
-// Every "other" victory point source once: your own controls where you have
-// them, and what everyone else holds, read only.
+// Other points: Support for the Throne in words, Custodians and Imperial
+// holders, and anything else scored (relics, agendas…). Rows open pages to
+// fix them.
 export default function OtherVPs({ factionId }: { factionId: FactionId }) {
-  const dataUpdate = useDataUpdate();
   const objectives = useObjectives();
   const support = useObjective(SUPPORT);
+  const custodians = useObjective(CUSTODIANS);
+  const imperial = useObjective(IMPERIAL);
   const order = useCompleteOrderedFactionIds("SPEAKER");
-  const [open, setOpen] = useState<"support">();
+  const [open, setOpen] = useState<Page>();
   const others = order.filter((id) => id !== factionId);
 
-  const hasSupport = !!support;
-
-  const toggle = (note: "support") => setOpen(open === note ? undefined : note);
-
-  // Notes between two other players: giver, receiver.
-  const supportTheirs: [FactionId, FactionId][] = [];
-  for (const giver of others) {
-    const receiver = supportReceiver(support, giver);
-    if (receiver && receiver !== factionId) {
-      supportTheirs.push([giver, receiver]);
-    }
-  }
+  const givenTo = supportReceiver(support, factionId);
+  const heldFrom = others.filter(
+    (id) => supportReceiver(support, id) === factionId,
+  );
+  const custodian = (custodians?.scorers ?? [])[0];
+  const imperialScorers = imperial?.scorers ?? [];
+  const imperialCounts = order
+    .map((id) => [id, imperialScorers.filter((s) => s === id).length] as const)
+    .filter(([, n]) => n > 0);
   // Anything else that has been scored, such as relic or agenda points.
   const extras = Object.values(objectives).filter(
     (obj) =>
@@ -284,57 +310,110 @@ export default function OtherVPs({ factionId }: { factionId: FactionId }) {
   );
 
   return (
-    <div className={tabStyles.Stack} style={{ gap: "0.25rem" }}>
-      <h3 className={tabStyles.GroupTitle}>
+    <section className={ledger.Section}>
+      <SectionLabel color="var(--neon-violet)">
         <FormattedMessage
-          id="nxPdWZ"
-          description="The title of a section for assorted victory points."
-          defaultMessage="Other Victory Points"
+          id="neonOtherPoints"
+          description="Heading of the section for victory points that are not objectives (Support for the Throne, Custodians, Imperial…)."
+          defaultMessage="Other points"
         />
-      </h3>
-      <Custodians factionId={factionId} />
-      <ImperialPoints factionId={factionId} />
-      {hasSupport ? (
-        <Note
-          kind="SUPPORT"
-          title={
+      </SectionLabel>
+      {support ? (
+        <KeyRow label={<SupportTitle />} onClick={() => setOpen("support")}>
+          <span className={ledger.Line}>
+            {givenTo ? (
+              <FormattedMessage
+                id="neonSupportWentTo"
+                description="The viewer's Support for the Throne is held by another player."
+                defaultMessage="Yours went to {player}"
+                values={{ player: <Who factionId={givenTo} /> }}
+              />
+            ) : (
+              <span className={ledger.Quiet}>
+                <FormattedMessage
+                  id="neonSupportNotGiven"
+                  description="The viewer still has their own Support for the Throne."
+                  defaultMessage="Yours: not given"
+                />
+              </span>
+            )}
+          </span>
+          {heldFrom.map((id) => (
+            <span key={id} className={ledger.Line}>
+              <FormattedMessage
+                id="neonSupportHold"
+                description="The viewer holds another player's Support for the Throne."
+                defaultMessage="You hold {player}'s"
+                values={{ player: <Who factionId={id} /> }}
+              />
+            </span>
+          ))}
+        </KeyRow>
+      ) : null}
+      {custodians ? (
+        <KeyRow
+          label={
             <FormattedMessage
-              id="Objectives.Support for the Throne.Title"
-              description="Title of Objective: Support for the Throne"
-              defaultMessage="Support for the Throne"
+              id="neonVpCustodians"
+              description="Short label for the victory point from the Custodians token in a player's points breakdown."
+              defaultMessage="Custodians"
             />
           }
-          others={others}
-          givenTo={supportReceiver(support, factionId)}
-          receivedFrom={others.filter(
-            (id) => supportReceiver(support, id) === factionId,
+          onClick={() => setOpen("custodians")}
+        >
+          {custodian ? <Who factionId={custodian} /> : <None />}
+        </KeyRow>
+      ) : null}
+      {imperial ? (
+        <KeyRow
+          label={
+            <FormattedMessage
+              id="neonVpImperial"
+              description="Short label for victory points from the Imperial strategy card in a player's points breakdown."
+              defaultMessage="Imperial"
+            />
+          }
+          onClick={() => setOpen("imperial")}
+        >
+          {imperialCounts.length === 0 ? (
+            <None />
+          ) : (
+            imperialCounts.map(([id, n], index) => (
+              <Fragment key={id}>
+                {index > 0 ? <span className={ledger.Sep}> · </span> : null}
+                <Who factionId={id} /> {n}
+              </Fragment>
+            ))
           )}
-          theirs={supportTheirs}
-          open={open === "support"}
-          onToggle={() => toggle("support")}
-          onGive={(receiver) =>
-            setSupportGiven(dataUpdate, support, factionId, receiver)
-          }
-          onReceive={(giver, received) =>
-            setSupportGiven(
-              dataUpdate,
-              support,
-              giver,
-              received ? factionId : undefined,
-            )
-          }
-        />
+        </KeyRow>
       ) : null}
       {extras.map((obj) => (
-        <div key={obj.id} className={styles.Row}>
-          <div className={styles.RowHead}>
-            <div className={styles.RowTitle}>{obj.name}</div>
-            {(obj.scorers ?? []).map((scorer, index) => (
-              <Holder key={`${scorer}-${index}`} factionId={scorer} />
-            ))}
-          </div>
-        </div>
+        <KeyRow key={obj.id} label={obj.name}>
+          {(obj.scorers ?? []).map((id, index) => (
+            <Fragment key={`${id}-${index}`}>
+              {index > 0 ? <span className={ledger.Sep}> · </span> : null}
+              <Who factionId={id} />
+            </Fragment>
+          ))}
+        </KeyRow>
       ))}
-    </div>
+      {open === "support" ? (
+        <SupportPage
+          factionId={factionId}
+          others={others}
+          onClose={() => setOpen(undefined)}
+        />
+      ) : null}
+      {open === "custodians" ? (
+        <CustodiansPage order={order} onClose={() => setOpen(undefined)} />
+      ) : null}
+      {open === "imperial" ? (
+        <ImperialPage
+          factionId={factionId}
+          order={order}
+          onClose={() => setOpen(undefined)}
+        />
+      ) : null}
+    </section>
   );
 }
