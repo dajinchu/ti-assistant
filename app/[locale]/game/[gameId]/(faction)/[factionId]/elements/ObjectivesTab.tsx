@@ -97,22 +97,35 @@ function Standings({
 }) {
   const factions = useFactions();
   const objectives = useObjectives();
+  const options = useOptions();
   const colors = useAllFactionColors();
   const name = usePlayerName();
+  const target = options["victory-points"] || 10;
   return (
     <div className={ledger.Standings}>
-      {order.map((id) => (
-        <div
-          key={id}
-          className={ledger.Standing}
-          data-you={id === factionId ? "" : undefined}
-          style={{ "--fc": colors[id]?.color } as CSSProperties}
-        >
-          <b>{computeVPs(factions, id, objectives)}</b>
-          <i aria-hidden />
-          <span>{name(id)}</span>
-        </div>
-      ))}
+      <em className={ledger.WinLine} aria-hidden>
+        {target}
+      </em>
+      {order.map((id) => {
+        const vps = computeVPs(factions, id, objectives);
+        const fill = Math.max(0, Math.min(1, vps / target));
+        return (
+          <div
+            key={id}
+            className={ledger.Standing}
+            data-you={id === factionId ? "" : undefined}
+            style={
+              { "--fc": colors[id]?.color, "--fill": fill } as CSSProperties
+            }
+          >
+            <div className={ledger.Column}>
+              <b>{vps}</b>
+              <i aria-hidden />
+            </div>
+            <span>{name(id)}</span>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -128,6 +141,7 @@ function YourPoints({ factionId }: { factionId: FactionId }) {
   const color = colors[factionId]?.color ?? "var(--neon-violet)";
 
   const total = computeVPs(factions, factionId, objectives);
+  const target = options["victory-points"] || 10;
   const pointsFrom = (obj: Objective) =>
     (obj.scorers ?? []).filter((id) => id === factionId).length * obj.points;
   const sum = (filter: (obj: Objective) => boolean) =>
@@ -245,11 +259,33 @@ function YourPoints({ factionId }: { factionId: FactionId }) {
           />
         </span>
       </div>
-      <div className={ledger.Breakdown}>
+      <div
+        className={ledger.Meter}
+        style={{ "--fc": color } as CSSProperties}
+        aria-hidden
+      >
+        {Array.from({ length: target }, (_, i) => (
+          <i key={i} data-on={i < total ? "" : undefined} />
+        ))}
+      </div>
+      <div
+        className={ledger.Breakdown}
+        style={{ "--fc": color } as CSSProperties}
+      >
         {parts.map((part) => (
-          <span key={part.key}>
-            {part.label} <em>{part.value}</em>
-          </span>
+          <div
+            key={part.key}
+            className={ledger.Bar}
+            data-zero={part.value === 0 ? "" : undefined}
+          >
+            <span>{part.label}</span>
+            <i aria-hidden>
+              {Array.from({ length: Math.max(0, part.value) }, (_, i) => (
+                <b key={i} />
+              ))}
+            </i>
+            <em>{part.value}</em>
+          </div>
         ))}
       </div>
     </NeonWindow>

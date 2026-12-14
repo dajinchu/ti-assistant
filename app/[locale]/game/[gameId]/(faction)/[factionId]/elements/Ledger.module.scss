@@ -11,12 +11,38 @@
   min-width: 0;
 }
 
-// ---- Standings: everyone's total in one row ----
+// ---- Standings: a column per player, against the win line ----
+// Hatched columns: the raster carries no text; numbers sit above the bar.
 .Standings {
+  position: relative;
   display: flex;
   justify-content: space-between;
-  gap: 0.25rem;
-  padding-top: 0.25rem;
+  gap: 0.5rem;
+  padding-top: 1rem;
+}
+
+// The win line across the top of the plot, with the target at its end.
+.WinLine {
+  position: absolute;
+  inset: 1rem 0 auto 0;
+  border-top: var(--beam-hair) dashed
+    color-mix(in srgb, var(--muted-text) 60%, transparent);
+  font-style: normal;
+  font-family: var(--numeral-font);
+  font-size: 0.625rem;
+  line-height: 1;
+  text-align: right;
+  color: var(--muted-text);
+  transform: translateY(-100%) translateY(-0.2rem);
+  border: 0;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -0.2rem 0;
+    border-top: var(--beam-hair) dashed
+      color-mix(in srgb, var(--muted-text) 60%, transparent);
+  }
 }
 
 .Standing {
@@ -24,28 +50,12 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
+  align-items: stretch;
+  gap: 0.3rem;
   color: var(--fc);
 
-  b {
-    font-family: var(--numeral-font);
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    font-size: 1.5rem;
-    line-height: 1;
-    color: var(--neon-ink);
-  }
-
-  i {
-    width: 0.5rem;
-    height: 0.5rem;
-    box-sizing: border-box;
-    border: var(--beam) solid var(--fc);
-    border-radius: 50%;
-  }
-
   span {
+    align-self: center;
     max-width: 100%;
     font-size: 0.6875rem;
     letter-spacing: 0.04em;
@@ -57,17 +67,48 @@
   }
 }
 
-.Standing[data-you] {
+// The plot: the top edge is the win line, the bottom the baseline.
+.Column {
+  height: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  gap: 0.2rem;
+  border-bottom: var(--beam-hair) solid var(--neon-line);
+
   b {
+    align-self: center;
+    font-family: var(--numeral-font);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--neon-ink);
+  }
+
+  i {
+    box-sizing: border-box;
+    // Room for the number above a full bar.
+    height: calc((100% - 1.45rem) * var(--fill));
+    min-height: var(--beam);
+    margin: 0 0.15rem;
+    border-top: var(--beam) solid var(--fc);
+    @include neon.raster(var(--fc), 55%, 4px);
+  }
+}
+
+.Standing[data-you] {
+  .Column b {
     color: var(--fc);
     @include neon.glow(2, var(--fc));
   }
 
-  i {
-    background-color: var(--fc);
-    outline: var(--beam-hair) solid var(--fc);
-    outline-offset: 0.125rem;
-    box-shadow: 0 0 0.35rem var(--fc);
+  .Column i {
+    border: var(--beam) solid var(--fc);
+    border-bottom: 0;
+    @include neon.raster(var(--fc), 80%, 4px);
+    box-shadow: 0 0 0.4rem color-mix(in srgb, var(--fc) 55%, transparent);
   }
 
   span {
@@ -100,22 +141,69 @@
   }
 }
 
-.Breakdown {
+// One cell per point to win.
+.Meter {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.9rem;
+  gap: 0.2rem;
+  margin: 0.6rem 0 0.75rem;
+
+  i {
+    flex: 1 1 0;
+    height: 0.625rem;
+    box-sizing: border-box;
+    border: var(--beam-hair) solid
+      color-mix(in srgb, var(--fc) 35%, transparent);
+  }
+
+  i[data-on] {
+    border: var(--beam) solid var(--fc);
+    @include neon.raster(var(--fc), 75%, 4px);
+    box-shadow: 0 0 0.35rem color-mix(in srgb, var(--fc) 50%, transparent);
+  }
+}
+
+// Where the points came from: a bar per source on the same scale.
+.Breakdown {
+  display: grid;
+  grid-template-columns: max-content 1fr 1.25rem;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
   font-family: var(--tab-font);
   font-size: 0.6875rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted-text);
+}
+
+.Bar {
+  display: contents;
+
+  // One hatched cell per point, the same cells as the meter.
+  i {
+    display: flex;
+    gap: 0.2rem;
+    min-height: 0.5rem;
+  }
+
+  b {
+    width: 0.875rem;
+    height: 0.5rem;
+    box-sizing: border-box;
+    border: var(--beam) solid var(--fc);
+    @include neon.raster(var(--fc), 65%, 4px);
+  }
 
   em {
     font-style: normal;
+    text-align: right;
     font-family: var(--numeral-font);
     font-variant-numeric: tabular-nums;
     color: var(--neon-ink);
   }
+}
+
+.Bar[data-zero] > * {
+  opacity: 0.45;
 }
 
 // ---- Sections and rows ----
