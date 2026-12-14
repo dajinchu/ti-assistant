@@ -1,7 +1,10 @@
 import { CSSProperties } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { useOptions, useViewOnly } from "../../../context/dataHooks";
-import { useAllFactionColors } from "../../../context/factionDataHooks";
+import {
+  useAllFactionColors,
+  useFactionDisplayNameObject,
+} from "../../../context/factionDataHooks";
 import { useOrderedFactionIds } from "../../../context/gameDataHooks";
 import { useObjective } from "../../../context/objectiveDataHooks";
 import RelicMenuSVG from "../../../icons/ui/RelicMenu";
@@ -69,10 +72,7 @@ function SupportForTheThrone({
 }: {
   orderedFactionIds: FactionId[];
 }) {
-  const dataUpdate = useDataUpdate();
   const supportForTheThrone = useObjective("Support for the Throne");
-  const factionColors = useAllFactionColors();
-  const viewOnly = useViewOnly();
 
   if (!supportForTheThrone) {
     return null;
@@ -95,67 +95,117 @@ function SupportForTheThrone({
       style={{ gridColumn: "3 / 9" }}
     >
       <div
-        className="flexRow"
-        style={{
-          justifyContent: "space-evenly",
-          width: "100%",
-          height: "100%",
-          alignItems: "center",
-        }}
+        className={styles.SupportGrid}
+        style={
+          {
+            "--support-cols": Math.ceil(orderedFactionIds.length / 2),
+          } as SupportGridCSS
+        }
       >
-        {orderedFactionIds.map((factionId) => {
-          const scorers =
-            (supportForTheThrone?.keyedScorers ?? {})[factionId] ?? [];
-          const scorer = scorers[0] as Optional<FactionId>;
-          return (
-            <div
-              key={factionId}
-              className="flexColumn"
-              style={{
-                position: "relative",
-                width: "fit-content",
-                height: "100%",
-              }}
-            >
-              <FactionSelectRadialMenu
-                key={factionId}
-                factions={orderedFactionIds}
-                invalidFactions={orderedFactionIds.filter((destFactionId) => {
-                  return destFactionId === factionId;
-                })}
-                selectedFaction={scorer}
-                onSelect={(selectedFactionId) => {
-                  if (scorer) {
-                    dataUpdate(
-                      Events.UnscoreObjectiveEvent(
-                        scorer,
-                        "Support for the Throne",
-                        factionId,
-                      ),
-                    );
-                  }
-                  if (selectedFactionId) {
-                    dataUpdate(
-                      Events.ScoreObjectiveEvent(
-                        selectedFactionId,
-                        "Support for the Throne",
-                        factionId,
-                      ),
-                    );
-                  }
-                }}
-                tag={
-                  <FactionComponents.Icon factionId={factionId} size="100%" />
-                }
-                tagBorderColor={factionColors[factionId]?.border}
-                borderColor={scorer ? factionColors[scorer]?.border : undefined}
-                viewOnly={viewOnly}
-              />
-            </div>
-          );
-        })}
+        {orderedFactionIds.map((giver) => (
+          <SupportLine
+            key={giver}
+            giver={giver}
+            holder={
+              (supportForTheThrone.keyedScorers ?? {})[
+                giver
+              ]?.[0] as Optional<FactionId>
+            }
+            orderedFactionIds={orderedFactionIds}
+          />
+        ))}
       </div>
     </Card>
+  );
+}
+
+interface SupportGridCSS extends CSSProperties {
+  "--support-cols": number;
+}
+
+// One giver's note, read left to right: "Winnu's → [Mentak]". The holder slot
+// is the picker; an ungiven note dims and shows an empty slot.
+function SupportLine({
+  giver,
+  holder,
+  orderedFactionIds,
+}: {
+  giver: FactionId;
+  holder: Optional<FactionId>;
+  orderedFactionIds: FactionId[];
+}) {
+  const dataUpdate = useDataUpdate();
+  const factionColors = useAllFactionColors();
+  const viewOnly = useViewOnly();
+  const giverName = useFactionDisplayNameObject(giver).shortName;
+
+  return (
+    <div className={`${styles.SupportLine} ${holder ? "" : styles.NotGiven}`}>
+      <span
+        className={styles.SupportGiver}
+        style={{ color: factionColors[giver]?.color }}
+      >
+        <span className={styles.SupportIcon}>
+          <FactionComponents.Icon factionId={giver} size="100%" />
+        </span>
+        <span className={styles.SupportName}>
+          <FormattedMessage
+            id="neonSupportGiver"
+            description="Whose Support for the Throne note this is, before an arrow to who holds it."
+            defaultMessage="{endsInS, select, yes {{faction}’} other {{faction}’s}}"
+            values={{
+              faction: giverName,
+              endsInS: giverName.endsWith("s") ? "yes" : "no",
+            }}
+          />
+        </span>
+      </span>
+      <span className={styles.SupportArrow} aria-hidden>
+        →
+      </span>
+      <FactionSelectRadialMenu
+        size={24}
+        factions={orderedFactionIds}
+        invalidFactions={[giver]}
+        selectedFaction={holder}
+        onSelect={(selectedFactionId) => {
+          if (holder) {
+            dataUpdate(
+              Events.UnscoreObjectiveEvent(
+                holder,
+                "Support for the Throne",
+                giver,
+              ),
+            );
+          }
+          if (selectedFactionId) {
+            dataUpdate(
+              Events.ScoreObjectiveEvent(
+                selectedFactionId,
+                "Support for the Throne",
+                giver,
+              ),
+            );
+          }
+        }}
+        borderColor={holder ? factionColors[holder]?.border : undefined}
+        viewOnly={viewOnly}
+      />
+      {holder ? <HolderName holder={holder} /> : null}
+    </div>
+  );
+}
+
+function HolderName({ holder }: { holder: FactionId }) {
+  const factionColors = useAllFactionColors();
+  const name = useFactionDisplayNameObject(holder).shortName;
+  return (
+    <span
+      className={styles.SupportName}
+      style={{ color: factionColors[holder]?.color }}
+    >
+      {name}
+    </span>
   );
 }
 

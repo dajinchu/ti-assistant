@@ -261,9 +261,9 @@ function InitiativeRow({
         ) : isNext ? (
           <span className={styles.Next}>
             <FormattedMessage
-              id="neonNext"
+              id="neonTvOnDeck"
               description="Status beside the player whose turn is next."
-              defaultMessage="Next"
+              defaultMessage="On deck"
             />
           </span>
         ) : null}
