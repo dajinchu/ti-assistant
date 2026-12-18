@@ -1,6 +1,6 @@
 "use client";
 
-import React, { CSSProperties, ReactNode } from "react";
+import React, { CSSProperties, ReactNode, useEffect, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import GainRelic from "../../../../../../../src/components/Actions/GainRelic";
 import GainTFCard from "../../../../../../../src/components/Actions/GainSplicedCard";
@@ -565,6 +565,16 @@ function ComponentDetails({ factionId }: { factionId: FactionId }) {
   );
 }
 
+// Set by the tap that picks the Component action on this device, so the
+// component list opens straight away there (and only there).
+let pickerRequested = false;
+export function requestComponentPicker() {
+  pickerRequested = true;
+}
+function isPickerRequested() {
+  return pickerRequested;
+}
+
 function ChosenCard({
   component,
   change,
@@ -609,6 +619,11 @@ export function ComponentAction({
   factionId: FactionId;
   style?: CSSProperties;
 }) {
+  // Read once, on the render that first shows the list.
+  const [openPicker] = useState(isPickerRequested);
+  useEffect(() => {
+    pickerRequested = false;
+  }, []);
   const actionCards = useActionCards();
   const actionLog = useActionLog();
   const components = useComponents();
@@ -782,6 +797,7 @@ export function ComponentAction({
         {phone ? (
           <SheetTrigger
             focusSearch
+            openOnMount={openPicker}
             label={
               <FormattedMessage
                 id="58aPlD"

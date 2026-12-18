@@ -84,7 +84,7 @@ import { rem } from "../../../../../../../src/util/util";
 import styles from "./ActionPhase.module.scss";
 import SecondaryRows from "../../../../../../../src/components/SecondaryRows/SecondaryRows";
 import Faunus from "./Actions/Faunus";
-import { ComponentAction } from "./ComponentAction";
+import { ComponentAction, requestComponentPicker } from "./ComponentAction";
 import StrategicActions from "./StrategicActions/StrategicActions";
 import TvActionPhase, { useIsTV } from "./TvActionPhase";
 
@@ -169,6 +169,9 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
     if (selectedAction === action) {
       dataUpdate(Events.UnselectActionEvent(action));
     } else {
+      if (action === "Component") {
+        requestComponentPicker();
+      }
       dataUpdate(Events.SelectActionEvent(action));
     }
   }

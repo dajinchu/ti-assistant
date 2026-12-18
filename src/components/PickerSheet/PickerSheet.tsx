@@ -209,16 +209,19 @@ export function SheetTrigger({
   label,
   disabled,
   focusSearch,
+  openOnMount = false,
   children,
 }: {
   label: ReactNode;
   disabled?: boolean;
+  // Start open, for when the tap that led here already asked for the list.
+  openOnMount?: boolean;
   // Open with the keyboard up in the sheet's search field, for long lists.
   focusSearch?: boolean;
   // Receives a function that closes the sheet.
   children: (close: () => void) => ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(openOnMount);
   const close = () => setOpen(false);
   const standIn = useRef<HTMLInputElement>(null);
 

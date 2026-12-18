@@ -424,11 +424,18 @@ button.Trigger .Chevron {
     display: none;
   }
 
-  .Sheet.tall button.Close {
+  // A phone page's back key sits in the header row, centred on the title.
+  // Covers the hover and focus states too: the notch close key sets its
+  // corner position on all three.
+  .Sheet.tall button.Close,
+  .Sheet.tall button.Close:not(:disabled):hover,
+  .Sheet.tall button.Close:focus-visible {
     position: static;
     order: 0;
     width: 2.75rem;
     height: 2.75rem;
+    padding: 0;
+    align-items: center;
     font-size: 0;
     border: 0;
     background-color: transparent;
@@ -438,6 +445,8 @@ button.Trigger .Chevron {
     content: "‹";
     font-size: 1.75rem;
     line-height: 1;
+    // The glyph's ink sits low in its line box; lift it onto the title's centre.
+    margin-top: -0.13em;
     color: var(--neon-cyan);
   }
 }
