@@ -899,7 +899,7 @@ function Step({
           {String(num).padStart(2, "0")}
         </span>
       ) : null}
-      <div className={styles.StepBody} style={{ fontWeight: "normal" }}>
+      <div className={styles.StepBody} style={{ fontWeight: 500 }}>
         {onSelect ? (
           <button
             type="button"
