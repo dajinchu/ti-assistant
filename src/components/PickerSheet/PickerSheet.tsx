@@ -179,7 +179,7 @@ export function SheetFrame({
         aria-modal="true"
         onClick={(e) => e.stopPropagation()}
       >
-        <span className="nf" aria-hidden>
+        <span className="nf" data-close aria-hidden>
           <i />
         </span>
         <div className={styles.Header}>

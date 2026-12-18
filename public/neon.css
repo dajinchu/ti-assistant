@@ -230,6 +230,66 @@
     );
   }
 
+  /* A window that can be closed: the top-right notch is cut deep into a
+   socket and the close key sits in it (button.nfClose). The notch shape is
+   the cue: shallow = can't close, deep = tap to close. */
+  .nf[data-close]::before {
+    clip-path: polygon(
+      evenodd,
+      var(--k) 0,
+      calc(100% - 4.5rem) 0,
+      calc(100% - 3.8rem) 1.6rem,
+      calc(100% - 1.6rem) 1.6rem,
+      calc(100% - 0.9rem) 0,
+      100% 0,
+      100% calc(100% - var(--k)),
+      calc(100% - var(--k)) 100%,
+      0 100%,
+      0 var(--k),
+      var(--k) 0,
+      calc(var(--k) + var(--t) * 0.42) var(--t),
+      calc(var(--t)) calc(var(--k) + var(--t) * 0.42),
+      var(--t) calc(100% - var(--t)),
+      calc(100% - var(--k) - var(--t) * 0.42) calc(100% - var(--t)),
+      calc(100% - var(--t)) calc(100% - var(--k) - var(--t) * 0.42),
+      calc(100% - var(--t)) var(--t),
+      calc(100% - 0.9rem + var(--t) * 0.85) var(--t),
+      calc(100% - 1.6rem + var(--t) * 0.45) calc(1.6rem + var(--t)),
+      calc(100% - 3.8rem - var(--t) * 0.45) calc(1.6rem + var(--t)),
+      calc(100% - 4.5rem - var(--t) * 0.85) var(--t),
+      calc(var(--k) + var(--t) * 0.42) var(--t)
+    );
+  }
+
+  /* The faint inner line follows the socket instead of crossing it. */
+  .nf[data-close]::after {
+    clip-path: polygon(
+      evenodd,
+      var(--ki) 0,
+      calc(100% - 4.45rem) 0,
+      calc(100% - 3.7rem) 1.6rem,
+      calc(100% - 1.1rem) 1.6rem,
+      calc(100% - 0.35rem) 0,
+      100% 0,
+      100% calc(100% - var(--ki)),
+      calc(100% - var(--ki)) 100%,
+      0 100%,
+      0 var(--ki),
+      var(--ki) 0,
+      calc(var(--ki) + 0.5px) 1px,
+      1px calc(var(--ki) + 0.5px),
+      1px calc(100% - 1px),
+      calc(100% - var(--ki) - 0.5px) calc(100% - 1px),
+      calc(100% - 1px) calc(100% - var(--ki) - 0.5px),
+      calc(100% - 1px) 1px,
+      calc(100% - 0.35rem + 0.5px) 1px,
+      calc(100% - 1.1rem + 0.5px) calc(1.6rem + 1px),
+      calc(100% - 3.7rem - 0.5px) calc(1.6rem + 1px),
+      calc(100% - 4.45rem - 0.5px) 1px,
+      calc(var(--ki) + 0.5px) 1px
+    );
+  }
+
   /* Inner line, a few pixels in, fainter. */
   .nf::after {
     --i: 0.3rem;

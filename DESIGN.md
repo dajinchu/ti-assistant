@@ -97,6 +97,11 @@ Text uses the blue-white tones above. Never a neutral hex (`#fff`, `#aaa`,
 - **The window frame** is an outer glowing line, plus a faint inner line about
   `0.25rem` inside, plus a step notch at the top right. The window's name sits
   on a tab that breaks the top edge at the left.
+- **Closing a window.** A window that can close cuts its notch deep
+  (`.nf[data-close]`) and its ✕ sits in that socket (`@include
+  neon.frame-close`), so the notch shape says whether it closes. Never a boxed
+  ✕ hung off the corner. Tap outside and Esc close too. Frameless layers
+  (full-screen views) keep a bare ✕ glyph in the corner; phone pages use ‹.
 - **Three beam widths.** Our imaginary display can drive the beam at three
   intensities, so a line comes in exactly three widths. Use the tokens and
   never a raw pixel value:

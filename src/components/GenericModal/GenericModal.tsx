@@ -1,7 +1,13 @@
-import { PropsWithChildren, useRef } from "react";
+import { createContext, PropsWithChildren, useRef } from "react";
 import { CSSTransition } from "react-transition-group";
 import styles from "./GenericModal.module.scss";
 import { useEscapeToClose } from "../../util/useEscapeToClose";
+
+// The close of the modal layer a window sits in, so a framed window
+// (ModalContent) can put the ✕ in its own frame notch.
+export const ModalCloseContext = createContext<(() => void) | undefined>(
+  undefined,
+);
 
 interface ModalProps {
   closeMenu?: () => void;
@@ -64,7 +70,7 @@ export default function GenericModal({
               onClick={closeMenu}
               ref={innerNodeRef}
             >
-              {children}
+              <ModalCloseContext value={closeMenu}>{children}</ModalCloseContext>
             </div>
           </>
         </CSSTransition>

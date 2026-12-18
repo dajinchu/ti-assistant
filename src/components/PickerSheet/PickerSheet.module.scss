@@ -252,17 +252,10 @@ button.Row {
   white-space: nowrap;
 }
 
+// The ✕ sits in the frame's deep top-right notch (.nf[data-close]).
+// The header sits inside the sheet's padding (1.5rem top, 1rem sides).
 button.Close {
-  position: absolute;
-  top: -0.9rem;
-  right: 0.6rem;
-  width: 2.2rem;
-  height: 2.2rem;
-  font-size: 1rem;
-  color: var(--hue-act);
-  background-color: var(--background-color);
-  border: var(--beam) solid color-mix(in srgb, var(--hue-act) 50%, transparent);
-  box-shadow: none;
+  @include neon.frame-close($offset: 1.5rem, $inset: 1rem);
 }
 
 input.Search {
@@ -324,15 +317,6 @@ button.Trigger .Chevron {
   border-color: var(--neon-cyan);
 }
 
-// Phone: the Header sits at the sheet's padding edge, so the button's foot
-// lands on the content's top edge and the first row or search field is never
-// under it.
-@media only screen and (max-width: 68.75rem) {
-  button.Close {
-    top: -1.5rem;
-  }
-}
-
 // TV / wide screens: a window in the middle of the screen, not a bottom sheet.
 @media only screen and (min-width: 68.76rem) {
   .Overlay {
@@ -342,11 +326,6 @@ button.Trigger .Chevron {
   .Sheet {
     max-width: 38rem;
     max-height: min(75dvh, 100%);
-  }
-
-  // Leave the ✕ its own corner instead of sitting over the search field.
-  .Sheet input.Search {
-    width: calc(100% - 2.75rem);
   }
 }
 

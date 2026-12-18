@@ -96,13 +96,32 @@
   border-radius: 0;
   width: 2.4rem;
   background-color: var(--background-color);
-  border: var(--beam) solid color-mix(in srgb, var(--hue-act) 50%, transparent);
+  // Frameless layers (full-screen views, QR): a bare glyph, no box.
+  border: 0;
+  background-color: transparent;
   box-shadow: none;
   color: var(--hue-act);
+  font-size: 1.35rem;
+  text-shadow: 0 0 4.8px color-mix(in srgb, var(--hue-act) 75%, transparent);
 }
 
 .Modal .Button.Button:hover {
   // neon-ok: outranks the shared hover/base rule
-  border-color: var(--hue-act);
-  @include neon.hover-hatch(var(--hue-act));
+  border-color: transparent;
+  box-shadow: none;
+  text-shadow:
+    0 0 4.8px var(--hue-act),
+    0 0 0.6rem var(--hue-act);
+}
+
+// A framed window carries its own ✕ in its notch; the layer's key steps aside.
+// (On a phone a full-screen window drops its frame, so the layer's key stays.)
+.Modal:has([data-modal-close]) .Button {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .Modal:has([data-modal-close][data-fullscreen-mobile]) .Button {
+    display: block;
+  }
 }

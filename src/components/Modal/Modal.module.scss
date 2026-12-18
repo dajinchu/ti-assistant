@@ -1,4 +1,5 @@
 @use "../../styles/mixins" as *;
+@use "../../styles/neon";
 
 .Modal {
   position: fixed;
@@ -263,5 +264,33 @@
   .ModalContent.FullScreenOnMobile .Header {
     padding: 0.6rem 3rem 0.35rem;
     border-bottom: 1px solid var(--neon-line);
+  }
+}
+
+// A window that can close: its ✕ sits in the frame's deep notch. The fill
+// behind the frame follows the deeper notch too.
+.ModalContent .FrameClose {
+  @include neon.frame-close;
+}
+
+.ModalContent[data-modal-close] .Content::before {
+  clip-path: polygon(
+    0.9rem 0,
+    calc(100% - 4.5rem) 0,
+    calc(100% - 3.8rem) 1.6rem,
+    calc(100% - 1.6rem) 1.6rem,
+    calc(100% - 0.9rem) 0,
+    100% 0,
+    100% calc(100% - 0.9rem),
+    calc(100% - 0.9rem) 100%,
+    0 100%,
+    0 0.9rem
+  );
+}
+
+// Full-screen on a phone there is no frame: the layer's own ✕ shows instead.
+@media (max-width: 700px) {
+  .ModalContent.FullScreenOnMobile .FrameClose {
+    display: none;
   }
 }

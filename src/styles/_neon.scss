@@ -246,3 +246,52 @@
     box-shadow: 0 0 0.4rem color-mix(in srgb, #{$c} 60%, transparent);
   }
 }
+
+// The close key of a closable window: sits in the deep top-right notch drawn
+// by `.nf[data-close]` (public/neon.css). Its hit area runs up past the frame,
+// where there is nothing to hit by mistake, to a full 2.75rem; the glyph sits
+// low, in the socket. Use on the button inside the window (the window is
+// position: relative and its frame span carries data-close).
+// $offset / $inset: how far the button's positioned parent sits below the
+// window's top edge and in from its right edge (e.g. the window's padding when
+// the button lives in a header).
+@mixin frame-close(
+  $c: var(--wc, var(--neon-cyan)),
+  $offset: 0rem,
+  $inset: 0rem
+) {
+  &,
+  &:not(:disabled):hover,
+  &:focus-visible {
+    position: absolute;
+    top: calc(-1.15rem - #{$offset});
+    right: calc(1.25rem - #{$inset});
+    left: auto;
+    z-index: 2;
+    width: 2.9rem;
+    height: 2.75rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 0.2rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    font-size: 1.05rem;
+    line-height: 1;
+    color: $c;
+    text-shadow: 0 0 4.8px color-mix(in srgb, #{$c} 75%, transparent);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+  }
+
+  @media (hover: hover) {
+    &:not(:disabled):hover {
+      text-shadow:
+        0 0 4.8px #{$c},
+        0 0 0.6rem #{$c};
+    }
+  }
+}
