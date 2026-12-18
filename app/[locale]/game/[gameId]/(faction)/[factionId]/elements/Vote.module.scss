@@ -883,25 +883,31 @@ button.Resolve:not(:disabled):hover {
   flex: none;
 }
 
+// The window shrinks to its name and about three lines, never less; the
+// window's body (name and text together) scrolls, so a two-line name or the
+// elect line can't push the text out over the window below.
 .AgendaPhase > .AgendaWindow {
   flex: 0 1 auto;
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  min-height: 6.75rem;
 }
 
 .AgendaWindow > div {
   flex: 0 1 auto;
   min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .AgendaWindow .AgendaBox {
+  flex: none;
   align-items: stretch;
-  min-height: 0;
 }
 
-.AgendaWindow .Agenda {
+.AgendaWindow .AgendaBox .AgendaText {
   min-height: 0;
+  overflow: visible;
 }
 
 .AgendaWindow button.Undo {

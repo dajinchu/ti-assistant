@@ -102,14 +102,17 @@
   opacity: 0.5;
 }
 
-button.Confirm,
-button.Confirm:not(:disabled):hover {
-  @include neon.primary;
+// A quiet step: the vote buttons below are the screen's lit commit, and
+// nothing should stay lit once the agenda phase is over.
+button.Confirm {
   flex: 1 1 auto;
   min-width: 0;
   min-height: 3rem;
+  font-family: var(--main-font);
   font-size: 1rem;
   font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .Tools button.Icon {
@@ -156,8 +159,7 @@ button.Confirm:not(:disabled):hover {
 }
 
 // ===== Phone: one frame depth =====
-// − and + are thin glyphs over a hairline inside the window, not boxes;
-// Confirm stays the one lit control.
+// − and + are thin glyphs over a hairline inside the window, not boxes.
 @media only screen and (max-width: 44rem) {
   .Counter button,
   .Counter button:disabled {
