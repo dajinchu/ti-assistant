@@ -238,7 +238,7 @@ function ImperialPoints({
       }
       style={{ gridColumn: "9 / 13" }}
     >
-      <div className="flexRow" style={{ width: "100%", height: "100%" }}>
+      <div className={styles.Imperial}>
         {orderedFactionIds.map((faction) => {
           const imperialPoints = (imperialPoint?.scorers ?? []).filter(
             (name) => name === faction,
@@ -246,98 +246,40 @@ function ImperialPoints({
           return (
             <div
               key={faction}
-              className="flexRow hiddenButtonParent"
-              style={{
-                position: "relative",
-                width: rem(36),
-                height: rem(36),
-              }}
+              className={styles.ImperialCell}
+              data-on={imperialPoints > 0 ? "" : undefined}
             >
-              {!viewOnly && imperialPoints > 0 ? (
-                <div
-                  className="hiddenButton flexRow"
-                  style={{
-                    position: "absolute",
-                    left: 0,
-                    top: rem(-4),
-                    fontWeight: "bold",
-                    height: rem(16),
-                    width: rem(16),
-                    borderRadius: "100%",
-                    fontSize: rem(12),
-                    backgroundColor: "var(--interactive-bg)",
-                    boxShadow: `${"1px"} ${"1px"} ${"4px"} black`,
-                    cursor: "pointer",
-                    zIndex: 2,
-                  }}
-                  onClick={() => {
-                    if (viewOnly) {
-                      return;
-                    }
-                    dataUpdate(
-                      Events.UnscoreObjectiveEvent(faction, "Imperial Point"),
-                    );
-                  }}
-                >
-                  -
-                </div>
-              ) : null}
+              <div className={styles.ImperialHead}>
+                <FactionComponents.Icon factionId={faction} size={28} />
+                <b>{imperialPoints}</b>
+              </div>
               {viewOnly ? null : (
-                <div
-                  className="hiddenButton flexRow"
-                  style={{
-                    position: "absolute",
-                    right: 0,
-                    top: rem(-4),
-                    // border: `${"1px"} solid #333`,
-                    fontWeight: "bold",
-                    borderRadius: "100%",
-                    height: rem(16),
-                    width: rem(16),
-                    fontSize: rem(12),
-                    backgroundColor: "var(--interactive-bg)",
-                    boxShadow: `${"1px"} ${"1px"} ${"4px"} black`,
-                    cursor: "pointer",
-                    zIndex: 2,
-                  }}
-                  onClick={() => {
-                    if (viewOnly) {
-                      return;
+                <div className={styles.ImperialKeys}>
+                  <button
+                    type="button"
+                    disabled={imperialPoints === 0}
+                    aria-label="−1"
+                    onClick={() =>
+                      dataUpdate(
+                        Events.UnscoreObjectiveEvent(faction, "Imperial Point"),
+                      )
                     }
-                    dataUpdate(
-                      Events.ScoreObjectiveEvent(faction, "Imperial Point"),
-                    );
-                  }}
-                >
-                  +
+                  >
+                    −
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="+1"
+                    onClick={() =>
+                      dataUpdate(
+                        Events.ScoreObjectiveEvent(faction, "Imperial Point"),
+                      )
+                    }
+                  >
+                    +
+                  </button>
                 </div>
               )}
-              <div
-                style={{
-                  position: "relative",
-                  width: "100%",
-                  height: "100%",
-                  opacity: imperialPoints === 0 ? 0.2 : undefined,
-                }}
-              >
-                <FactionComponents.Icon factionId={faction} size="100%" />
-                <div
-                  className="flexRow"
-                  style={{
-                    position: "absolute",
-                    backgroundColor: "var(--light-bg)",
-                    borderRadius: "100%",
-                    top: "45%",
-                    left: "45%",
-                    boxShadow: `${"1px"} ${"1px"} ${"4px"} black`,
-                    width: rem(24),
-                    height: rem(24),
-                    zIndex: 2,
-                  }}
-                >
-                  {imperialPoints}
-                </div>
-              </div>
             </div>
           );
         })}
