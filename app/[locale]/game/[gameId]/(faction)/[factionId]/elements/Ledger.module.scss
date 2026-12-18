@@ -239,14 +239,20 @@ button.Row {
   @include neon.glow(2, var(--neon-cyan));
 }
 
+// Up to two lines, then an ellipsis (the description is one block per line,
+// so a one-line ellipsis would cut it mid-word without one).
 .Detail {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   font-size: 0.75rem;
+  line-height: 1.3;
   color: var(--muted-text);
-  white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
-  padding: 0.2rem;
-  margin: -0.2rem;
+  // No block padding: it would show the top of a clamped third line.
+  padding: 0 0.2rem;
+  margin: 0 -0.2rem;
 }
 
 .Chevron {
