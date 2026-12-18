@@ -173,9 +173,13 @@ function FactionRowName({
         iconSize={22}
         className={styles.Label}
       />
-      {/* Nothing to look up while picking strategy cards. */}
+      {/* Nothing to look up while picking strategy cards. Otherwise the
+          emblem and name open the faction panel (no "i" key on player
+          lists): the panel's trigger is stretched over them. */}
       {phase === "STRATEGY" ? null : (
-        <FactionPanel factionId={factionId} options={options} />
+        <span className={styles.PanelKey}>
+          <FactionPanel factionId={factionId} options={options} />
+        </span>
       )}
     </div>
   );

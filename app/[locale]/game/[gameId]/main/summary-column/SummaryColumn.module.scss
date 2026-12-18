@@ -179,8 +179,33 @@
 }
 
 .Name {
+  position: relative;
   font-weight: 700;
   font-stretch: normal;
+}
+
+.PanelKey {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.PanelKey > :global(.popupIcon) {
+  width: 100%;
+  height: 100%;
+  font-size: 0;
+  cursor: pointer;
+}
+
+.PanelKey > :global(.popupIcon)::before,
+.PanelKey > :global(.popupIcon)::after {
+  display: none;
+}
+
+@media (hover: hover) {
+  .Name:has(.PanelKey:hover) {
+    filter: brightness(1.3);
+  }
 }
 
 @media only screen and (max-width: 68.75rem) {
