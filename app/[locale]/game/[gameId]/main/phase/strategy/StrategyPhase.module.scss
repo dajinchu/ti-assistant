@@ -78,7 +78,10 @@
     display: none;
   }
 
+  // Size to the card list: a zero flex-basis in the page's column let the
+  // cards spill past the page end, under the menu button.
   .MainColumn {
+    flex: none;
     width: 100%;
     padding-top: 0;
   }

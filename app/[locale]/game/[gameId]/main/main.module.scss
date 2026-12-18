@@ -30,7 +30,11 @@
   .Main {
     flex-wrap: wrap;
   }
+}
 
+// (Not on phones: there the page is one column and a zero flex-basis would
+// let the phase content spill past the page end.)
+@media only screen and (min-width: 37.51rem) and (max-width: 68.75rem) {
   .Main > :nth-child(2):not(:last-child) {
     width: auto;
     flex: 1 1 0;

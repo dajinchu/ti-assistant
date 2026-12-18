@@ -91,10 +91,9 @@ export function StrategyCardElement({
           </div>
           {card.tradeGoods ? (
             <div
-              className="flexRow"
+              className={`flexRow ${styles.TradeGoods}`}
               style={{
                 justifyContent: "flex-end",
-                padding: `0 ${rem(16)}`,
                 color: "var(--relic-color)",
                 gap: rem(4),
               }}
