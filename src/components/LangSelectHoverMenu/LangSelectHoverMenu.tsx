@@ -52,7 +52,7 @@ export default function LangSelectHoverMenu({
 
   const hoverMenuStyle: CSSProperties = {
     left: 0,
-    borderRadius: em(size / 2),
+    borderRadius: 0, // square: no pill shapes
     border: `var(--border-size) solid var(--interactive-bg)`,
   };
 

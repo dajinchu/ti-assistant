@@ -539,7 +539,7 @@ export default function MobileObjectiveGrid({
                           borderRadius: "100%",
                           fontSize: rem(12),
                           backgroundColor: "var(--light-bg)",
-                          boxShadow: `${"1px"} ${"1px"} ${"4px"} black`,
+                          boxShadow: "none",
                           cursor: "pointer",
                           zIndex: 2,
                         }}
@@ -573,7 +573,7 @@ export default function MobileObjectiveGrid({
                           width: rem(16),
                           fontSize: rem(12),
                           backgroundColor: "var(--light-bg)",
-                          boxShadow: `${"1px"} ${"1px"} ${"4px"} black`,
+                          boxShadow: "none",
                           cursor: "pointer",
                           zIndex: 2,
                         }}
@@ -598,11 +598,12 @@ export default function MobileObjectiveGrid({
                       className="flexRow"
                       style={{
                         position: "absolute",
-                        backgroundColor: "var(--light-bg)",
+                        backgroundColor: "var(--background-color)",
+                        border:
+                          "var(--beam) solid color-mix(in srgb, var(--neon-violet) 60%, transparent)",
                         borderRadius: "100%",
                         marginLeft: "60%",
                         marginTop: "60%",
-                        boxShadow: `${"1px"} ${"1px"} ${"4px"} black`,
                         width: rem(24),
                         height: rem(24),
                         zIndex: 2,
@@ -668,7 +669,7 @@ export default function MobileObjectiveGrid({
                             borderRadius: "100%",
                             fontSize: rem(12),
                             backgroundColor: "var(--light-bg)",
-                            boxShadow: `${"1px"} ${"1px"} ${"4px"} black`,
+                            boxShadow: "none",
                             cursor: "pointer",
                             zIndex: 2,
                           }}
@@ -702,7 +703,7 @@ export default function MobileObjectiveGrid({
                             width: rem(16),
                             fontSize: rem(12),
                             backgroundColor: "var(--light-bg)",
-                            boxShadow: `${"1px"} ${"1px"} ${"4px"} black`,
+                            boxShadow: "none",
                             cursor: "pointer",
                             zIndex: 2,
                           }}
@@ -727,11 +728,12 @@ export default function MobileObjectiveGrid({
                         className="flexRow"
                         style={{
                           position: "absolute",
-                          backgroundColor: "var(--light-bg)",
+                          backgroundColor: "var(--background-color)",
+                          border:
+                            "var(--beam) solid color-mix(in srgb, var(--neon-violet) 60%, transparent)",
                           borderRadius: "100%",
                           marginLeft: "60%",
                           marginTop: "60%",
-                          boxShadow: `${"1px"} ${"1px"} ${"4px"} black`,
                           width: rem(24),
                           height: rem(24),
                           zIndex: 2,

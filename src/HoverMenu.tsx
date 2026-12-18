@@ -207,10 +207,11 @@ export function HoverMenu({
     justifyContent: side === "left" ? "flex-end" : "flex-start",
     top: direction === "down" ? 0 : "auto",
     bottom: direction === "up" ? 0 : "auto",
-    // Open menus are a violet neon window over the page.
+    // Open menus are a violet neon window over the page: edge and bloom,
+    // no drop shadow.
     boxShadow: borderless
       ? undefined
-      : "0 0.5rem 1.25rem rgba(0, 0, 0, 0.6), 0 0 0 0.0625rem var(--neon-violet), 0 0 0.7rem rgba(180, 140, 255, 0.35)",
+      : "0 0 0 0.0625rem var(--neon-violet), 0 0 0.7rem rgba(180, 140, 255, 0.35)",
     borderRadius: 0,
     backgroundColor: "var(--panel-1)",
     overflow: "visible",
