@@ -77,6 +77,7 @@ import {
 } from "../AgendaPhase";
 import AfterAnAgendaIsRevealed from "./AfterAnAgendaIsRevealed";
 import styles from "./AgendaTv.module.scss";
+import { PhonePickerProvider } from "../../../../../../../../src/components/PickerSheet/PickerSheet";
 import AgendaSelect from "./AgendaSelect";
 import { CastVotesSection } from "./CastVotesSection";
 import CovertLegislation from "./CovertLegislation";
@@ -722,7 +723,12 @@ function RevealPanel() {
         </span>
       </div>
       <div className={styles.RevealButton}>
-        <AgendaSelect fontSize="1.6rem" />
+        <PhonePickerProvider>
+          <AgendaSelect
+            fontSize="1.6rem"
+            triggerClassName={styles.RevealTrigger}
+          />
+        </PhonePickerProvider>
       </div>
     </div>
   );
@@ -1344,12 +1350,15 @@ function OrderRow({
       }}
     >
       <span className={styles.Index}>{String(index + 1).padStart(2, "0")}</span>
-      <FactionIcon factionId={factionId} size={21} />
+      {/* The emblem opens the faction panel (no "i" key on player lists). */}
+      <span className={styles.Emblem} onClick={(e) => e.stopPropagation()}>
+        <FactionIcon factionId={factionId} size={21} />
+        <span className={styles.Info}>
+          <FactionPanel factionId={factionId} options={options} />
+        </span>
+      </span>
       <Name factionId={factionId} />
       {factionId === state.speaker ? <SpeakerToken height={18} /> : null}
-      <span className={styles.Info} onClick={(e) => e.stopPropagation()}>
-        <FactionPanel factionId={factionId} options={options} />
-      </span>
       <span className={styles.Vp}>
         <FactionComponents.VPs factionId={factionId} />
         <small>VP</small>

@@ -1,5 +1,6 @@
 import { FormattedMessage } from "react-intl";
 import { AgendaRow } from "../../../../../../../../src/AgendaRow";
+import PickerOrMenu from "../../../../../../../../src/components/PickerSheet/PickerSheet";
 import {
   useAgendas,
   useCurrentTurn,
@@ -12,7 +13,14 @@ import { Events } from "../../../../../../../../src/util/api/events";
 import { Optional } from "../../../../../../../../src/util/types/types";
 import { rem } from "../../../../../../../../src/util/util";
 
-export default function AgendaSelect({ fontSize }: { fontSize?: string }) {
+export default function AgendaSelect({
+  fontSize,
+  triggerClassName,
+}: {
+  fontSize?: string;
+  // Restyles the picker's trigger where it opens a sheet (TV, phone).
+  triggerClassName?: string;
+}) {
   const agendas = useAgendas();
   const currentTurn = useCurrentTurn();
   const dataUpdate = useDataUpdate();
@@ -43,15 +51,61 @@ export default function AgendaSelect({ fontSize }: { fontSize?: string }) {
     );
   }
 
+  const label = (
+    <FormattedMessage
+      id="ZAYAbS"
+      description="Instruction telling the speaker to reveal an agenda."
+      defaultMessage="Reveal and Read one Agenda"
+    />
+  );
+
+  // Where pickers open as sheets (the TV, phones), the agendas are a
+  // searchable list that always fits the screen; elsewhere the hover menu.
+  return (
+    <PickerOrMenu
+      label={label}
+      triggerClassName={triggerClassName}
+      disabled={viewOnly}
+      items={orderedAgendas.map((agenda) => ({
+        id: agenda.id,
+        label: agenda.name,
+        secondary: agenda.resolved ? (
+          <FormattedMessage
+            id="neonAgendaResolved"
+            defaultMessage="Resolved"
+            description="Marks an agenda in the reveal list that was already resolved this game."
+          />
+        ) : undefined,
+      }))}
+      onSelect={(agendaId) =>
+        dataUpdate(Events.RevealAgendaEvent(agendaId as AgendaId))
+      }
+      fallback={<AgendaMenu label={label} fontSize={fontSize} />}
+    />
+  );
+}
+
+function AgendaMenu({
+  label,
+  fontSize,
+}: {
+  label: React.ReactNode;
+  fontSize?: string;
+}) {
+  const agendas = useAgendas();
+  const dataUpdate = useDataUpdate();
+  const viewOnly = useViewOnly();
+
+  const orderedAgendas = Object.values(agendas).sort((a, b) => {
+    if (a.name < b.name) {
+      return -1;
+    }
+    return 1;
+  });
+
   return (
     <ClientOnlyHoverMenu
-      label={
-        <FormattedMessage
-          id="ZAYAbS"
-          description="Instruction telling the speaker to reveal an agenda."
-          defaultMessage="Reveal and Read one Agenda"
-        />
-      }
+      label={label}
       buttonStyle={fontSize ? { fontSize } : undefined}
     >
       <div

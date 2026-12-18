@@ -177,6 +177,9 @@
   .Track {
     min-height: 3.2rem;
     background-size: 100% 2.33rem;
+    // A cell is never wider than a box: with only a few votes left at the
+    // table the track stops short instead of stretching one cell across.
+    max-width: calc(var(--scale) * 6rem);
   }
 
   .Cells,
@@ -285,12 +288,14 @@
   }
 }
 
+// Uncast votes are still empty: hairline boxes in the holder's colour, no
+// fill. The player voting now draws at full hue with a glow.
 .uncast .Cells {
   opacity: 1;
 
   i {
-    border-color: color-mix(in srgb, var(--pc) 55%, transparent);
-    background: color-mix(in srgb, var(--pc) 10%, transparent);
+    border: var(--beam-hair) solid color-mix(in srgb, var(--pc) 55%, transparent);
+    background: none;
     box-shadow: none;
   }
 }
@@ -300,8 +305,9 @@
 
   i {
     border-color: var(--pc);
-    background: color-mix(in srgb, var(--pc) 30%, transparent);
-    box-shadow: 0 0 0.45rem var(--pc);
+    box-shadow:
+      0 0 0.45rem color-mix(in srgb, var(--pc) 60%, transparent),
+      inset 0 0 0.3rem color-mix(in srgb, var(--pc) 35%, transparent);
   }
 }
 
@@ -313,5 +319,50 @@
   .uncast .Empties {
     height: 1.67rem;
     top: 0;
+  }
+}
+
+// Elections with several outcomes: shorter rows so the band leaves the
+// windows below their room.
+.Tally.tv.many {
+  gap: 0.2rem;
+
+  .Label {
+    line-height: 1.5rem;
+  }
+
+  .Track {
+    min-height: 2.3rem;
+  }
+
+  .Cells,
+  .Ghost,
+  .Empties {
+    height: 1.5rem;
+  }
+
+  .Total {
+    font-size: 2.2rem;
+    line-height: 1.5rem;
+  }
+
+  .uncast {
+    .Track {
+      min-height: 2.3rem;
+    }
+
+    .Cells,
+    .Empties {
+      height: 1.3rem;
+    }
+
+    .Label,
+    .Total {
+      line-height: 1.3rem;
+    }
+
+    .Total {
+      font-size: 1.8rem;
+    }
   }
 }

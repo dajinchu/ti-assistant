@@ -43,9 +43,9 @@ interface Segment {
 }
 
 // The tally band: one row per outcome plus an "Uncast" row, all on one scale
-// (every vote still at the table), one cell per vote. Cast votes are solid in
-// the voter's colour; votes not yet cast are dim in their holder's colour, and
-// the player voting now glows.
+// (every vote still at the table), one cell per vote. Cast votes are hatched
+// in the voter's colour; votes not yet cast are hairline boxes in their
+// holder's colour, and the player voting now glows.
 export default function VoteTally({
   label,
   showBeforeVoting,
@@ -164,7 +164,9 @@ export default function VoteTally({
 
   return (
     <div
-      className={`${styles.Tally} ${label ? styles.tv : ""} ${className ?? ""}`}
+      className={`${styles.Tally} ${label ? styles.tv : ""} ${
+        targets.length > 2 ? styles.many : ""
+      } ${className ?? ""}`}
       style={{ "--scale": scale } as CSSProperties}
     >
       <span className="nf" aria-hidden>
