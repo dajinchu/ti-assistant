@@ -184,7 +184,7 @@ widths:
 | State | Treatment | Code |
 |---|---|---|
 | Idle control | Transparent, `--beam` edge in the window hue at 50% (`color-mix(in srgb, var(--wc) 50%, transparent)`), ink text. No grey hairlines. | default `button` in `neon.css` |
-| Hover / focus (control) | Edge goes to the full window hue, plus faint vertical beam hatching in that hue. Never a tint fill. | `@include neon.hover-hatch` |
+| Hover / focus (control) | Edge goes to the full window hue and glows (outer + faint inner glow). No hatching (controls carry labels) and never a tint fill. | `@include neon.hover-hatch` |
 | Hover / focus (row in a list of choices: picker sheets, pick lists) | Cyan corner brackets and cyan type; the edge dims so the brackets read | `@include neon.list-hover` |
 
 | Pressed (touch) | **Flare and afterglow**: while pressed the control flares to `--flare` with a glow in its hue (`--flare-hue` to override), instantly; on release it decays over `--afterglow` (220ms). Colour, text-shadow, box-shadow and border-color only. The press uses `!important` (marked `neon-ok`) so it beats module colours and inline styles. | `public/states.css` |
@@ -195,7 +195,7 @@ widths:
 | Done / passed | Dimmed to `--passed-text`, no glow | — |
 | Disabled | `--disabled-fg`, no edge glow | — |
 
-Hover looks (hatching, corner brackets) only apply under `@media (hover: hover)`: on touch screens `:hover` sticks to the last thing tapped. The mixins and `public/states.css` already wrap themselves; a hand-written hover fill must do the same.
+Hover looks (edge glow, corner brackets) only apply under `@media (hover: hover)`: on touch screens `:hover` sticks to the last thing tapped. The mixins and `public/states.css` already wrap themselves; a hand-written hover fill must do the same.
 
 **Score tracks are beam-edged cells.** One cell per point, `--beam` edge in the
 owner's colour — scored cells full colour with `neon.raster` hatching and a

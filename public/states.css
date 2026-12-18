@@ -18,12 +18,11 @@ button:focus-visible {
 @media (hover: hover) {
   button:not(:disabled):hover {
     background-color: transparent;
-    background-image: repeating-linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
-        var(--beam),
-      transparent var(--beam) 5px
-    );
+    background-image: none;
+    /* Hover lights the edge; no hatching, which would sit behind the label. */
+    box-shadow:
+      0 0 0.5rem color-mix(in srgb, var(--wc, var(--neon-cyan)) 45%, transparent),
+      inset 0 0 0.4rem color-mix(in srgb, var(--wc, var(--neon-cyan)) 25%, transparent);
   }
 }
 
@@ -42,12 +41,11 @@ button:focus-visible {
 @media (hover: hover) {
   button.iconButton:not(:disabled):hover {
     background-color: transparent;
-    background-image: repeating-linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
-        var(--beam),
-      transparent var(--beam) 5px
-    );
+    background-image: none;
+    /* Hover lights the edge; no hatching, which would sit behind the label. */
+    box-shadow:
+      0 0 0.5rem color-mix(in srgb, var(--wc, var(--neon-cyan)) 45%, transparent),
+      inset 0 0 0.4rem color-mix(in srgb, var(--wc, var(--neon-cyan)) 25%, transparent);
   }
 }
 
@@ -68,12 +66,11 @@ button.iconButton:not(:disabled):active {
   button.outline:not(:disabled):hover,
   a.outline:hover {
     background-color: transparent;
-    background-image: repeating-linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
-        var(--beam),
-      transparent var(--beam) 5px
-    );
+    background-image: none;
+    /* Hover lights the edge; no hatching, which would sit behind the label. */
+    box-shadow:
+      0 0 0.5rem color-mix(in srgb, var(--wc, var(--neon-cyan)) 45%, transparent),
+      inset 0 0 0.4rem color-mix(in srgb, var(--wc, var(--neon-cyan)) 25%, transparent);
   }
 }
 
@@ -90,12 +87,11 @@ input[type="textbox"]:focus-visible {
 @media (hover: hover) {
   button:not(:disabled):hover {
     background-color: transparent;
-    background-image: repeating-linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
-        var(--beam),
-      transparent var(--beam) 5px
-    );
+    background-image: none;
+    /* Hover lights the edge; no hatching, which would sit behind the label. */
+    box-shadow:
+      0 0 0.5rem color-mix(in srgb, var(--wc, var(--neon-cyan)) 45%, transparent),
+      inset 0 0 0.4rem color-mix(in srgb, var(--wc, var(--neon-cyan)) 25%, transparent);
     border-color: var(--wc, var(--neon-cyan));
   }
 }
@@ -123,12 +119,11 @@ input[type="textbox"]:focus-visible {
 @media (hover: hover) {
   button.iconButton:not(:disabled):hover {
     background-color: transparent;
-    background-image: repeating-linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
-        var(--beam),
-      transparent var(--beam) 5px
-    );
+    background-image: none;
+    /* Hover lights the edge; no hatching, which would sit behind the label. */
+    box-shadow:
+      0 0 0.5rem color-mix(in srgb, var(--wc, var(--neon-cyan)) 45%, transparent),
+      inset 0 0 0.4rem color-mix(in srgb, var(--wc, var(--neon-cyan)) 25%, transparent);
   }
 }
 
@@ -136,12 +131,11 @@ input[type="textbox"]:focus-visible {
   button.primary:not(:disabled):hover,
   a.primary:hover {
     background-color: transparent;
-    background-image: repeating-linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
-        var(--beam),
-      transparent var(--beam) 5px
-    );
+    background-image: none;
+    /* Hover lights the edge; no hatching, which would sit behind the label. */
+    box-shadow:
+      0 0 0.5rem color-mix(in srgb, var(--wc, var(--neon-cyan)) 45%, transparent),
+      inset 0 0 0.4rem color-mix(in srgb, var(--wc, var(--neon-cyan)) 25%, transparent);
     filter: none;
   }
 }
@@ -150,12 +144,11 @@ input[type="textbox"]:focus-visible {
   button.outline:not(:disabled):hover,
   a.outline:hover {
     background-color: transparent;
-    background-image: repeating-linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--wc, var(--neon-cyan)) 22%, transparent) 0
-        var(--beam),
-      transparent var(--beam) 5px
-    );
+    background-image: none;
+    /* Hover lights the edge; no hatching, which would sit behind the label. */
+    box-shadow:
+      0 0 0.5rem color-mix(in srgb, var(--wc, var(--neon-cyan)) 45%, transparent),
+      inset 0 0 0.4rem color-mix(in srgb, var(--wc, var(--neon-cyan)) 25%, transparent);
   }
 }
 

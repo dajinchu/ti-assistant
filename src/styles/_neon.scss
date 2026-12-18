@@ -51,13 +51,18 @@
   );
 }
 
-// Hover on a control or row: the beam sweeps faint vertical lines in the
-// element's hue instead of a tint fill.
+// Hover on a control or row: the edge lights up in the element's hue and
+// glows. No hatching: controls carry labels, and raster never sits behind
+// text. (Name kept so existing call sites don't change.)
 // Only where there is a real pointer: on touch screens :hover sticks to the
 // last thing tapped.
 @mixin hover-hatch($c: var(--wc, var(--neon-cyan))) {
   @media (hover: hover) {
-    @include raster($c, 22%);
+    background-image: none;
+    border-color: $c;
+    box-shadow:
+      0 0 0.5rem color-mix(in srgb, #{$c} 45%, transparent),
+      inset 0 0 0.4rem color-mix(in srgb, #{$c} 25%, transparent);
   }
 }
 
