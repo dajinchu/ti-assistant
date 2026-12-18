@@ -304,8 +304,15 @@ function Sheet<T extends string>({
   onClose: () => void;
   onSelect: (id: T) => void;
 }) {
+  // On the phone a long, searchable list is a full page (lit title line,
+  // ‹ back), like the component picker; short ones stay bottom sheets.
+  const phone = usePhonePicker();
   return (
-    <SheetFrame title={title} onClose={onClose}>
+    <SheetFrame
+      title={title}
+      onClose={onClose}
+      tall={phone && items.length > SEARCH_THRESHOLD}
+    >
       <SheetList items={items} onSelect={onSelect} />
     </SheetFrame>
   );
