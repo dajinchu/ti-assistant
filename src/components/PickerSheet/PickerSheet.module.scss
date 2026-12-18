@@ -343,6 +343,11 @@ button.Trigger .Chevron {
     max-width: 38rem;
     max-height: min(75dvh, 100%);
   }
+
+  // Leave the ✕ its own corner instead of sitting over the search field.
+  .Sheet input.Search {
+    width: calc(100% - 2.75rem);
+  }
 }
 
 @keyframes powerOn {
