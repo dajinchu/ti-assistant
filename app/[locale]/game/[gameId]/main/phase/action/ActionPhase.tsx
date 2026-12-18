@@ -66,6 +66,7 @@ import {
 } from "../../../../../../../src/Timer";
 import {
   getClaimedPlanets,
+  getResearchedTechs,
   isPrimaryComplete,
 } from "../../../../../../../src/util/actionLog";
 import { getSelectedActionFromLog } from "../../../../../../../src/util/api/data";
@@ -106,6 +107,38 @@ function SecondaryCheck({
       primaryCompleted={primaryCompleted}
       columns={3}
     />
+  );
+}
+
+// A player's Technology secondary research, inside their secondary cell on
+// the TV. Same rules as the card's secondary list: nothing for Nekro, nor for
+// a player who skipped without researching.
+function TechSecondaryResearch({ factionId }: { factionId: FactionId }) {
+  const currentTurn = useCurrentTurn();
+  const faction = useFaction(factionId);
+  const intl = useIntl();
+  if (!faction || factionId === "Nekro Virus") {
+    return null;
+  }
+  const researched = getResearchedTechs(currentTurn, factionId);
+  if (researched.length === 0 && faction.secondary === "SKIPPED") {
+    return null;
+  }
+  return (
+    <Conditional appSection="TECHS">
+      <TechResearchSection
+        factionId={factionId}
+        numTechs={factionId === "Universities of Jol-Nar" ? 2 : 1}
+        hideWrapper
+        phone
+        label={intl.formatMessage({
+          id: "neonResearchShort",
+          defaultMessage: "Research",
+          description:
+            "Short label on the button that picks a tech a player researches with the Technology secondary.",
+        })}
+      />
+    </Conditional>
   );
 }
 
@@ -252,6 +285,7 @@ export function AdditionalActions({
 }: AdditionalActionsProps) {
   const dataUpdate = useDataUpdate();
   const gameId = useGameId();
+  const isTV = useIsTV();
   const objectives = useObjectives();
   const planets = usePlanets();
   const state = useGameState();
@@ -482,7 +516,22 @@ export function AdditionalActions({
                   </Toggle>
                 }
               />
-              <StrategicActions.Technology.Primary factionId={factionId} />
+              {isTV ? (
+                // TV: the research control sits right under the line; the
+                // active player is already the turn window.
+                <Conditional appSection="TECHS">
+                  <div className={styles.TvResearch}>
+                    <TechResearchSection
+                      factionId={factionId}
+                      numTechs={2}
+                      hideWrapper
+                      phone
+                    />
+                  </div>
+                </Conditional>
+              ) : (
+                <StrategicActions.Technology.Primary factionId={factionId} />
+              )}
             </div>
           ) : null}
           <div className="flexColumn" style={{ gap: rem(4), width: "100%" }}>
@@ -511,14 +560,26 @@ export function AdditionalActions({
                 </InfoRow>
               }
             />
-            <StrategicActions.Technology.AllSecondaries
-              activeFactionId={factionId}
-            />
-            <SecondaryCheck
-              activeFactionId={factionId}
-              primaryCompleted={primaryCompleted}
-              orderedFactionIds={orderedFactionIds}
-            />
+            {isTV ? (
+              // TV: one cell per player, with their research in the cell.
+              <SecondaryRows
+                factionIds={orderedFactionIds.filter((id) => id !== factionId)}
+                primaryCompleted={primaryCompleted}
+                columns={3}
+                extra={(id) => <TechSecondaryResearch factionId={id} />}
+              />
+            ) : (
+              <>
+                <StrategicActions.Technology.AllSecondaries
+                  activeFactionId={factionId}
+                />
+                <SecondaryCheck
+                  activeFactionId={factionId}
+                  primaryCompleted={primaryCompleted}
+                  orderedFactionIds={orderedFactionIds}
+                />
+              </>
+            )}
           </div>
         </div>
       );

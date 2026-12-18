@@ -349,10 +349,12 @@ unless noted.
 | **Dock** | `Strip.module.scss` `.Dock` | Take Another Action + End Turn. In flow above the nav, not fixed. |
 | **Confirm** | TV `.Confirm` | The one heavy-beam primary on the TV. |
 
-**Known gap:** on TV, strategic turns with per-player controls (Technology's
-five Research Tech pickers) still use the generic Card layout and scroll inside
-the Actions window. Next step: a TV version of Secondary rows with the
-player's control in the cell.
+**Per-player controls in secondary cells (TV):** a card whose secondary has
+a control of its own (Technology's Research Tech) passes it to Secondary rows
+as `extra`; each cell then holds the player's row and their control side by
+side, two cells across. A strategy card's body on the TV carries
+`data-ctx="card"`, where faction chips and secondary cells draw compact so the
+card fits the Actions window.
 
 ## 9. Behaviour (unchanged by the reskin)
 

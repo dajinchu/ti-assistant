@@ -307,7 +307,9 @@ function ActionsColumn({ activeFactionId }: { activeFactionId: FactionId }) {
           className={`${styles.Content} ${
             tactical ? `${styles.Tiles} ${turn.Tiles}` : ""
           }`}
-          data-ctx={tactical ? "tiles" : undefined}
+          // "card": a strategy card's body; its pickers and secondary cells
+          // tighten so the card fits the window.
+          data-ctx={tactical ? "tiles" : "card"}
         >
           {tactical ? (
             // Tactical steps open the tap-to-pick sheet, as on the phone,

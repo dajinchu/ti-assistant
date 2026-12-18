@@ -1,4 +1,4 @@
-import { CSSProperties } from "react";
+import { CSSProperties, ReactNode } from "react";
 import { FormattedMessage } from "react-intl";
 import { useViewOnly } from "../../context/dataHooks";
 import {
@@ -15,9 +15,11 @@ import styles from "./SecondaryRows.module.scss";
 function Row({
   factionId,
   primaryCompleted,
+  extra,
 }: {
   factionId: FactionId;
   primaryCompleted: boolean;
+  extra?: ReactNode;
 }) {
   const dataUpdate = useDataUpdate();
   const viewOnly = useViewOnly();
@@ -40,7 +42,7 @@ function Row({
         ? styles.skipped
         : styles.waiting;
 
-  return (
+  const row = (
     <button
       type="button"
       className={`${styles.Row} ${tone}`}
@@ -85,6 +87,21 @@ function Row({
       </span>
     </button>
   );
+
+  if (!extra) {
+    return row;
+  }
+  // A control of the player's own (a research picker) under the row, inside
+  // the same cell.
+  return (
+    <div
+      className={`${styles.Cell} ${tone}`}
+      style={{ "--fc": colors.color } as CSSProperties}
+    >
+      {row}
+      <div className={styles.Extra}>{extra}</div>
+    </div>
+  );
 }
 
 // Everyone else's secondary as table rows: who, their secondary time, and
@@ -93,10 +110,13 @@ export default function SecondaryRows({
   factionIds,
   primaryCompleted,
   columns = 1,
+  extra,
 }: {
   factionIds: FactionId[];
   primaryCompleted: boolean;
   columns?: 1 | 3;
+  // Per-player content drawn inside that player's cell.
+  extra?: (factionId: FactionId) => ReactNode;
 }) {
   return (
     <div
@@ -104,7 +124,12 @@ export default function SecondaryRows({
       role="group"
     >
       {factionIds.map((id) => (
-        <Row key={id} factionId={id} primaryCompleted={primaryCompleted} />
+        <Row
+          key={id}
+          factionId={id}
+          primaryCompleted={primaryCompleted}
+          extra={extra?.(id)}
+        />
       ))}
     </div>
   );

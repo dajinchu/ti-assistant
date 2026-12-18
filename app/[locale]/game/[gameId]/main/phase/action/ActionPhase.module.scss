@@ -535,3 +535,27 @@ button.SecCell.skipped {
     border: 0;
   }
 }
+
+// TV Technology primary: the research picker as one compact line under the
+// Primary rule, leaving the window's room to the secondary cells.
+.TvResearch {
+  width: 100%;
+  font-size: 0.8rem;
+
+  // Researched techs and the picker on one line.
+  > div {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1rem;
+  }
+
+  [data-part="trigger"] {
+    align-self: flex-start;
+    width: auto;
+    min-width: 14rem;
+    min-height: 2rem;
+    padding: 0.15rem 0.75rem;
+    font-size: 0.85rem;
+  }
+}

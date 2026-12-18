@@ -127,3 +127,31 @@ button.Chip:disabled .Name {
   width: 1.4rem;
   height: 1.4rem;
 }
+
+// A strategy card's body on the TV ([data-ctx="card"]): shorter chips so the
+// card and its secondary cells fit the Actions window.
+:global([data-ctx="card"]) .Chips {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+:global([data-ctx="card"]) .Chips > button {
+  min-height: 1.6rem;
+  padding-block: 0.15rem;
+}
+
+// Name and faction (or note) on one line.
+:global([data-ctx="card"]) .Names {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+:global([data-ctx="card"]) .Name {
+  flex: none;
+  max-width: 100%;
+}
+
+:global([data-ctx="card"]) .Chips > button > :first-child {
+  width: 1.1rem;
+  height: 1.1rem;
+}
