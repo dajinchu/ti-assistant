@@ -772,7 +772,12 @@ function MiddleColumn({
             {scoreRows}
           </PhaseFrame>
         ) : (
-          <div className={styles.ScoreTable}>
+          <div
+            className={styles.ScoreTable}
+            style={
+              { "--rows": filteredStrategyCards.length } as CSSProperties
+            }
+          >
             <div className={styles.ScoreHeader} aria-hidden>
               <span />
               <span className={styles.headPublic}>

@@ -994,6 +994,23 @@ button.RevealChoice:focus-visible {
     display: flex;
     flex-direction: column;
     padding-bottom: 0.5rem;
+    // The score rows size themselves from this box, so Next Step stays
+    // inside the window's frame.
+    container: statusbody / size;
+  }
+
+  // Rows share the height the header and Next Step leave: full size with
+  // room to spare, shorter with more players. Dividers separate them.
+  .ScoreTable .ScoreRows {
+    gap: 0;
+  }
+
+  .ScoreTable .FactionRow {
+    min-height: clamp(
+      2.6rem,
+      calc((100cqh - 6.25rem) / var(--rows, 6)),
+      3.5rem
+    );
   }
 
   .NextStepRow {
