@@ -59,17 +59,55 @@ export function buildBaseData(intl: IntlShape): BaseData {
   };
 }
 
+const BASE_DATA_GETTERS: {
+  [K in keyof BaseData]: (intl: IntlShape) => BaseData[K];
+} = {
+  actionCards: getActionCards,
+  agendas: getAgendas,
+  attachments: getAttachments,
+  colors: () => BASE_COLORS,
+  components: getComponents,
+  events: getEvents,
+  factions: getFactions,
+  leaders: getLeaders,
+  objectives: getObjectives,
+  planets: getPlanets,
+  relics: getRelics,
+  strategycards: getStrategyCards,
+  systems: () => getSystems(),
+  techs: getTechs,
+  abilities: getAbilities,
+  edicts: getEdicts,
+  genomes: getGenomes,
+  paradigms: getParadigms,
+  upgrades: getUnitUpgrades,
+};
+
+// Only the parts of the base data a builder reads. Building all of it runs
+// every card's text through intl, which made each score or reveal tap slow
+// on phones.
+function buildBaseDataFor<K extends keyof BaseData>(
+  intl: IntlShape,
+  keys: K[],
+): BaseData {
+  const partial: Partial<BaseData> = {};
+  for (const key of keys) {
+    (partial as Record<K, BaseData[K]>)[key] = BASE_DATA_GETTERS[key](intl);
+  }
+  return partial as BaseData;
+}
+
 export function buildActionCards(
   storedGameData: StoredGameData,
   intl: IntlShape,
 ) {
-  const baseData = buildBaseData(intl);
+  const baseData = buildBaseDataFor(intl, ["actionCards"]);
 
   return buildCompleteActionCards(baseData, storedGameData);
 }
 
 export function buildAgendas(storedGameData: StoredGameData, intl: IntlShape) {
-  const baseData = buildBaseData(intl);
+  const baseData = buildBaseDataFor(intl, ["agendas"]);
 
   return buildCompleteAgendas(baseData, storedGameData);
 }
@@ -78,7 +116,7 @@ export function buildAttachments(
   storedGameData: StoredGameData,
   intl: IntlShape,
 ) {
-  const baseData = buildBaseData(intl);
+  const baseData = buildBaseDataFor(intl, ["attachments"]);
 
   return buildCompleteAttachments(baseData, storedGameData);
 }
@@ -87,13 +125,13 @@ export function buildComponents(
   storedGameData: StoredGameData,
   intl: IntlShape,
 ) {
-  const baseData = buildBaseData(intl);
+  const baseData = buildBaseDataFor(intl, ["abilities", "components", "factions", "genomes", "leaders", "paradigms"]);
 
   return buildCompleteComponents(baseData, storedGameData);
 }
 
 export function buildFactions(storedGameData: StoredGameData, intl: IntlShape) {
-  const baseData = buildBaseData(intl);
+  const baseData = buildBaseDataFor(intl, ["factions"]);
 
   return buildCompleteFactions(baseData, storedGameData);
 }
@@ -103,7 +141,7 @@ export function buildObjectives(
   storedGameData: StoredGameData,
   intl: IntlShape,
 ) {
-  const baseData = buildBaseData(intl);
+  const baseData = buildBaseDataFor(intl, ["objectives"]);
 
   return buildCompleteObjectives(baseData, storedGameData);
 }
@@ -113,13 +151,13 @@ export function buildPlanets(
   intl: IntlShape,
   includePurged?: boolean,
 ) {
-  const baseData = buildBaseData(intl);
+  const baseData = buildBaseDataFor(intl, ["planets"]);
 
   return buildCompletePlanets(baseData, storedGameData, includePurged);
 }
 
 export function buildRelics(storedGameData: StoredGameData, intl: IntlShape) {
-  const baseData = buildBaseData(intl);
+  const baseData = buildBaseDataFor(intl, ["relics"]);
   return buildCompleteRelics(baseData, storedGameData);
 }
 
@@ -131,23 +169,23 @@ export function buildStrategyCards(
   storedGameData: StoredGameData,
   intl: IntlShape,
 ) {
-  const baseData = buildBaseData(intl);
+  const baseData = buildBaseDataFor(intl, ["strategycards"]);
 
   return buildCompleteStrategyCards(baseData, storedGameData);
 }
 
 export function buildSystems(storedGameData: StoredGameData, intl: IntlShape) {
-  const baseData = buildBaseData(intl);
+  const baseData = buildBaseDataFor(intl, ["systems"]);
   return buildCompleteSystems(baseData, storedGameData);
 }
 
 export function buildTechs(storedGameData: StoredGameData, intl: IntlShape) {
-  const baseData = buildBaseData(intl);
+  const baseData = buildBaseDataFor(intl, ["techs"]);
   return buildCompleteTechs(baseData, storedGameData);
 }
 
 export function buildLeaders(storedGameData: StoredGameData, intl: IntlShape) {
-  const baseData = buildBaseData(intl);
+  const baseData = buildBaseDataFor(intl, ["leaders"]);
 
   return buildCompleteLeaders(baseData, storedGameData);
 }
