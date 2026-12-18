@@ -96,11 +96,13 @@ div.UpdateBox {
     pointer-events: none;
 
     z-index: 32;
-    background-color: var(--panel-2);
+    // A beam-edged window in the Update (orange) hue; no drop shadow.
+    background-color: var(--background-color);
+    border: var(--beam) solid
+      color-mix(in srgb, var(--neon-orange) 60%, transparent);
     border-radius: 0;
-    box-shadow:
-      0 0.5rem 1.5rem rgba(0, 0, 0, 0.55),
-      0 0 0 0.0625rem var(--panel-4);
+    box-shadow: 0 0 0.6rem
+      color-mix(in srgb, var(--neon-orange) 30%, transparent);
 
     transition:
       bottom 400ms,

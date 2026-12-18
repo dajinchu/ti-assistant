@@ -459,11 +459,14 @@ export default function MobileObjectiveGrid({
                             className="flexRow"
                             style={{
                               position: "absolute",
-                              backgroundColor: "var(--light-bg)",
+                              // A beam ring on the page colour, not a
+                              // shadowed disc.
+                              backgroundColor: "var(--background-color)",
+                              border:
+                                "var(--beam) solid color-mix(in srgb, var(--neon-violet) 60%, transparent)",
                               borderRadius: "100%",
                               marginLeft: "44%",
                               marginTop: "44%",
-                              boxShadow: `${"1px"} ${"1px"} ${"4px"} black`,
                               width: rem(24),
                               height: rem(24),
                               zIndex: 2,

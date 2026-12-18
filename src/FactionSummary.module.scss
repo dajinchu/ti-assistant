@@ -96,9 +96,11 @@
   width: 10rem;
   padding: 0.5rem 0.625rem;
   margin-top: 0.125rem;
-  background-color: var(--panel-4);
-  border-radius: 0.125rem;
-  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.4);
+  // A beam-edged popup, square, no drop shadow.
+  background-color: var(--background-color);
+  border: var(--beam) solid color-mix(in srgb, var(--hue-frame) 60%, transparent);
+  border-radius: 0;
+  box-shadow: none;
   zoom: 1.5;
 }
 
@@ -117,7 +119,7 @@
   padding: 0.5rem 0.75rem 0.5rem 1.125rem;
   background-color: var(--light-bg);
 
-  border-radius: 0.125rem;
+  border-radius: 0;
 }
 
 .PreviewMain {

@@ -37,7 +37,8 @@ export function FactionSelectHoverMenu({
 
   const hoverMenuStyle: CSSProperties = {
     left: 0,
-    borderRadius: em(Math.floor(size / 2)),
+    // Square: a beam draws no pill shapes.
+    borderRadius: 0,
     border: `var(--border-size) solid var(--interactive-bg)`,
     flexDirection: forceDirection,
   };
