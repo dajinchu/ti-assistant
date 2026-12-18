@@ -416,13 +416,14 @@ function ActionsColumn({ activeFactionId }: { activeFactionId: FactionId }) {
   );
 }
 
-// The screen edge breathes in the active player's colour, faster as the turn
-// runs long, and stutters once it is over time.
+// The screen edge breathes in the active player's colour, a little quicker
+// as the turn runs long. Kept slow: it sits in everyone's peripheral vision
+// for the whole game.
 const PULSE = {
-  NORMAL: "4.5s",
-  CHIME_PASSED: "2s",
-  COUNTDOWN: "1.2s",
-  TIME_UP: "0.7s",
+  NORMAL: "6s",
+  CHIME_PASSED: "4.5s",
+  COUNTDOWN: "3.5s",
+  TIME_UP: "2.5s",
 } as const;
 
 function AmbientEdge({ factionId }: { factionId: FactionId }) {

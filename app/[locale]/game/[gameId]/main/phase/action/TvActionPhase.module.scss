@@ -757,10 +757,9 @@
     transition: box-shadow 600ms;
   }
 
+  // Over time: same slow breath, but it never fades as far.
   .Ambient.Urgent {
-    animation:
-      ambientBreathe var(--pulse) ease-in-out infinite,
-      ambientJitter 0.13s steps(2) infinite;
+    animation-name: ambientBreatheUrgent;
   }
 }
 
@@ -774,9 +773,13 @@
   }
 }
 
-@keyframes ambientJitter {
+@keyframes ambientBreatheUrgent {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
   50% {
-    filter: brightness(1.7);
+    opacity: 1;
   }
 }
 
