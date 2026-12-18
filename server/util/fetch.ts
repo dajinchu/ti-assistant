@@ -8,6 +8,7 @@ import {
 } from "firebase-admin/firestore";
 import {
   ACTION_TURN_BOUNDARIES,
+  PHASE_BOUNDARIES,
   TURN_BOUNDARIES,
 } from "../../src/util/api/actionLog";
 import {
@@ -31,6 +32,7 @@ export async function gameExists(gameId: string, path: GamePath = "games") {
 export async function getGameData(
   gameId: string,
   path: GamePath,
+  { fullLog = false }: { fullLog?: boolean } = {},
 ): Promise<StoredGameData> {
   const db = await getFirestoreAdmin();
 
@@ -55,9 +57,18 @@ export async function getGameData(
 
   const gameData = game.data() as StoredGameData;
 
+  // Live screens only look back to the start of the current phase, so a page
+  // load reads that much. The whole history is only needed once the game has
+  // ended (Results) and for archives and downloads.
+  const since =
+    fullLog || path === "archive" || gameData.state.phase === "END"
+      ? 0
+      : await getPhaseStartMillis(gameRef);
+
   const actionLog = await gameRef
     .collection("actionLog")
     .orderBy("timestampMillis", "desc")
+    .where("timestampMillis", ">=", since)
     .get();
 
   const actionLogEntries: ActionLog = [];
@@ -71,6 +82,21 @@ export async function getGameData(
     ...gameData,
     actionLog: actionLogEntries,
   };
+}
+
+async function getPhaseStartMillis(gameRef: DocumentReference<DocumentData>) {
+  const boundary = await gameRef
+    .collection("actionLog")
+    .orderBy("timestampMillis", "desc")
+    .where("data.action", "in", PHASE_BOUNDARIES)
+    .limit(1)
+    .get();
+  let timestamp = 0;
+  boundary.forEach((logEntry) => {
+    timestamp = (logEntry.data() as ActionLogEntry<GameUpdateData>)
+      .timestampMillis;
+  });
+  return timestamp;
 }
 
 export async function getGameDataInTransaction(

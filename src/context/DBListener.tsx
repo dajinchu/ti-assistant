@@ -8,10 +8,12 @@ import {
   orderBy,
   query,
   Unsubscribe,
+  where,
 } from "firebase/firestore";
 import { use, useEffect } from "react";
 import DBConnection from "../../src/data/DBConnection";
-import { ActionLog } from "../../src/util/types/types";
+import { ActionLog, Optional } from "../../src/util/types/types";
+import { PHASE_BOUNDARIES } from "../util/api/actionLog";
 import {
   mergeServerTimers,
   resetKnownServerTimers,
@@ -37,13 +39,29 @@ export default function DBListener({
     const gameCollection = archive ? "archive" : "games";
     const timerCollection = archive ? "archiveTimers" : "timers";
 
-    const actionLogQuery = query(
-      collection(db, gameCollection, gameId, "actionLog"),
-      orderBy("timestampMillis", "desc"),
-      limit(10000),
-    );
-    unlistenFns.push(
-      onSnapshot(actionLogQuery, (querySnapshot) => {
+    const logCollection = collection(db, gameCollection, gameId, "actionLog");
+
+    // Live screens only look back to the start of the current phase, so listen
+    // to that window and move it whenever the phase boundary changes (advance,
+    // or an undo back across one). Once the game has ended, Results needs the
+    // whole history, and archives always do.
+    let unlistenLog: Optional<Unsubscribe>;
+    let windowStart: Optional<number>;
+    function listenToLogSince(since: number) {
+      if (since === windowStart) {
+        return;
+      }
+      windowStart = since;
+      unlistenLog?.();
+      const logQuery =
+        since > 0
+          ? query(
+              logCollection,
+              orderBy("timestampMillis", "desc"),
+              where("timestampMillis", ">=", since),
+            )
+          : query(logCollection, orderBy("timestampMillis", "desc"));
+      unlistenLog = onSnapshot(logQuery, (querySnapshot) => {
         const actionLog: ActionLog = [];
         querySnapshot.forEach((doc) => {
           const logEntry = doc.data() as ActionLogEntry<GameUpdateData>;
@@ -55,8 +73,38 @@ export default function DBListener({
           storedData.actionLog = actionLog;
           return storedData;
         }, "SERVER");
-      }),
-    );
+      });
+    }
+
+    if (archive) {
+      listenToLogSince(0);
+    } else {
+      const boundaryQuery = query(
+        logCollection,
+        orderBy("timestampMillis", "desc"),
+        where("data.action", "in", PHASE_BOUNDARIES),
+        limit(1),
+      );
+      unlistenFns.push(
+        onSnapshot(boundaryQuery, (querySnapshot) => {
+          // An empty answer from the local cache only means this device hasn't
+          // seen the boundary yet; wait for the server rather than reading the
+          // whole log.
+          if (querySnapshot.empty && querySnapshot.metadata.fromCache) {
+            return;
+          }
+          const boundary = querySnapshot.docs[0]?.data() as Optional<
+            ActionLogEntry<GameUpdateData>
+          >;
+          if (!boundary || boundary.data.action === "END_GAME") {
+            listenToLogSince(0);
+            return;
+          }
+          listenToLogSince(boundary.timestampMillis);
+        }),
+      );
+    }
+    unlistenFns.push(() => unlistenLog?.());
 
     unlistenFns.push(
       onSnapshot(doc(db, timerCollection, gameId), (doc) => {
