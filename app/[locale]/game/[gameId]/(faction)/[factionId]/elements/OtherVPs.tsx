@@ -62,15 +62,6 @@ function SupportPage({
   }
   return (
     <LedgerPage title={<SupportTitle />} onClose={onClose}>
-      <PageText>
-        <span className={ledger.Dim}>
-          <FormattedMessage
-            id="neonSupportExplain"
-            description="Under the Support for the Throne title: what the promissory note does."
-            defaultMessage="Your promissory note: +1 point to whoever holds it."
-          />
-        </span>
-      </PageText>
       <SectionLabel color="var(--neon-dim)">
         <FormattedMessage
           id="neonSupportHeldBy"
