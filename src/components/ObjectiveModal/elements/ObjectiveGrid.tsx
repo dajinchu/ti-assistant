@@ -1,12 +1,10 @@
 import React, {
   CSSProperties,
-  use,
   useEffect,
   useRef,
   useState,
 } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
-import { SettingsContext } from "../../../context/contexts";
 import { useOptions, useViewOnly } from "../../../context/dataHooks";
 import { useAllFactionColors } from "../../../context/factionDataHooks";
 import {
@@ -25,18 +23,31 @@ import { rem } from "../../../util/util";
 import styles from "../ObjectivePanel.module.scss";
 import { VPNumeral } from "../../../FactionSummary";
 import VPAdjust from "../../VPAdjust/VPAdjust";
-import Chip from "../../Chip/Chip";
 import FactionComponents from "../../FactionComponents/FactionComponents";
 import LabeledDiv from "../../LabeledDiv/LabeledDiv";
 import ObjectiveSelectHoverMenu from "../../ObjectiveSelectHoverMenu/ObjectiveSelectHoverMenu";
 import ObjectiveGridSection from "./ObjectiveGridSection";
 import SecretSection from "./SecretsSection";
-import ChipGroup from "../../Chip/ChipGroup";
 import Card from "../../Card/Card";
 
 // The VP total doubles as the way into manual correction: click it to show the
 // small − / + controls, click anywhere else to put them away. Keeps the column
 // narrow so the grid can fit ten public objectives.
+// One box per point to win, hatched per point scored (the phone ledger's
+// standings, beside the name).
+function FactionVPBoxes({ factionId }: { factionId: FactionId }) {
+  const options = useOptions();
+  const vps = useManualFactionVPs(factionId) + useScoredFactionVPs(factionId);
+  const target = options["victory-points"] || 10;
+  return (
+    <span className={styles.gVPBoxes} aria-hidden>
+      {Array.from({ length: Math.max(target, vps) }, (_, i) => (
+        <i key={i} data-on={i < vps ? "" : undefined} />
+      ))}
+    </span>
+  );
+}
+
 function FactionVPCell({
   factionId,
   row,
@@ -108,10 +119,6 @@ export default function ObjectiveGrid({ asModal }: { asModal?: boolean }) {
   const factionColors = useAllFactionColors();
   const revealOrder = useObjectiveRevealOrder();
   const viewOnly = useViewOnly();
-
-  const { settings, updateSetting } = use(SettingsContext);
-
-  const description = settings["display-objective-description"];
 
   const objectiveArray = Object.values(objectives);
 
@@ -252,40 +259,6 @@ export default function ObjectiveGrid({ asModal }: { asModal?: boolean }) {
             </div>
           </Card>
         )}
-        <div className={styles.gView}>
-          <FormattedMessage
-            id="Z66nNr"
-            description="Label for group of things you can view."
-            defaultMessage="View"
-          />
-          :
-          <ChipGroup>
-            <Chip
-              toggleFn={() => {
-                updateSetting("display-objective-description", false);
-              }}
-              selected={!description}
-            >
-              <FormattedMessage
-                id="entq4x"
-                description="Text on a button that will display titles."
-                defaultMessage="Titles"
-              />
-            </Chip>
-            <Chip
-              toggleFn={() => {
-                updateSetting("display-objective-description", true);
-              }}
-              selected={description}
-            >
-              <FormattedMessage
-                id="e1q7sg"
-                description="Text on a button that will display descriptions."
-                defaultMessage="Descriptions"
-              />
-            </Chip>
-          </ChipGroup>
-        </div>
       </div>
       {orderedFactionIds.map((name, index) => {
         const row = firstFactionRow + index;
@@ -316,6 +289,7 @@ export default function ObjectiveGrid({ asModal }: { asModal?: boolean }) {
                     />
                   </span>
                 ) : null}
+                <FactionVPBoxes factionId={name} />
               </span>
             </div>
             <FactionVPCell factionId={name} row={row} />

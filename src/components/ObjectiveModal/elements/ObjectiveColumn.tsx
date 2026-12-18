@@ -1,5 +1,3 @@
-import { use } from "react";
-import { SettingsContext } from "../../../context/contexts";
 import { useViewOnly } from "../../../context/dataHooks";
 import InfoModal from "../../../InfoModal";
 import { useDataUpdate } from "../../../util/api/dataUpdate";
@@ -50,13 +48,12 @@ export default function ObjectiveColumn({
   const dataUpdate = useDataUpdate();
   const viewOnly = useViewOnly();
 
-  const { settings } = use(SettingsContext);
-
   if (!objective) {
     return null;
   }
 
-  const description = settings["display-objective-description"];
+  // The condition always shows under the name on the TV grid.
+  const description = true;
 
   const numScorers = (objective.scorers ?? []).length;
 
