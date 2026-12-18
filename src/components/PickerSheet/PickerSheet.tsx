@@ -305,8 +305,13 @@ function Sheet<T extends string>({
   onSelect: (id: T) => void;
 }) {
   // On the phone a long, searchable list is a full page (lit title line,
-  // ‹ back), like the component picker; short ones stay bottom sheets.
-  const phone = usePhonePicker();
+  // ‹ back), like the component picker; short ones stay bottom sheets. Only
+  // at phone width: the TV's tactical tiles use these sheets too, and keep
+  // their fitted window.
+  const phone =
+    usePhonePicker() &&
+    typeof window !== "undefined" &&
+    window.matchMedia("(max-width: 44rem)").matches;
   return (
     <SheetFrame
       title={title}
