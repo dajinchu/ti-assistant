@@ -25,7 +25,8 @@ export function getTimerValues(timers: Partial<Timers> | undefined) {
 // Longest gap between game clock saves while any device is counting (save
 // interval plus jitter), with room to spare. An older anchor means nobody was
 // counting, so the clock does not run on from it.
-const MAX_ANCHOR_AGE_MILLIS = 120 * 1000;
+// Saves come every 120-135 s (TimerProvider), so allow two missed saves.
+const MAX_ANCHOR_AGE_MILLIS = 270 * 1000;
 
 /**
  * The game clock as every device should show it: the last saved value plus the

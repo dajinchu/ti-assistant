@@ -4,7 +4,9 @@ import { initializeApp } from "firebase/app";
 import {
   connectFirestoreEmulator,
   Firestore,
-  getFirestore,
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
 } from "firebase/firestore";
 import { Optional } from "../util/types/types";
 
@@ -45,7 +47,21 @@ export default class DBConnection {
 
     const app = initializeApp(firebaseConfig);
     const databaseId = process.env.NEXT_PUBLIC_FIREBASE_DATABASE_ID;
-    this.db = databaseId ? getFirestore(app, databaseId) : getFirestore(app);
+    // In production keep a copy of the game in IndexedDB, so a reload or a
+    // phone waking up only fetches what changed instead of re-reading the
+    // whole action log (Firestore bills every document a fresh listener
+    // returns). Dev stays in memory so rebuilt sandbox games never show stale
+    // cached data.
+    const settings = isDev
+      ? {}
+      : {
+          localCache: persistentLocalCache({
+            tabManager: persistentMultipleTabManager(),
+          }),
+        };
+    this.db = databaseId
+      ? initializeFirestore(app, settings, databaseId)
+      : initializeFirestore(app, settings);
 
     if (isDev) {
       // Reach the emulator on whichever host served the page, so a phone on

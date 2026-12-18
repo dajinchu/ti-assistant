@@ -12,7 +12,7 @@ import { DatabaseFnsContext, TimerContext } from "./contexts";
 // connected device reads every save, so saving rarely keeps database reads low
 // on long games. Turn actions record the game time separately, so this only
 // bounds how much time is lost if every device disconnects at once.
-const SAVE_AFTER_SECONDS = 60;
+const SAVE_AFTER_SECONDS = 120;
 // Devices wait slightly different amounts. The first to save updates the
 // others through the timers listener, so usually only one device writes, and
 // another takes over automatically if it goes away.
