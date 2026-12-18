@@ -1,6 +1,17 @@
+# Keep CLI deploys to what git would ship.
+node_modules
 build
-.vercel
-.env
-.env*.local
-tsconfig.tsbuildinfo
+.next
+server/twilight-imperium-360307-*.json
+server/completed-games.json
+server/processed-logs.json
+.firebaserc
+firebase-debug.log
+firebase.json
 firestore-debug.log
+.env
+.env.local
+*.local
+*.tsbuildinfo
+.vercel
+.env*.local
