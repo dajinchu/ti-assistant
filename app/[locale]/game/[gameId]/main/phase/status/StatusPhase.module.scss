@@ -78,7 +78,9 @@
     width: 100%;
     box-sizing: border-box;
     padding-left: 2rem;
-    height: calc(100dvh - 8.125rem);
+    // Ends above the menu button (the page keeps 5rem under it), so the
+    // page itself doesn't scroll; the steps scroll inside.
+    height: calc(100dvh - 11.875rem);
     overflow-y: auto;
     overflow-x: hidden;
   }
@@ -1022,5 +1024,112 @@ button.RevealChoice:focus-visible {
   .CleanupStep.stepCurrent .SubNum {
     color: var(--neon-cyan);
     text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
+  }
+}
+
+// ===== Phone: one window (the steps), rows on hairlines inside it =====
+.PhoneGroup,
+.PhoneReveal {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  width: 100%;
+}
+
+.PhoneGroupTitle {
+  margin: 0;
+  font-family: var(--tab-font);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--neon-violet);
+}
+
+.PhoneBuckets {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.PhoneBuckets > div {
+  width: 100%;
+}
+
+.PhoneBucket {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.375rem 0;
+  box-shadow: inset 0 -1px 0 var(--neon-line);
+}
+
+.PhoneBucketNum {
+  flex: none;
+  min-width: 1.5rem;
+  font-family: var(--numeral-font);
+  font-weight: 500;
+  color: var(--neon-ink);
+}
+
+.PhoneReveal {
+  --fc: var(--foreground-color);
+  padding-top: 0.5rem;
+  font-size: 1rem;
+}
+
+.PhoneRevealName {
+  font-family: var(--main-font);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media only screen and (max-width: 37.5rem) {
+  .ScoreObjectivesSection {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .FactionRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 0.5rem;
+    min-height: 0;
+    padding: 0.5rem 0;
+    box-shadow: inset 0 -1px 0 var(--neon-line);
+  }
+
+  .RowHead {
+    grid-column: 1 / -1;
+    gap: 0.5rem;
+  }
+
+  .RowIcon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .RowName {
+    font-size: 0.85rem;
+  }
+
+  // The player being scored: a cyan marker, not a box.
+  .rowCurrent {
+    background-color: transparent;
+    box-shadow: inset 0 -1px 0 var(--neon-line);
+  }
+
+  .rowCurrent .RowHead::before {
+    content: "\25B8";
+    color: var(--neon-cyan);
+    text-shadow: var(--glow-2);
+  }
+
+  .RowSlot {
+    justify-content: flex-start;
+    padding: 0.25rem 0;
   }
 }

@@ -7,7 +7,6 @@ import Reminder, {
 import Conditional from "../../../../../../../src/components/Conditional/Conditional";
 import FactionComponents from "../../../../../../../src/components/FactionComponents/FactionComponents";
 import IconDiv from "../../../../../../../src/components/LabeledDiv/IconDiv";
-import PhaseFrame from "../../../../../../../src/components/PhaseFrame/PhaseFrame";
 import LabeledDiv from "../../../../../../../src/components/LabeledDiv/LabeledDiv";
 import ObjectiveCard from "../../../../../../../src/components/ObjectiveRow/ObjectiveCard";
 import ObjectiveSelectHoverMenu, {
@@ -80,6 +79,48 @@ import styles from "./StatusPhase.module.scss";
 import { useCompleteOrderedFactionIds } from "../../../../../../../src/context/gameDataHooks";
 import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 
+// Cleanup groups: framed windows on tablet/TV (large); on the phone, where
+// they sit inside the steps window, a heading over hairline rows instead.
+function CleanupGroup({
+  large,
+  label,
+  children,
+}: {
+  large: boolean;
+  label: Exclude<ReactNode, null | undefined>;
+  children: ReactNode;
+}) {
+  if (large) {
+    return <LabeledDiv label={label}>{children}</LabeledDiv>;
+  }
+  return (
+    <section className={styles.PhoneGroup}>
+      <h3 className={styles.PhoneGroupTitle}>{label}</h3>
+      {children}
+    </section>
+  );
+}
+
+function CleanupBucket({
+  large,
+  label,
+  children,
+}: {
+  large: boolean;
+  label: string;
+  children: ReactNode;
+}) {
+  if (large) {
+    return <LabeledDiv label={label}>{children}</LabeledDiv>;
+  }
+  return (
+    <div className={styles.PhoneBucket}>
+      <span className={styles.PhoneBucketNum}>{label}</span>
+      {children}
+    </div>
+  );
+}
+
 function CommandTokenGains({ large = false }: { large?: boolean }) {
   const factionsWithHyper = useFactionsWithTech("Hyper Metabolism");
   const hyperState = useTechState("Hyper Metabolism");
@@ -121,7 +162,8 @@ function CommandTokenGains({ large = false }: { large?: boolean }) {
   });
 
   return (
-    <LabeledDiv
+    <CleanupGroup
+      large={large}
       label={
         <FormattedMessage
           id="8OswCT"
@@ -131,7 +173,7 @@ function CommandTokenGains({ large = false }: { large?: boolean }) {
       }
     >
       <div
-        className="flexRow"
+        className={large ? "flexRow" : styles.PhoneBuckets}
         style={{
           justifyContent: "flex-start",
           alignItems: "stretch",
@@ -148,7 +190,7 @@ function CommandTokenGains({ large = false }: { large?: boolean }) {
               className="flexColumn"
               style={{ alignItems: "flex-start" }}
             >
-              <LabeledDiv label={`${number}`}>
+              <CleanupBucket large={large} label={`${number}`}>
                 <div
                   className="flexRow"
                   style={{
@@ -176,12 +218,12 @@ function CommandTokenGains({ large = false }: { large?: boolean }) {
                     );
                   })}
                 </div>
-              </LabeledDiv>
+              </CleanupBucket>
             </div>
           );
         })}
       </div>
-    </LabeledDiv>
+    </CleanupGroup>
   );
 }
 
@@ -222,7 +264,8 @@ function ActionCardDraws({ large = false }: { large?: boolean }) {
   });
 
   return (
-    <LabeledDiv
+    <CleanupGroup
+      large={large}
       label={
         <FormattedMessage
           id="xtgxwA"
@@ -232,7 +275,7 @@ function ActionCardDraws({ large = false }: { large?: boolean }) {
       }
     >
       <div
-        className="flexRow"
+        className={large ? "flexRow" : styles.PhoneBuckets}
         style={{
           justifyContent: "space-evenly",
           alignItems: "stretch",
@@ -261,7 +304,8 @@ function ActionCardDraws({ large = false }: { large?: boolean }) {
                 alignItems: "flex-start",
               }}
             >
-              <LabeledDiv
+              <CleanupBucket
+                large={large}
                 label={`${displayNum}${number === 3 ? " (Discard 1)" : ""}`}
               >
                 <div
@@ -288,12 +332,12 @@ function ActionCardDraws({ large = false }: { large?: boolean }) {
                     );
                   })}
                 </div>
-              </LabeledDiv>
+              </CleanupBucket>
             </div>
           );
         })}
       </div>
-    </LabeledDiv>
+    </CleanupGroup>
   );
 }
 
@@ -362,6 +406,36 @@ function FactionRow({
       >
         {secretNode}
       </div>
+    </div>
+  );
+}
+
+// Phone step 2: who reveals (emblem and names) over the reveal control, as
+// a row in the steps window rather than a framed card.
+function PhoneRevealRow({
+  factionId,
+  children,
+}: {
+  factionId: FactionId;
+  children: ReactNode;
+}) {
+  const colors = useAllFactionColors();
+  const names = useFactionDisplayNameObject(factionId);
+  return (
+    <div
+      className={styles.PhoneReveal}
+      style={{ "--fc": colors[factionId]?.color } as CSSProperties}
+    >
+      <div className={styles.RowHead} title={names.name}>
+        <span className={styles.RowIcon}>
+          <FactionComponents.Icon factionId={factionId} size="100%" />
+        </span>
+        <span className={styles.PhoneRevealName}>
+          {names.playerName ? `${names.playerName} · ` : ""}
+          {names.shortName}
+        </span>
+      </div>
+      {children}
     </div>
   );
 }
@@ -717,28 +791,6 @@ function MiddleColumn({
             </div>
           </div>
         );
-        if (embedded) {
-          return (
-            <FactionCard
-              key={card.id}
-              factionId={factionId}
-              style={{
-                width: "100%",
-                position: "relative",
-                gridColumn: "span 2",
-              }}
-              innerStyle={{
-                display: "grid",
-                gridTemplateColumns: "subgrid",
-                justifyItems: "center",
-                gridAutoFlow: "column",
-              }}
-            >
-              {publicNode}
-              {secretNode}
-            </FactionCard>
-          );
-        }
         return (
           <FactionRow
             key={card.id}
@@ -760,17 +812,9 @@ function MiddleColumn({
     <div className="flexColumn" style={{ width: "100%" }}>
       {view === "score" && !hideObjectives ? (
         embedded ? (
-          <PhaseFrame
-            title={
-              <FormattedMessage
-                id="WHJC8f"
-                description="Text telling the players to score objectives."
-                defaultMessage="Score Objectives"
-              />
-            }
-          >
-            {scoreRows}
-          </PhaseFrame>
+          // Phone: the step's own label is the title; rows sit on hairlines
+          // inside the steps window.
+          scoreRows
         ) : (
           <div
             className={styles.ScoreTable}
@@ -1540,9 +1584,7 @@ export default function StatusPhase() {
         >
           <div className={`largeFont ${styles.narrowOnly} ${styles.phoneOnly}`}>
             <Conditional appSection="OBJECTIVES" fallback={null}>
-              <FactionCard factionId={speaker} style={{ fontSize: "1rem" }}>
-                {revealPickers}
-              </FactionCard>
+              <PhoneRevealRow factionId={speaker}>{revealPickers}</PhoneRevealRow>
             </Conditional>
             {view === "reveal" ? (
               <div className={styles.NextStepRow}>
