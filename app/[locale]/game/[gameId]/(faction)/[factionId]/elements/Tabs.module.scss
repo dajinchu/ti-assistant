@@ -405,7 +405,6 @@ button.HeadResearch {
   background-color: var(--panel-2);
 
   border-radius: 0;
-  cursor: pointer;
 }
 
 .InfoItem.dimmed > * {
@@ -418,19 +417,11 @@ button.HeadResearch {
   gap: 0.5rem;
 }
 
-.ItemChevron {
-  flex: none;
-  font-size: 1.375rem;
-  line-height: 1;
-  color: var(--muted-text);
-}
-
-.Clamp {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
-  padding-right: 1rem;
+// The full text of a faction info row.
+.InfoBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
   font-size: 0.875rem;
   line-height: 1.35;
   color: var(--muted-text);
@@ -553,9 +544,6 @@ button.HeadResearch {
   border-color: color-mix(in srgb, var(--fc) 35%, var(--neon-line));
 }
 
-.InfoItem:hover {
-  @include neon.hover-hatch;
-}
 
 .BlockHead {
   border-bottom-color: var(--neon-line);

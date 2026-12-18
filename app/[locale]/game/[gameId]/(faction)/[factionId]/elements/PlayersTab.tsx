@@ -1,16 +1,14 @@
-import { CSSProperties, KeyboardEvent, use } from "react";
+import { CSSProperties } from "react";
 import { useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
 import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
-import { ModalContent } from "../../../../../../../src/components/Modal/Modal";
 import {
   StrategyCardMini,
   strategyCardNumber,
 } from "../../../../../../../src/components/StrategyCardMark/StrategyCardMark";
 import { Strings } from "../../../../../../../src/components/strings";
-import { ModalContext } from "../../../../../../../src/context/contexts";
 import {
   useLeaders,
   useOptions,
@@ -200,7 +198,6 @@ function LeaderStatus({ factionId }: { factionId: FactionId }) {
             muted={leaderTypeString(leader.type, intl)}
             tag={label(leader)}
             dim={state === "locked" || state === "purged"}
-            text={<FormattedDescription description={leader.description} />}
             body={
               <>
                 {leader.abilityName ? (
@@ -368,13 +365,12 @@ function BetweenUs({
   );
 }
 
-// A tappable row: name and tags on top, a few clamped lines of text below.
-// Tapping opens the full text. Dimmed rows are not unlocked yet.
+// A row with everything on it: name and tags on top, the full text below.
+// Dimmed rows are not unlocked yet.
 function InfoItem({
   title,
   muted,
   tag,
-  text,
   dim,
   edge,
   stats,
@@ -383,56 +379,22 @@ function InfoItem({
   title: React.ReactNode;
   muted?: React.ReactNode;
   tag?: React.ReactNode;
-  text?: React.ReactNode;
   dim?: boolean;
   edge?: string;
   stats?: React.ReactNode;
-  // Full text for the modal.
-  body: React.ReactNode;
+  body?: React.ReactNode;
 }) {
-  const { openModal } = use(ModalContext);
-  function open() {
-    openModal(
-      <ModalContent title={title}>
-        <div className={styles.ModalBody}>
-          {muted || tag ? (
-            <div className={styles.ModalTags}>
-              {muted ? (
-                <span className={styles.DetailMuted}>{muted}</span>
-              ) : null}
-              {tag ? <span className={styles.Tag}>{tag}</span> : null}
-            </div>
-          ) : null}
-          {body}
-          {stats}
-        </div>
-      </ModalContent>,
-    );
-  }
-  function onKey(event: KeyboardEvent) {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      open();
-    }
-  }
   return (
     <div
       className={`${styles.InfoItem} ${dim ? styles.dimmed : ""} ${edge ? styles.tinted : ""}`}
       style={edge ? ({ "--edge": edge } as CSSProperties) : undefined}
-      role="button"
-      tabIndex={0}
-      onClick={open}
-      onKeyDown={onKey}
     >
       <div className={styles.InfoTop}>
         <span className={styles.DetailMain}>{title}</span>
         {muted ? <span className={styles.DetailMuted}>{muted}</span> : null}
         {tag ? <span className={styles.Tag}>{tag}</span> : null}
-        <span className={styles.ItemChevron} aria-hidden>
-          &rsaquo;
-        </span>
       </div>
-      {text ? <div className={styles.Clamp}>{text}</div> : null}
+      {body ? <div className={styles.InfoBody}>{body}</div> : null}
       {stats}
     </div>
   );
@@ -538,21 +500,6 @@ function techAsUnit(tech: Tech): Optional<Unit> {
   };
 }
 
-function unitText(unit: Unit) {
-  const abilities = (unit.abilities ?? []).join(", ");
-  if (!abilities && !unit.description) {
-    return undefined;
-  }
-  return (
-    <>
-      {abilities ? (
-        <div className={styles.UnitAbilities}>{abilities}</div>
-      ) : null}
-      <FormattedDescription description={unit.description} />
-    </>
-  );
-}
-
 function unitBody(unit: Unit) {
   const abilities = (unit.abilities ?? []).join(", ");
   return (
@@ -594,7 +541,6 @@ function UniqueUnits({ faction }: { faction: Faction }) {
       tag={dim ? <NotResearched /> : undefined}
       dim={dim}
       stats={<StatLine stats={unit.stats} type={unit.type} />}
-      text={unitText(unit)}
       body={unitBody(unit)}
     />
   );
@@ -641,7 +587,6 @@ function FactionAbilities({ faction }: { faction: Faction }) {
           <InfoItem
             key={ability.name}
             title={ability.name}
-            text={<FormattedDescription description={ability.description} />}
             body={<FormattedDescription description={ability.description} />}
           />
         ))}
@@ -657,9 +602,6 @@ function FactionAbilities({ faction }: { faction: Faction }) {
               />
             }
             tag={locked ? <LockedTag /> : undefined}
-            text={
-              <FormattedDescription description={breakthrough.description} />
-            }
             body={
               <FormattedDescription description={breakthrough.description} />
             }
@@ -740,12 +682,7 @@ function TechList({ factionId }: { factionId: FactionId }) {
             key={tech.id}
             title={tech.name}
             edge={getTechColor(tech)}
-            text={
-              isFactionTech(tech) ? (
-                <FormattedDescription description={tech.description} />
-              ) : undefined
-            }
-            body={techBody(tech)}
+            body={isFactionTech(tech) ? techBody(tech) : undefined}
           />
         ))}
         {missing.map((tech) => (
@@ -755,7 +692,6 @@ function TechList({ factionId }: { factionId: FactionId }) {
             edge={getTechColor(tech)}
             dim
             tag={<NotResearched />}
-            text={<FormattedDescription description={tech.description} />}
             body={techBody(tech)}
           />
         ))}
