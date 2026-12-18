@@ -438,8 +438,8 @@ button.SecCell.skipped {
 
 // Phone: the action choice is a scale, not a set of boxes: your strategy card
 // across the top, Tactical and Component sharing the row below, hairlines
-// above and below. The chosen one lights up and gets designation brackets
-// (in the card's colour for a strategy card); End Turn stays the one lit
+// above and below. The chosen one gets cyan designation brackets (the
+// selected colour, a strategy card included); End Turn stays the one lit
 // frame on the page.
 @media only screen and (max-width: 44rem) {
   :global([data-ctx="modes"]) .ActionPicker {
@@ -464,7 +464,6 @@ button.SecCell.skipped {
   }
 
   :global([data-ctx="modes"]) .ActionPicker > label:has(.CardChip) {
-    --tab: var(--scc);
     flex: 1 1 100%;
     font-size: 0.875rem;
     color: var(--foreground-color);
@@ -481,8 +480,8 @@ button.SecCell.skipped {
     padding: 0.375rem 0.75rem;
   }
 
-  // A strategy card keeps ink type; its colour is in the number and the
-  // brackets, which close in on the name across the full-width row.
+  // A strategy card keeps ink type; its colour is in the number. The
+  // brackets close in on the name across the full-width row.
   :global([data-ctx="modes"]) .ActionPicker > label:has(.CardChip):has(input:checked) {
     color: var(--neon-ink);
     padding-inline: 18%;

@@ -255,14 +255,17 @@ button.DoneButton.DoneButton { // neon-ok: outranks another module's rule on the
 }
 
 // ===== Phone: one frame depth, one lit control =====
-// End Turn (the dock) is the page's one lit frame. Inside the strategy card's
-// window Done is lit type with no box of its own, and a settled card is a
-// plain row rather than a framed box.
+// End Turn (the dock) is the page's one lit commit. Inside the strategy
+// card's window Done is a quiet step: ink type on a hairline, no box and no
+// glow. A settled card is a plain row rather than a framed box.
 @media only screen and (max-width: 44rem) {
   button.DoneButton.DoneButton { // neon-ok: outranks the primary Done above
     border: 0;
+    border-bottom: var(--beam-hair) solid var(--neon-line);
     box-shadow: none;
     -webkit-text-stroke: 0;
+    color: var(--neon-ink);
+    text-shadow: none;
   }
 
   .Settled.Settled { // neon-ok: outranks the settled rule above

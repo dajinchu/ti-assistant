@@ -155,18 +155,24 @@ button.Row:not(:disabled):hover {
   letter-spacing: 0.06em;
 }
 
-// The secondary on your own turn ([data-ctx="steps"]): one row of emblems,
-// each with its time.
-
-// The secondary on your own turn: one row of emblems, each with its time.
+// The secondary on your own turn ([data-ctx="steps"], phone only): one line
+// of emblems on a hairline, no boxes inside the window. Under each emblem its
+// time, then where it stands as a word: DONE lit, SKIPPED dimmed, nothing
+// while waiting (the line is kept so every cell is the same height).
 :global([data-ctx="steps"]) .cells {
   grid-template-columns: repeat(auto-fit, minmax(2.75rem, 1fr));
+  gap: 0;
+  border-bottom: var(--beam-hair) solid var(--neon-line);
 }
 
-:global([data-ctx="steps"]) .cells > button {
+:global([data-ctx="steps"]) .cells > button,
+:global([data-ctx="steps"]) .cells > button.done {
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  padding: 0.25rem 0.1rem 0.2rem;
+  row-gap: 0.1rem;
+  padding: 0.25rem 0.1rem 0.3rem;
+  border: 0;
+  box-shadow: none;
 }
 
 :global([data-ctx="steps"]) .cells > button > :first-child {
@@ -178,11 +184,20 @@ button.Row:not(:disabled):hover {
 }
 
 :global([data-ctx="steps"]) .cells .Meta {
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.05rem;
 }
 
 :global([data-ctx="steps"]) .cells .State {
-  display: none;
+  display: block;
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+
+:global([data-ctx="steps"]) .cells .waiting .State {
+  visibility: hidden;
 }
 
 // Short screens: tighter cells so a strategy card's turn fits.
