@@ -32,6 +32,22 @@
   padding: 0.375rem;
 
   overflow-y: auto;
+  // Closed radial menus keep their full box; never let them scroll the
+  // overlay sideways.
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+// Phones and tablets: the overlay is opaque (the page behind read as ghost
+// text), and the page under it doesn't scroll.
+@media only screen and (max-width: 68.75rem) {
+  .Modal {
+    background-color: var(--background-color);
+  }
+
+  :global(html):has(.Modal.shown) {
+    overflow: hidden;
+  }
 }
 
 .Modal .Button {
