@@ -164,7 +164,7 @@ function SupportLine({
         →
       </span>
       <FactionSelectRadialMenu
-        size={24}
+        size={32}
         factions={orderedFactionIds}
         invalidFactions={[giver]}
         selectedFaction={holder}

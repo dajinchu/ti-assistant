@@ -475,3 +475,28 @@ button.Trigger .Chevron {
     border-width: 0 var(--beam) var(--beam) 0;
   }
 }
+
+// Phone: a tall sheet is a page, so its list rows are lines, not boxes
+// (the same grammar as the component picker's page).
+@media only screen and (max-width: 44rem) {
+  .Sheet.tall .Search {
+    border-width: 0 0 var(--beam);
+    border-color: var(--neon-line);
+    background-color: transparent;
+  }
+
+  .Sheet.tall .Search:focus-visible {
+    border-color: var(--neon-cyan);
+    box-shadow: none;
+  }
+
+  .Sheet.tall .List {
+    gap: 0;
+  }
+
+  .Sheet.tall button.Row {
+    border-width: 0 0 var(--beam-hair);
+    border-color: var(--neon-faint);
+    padding: 0.625rem 0.25rem;
+  }
+}
