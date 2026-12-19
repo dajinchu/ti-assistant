@@ -421,14 +421,17 @@
   grid-column: 1 / -1;
 }
 
-// Wide tile: icon on the left, label beside it.
+// Wide tile: icon on the left, label beside it. Same icon column and label
+// offset as the short tiles (the container query below), so every row lines up.
 :global([data-ctx="tiles"]:not(:has([data-results])))
   .Rows
   > .Row:not(.Plain):nth-child(3)
   > .RowIcon {
   top: 50%;
-  left: 1.5rem;
+  left: 0.9rem;
   transform: translateY(-50%);
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 :global([data-ctx="tiles"]:not(:has([data-results])))
@@ -437,7 +440,11 @@
   .RowBody
   button[data-part="trigger"] {
   align-items: center;
-  padding: 0.5rem 0.75rem 0.5rem 4.5rem;
+  justify-content: flex-start;
+  padding: 0.3rem 0.4rem 0.3rem 3.1rem;
+  font-size: min(0.8125rem, 3.3vw);
+  line-height: 1.15;
+  text-align: left;
 }
 
 // Each tile reads its own height: tall tiles stack the icon over the label,
