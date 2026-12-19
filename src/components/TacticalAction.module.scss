@@ -583,6 +583,8 @@
     > .RowIcon {
     position: static;
     transform: none;
+    width: 1.375rem;
+    height: 1.375rem;
   }
 
   :global([data-ctx="tiles"]:not(:has([data-results])))
