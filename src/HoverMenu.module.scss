@@ -58,9 +58,12 @@
 .hoverLabel,
 .innerHoverLabel {
   background-color: transparent;
-  border: 1px solid var(--neon-line);
+  @include neon.tab;
+  letter-spacing: 0.12em;
+  text-align: center;
+  border: var(--beam) solid
+    color-mix(in srgb, var(--wc, var(--hue-act)) 50%, transparent);
   border-radius: 0;
-  font-weight: 700;
   box-shadow: inset var(--edge-width, 0) 0 0 var(--edge-color, transparent);
 }
 
@@ -70,6 +73,8 @@
 }
 
 .hoverLabel:hover {
-  @include neon.hover-hatch;
-  border-color: color-mix(in srgb, var(--neon-cyan) 60%, var(--neon-line));
+  border-color: var(--wc, var(--hue-act));
+  box-shadow:
+    inset var(--edge-width, 0) 0 0 var(--edge-color, transparent),
+    0 0 0.5rem color-mix(in srgb, var(--wc, var(--hue-act)) 40%, transparent);
 }
