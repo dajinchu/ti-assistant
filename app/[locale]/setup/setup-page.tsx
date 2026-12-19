@@ -503,16 +503,7 @@ function GameOptions({
             </div>
           ) : null}
           {mapOptions ? (
-            <div className={styles.Stack}>
-              <Label>
-                <FormattedMessage
-                  id="46dzNs"
-                  description="A label for a section of options related to the map."
-                  defaultMessage="Map:"
-                />
-              </Label>
-              <MapOptions {...mapOptions} />
-            </div>
+            <MapOptions {...mapOptions} />
           ) : null}
         </div>
       ) : null}
