@@ -50,10 +50,10 @@
 .GiveKey,
 .GiveKey:not(:disabled):hover {
   flex: none;
-  width: 4.25rem;
-  height: 3.25rem;
+  width: 5rem;
+  height: 3.625rem;
   min-height: 0;
-  padding: 0.25rem;
+  padding: 0.55rem 0.25rem 0.25rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -64,11 +64,9 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--dimmed-text);
-  background-color: transparent;
-  border: var(--beam) solid color-mix(in srgb, var(--hue-frame) 28%, transparent);
-  border-radius: 0;
-  box-shadow: none;
   text-shadow: none;
+  // End Turn's frame, unlit, like Take Another Action beside it.
+  @include neon.frame(color-mix(in srgb, var(--hue-frame) 55%, transparent));
 }
 
 .GiveKey > svg {

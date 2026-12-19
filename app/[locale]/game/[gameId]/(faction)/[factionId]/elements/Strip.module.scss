@@ -96,14 +96,16 @@
 
   .DockActions [data-part="next-row"] > button {
     min-height: 0;
-    height: 3.25rem;
+    height: 3.625rem;
     white-space: nowrap;
     line-height: 1.1;
   }
 
   .DockActions [data-part="next-row"] > button:first-child {
     flex: 1 1 0;
-    font-size: 1.5rem !important; // neon-ok: beats an inline style
+    min-width: 0;
+    padding-inline: 0.5rem !important; // neon-ok: beats an inline style
+    font-size: min(1.5rem, 5.6vw) !important; // neon-ok: beats an inline style
     letter-spacing: 0.1em;
     @include neon.frame(var(--neon-cyan));
     --frame-beam: var(--beam-heavy);
@@ -116,7 +118,7 @@
   }
 
   .DockActions [data-part="next-row"] > button:not(:first-child) {
-    flex: 1.2 1 0;
+    flex: 0 0 5rem; // wide enough for the frame's notch
     min-width: 0;
     white-space: normal;
     text-wrap: balance;
@@ -125,11 +127,10 @@
     font-weight: 700;
     text-transform: uppercase;
     padding-inline: 0.25rem !important; // neon-ok: beats an inline style
-    // Quiet: End Turn is the one lit control on the page.
-    border: var(--beam) solid
-      color-mix(in srgb, var(--hue-frame) 28%, transparent);
-    background-color: transparent;
-    box-shadow: none;
+    // Clear the frame's top notch.
+    padding-top: 0.3rem !important; // neon-ok: beats an inline style
+    // End Turn's frame, unlit: End Turn is the one lit control on the page.
+    @include neon.frame(color-mix(in srgb, var(--hue-frame) 55%, transparent));
     text-shadow: none;
     color: var(--dimmed-text);
   }
@@ -138,7 +139,7 @@
   .DockActions button[data-part="end-turn"]:global(.outline) {
     width: 100%;
     min-height: 0;
-    height: 3.25rem;
+    height: 3.625rem;
   }
 }
 
