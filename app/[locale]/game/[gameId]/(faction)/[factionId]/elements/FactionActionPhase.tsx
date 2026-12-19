@@ -2,7 +2,6 @@ import { FormattedMessage } from "react-intl";
 import { useSelectedAction } from "../../../../../../../src/context/actionLogDataHooks";
 import { useActiveFactionId } from "../../../../../../../src/context/gameDataHooks";
 import CombatBanner from "./CombatBanner";
-import GiveNotes from "./GiveNotes";
 import SecondaryPrompt, { isStrategyCardAction } from "./SecondaryPrompt";
 import StrategyPanels, { hasPhoneStrategyPanels } from "./StrategyPanels";
 import TurnBanner from "./TurnBanner";
@@ -88,8 +87,6 @@ export default function FactionActionPhase({
             primaryOnly={true}
           />
         )}
-        {/* Give is the same one-line strip in every mode. */}
-        <GiveNotes factionId={factionId} />
       </div>
       {/* End Turn lives in the bottom dock (FactionContent). */}
     </>

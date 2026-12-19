@@ -20,9 +20,17 @@
   }
 }
 
-// End Turn and Take Another Action, pinned in the dock on your own turn.
+// GIVE, Take Another Action and End Turn, pinned in the dock on your own turn.
 .DockActions {
+  display: flex;
+  align-items: stretch;
+  gap: 0.625rem;
   padding: 0.5rem 1rem;
+}
+
+.DockActions > :not([data-part="give"]) {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .DockActions:empty {

@@ -23,6 +23,7 @@ import {
   useStripState,
 } from "./StatusStrip";
 import { useWakeLock } from "../../../../../../../src/util/useWakeLock";
+import GiveButton, { useCanGive } from "./GiveNotes";
 import strip from "./Strip.module.scss";
 import { useGameClock } from "../../../../../../../src/components/GameTimer/GameTimer";
 import { usePhase } from "../../../../../../../src/context/stateDataHooks";
@@ -153,11 +154,11 @@ export default function FactionContent({
 
   // On your own turn End Turn docks above the tab bar, so it is always in
   // reach however long the page is.
+  const yourActionTurn =
+    tabShown === "turn" && stripState?.kind === "turn" && phase === "ACTION";
+  const { canGiveSupport, canGiveAlliance } = useCanGive(factionId);
   const dockTurnActions =
-    tabShown === "turn" &&
-    stripState?.kind === "turn" &&
-    phase === "ACTION" &&
-    !!selectedAction;
+    yourActionTurn && (!!selectedAction || canGiveSupport || canGiveAlliance);
 
   return (
     <div
@@ -284,7 +285,10 @@ export default function FactionContent({
       >
         {dockTurnActions ? (
           <div className={strip.DockActions} data-part="dock-actions">
-            <NextPlayerButtons activeFactionId={factionId} />
+            <GiveButton factionId={factionId} />
+            {selectedAction ? (
+              <NextPlayerButtons activeFactionId={factionId} />
+            ) : null}
           </div>
         ) : null}
       </div>
