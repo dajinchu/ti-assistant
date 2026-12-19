@@ -1,4 +1,4 @@
-import { useIntl } from "react-intl";
+import { IntlShape, useIntl } from "react-intl";
 import { getTechs } from "../../../server/data/techs";
 import { getTechTypeColor } from "../../util/techs";
 import { Optional } from "../../util/types/types";
@@ -13,21 +13,36 @@ const FULL_LIST = [
   ...Object.keys(TECH_MAPPING),
 ];
 
+// The keyword lists never change, so build the patterns once.
+const abilityRegex = new RegExp(`(${ABILITY_LIST.join("|")})`, "g");
+const keywordRegex = new RegExp(`${KEYWORDS_LIST.join("|")}`, "g");
+const techRegex = new RegExp(`(${Object.keys(TECH_MAPPING).join("|")})`, "g");
+const fullRegex = new RegExp(`(${FULL_LIST.join("|")})`, "g");
+
+// Every tech's text through intl, once per language. A list of objectives
+// renders one of these per row, so building it per render made opening the
+// score-a-secret list slow on phones.
+const techsByIntl = new WeakMap<IntlShape, ReturnType<typeof getTechs>>();
+function getCachedTechs(intl: IntlShape) {
+  let techs = techsByIntl.get(intl);
+  if (!techs) {
+    techs = getTechs(intl);
+    techsByIntl.set(intl, techs);
+  }
+  return techs;
+}
+
 export default function FormattedDescription({
   description,
 }: {
   description: Optional<string>;
 }) {
   const intl = useIntl();
-  const techs = getTechs(intl);
+  const techs = getCachedTechs(intl);
   if (!description) {
     return null;
   }
   const sections = description.split("\n\n");
-  const abilityRegex = new RegExp(`(${ABILITY_LIST.join("|")})`, "g");
-  const keywordRegex = new RegExp(`${KEYWORDS_LIST.join("|")}`, "g");
-  const techRegex = new RegExp(`(${Object.keys(TECH_MAPPING).join("|")})`, "g");
-  const fullRegex = new RegExp(`(${FULL_LIST.join("|")})`, "g");
   return (
     <>
       {sections.map((section, index) => {
