@@ -295,7 +295,7 @@
     --i: 0.3rem;
     --ki: calc(var(--k) - 0.15rem);
     inset: var(--i);
-    opacity: 0.4;
+    opacity: 0.55;
     clip-path: polygon(
       evenodd,
       var(--ki) 0,

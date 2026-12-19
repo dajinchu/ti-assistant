@@ -40,15 +40,17 @@
       0 0 2rem color-mix(in srgb, currentColor 30%, transparent);
 
     /* Text is blue-white phosphor (a monochrome vector tube's white), never
-       neutral grey; the dimmer tones are the same phosphor at lower beam. */
+       neutral grey; the dimmer tones are the same phosphor at lower beam.
+       The dim end is set to survive a TV across the room and a projector in
+       daylight: nothing a player needs to read goes below --passed-text. */
     --neon-ink: #c4eaff;
     /* Touch flare: a pressed control's lines and type at full beam, the
        tube's tinted white (states.css). */
     --flare: #eef9ff;
     --afterglow: 220ms ease-out;
-    --neon-dim: #8a84b8;
-    --neon-line: #2e2a52;
-    --neon-faint: #1e1a3a;
+    --neon-dim: #a49fd2;
+    --neon-line: #423c74;
+    --neon-faint: #2a2552;
 
     --background-color: #07060d;
     --local-background: var(--background-color);
@@ -81,12 +83,12 @@
     --amber-text: var(--neon-orange);
     --gold-text: var(--neon-gold);
 
-    --passed-text: #2d5a78;
-    --muted-text: #5a93bb;
-    --between-text: #75afd8;
-    --dimmed-text: #91c8f0;
+    --passed-text: #4a7da0;
+    --muted-text: #7db3dc;
+    --between-text: #93c6ec;
+    --dimmed-text: #aad8f7;
     --foreground-color: var(--neon-ink);
-    --disabled-fg: #2d5a78;
+    --disabled-fg: #4a7da0;
 
     --border-size: 0.0625rem;
     --thick-border-size: 0.125rem;

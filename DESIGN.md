@@ -62,11 +62,11 @@ almost the same colour. **The frame carries the shape, not the fill.**
 | `--neon-gold` | `#ffd166` | Speaker, and things that need doing. Use sparingly. |
 | `--neon-red` | `#ff5a6a` | Destructive or guarded actions (Advance Phase, remove). |
 | `--neon-ink` | `#c4eaff` | Main text: blue-white phosphor. |
-| `--dimmed-text` / `--between-text` / `--muted-text` / `--passed-text` | `#91c8f0` / `#75afd8` / `#5a93bb` / `#2d5a78` | Secondary text: the same phosphor at lower beam. |
-| `--neon-dim` | `#8a84b8` | Secondary text and labels. |
+| `--dimmed-text` / `--between-text` / `--muted-text` / `--passed-text` | `#aad8f7` / `#93c6ec` / `#7db3dc` / `#4a7da0` | Secondary text: the same phosphor at lower beam. Floors chosen to read on a TV across the room and a daylight projector. |
+| `--neon-dim` | `#a49fd2` | Secondary text and labels. |
 | `--hue-frame` / `--hue-act` | violet / cyan | **Window roles.** Panels use only these two: structure (lists, headers, info) and interaction (things you press). The active player's window takes their faction colour. Other hues are for factions and alerts. |
-| `--neon-line` | `#2e2a52` | Dividers and grid lines only — never a control's edge. |
-| `--neon-faint` | `#1e1a3a` | The faintest rules and graticule lines. |
+| `--neon-line` | `#423c74` | Dividers and grid lines only — never a control's edge. |
+| `--neon-faint` | `#2a2552` | The faintest rules and graticule lines. |
 
 **Faction colours** are a second palette for player identity only: the player
 name, the ambient edge glow, a faction's own chart bar. Never use them for
@@ -204,7 +204,7 @@ Hover looks (edge glow, corner brackets) only apply under `@media (hover: hover)
 
 **Score tracks are beam-edged cells.** One cell per point, `--beam` edge in the
 owner's colour — scored cells full colour with `neon.raster` hatching and a
-glow, unscored cells the same hue at ~35%. Never thin grey boxes. Lay tracks
+glow, unscored cells the same hue at ~55%. Never thin grey boxes. Lay tracks
 out on a CSS grid with fixed columns so every row's cells and numeral line up,
 and keep the score numeral (with a small `VP` unit) away from other numbers.
 
