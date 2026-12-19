@@ -320,6 +320,15 @@
   min-height: 2.3rem;
 }
 
+// Nothing picked yet: every key lit, so the choice reads as the thing to press.
+.Modes > :not(:has(input:checked)) > * {
+  color: var(--neon-ink);
+  border-color: var(--neon-cyan);
+  box-shadow:
+    0 0 0.4rem color-mix(in srgb, var(--neon-cyan) 40%, transparent),
+    inset 0 0 0.3rem color-mix(in srgb, var(--neon-cyan) 20%, transparent);
+}
+
 .Content {
   display: flex;
   flex-direction: column;

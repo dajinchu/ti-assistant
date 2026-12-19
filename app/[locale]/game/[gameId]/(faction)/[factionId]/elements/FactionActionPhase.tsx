@@ -72,29 +72,10 @@ export default function FactionActionPhase({
   return (
     <>
       <TurnBanner factionId={factionId} mine />
-      {selectedAction ? (
-        <div className={turn.Modes} data-ctx="modes">
-          <FactionActionButtons factionId={factionId} />
-        </div>
-      ) : (
-        // Nothing picked yet: the choice is the turn's one job, so it gets
-        // a window in the act colour; once picked it folds into one line.
-        <NeonWindow
-          label={
-            <FormattedMessage
-              id="neonActionWindow"
-              description="Title of the phone window where the player picks which kind of action to take this turn."
-              defaultMessage="Action"
-            />
-          }
-          color="var(--neon-cyan)"
-          compact
-        >
-          <div className={turn.Modes} data-ctx="modes">
-            <FactionActionButtons factionId={factionId} />
-          </div>
-        </NeonWindow>
-      )}
+      {/* The same keys before and after a pick, so switching is one tap. */}
+      <div className={turn.Modes} data-ctx="modes">
+        <FactionActionButtons factionId={factionId} />
+      </div>
       <div
         className={tiles ? turn.Tiles : turn.Steps}
         data-ctx={tiles ? "tiles" : "steps"}
