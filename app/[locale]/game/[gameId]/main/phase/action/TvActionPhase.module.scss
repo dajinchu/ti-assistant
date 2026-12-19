@@ -548,8 +548,11 @@
   z-index: 1;
 }
 
-.Another:disabled {
-  color: var(--dimmed-text);
+// Nothing picked yet: Take Another Action is off, frame and type at the base line.
+.Another.Another:disabled { // neon-ok: outranks the shared button colour
+  --wc: var(--neon-line);
+  color: var(--disabled-fg);
+  text-shadow: none;
 }
 
 .Advance {

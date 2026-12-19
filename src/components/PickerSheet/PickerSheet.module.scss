@@ -381,16 +381,19 @@ button.Trigger .Chevron {
   }
 }
 
-// ===== Phone: a long picker is a page, not a sheet =====
-// The tall (searchable) sheet replaces the display: full height, page
-// colour, no frame. The title is a lit line along the top with a ‹ back key
-// before it (the ✕ box goes). Short pickers stay bottom sheets.
+// ===== Phone: every sheet is a page =====
+// A sheet replaces the display: full height, page colour, no frame. The
+// title is a lit line along the top with a ‹ back key before it (the ✕ box
+// goes). One grammar for every picker, short or long.
 @media only screen and (max-width: 44rem) {
-  .Overlay:has(> .tall) {
+  .Overlay:has(> .Sheet) {
     background-color: var(--background-color);
+    animation: none;
   }
 
+  .Sheet,
   .Sheet.tall {
+    animation: none;
     max-width: none;
     height: 100%;
     max-height: 100%;
@@ -400,11 +403,11 @@ button.Trigger .Chevron {
     box-shadow: none;
   }
 
-  .Sheet.tall > :global(.nf) {
+  .Sheet > :global(.nf) {
     display: none;
   }
 
-  .Sheet.tall .Header {
+  .Sheet .Header {
     justify-content: flex-start;
     gap: 0.25rem;
     min-height: 2.75rem;
@@ -415,7 +418,7 @@ button.Trigger .Chevron {
       color-mix(in srgb, var(--neon-cyan) 35%, transparent);
   }
 
-  .Sheet.tall .Title {
+  .Sheet .Title {
     position: static;
     order: 1;
     transform: none;
@@ -426,17 +429,17 @@ button.Trigger .Chevron {
     text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
   }
 
-  .Sheet.tall .Title::before,
-  .Sheet.tall .Title::after {
+  .Sheet .Title::before,
+  .Sheet .Title::after {
     display: none;
   }
 
   // A phone page's back key sits in the header row, centred on the title.
   // Covers the hover and focus states too: the notch close key sets its
   // corner position on all three.
-  .Sheet.tall button.Close,
-  .Sheet.tall button.Close:not(:disabled):hover,
-  .Sheet.tall button.Close:focus-visible {
+  .Sheet button.Close,
+  .Sheet button.Close:not(:disabled):hover,
+  .Sheet button.Close:focus-visible {
     position: static;
     order: 0;
     width: 2.75rem;
@@ -448,7 +451,7 @@ button.Trigger .Chevron {
     background-color: transparent;
   }
 
-  .Sheet.tall button.Close::before {
+  .Sheet button.Close::before {
     content: "‹";
     font-size: 1.75rem;
     line-height: 1;
@@ -476,25 +479,25 @@ button.Trigger .Chevron {
   }
 }
 
-// Phone: a tall sheet is a page, so its list rows are lines, not boxes
+// Phone: a sheet is a page, so its list rows are lines, not boxes
 // (the same grammar as the component picker's page).
 @media only screen and (max-width: 44rem) {
-  .Sheet.tall .Search {
+  .Sheet .Search {
     border-width: 0 0 var(--beam);
     border-color: var(--neon-line);
     background-color: transparent;
   }
 
-  .Sheet.tall .Search:focus-visible {
+  .Sheet .Search:focus-visible {
     border-color: var(--neon-cyan);
     box-shadow: none;
   }
 
-  .Sheet.tall .List {
+  .Sheet .List {
     gap: 0;
   }
 
-  .Sheet.tall button.Row {
+  .Sheet button.Row {
     border-width: 0 0 var(--beam-hair);
     border-color: var(--neon-faint);
     padding: 0.625rem 0.25rem;

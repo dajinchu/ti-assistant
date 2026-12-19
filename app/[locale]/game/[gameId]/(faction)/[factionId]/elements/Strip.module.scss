@@ -33,6 +33,19 @@
   min-width: 0;
 }
 
+// Before an action is picked GIVE is alone: a slim full-width bar, icon and
+// label on one line, rather than a lone key in the corner.
+.DockActions:not(:has([data-part="next-row"])) > button[data-part="give"],
+.DockActions:not(:has([data-part="next-row"])) > button[data-part="give"]:hover {
+  flex: 1 1 auto;
+  width: auto;
+  height: 2.75rem;
+  flex-direction: row;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+
 .DockActions:empty {
   display: none;
 }
