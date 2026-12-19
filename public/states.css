@@ -171,8 +171,8 @@ button:focus-visible {
    On release they decay back over ~220ms, like phosphor persistence. Only
    colour, text-shadow, box-shadow and border-color move (no filters, no
    layout), so it stays cheap. A component can set --flare-hue to glow in its
-   own colour. iOS fires :active only with a touchstart listener on the page
-   (TouchActive in the root layout). */
+   own colour. The press is data-pressed, set from touch events by
+   TouchActive in the root layout: iOS's own :active fires twice per tap. */
 @media (hover: none), (pointer: coarse) {
   html {
     -webkit-tap-highlight-color: transparent;
@@ -192,13 +192,7 @@ button:focus-visible {
       border-color var(--afterglow);
   }
 
-  button:not(:disabled):active,
-  a[href]:active,
-  label:not(:has(> input:disabled)):active,
-  summary:active,
-  [role="button"]:not([aria-disabled="true"]):active,
-  [role="tab"]:active,
-  [role="option"]:not([aria-disabled="true"]):active {
+  [data-pressed] {
     /* The press is a moment, not a look: it wins over every resting style,
        including a component's own colours and inline styles. */
     transition: none !important; /* neon-ok: the press flare outranks every resting look */
