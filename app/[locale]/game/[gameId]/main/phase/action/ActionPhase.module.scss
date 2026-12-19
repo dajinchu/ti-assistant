@@ -479,8 +479,10 @@ button.SecCell.skipped {
   // Nothing picked yet: every key lit.
   :global([data-ctx="modes"]) .ActionPicker:not(:has(input:checked)) > label,
   :global([data-ctx="modes"]) .ActionPicker:not(:has(input:checked)) > label:not(:disabled):hover {
-    min-height: 3.5rem;
-    font-size: 0.9375rem;
+    // Tall while the choice is the turn's one job; they settle to 3rem keys
+    // in the same places once one is picked.
+    min-height: 5.5rem;
+    font-size: 1.0625rem;
     color: var(--neon-ink);
     border-color: var(--neon-cyan);
     box-shadow:

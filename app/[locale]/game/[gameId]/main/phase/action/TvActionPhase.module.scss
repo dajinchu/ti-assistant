@@ -320,7 +320,62 @@
   min-height: 2.3rem;
 }
 
-// Nothing picked yet: every key lit, so the choice reads as the thing to press.
+// ===== Nothing picked yet =====
+// The choice is the whole job, so the keys fill the Actions window as big
+// tiles (cards across the top, the rest below) and are all lit. Once one is
+// picked they fold to the key row above the action, same order.
+.Actions:not(:has(.Modes input:checked)) .Modes {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.Actions:not(:has(.Modes input:checked)) .Modes > * {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 0.75rem;
+  height: 100%;
+}
+
+// An odd number of keys: the first (your strategy card) takes the full row.
+.Actions:not(:has(.Modes input:checked)) .Modes > * > :first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.Actions:not(:has(.Modes input:checked)) .Modes > * > * {
+  min-width: 0;
+  min-height: 0;
+  --font-size: 1.6rem !important; // neon-ok: beats an inline style
+  letter-spacing: 0.16em;
+}
+
+// Card keys match the others' size.
+.Actions:not(:has(.Modes input:checked)) .Modes [class*="CardChip"] {
+  font-size: 1.6rem;
+  letter-spacing: 0.16em;
+}
+
+.Actions:not(:has(.Modes input:checked)) .Modes [class*="CardName"] {
+  font-size: inherit;
+}
+
+.Actions:not(:has(.Modes input:checked)) .Content:empty {
+  display: none;
+}
+
+// Skip Turn is live but not the call to action while nothing is picked: its
+// window and type drop to the base line, so the lit keys lead.
+.Confirm:has(.Skip) {
+  --wc: var(--neon-line);
+}
+
+.EndTurn.EndTurn.Skip {
+  // neon-ok: outranks the shared hover/base rule
+  color: var(--muted-text);
+  text-shadow: none;
+  font-size: 1.5rem;
+}
+
 .Modes > :not(:has(input:checked)) > * {
   color: var(--neon-ink);
   border-color: var(--neon-cyan);
