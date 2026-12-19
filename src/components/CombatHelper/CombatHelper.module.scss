@@ -31,19 +31,6 @@
   background-color: var(--background-color);
 }
 
-.Role {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.RoleLabel {
-  color: var(--muted-text);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 .Steps {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -185,22 +172,6 @@
 }
 
 // Codex Night restyle (visuals only).
-.Role {
-  flex: 1 1 0;
-  min-width: 7rem;
-  align-items: flex-start;
-  gap: 0.2rem;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--hidden-border);
-  background-color: var(--panel-2, var(--light-bg));
-}
-
-.RoleLabel {
-  font-family: var(--main-font);
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
-
 .Steps {
   gap: 0.35rem;
 }
@@ -312,31 +283,73 @@
 }
 
 // ===== Neon: attacker / defender windows, a lit step list =====
-.Participants {
-  gap: 1rem;
-  padding-top: 0.9rem;
+// The title shrinks to a label so the matchup and tabs come up the window.
+.TitleText {
+  display: block;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
 }
 
-.Role.Role {
-  // neon-ok: outranks the shared hover/base rule
-  @include neon.frame(var(--rc), 0.6rem);
-  padding: 0.85rem 0.9rem 0.6rem;
-  gap: 0.25rem;
+// One slim line per player, underlined in their colour: no boxes.
+.Participants {
+  gap: 1rem;
+  padding-top: 0.25rem;
+}
+
+.Role {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0 0.25rem 0.3rem;
+  border-bottom: var(--beam) solid var(--rc);
+  box-shadow: 0 0.35rem 0.5rem -0.4rem var(--rc);
+  font-size: 1.15rem;
+  font-weight: 700;
 }
 
 .Role.defender {
-  align-items: flex-end;
+  flex-direction: row-reverse;
+  text-align: right;
 }
 
-.Role .RoleLabel {
+.RoleLabel {
   @include neon.tab;
+  flex: none;
   font-size: 0.6rem;
   color: var(--rc);
   text-shadow: 0 0 4.8px color-mix(in srgb, var(--rc) 75%, transparent);
 }
 
-.Role > :not(.RoleLabel) {
-  font-size: 1.15rem;
+// Emblem, player and faction on a single line.
+.Role [data-part="label-text"] {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+  line-height: 1.1;
+}
+
+.Role.defender [data-part="label-text"] {
+  flex-direction: row-reverse;
+}
+
+.Role [data-part="label-dot"] {
+  display: none;
+}
+
+.Role [data-part="label-faction"] {
+  @include neon.tab;
+  font-size: 0.6rem;
+  color: var(--neon-dim);
+}
+
+.Role [data-part="label-player"] {
+  max-width: none;
+  font-size: 1.2rem;
   font-weight: 700;
 }
 
@@ -463,63 +476,11 @@
   }
 }
 
-// Player over faction, so long names stay inside the window.
-.Role [data-part="label-text"] {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 1.1;
-}
-
-.Role.defender [data-part="label-text"] {
-  align-items: flex-end;
-}
-
-.Role [data-part="label-dot"] {
-  display: none;
-}
-
-.Role [data-part="label-faction"] {
-  @include neon.tab;
-  font-size: 0.6rem;
-  color: var(--neon-dim);
-}
-
-.Role [data-part="label-player"] {
-  max-width: none;
-  font-size: 1.35rem;
-  font-weight: 700;
-}
-
-.Role [data-part="label-icon"] {
-  transform: scale(1.3);
-  margin-inline: 0.2rem;
-}
-
-// ===== TV entrance: a duel =====
-// BeamTrace draws both frames outward from the VS; the real frames, the
-// fighters and the VS arrive as the traces finish.
+// ===== TV entrance: the VS is struck =====
 @media (min-width: 68.76rem) and (prefers-reduced-motion: no-preference) {
-  .Role.Role::before, // neon-ok: outranks the shared hover/base rule
-  .Role.Role::after, // neon-ok: outranks the shared hover/base rule
-  .Role > * {
-    opacity: 0;
-    animation: duelIn 0.35s 0.7s ease-out forwards;
-  }
-
-  .Role > :not(.RoleLabel) {
-    animation-delay: 0.8s;
-  }
-
   .Vs {
     opacity: 0;
     animation: vsStrike 0.5s 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
-  }
-}
-
-@keyframes duelIn {
-  to {
-    opacity: 1;
   }
 }
 
@@ -549,13 +510,36 @@
 
 // ===== Phone: thumb-sized targets, readable labels =====
 @media (max-width: 700px) {
-  .Role .RoleLabel,
+  .RoleLabel,
   .Steps .RoundLabel,
   .UnitTable th {
     font-size: 0.7rem; // neon-ok: 11.2px, above the 10.5px phone floor
   }
 
-  // Tighter tracking keeps long faction names inside their window at 375.
+  // Two lines per player on a phone: tag, then player and faction.
+  .Role {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+
+  .Role.defender {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .Role [data-part="label-text"] {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+  }
+
+  .Role.defender [data-part="label-text"] {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  // Tighter tracking keeps long faction names inside the row at 375.
   .Role [data-part="label-faction"] {
     font-size: 0.66rem; // neon-ok: 10.6px, above the 10.5px phone floor
     letter-spacing: 0.08em;

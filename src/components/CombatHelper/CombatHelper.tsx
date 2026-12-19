@@ -49,7 +49,6 @@ import TechIcon from "../TechIcon/TechIcon";
 import UnitIcon from "../Units/Icons";
 import UnitStats from "../UnitStats/UnitStats";
 import PromissoryMenuSVG from "../../icons/ui/PromissoryMenu";
-import BeamTrace from "../BeamTrace/BeamTrace";
 import styles from "./CombatHelper.module.scss";
 
 type Tab = "STEPS" | "UNITS";
@@ -175,18 +174,13 @@ export default function CombatHelper() {
   return (
     <ModalContent
       fullScreenOnMobile
-      title={<CombatTypeName type={activeCombat.type} />}
+      title={
+        <span className={styles.TitleText}>
+          <CombatTypeName type={activeCombat.type} />
+        </span>
+      }
     >
       <div className={styles.CombatHelper}>
-        {/* TV: the two duel frames trace in from the VS outwards. */}
-        <BeamTrace
-          targets={`.${styles.Role}`}
-          within={`.${styles.Participants}`}
-          origin="center"
-          colorVar="--rc"
-          zIndex={2000}
-          after={250}
-        />
         <div className={styles.Participants}>
           <div
             className={`${styles.Role} ${styles.attacker}`}
