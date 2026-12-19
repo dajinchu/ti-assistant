@@ -287,7 +287,7 @@ export default function FactionContent({
           <div className={strip.DockActions} data-part="dock-actions">
             <GiveButton factionId={factionId} />
             {selectedAction ? (
-              <NextPlayerButtons activeFactionId={factionId} />
+              <NextPlayerButtons activeFactionId={factionId} compact />
             ) : null}
           </div>
         ) : null}

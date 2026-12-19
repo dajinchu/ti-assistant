@@ -1565,8 +1565,11 @@ export function AdditionalActions({
 
 export function NextPlayerButtons({
   activeFactionId,
+  compact,
 }: {
   activeFactionId: FactionId;
+  // The phone dock: a shorter Take Another Action label for its narrow key.
+  compact?: boolean;
 }) {
   const dataUpdate = useDataUpdate();
   const newSpeaker = useNewSpeaker();
@@ -1629,11 +1632,19 @@ export function NextPlayerButtons({
             disabled={viewOnly}
             style={{ fontSize: rem(18), padding: `${rem(8)} ${rem(14)}` }}
           >
-            <FormattedMessage
-              id="5ChhqO"
-              description="Text on a button that will let the player take another action."
-              defaultMessage="Take Another Action"
-            />
+            {compact ? (
+              <FormattedMessage
+                id="neonAnotherShort"
+                description="Short text on a narrow button that lets the player take another action."
+                defaultMessage="Another Action"
+              />
+            ) : (
+              <FormattedMessage
+                id="5ChhqO"
+                description="Text on a button that will let the player take another action."
+                defaultMessage="Take Another Action"
+              />
+            )}
           </button>
         ) : null}
       </div>
