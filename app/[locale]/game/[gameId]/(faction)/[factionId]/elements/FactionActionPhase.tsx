@@ -6,7 +6,6 @@ import GiveNotes from "./GiveNotes";
 import SecondaryPrompt, { isStrategyCardAction } from "./SecondaryPrompt";
 import StrategyPanels, { hasPhoneStrategyPanels } from "./StrategyPanels";
 import TurnBanner from "./TurnBanner";
-import NeonWindow from "./NeonWindow";
 import turn from "./Turn.module.scss";
 import InitiativeList from "./InitiativeList";
 import WaitingCard from "./WaitingCard";
