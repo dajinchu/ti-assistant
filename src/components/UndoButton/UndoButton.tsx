@@ -10,7 +10,15 @@ import RedoSVG from "../../icons/ui/Redo";
 import { rem } from "../../util/util";
 import { usePathname } from "next/navigation";
 
-export default function UndoButton({ gameId }: { gameId: string }) {
+// keepSlot: with nothing to undo, show Undo disabled instead of removing it,
+// so a fixed row of keys (the TV Sys window) keeps its layout.
+export default function UndoButton({
+  gameId,
+  keepSlot = false,
+}: {
+  gameId: string;
+  keepSlot?: boolean;
+}) {
   const actionLog = useActionLog();
   const pathname = usePathname();
   const undo = useUndo();
@@ -76,6 +84,7 @@ export default function UndoButton({ gameId }: { gameId: string }) {
   const undoButton = (
     <button
       className="iconButton"
+      disabled={!hasLog}
       onKeyDown={(event) => {
         if (event.ctrlKey && event.key === "z") {
           undo(gameId);
@@ -110,7 +119,7 @@ export default function UndoButton({ gameId }: { gameId: string }) {
 
   return (
     <>
-      {hasLog ? undoButton : null}
+      {hasLog || keepSlot ? undoButton : null}
       {redoCount > 0 ? (
         <button
           className="iconButton"

@@ -74,7 +74,7 @@ export function FactionQRButton() {
   return <QRCodeButtonWrapper variant="icon" />;
 }
 
-export function UndoButtonWrapper() {
+export function UndoButtonWrapper({ keepSlot = false }: { keepSlot?: boolean }) {
   const pathname = usePathname();
   const gameId = useGameId();
 
@@ -85,5 +85,5 @@ export function UndoButtonWrapper() {
     return null;
   }
 
-  return <UndoButton gameId={gameId} />;
+  return <UndoButton gameId={gameId} keepSlot={keepSlot} />;
 }

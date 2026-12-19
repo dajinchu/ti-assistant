@@ -347,7 +347,7 @@ function TvBand() {
         </span>
         <div className={styles.SysButtons}>
           {phase !== "SETUP" && phase !== "END" ? <PauseIconButton /> : null}
-          <UndoButtonWrapper />
+          <UndoButtonWrapper keepSlot />
           <SettingsButton />
         </div>
       </div>

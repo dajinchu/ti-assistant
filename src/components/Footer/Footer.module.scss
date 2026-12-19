@@ -215,7 +215,8 @@ div.UpdateBox {
     grid-template-columns: repeat(var(--num-buttons), minmax(0, 1fr));
     row-gap: 0;
     height: 100%;
-    padding: 0.5rem 0.6rem;
+    // Clear the frame's beam and its bevelled bottom-right corner.
+    padding: 0.7rem 1.1rem 0.75rem 0.8rem;
     box-sizing: border-box;
   }
 }
