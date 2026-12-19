@@ -629,8 +629,87 @@
   margin-top: 0.3rem;
 }
 
+// One grid; each row spans all three columns, so a row's hairline is a
+// single line and the unit, values and sub-label share its height.
+.DiceTable {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(5.5rem, 0.7fr) minmax(
+      5.5rem,
+      0.7fr
+    );
+  font-family: var(--main-font);
+  text-align: left;
+}
+
+.DiceHead,
+.DiceRow {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.DiceHead > span {
+  @include neon.tab;
+  display: flex;
+  align-items: center;
+  padding: 0.2rem 0.4rem;
+  color: var(--side);
+  border-bottom: 1px solid var(--neon-line);
+}
+
+.DiceRow > span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.1rem 0.4rem;
+  border-bottom: 1px solid var(--neon-faint);
+  color: var(--side, var(--neon-ink));
+}
+
+.DiceRow:last-child > span {
+  border-bottom: 0;
+}
+
+.DiceRow > .DiceUnit {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  color: var(--neon-ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+// A fixed box so every unit name starts at the same x.
+.DiceIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.5rem;
+}
+
+// Value, dice count and marker each get a fixed slot, so a suffix never
+// shifts the number.
+.DiceMain {
+  display: grid;
+  grid-template-columns: 0.9rem 1.3rem 1rem;
+  align-items: baseline;
+}
+
+.DiceValue {
+  font-family: var(--numeral-font);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.DiceCount {
+  font-family: var(--numeral-font);
+  font-size: 0.85rem;
+  color: var(--neon-dim);
+}
+
 .DiceMark {
-  margin-left: 0.2rem;
   font-size: 0.8rem;
 }
 
@@ -646,63 +725,26 @@
   }
 }
 
-.DiceTable {
-  width: 100%;
-  border-collapse: collapse;
-  font-family: var(--main-font);
-  text-align: left;
-
-  th {
-    @include neon.tab;
-    width: 28%;
-    text-align: left;
-    padding: 0.2rem 0.4rem;
-    color: var(--side);
-    border-bottom: 1px solid var(--neon-line);
-  }
-
-  td {
-    padding: 0.1rem 0.4rem;
-    vertical-align: middle;
-    border-bottom: 1px solid var(--neon-faint);
-    color: var(--side, var(--neon-ink));
-    white-space: nowrap;
-  }
-
-  tr:last-child td {
-    border-bottom: 0;
-  }
-}
-
-.DiceUnit {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--neon-ink);
-  font-weight: 700;
-  font-size: 0.85rem;
-}
-
-.DiceValue {
-  font-family: var(--numeral-font);
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-  font-size: 1.1rem;
-}
-
-.DiceCount {
-  margin-left: 0.3rem;
-  font-family: var(--numeral-font);
-  font-size: 0.85rem;
-  color: var(--neon-dim);
-}
-
 .DiceName {
-  display: block;
   font-size: 0.7rem;
   color: var(--neon-dim);
 }
 
 .DiceNone {
   color: var(--neon-dim);
+}
+
+@media (max-width: 700px) {
+  .DiceTable {
+    grid-template-columns: minmax(0, 1fr) 4.6rem 4.6rem;
+  }
+
+  .DiceRow > .DiceUnit {
+    gap: 0.25rem;
+    font-size: 0.8rem;
+  }
+
+  .DiceIcon {
+    width: 1.3rem;
+  }
 }

@@ -577,9 +577,11 @@ function DiceTable({
     const name = own && unit.name.startsWith(own) ? undefined : unit.name;
     return (
       <>
-        <span className={styles.DiceValue}>{value}</span>
-        {dice ? <span className={styles.DiceCount}>×{dice}</span> : null}
-        {marked ? <span className={styles.DiceMark}>★</span> : null}
+        <span className={styles.DiceMain}>
+          <span className={styles.DiceValue}>{value}</span>
+          <span className={styles.DiceCount}>{dice ? `×${dice}` : ""}</span>
+          <span className={styles.DiceMark}>{marked ? "★" : ""}</span>
+        </span>
         {name ? <span className={styles.DiceName}>{name}</span> : null}
       </>
     );
@@ -600,35 +602,47 @@ function DiceTable({
   );
   return (
     <div className={styles.Dice}>
-      <table className={styles.DiceTable}>
-        <thead>
-          <tr>
-            <th />
-            <th style={{ "--side": attackerColor } as CSSProperties}>
-              <FactionIcon factionId={attacker.id} size={18} />
-            </th>
-            <th style={{ "--side": defenderColor } as CSSProperties}>
-              <FactionIcon factionId={defender.id} size={18} />
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((type) => (
-            <tr key={type}>
-              <td className={styles.DiceUnit}>
+      <div className={styles.DiceTable} role="table">
+        <div className={styles.DiceHead} role="row">
+          <span role="columnheader" />
+          <span
+            role="columnheader"
+            style={{ "--side": attackerColor } as CSSProperties}
+          >
+            <FactionIcon factionId={attacker.id} size={18} />
+          </span>
+          <span
+            role="columnheader"
+            style={{ "--side": defenderColor } as CSSProperties}
+          >
+            <FactionIcon factionId={defender.id} size={18} />
+          </span>
+        </div>
+        {rows.map((type) => (
+          <div key={type} className={styles.DiceRow} role="row">
+            <span className={styles.DiceUnit} role="cell">
+              <span className={styles.DiceIcon}>
                 <UnitIcon type={type} size={14} />
-                {generic[type]?.name ?? type}
-              </td>
-              <td style={{ "--side": attackerColor } as CSSProperties}>
-                {cell(attackerUnits[type], type)}
-              </td>
-              <td style={{ "--side": defenderColor } as CSSProperties}>
-                {cell(defenderUnits[type], type)}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+              </span>
+              {generic[type]?.name ?? type}
+            </span>
+            <span
+              className={styles.DiceCell}
+              role="cell"
+              style={{ "--side": attackerColor } as CSSProperties}
+            >
+              {cell(attackerUnits[type], type)}
+            </span>
+            <span
+              className={styles.DiceCell}
+              role="cell"
+              style={{ "--side": defenderColor } as CSSProperties}
+            >
+              {cell(defenderUnits[type], type)}
+            </span>
+          </div>
+        ))}
+      </div>
       {notes.map((note) => (
         <p
           key={note.key}
