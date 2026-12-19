@@ -5,7 +5,12 @@ import {
 } from "../util/factions";
 import { Optional } from "../util/types/types";
 import { objectEntries } from "../util/util";
-import { useGameDataValue, useMemoizedGameDataValue } from "./dataHooks";
+import { hasUnspentHero } from "../util/hero";
+import {
+  useGameDataValue,
+  useLeaders,
+  useMemoizedGameDataValue,
+} from "./dataHooks";
 
 export type Factions = Partial<Record<FactionId, Faction>>;
 
@@ -173,4 +178,11 @@ export function useAllFactionAlliances() {
     }
     return alliances;
   });
+}
+
+// True while the faction's hero is unlocked and not yet played.
+export function useHasUnspentHero(factionId: FactionId) {
+  const faction = useFaction(factionId);
+  const leaders = useLeaders();
+  return hasUnspentHero(faction, leaders);
 }

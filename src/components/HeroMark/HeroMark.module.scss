@@ -1,0 +1,71 @@
+// Gold four-point star, drawn as a beam. Rests lit; the "moment" traces it in
+// and breathes three times (about 5s); leaving fades like phosphor decay.
+.HeroMark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3em;
+  color: var(--neon-gold);
+  font-family: var(--tab-font);
+  font-weight: 700;
+  font-size: 0.75em;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow: var(--glow-1);
+  opacity: 1;
+  transition: opacity 300ms ease-out;
+}
+
+.Star {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  overflow: visible;
+  filter: url(#phosphor);
+  path {
+    stroke-width: var(--beam);
+  }
+}
+
+.Label {
+  white-space: nowrap;
+}
+
+.leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .moment {
+    text-shadow: var(--glow-2);
+    animation: breathe 1.6s ease-in-out 0.9s 3;
+    .Star path {
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400;
+      animation: trace 0.9s ease-out forwards;
+    }
+    .Label {
+      animation: labelIn 0.9s ease-out backwards;
+    }
+  }
+}
+
+@keyframes trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    filter: brightness(1.7);
+  }
+}
+
+@keyframes labelIn {
+  from {
+    opacity: 0;
+  }
+}

@@ -2,6 +2,7 @@ import { CSSProperties } from "react";
 import { useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import FactionIcon from "../../../../../../../src/components/FactionIcon/FactionIcon";
+import HeroMark from "../../../../../../../src/components/HeroMark/HeroMark";
 import FactionLabel from "../../../../../../../src/components/FactionLabel/FactionLabel";
 import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
 import {
@@ -124,6 +125,11 @@ function PlayerChip({
       onClick={onClick}
     >
       <FactionLabel factionId={factionId} layout="stacked" iconSize={20} />
+      <HeroMark
+        factionId={factionId}
+        label={false}
+        className={styles.ChipHero}
+      />
     </button>
   );
 }
@@ -198,6 +204,7 @@ function LeaderStatus({ factionId }: { factionId: FactionId }) {
             muted={leaderTypeString(leader.type, intl)}
             tag={label(leader)}
             dim={state === "locked" || state === "purged"}
+            hero={leader.type === "HERO" && state === "readied"}
             body={
               <>
                 {leader.abilityName ? (
@@ -373,6 +380,7 @@ function InfoItem({
   tag,
   dim,
   edge,
+  hero,
   stats,
   body,
 }: {
@@ -381,15 +389,18 @@ function InfoItem({
   tag?: React.ReactNode;
   dim?: boolean;
   edge?: string;
+  // A hero that is unlocked and unspent: lit gold.
+  hero?: boolean;
   stats?: React.ReactNode;
   body?: React.ReactNode;
 }) {
   return (
     <div
-      className={`${styles.InfoItem} ${dim ? styles.dimmed : ""} ${edge ? styles.tinted : ""}`}
+      className={`${styles.InfoItem} ${dim ? styles.dimmed : ""} ${edge ? styles.tinted : ""} ${hero ? styles.heroLit : ""}`}
       style={edge ? ({ "--edge": edge } as CSSProperties) : undefined}
     >
       <div className={styles.InfoTop}>
+        {hero ? <HeroSeal /> : null}
         <span className={styles.DetailMain}>{title}</span>
         {muted ? <span className={styles.DetailMuted}>{muted}</span> : null}
         {tag ? <span className={styles.Tag}>{tag}</span> : null}
@@ -805,5 +816,24 @@ function PlayerDetail({
       <UniqueUnits faction={faction} />
       <TechList factionId={factionId} />
     </div>
+  );
+}
+
+// The gold star on a lit hero row; the same star as the mark, without its
+// moment (the row is only on the Factions tab, never where the score happens).
+function HeroSeal() {
+  return (
+    <svg
+      className={styles.HeroSeal}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      aria-hidden
+    >
+      <path
+        d="M12 2 L14.6 9.4 L22 12 L14.6 14.6 L12 22 L9.4 14.6 L2 12 L9.4 9.4 Z"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
   );
 }

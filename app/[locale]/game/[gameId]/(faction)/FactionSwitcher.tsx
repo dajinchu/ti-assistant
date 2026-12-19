@@ -1,5 +1,6 @@
 "use client";
 
+import HeroMark from "../../../../../src/components/HeroMark/HeroMark";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -138,6 +139,7 @@ function Switcher({ current }: { current: FactionId }) {
             <span className={styles.Short}>{names.shortName}</span>
           ) : null}
         </span>
+        <HeroMark factionId={current} label={false} />
         <span className={styles.Chevron} aria-hidden />
       </button>
       {open ? (

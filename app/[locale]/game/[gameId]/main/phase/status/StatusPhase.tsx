@@ -1,3 +1,4 @@
+import HeroMark from "../../../../../../../src/components/HeroMark/HeroMark";
 import React, { CSSProperties, ReactNode, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { FactionCard } from "../../../../../../../src/components/Card/Card";
@@ -381,6 +382,7 @@ function FactionRow({
           {names.playerName ? (
             <span className={styles.RowFaction}>{names.shortName}</span>
           ) : null}
+          <HeroMark factionId={factionId} />
         </span>
         {/* Always present so the VP track sits at the same x on every row. */}
         <span className={styles.RowCheck} aria-hidden>

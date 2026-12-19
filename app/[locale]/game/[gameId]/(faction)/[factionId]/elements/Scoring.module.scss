@@ -165,3 +165,8 @@ button.Undo {
     border-width: 0 0 var(--beam-hair);
   }
 }
+
+// The hero mark on the window tab, set off from the title.
+.TabHero {
+  margin-left: 0.75rem;
+}

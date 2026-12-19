@@ -1,3 +1,4 @@
+import HeroMark from "../../../../../../../../src/components/HeroMark/HeroMark";
 import { FormattedMessage } from "react-intl";
 import Conditional from "../../../../../../../../src/components/Conditional/Conditional";
 import LabeledDiv from "../../../../../../../../src/components/LabeledDiv/LabeledDiv";
@@ -11,6 +12,7 @@ import { useObjectives } from "../../../../../../../../src/context/objectiveData
 import { getScoredObjectives } from "../../../../../../../../src/util/actionLog";
 import { useDataUpdate } from "../../../../../../../../src/util/api/dataUpdate";
 import { Events } from "../../../../../../../../src/util/api/events";
+import styles from "./Leadership.module.scss";
 import { rem } from "../../../../../../../../src/util/util";
 
 const Imperial = {
@@ -90,6 +92,7 @@ function Primary({ factionId }: { factionId: FactionId }) {
           }
         >
           <>
+            <HeroMark factionId={factionId} className={styles.Hero} />
             {scoredPublics.length > 0 ? (
               <div className="flexColumn" style={{ alignItems: "stretch" }}>
                 {scoredPublics.map((objectiveId) => {

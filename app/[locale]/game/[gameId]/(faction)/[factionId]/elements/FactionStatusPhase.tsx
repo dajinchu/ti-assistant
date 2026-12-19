@@ -1,3 +1,4 @@
+import HeroMark from "../../../../../../../src/components/HeroMark/HeroMark";
 import { ReactNode } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import FormattedDescription from "../../../../../../../src/components/FormattedDescription/FormattedDescription";
@@ -87,11 +88,14 @@ export default function FactionStatusPhase({
     <NeonWindow
       compact
       label={
-        <FormattedMessage
-          id="WHJC8f"
-          description="Text telling the players to score objectives."
-          defaultMessage="Score Objectives"
-        />
+        <>
+          <FormattedMessage
+            id="WHJC8f"
+            description="Text telling the players to score objectives."
+            defaultMessage="Score Objectives"
+          />
+          <HeroMark factionId={factionId} className={styles.TabHero} />
+        </>
       }
     >
       <div className={styles.Scoring}>

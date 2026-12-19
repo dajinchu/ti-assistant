@@ -1,3 +1,4 @@
+import HeroMark from "../../../../../../../src/components/HeroMark/HeroMark";
 import dynamic from "next/dynamic";
 import React, { CSSProperties, ReactNode, useSyncExternalStore } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
@@ -207,6 +208,7 @@ function InitiativeRow({
           {names.playerName ? (
             <span className={styles.FactionShort}>{names.shortName}</span>
           ) : null}
+          <HeroMark factionId={factionId} />
           <span className={styles.Info}>
             <FactionPanel factionId={factionId} options={options} />
           </span>
