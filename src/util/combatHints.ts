@@ -193,12 +193,17 @@ export function getCombatHints({
   const bombardmentText = bombardment("", intl).trim();
   const planetaryShieldText = planetaryShield(intl);
   const antiFighterBarrageText = antiFighterBarrage("", intl).trim();
+  // "ANTI-FIGHTER BARRAGE 9 (x2)" reads "AFB 9 ×2" in a chip.
+  const abilityLabel = (ability: string) =>
+    ability
+      .replace(antiFighterBarrageText, "AFB")
+      .replace(/\(x(\d+)\)/, "×$1");
   for (const unit of Object.values(units)) {
     for (const ability of unit.abilities ?? []) {
       const hint: CombatHint = {
         key: `unit-${unit.type}-${ability}`,
         kind: "UNIT",
-        name: `${unit.name} · ${ability}`,
+        name: `${unit.name} · ${abilityLabel(ability)}`,
         description: unit.description,
         unit,
       };

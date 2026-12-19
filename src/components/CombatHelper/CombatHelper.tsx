@@ -35,8 +35,6 @@ import {
 import { Optional } from "../../util/types/types";
 import { leaderTypeString } from "../../util/strings";
 import { rem } from "../../util/util";
-import Chip from "../Chip/Chip";
-import ChipGroup from "../Chip/ChipGroup";
 import {
   CombatDuration,
   CombatParticipant,
@@ -51,7 +49,6 @@ import UnitStats from "../UnitStats/UnitStats";
 import PromissoryMenuSVG from "../../icons/ui/PromissoryMenu";
 import styles from "./CombatHelper.module.scss";
 
-type Tab = "STEPS" | "UNITS";
 // Before the first round, then the steps that repeat each round and after.
 type Page = "PRE" | "ROUNDS";
 
@@ -94,7 +91,6 @@ export default function CombatHelper() {
   const { popModal } = use(ModalContext);
   const techs = useTechs();
   const viewOnly = useViewOnly();
-  const [tab, setTab] = useState<Tab>("STEPS");
   const [page, setPage] = useState<Page>("PRE");
 
   useFactionCombatTimer(activeCombat?.attacker, !!activeCombat);
@@ -150,7 +146,7 @@ export default function CombatHelper() {
     factions,
   });
 
-  const prePage = tab === "STEPS" && page === "PRE";
+  const prePage = page === "PRE";
   const stepGroups = activeCombat.type === "SPACE" ? SPACE_STEPS : GROUND_STEPS;
   // The first group is the pre-combat page; the rest repeat each round.
   // On TV the each-round page is two columns, split after Roll Dice, so a
@@ -210,37 +206,8 @@ export default function CombatHelper() {
             <CombatParticipant factionId={activeCombat.defender} />
           </div>
         </div>
-        <div
-          className={`flexRow ${styles.Toggles}`}
-          style={{ gap: rem(8), flexWrap: "wrap" }}
-        >
-          <ChipGroup>
-            <Chip
-              selected={tab === "STEPS"}
-              toggleFn={() => setTab("STEPS")}
-              fontSize={14}
-            >
-              <FormattedMessage
-                id="GwCxnZ"
-                description="Tab showing the steps of a combat."
-                defaultMessage="Steps"
-              />
-            </Chip>
-            <Chip
-              selected={tab === "UNITS"}
-              toggleFn={() => setTab("UNITS")}
-              fontSize={14}
-            >
-              <FormattedMessage
-                id="wv1gA8"
-                description="Tab showing the units of each player in a combat."
-                defaultMessage="Units"
-              />
-            </Chip>
-          </ChipGroup>
-        </div>
         <div className={styles.Scroll}>
-          {tab === "STEPS" ? (
+          {
             <>
               <div
                 className={`${styles.Steps} ${page === "ROUNDS" ? styles.rounds : ""}`}
@@ -316,29 +283,14 @@ export default function CombatHelper() {
                 ))}
               </div>
             </>
-          ) : (
-            <div className={styles.Units}>
-              {[attacker, defender].map((faction) => (
-                <div key={faction.id}>
-                  <UnitTable
-                    faction={faction}
-                    types={
-                      activeCombat.type === "SPACE"
-                        ? SPACE_UNIT_TYPES
-                        : GROUND_UNIT_TYPES
-                    }
-                  />
-                </div>
-              ))}
-            </div>
-          )}
+          }
         </div>
         <div className={styles.Footer}>
           <span className={styles.Duration}>
             <CombatDuration combat={activeCombat} />
           </span>
           <div className={styles.FooterKeys}>
-            {tab === "STEPS" && page === "ROUNDS" ? (
+            {page === "ROUNDS" ? (
               <button onClick={() => setPage("PRE")}>
                 ‹{" "}
                 <FormattedMessage
@@ -352,7 +304,6 @@ export default function CombatHelper() {
                 on the pre-combat page this is the quiet key. */}
             <button
               className={prePage ? undefined : "primary"}
-              style={prePage ? undefined : { fontSize: rem(18) }}
               disabled={viewOnly}
               onClick={() =>
                 dataUpdate(
@@ -371,11 +322,7 @@ export default function CombatHelper() {
               />
             </button>
             {prePage ? (
-              <button
-                className="primary"
-                style={{ fontSize: rem(18) }}
-                onClick={() => setPage("ROUNDS")}
-              >
+              <button className="primary" onClick={() => setPage("ROUNDS")}>
                 <FormattedMessage
                   id="0yt0jx"
                   description="Text on a button that goes from the pre-combat steps to the steps of each combat round."
@@ -648,54 +595,6 @@ function DiceTable({
         </p>
       ))}
     </div>
-  );
-}
-
-function UnitTable({
-  faction,
-  types,
-}: {
-  faction: Faction;
-  types: UnitType[];
-}) {
-  const intl = useIntl();
-  const techs = useTechs();
-  const units = getFactionUnits(faction, techs, intl);
-  return (
-    <table className={styles.UnitTable}>
-      <thead>
-        <tr>
-          <th>
-            <FactionIcon factionId={faction.id} size={18} />
-          </th>
-          <th className={styles.Combat}>
-            <FormattedMessage
-              id="KigTRK"
-              description="Column header for a unit's combat value."
-              defaultMessage="Combat"
-            />
-          </th>
-          <th />
-        </tr>
-      </thead>
-      <tbody>
-        {types.map((type) => {
-          const unit = units[type];
-          if (!unit) {
-            return null;
-          }
-          return (
-            <tr key={type}>
-              <td>{unit.name}</td>
-              <td className={styles.Combat}>{unit.stats.combat ?? "–"}</td>
-              <td style={{ fontSize: rem(12) }}>
-                {(unit.abilities ?? []).join(", ")}
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
   );
 }
 
