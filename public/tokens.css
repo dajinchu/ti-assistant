@@ -102,8 +102,11 @@
     --beam-hair: 1px;
     --beam: 2px;
     --beam-heavy: 3.5px;
-    /* TV header windows (Session, Update, Sys) share one height. */
-    --tv-band-window-h: 5.875rem;
+    /* TV header windows (Session, Update, Sys) share one height. The band
+       and every TV layout offset below it derive from these three. */
+    --tv-band-window-h: 4.4rem;
+    --tv-band-top: 1.1rem;
+    --tv-band-h: calc(var(--tv-band-top) + var(--tv-band-window-h) + 0.4rem);
     /* TV: space between the header band and the first row of phase windows,
        the same on every phase. */
     --tv-phase-top: 0.9rem;

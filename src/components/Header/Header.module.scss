@@ -1,3 +1,5 @@
+@use "../../styles/neon";
+
 // Desktop top bar: game clock on the left, phase title centred in the space
 // that is left. It sits over the nav bar, clear of the home link and the
 // buttons on the right.
@@ -194,8 +196,8 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 7.4rem;
-    padding: 1.35rem 1.25rem 0.65rem;
+    height: var(--tv-band-h);
+    padding: var(--tv-band-top) 1.25rem 0;
     box-sizing: border-box;
     z-index: 51;
     background: linear-gradient(var(--background-color) 80%, transparent);
@@ -209,7 +211,7 @@
     --wc: var(--hue-frame);
     display: flex;
     align-items: center;
-    padding: 0.45rem 1rem 0.45rem 1.1rem;
+    padding: 0.7rem 1rem 0.35rem 1.1rem;
     min-width: 0;
   }
 
@@ -231,7 +233,7 @@
     z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 0.1rem;
+    gap: 0.15rem;
     width: 100%;
   }
 
@@ -256,7 +258,6 @@
   }
 
   .SessionKey {
-    width: 4.4rem;
     flex: none;
     font-family: var(--numeral-font);
     letter-spacing: 0.12em;
@@ -272,13 +273,28 @@
     content: " :";
   }
 
+  // Line 2: ROUND : 2 and GAME : 2:07:04 side by side.
+  .SessionRow.SessionRound {
+    gap: 1.4rem;
+  }
+
+  .SessionRound > .SessionPair {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .SessionRound > .SessionClock {
+    display: flex;
+    align-items: center;
+  }
+
   .SessionVal {
     font-family: var(--numeral-font);
   }
 
   // The game clock row: reuse GameTimer; its own label reads "Game".
   .SessionClock [data-part="clock-label"] {
-    width: 4.4rem;
     font-family: var(--numeral-font);
     font-weight: 500;
     font-size: 0.95rem;
@@ -305,7 +321,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
+    gap: 0.25rem;
     min-width: 0;
     white-space: nowrap;
   }
@@ -361,31 +377,32 @@
     width: 100%;
   }
 
-  .SysButtons > :global(button),
-  .SysButtons > * > :global(button) {
-    width: 2.5rem !important; // neon-ok: beats an inline style
-    height: 2.5rem !important; // neon-ok: beats an inline style
-    border-radius: 0 !important; // neon-ok: beats an inline style
-    border: var(--beam) solid
-      color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent) !important; // neon-ok: beats an inline style
-    color: var(--hue-act);
-  }
-
-  // Up to four keys (Redo joins Undo): they share the row, never overflow.
+  // Bare glyphs: nothing is framed inside the Sys window. Hover / focus draws
+  // the cyan corner brackets.
   .SysButtons > :global(button),
   .SysButtons > * > :global(button) {
     flex: 0 1 2.5rem;
     min-width: 0;
+    width: 2.5rem !important; // neon-ok: beats an inline style
+    height: 2.5rem !important; // neon-ok: beats an inline style
+    border-radius: 0 !important; // neon-ok: beats an inline style
+    border: var(--beam) solid transparent !important; // neon-ok: beats an inline style
+    background-color: transparent;
+    color: var(--hue-act);
   }
 
-  // Nothing to undo yet: the key stays in its slot, unlit.
+  @media (hover: hover) {
+    .SysButtons > :global(button:not(:disabled):hover),
+    .SysButtons > * > :global(button:not(:disabled):hover),
+    .SysButtons > :global(button:not(:disabled):focus-visible),
+    .SysButtons > * > :global(button:not(:disabled):focus-visible) {
+      @include neon.corners(var(--neon-cyan), 0.6rem, var(--beam-heavy));
+    }
+  }
+
+  // Nothing to undo yet: the key stays in its slot, just a dim glyph.
   .SysButtons > :global(button:disabled),
   .SysButtons > * > :global(button:disabled) {
-    border-color: color-mix(
-      in srgb,
-      var(--wc, var(--neon-cyan)) 22%,
-      transparent
-    ) !important; // neon-ok: beats the frame rule above
     color: var(--disabled-fg);
   }
 

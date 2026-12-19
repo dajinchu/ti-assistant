@@ -290,20 +290,22 @@ function TvBand() {
             <QRCodeButtonWrapper />
           </div>
           {phase !== "SETUP" ? (
-            <div className={styles.SessionRow}>
-              <span className={styles.SessionKey}>
-                <FormattedMessage
-                  id="neonRound"
-                  description="Label for the round number in the TV header."
-                  defaultMessage="Round"
-                />
+            <div
+              className={`${styles.SessionRow} ${styles.SessionRound}`}
+            >
+              <span className={styles.SessionPair}>
+                <span className={styles.SessionKey}>
+                  <FormattedMessage
+                    id="neonRound"
+                    description="Label for the round number in the TV header."
+                    defaultMessage="Round"
+                  />
+                </span>
+                <span className={styles.SessionVal}>{round}</span>
               </span>
-              <span className={styles.SessionVal}>{round}</span>
-            </div>
-          ) : null}
-          {phase !== "SETUP" ? (
-            <div className={`${styles.SessionRow} ${styles.SessionClock}`}>
-              <GameTimer frozen />
+              <span className={styles.SessionClock}>
+                <GameTimer frozen />
+              </span>
             </div>
           ) : null}
         </div>

@@ -1,3 +1,5 @@
+@use "../../styles/neon";
+
 div.UpdateBox {
   --num-buttons: 5;
 
@@ -200,7 +202,7 @@ div.UpdateBox {
 // TV: the Update window sits in the header row, between the title and Sys.
 @media only screen and (min-width: 68.76rem) {
   :global(body:has([data-tv-band])) div.UpdateBox {
-    top: 1.35rem;
+    top: var(--tv-band-top);
     bottom: auto;
     left: auto;
     right: 12.75rem;
@@ -216,8 +218,25 @@ div.UpdateBox {
     row-gap: 0;
     height: 100%;
     // Clear the frame's beam and its bevelled bottom-right corner.
-    padding: 0.7rem 1.1rem 0.75rem 0.8rem;
+    padding: 0.55rem 1.1rem 0.4rem 0.8rem;
     box-sizing: border-box;
+  }
+
+  // Unboxed: each update is its glyph and label, no cell frame. Hover / focus
+  // draws the cyan corner brackets on the whole cell.
+  :global(body:has([data-tv-band])) .UpdateBox .UpdateBoxElement {
+    border: var(--beam) solid transparent;
+    background-color: transparent;
+    padding: 0.1rem 0.2rem;
+    gap: 0;
+    justify-content: center;
+
+    @media (hover: hover) {
+      &:hover,
+      &:focus-within {
+        @include neon.corners(var(--neon-cyan), 0.6rem, var(--beam-heavy));
+      }
+    }
   }
 }
 

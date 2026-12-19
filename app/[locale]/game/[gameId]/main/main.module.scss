@@ -101,12 +101,12 @@
   }
 }
 
-// TV: the header band is fixed and 7.4rem tall; there is no nav bar. Each
+// TV: the header band is fixed (`--tv-band-h`); there is no nav bar. Each
 // phase lays out the full width itself (its player list replaces the
 // speaker-order column), so the summary column is hidden.
 @media only screen and (min-width: 68.76rem) {
   .Main {
-    padding: 8.4rem 1.25rem 1.25rem;
+    padding: calc(var(--tv-band-h) + 1rem) 1.25rem 1.25rem;
     gap: 1.25rem;
   }
 
@@ -123,7 +123,7 @@
 
   .Main [data-part="left-column"],
   .Main [data-part="summary-column"] {
-    top: 8.4rem;
+    top: calc(var(--tv-band-h) + 1rem);
   }
 
   .Main > [data-part="summary-column"] {
