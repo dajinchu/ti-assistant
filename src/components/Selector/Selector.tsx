@@ -1,9 +1,7 @@
 import React, { CSSProperties, ReactNode, useEffect } from "react";
-import { ClientOnlyHoverMenu } from "../../HoverMenu";
 import { SelectableRow } from "../../SelectableRow";
 import LabeledDiv from "../LabeledDiv/LabeledDiv";
-import { PickerSheet, usePhonePicker } from "../PickerSheet/PickerSheet";
-import { rem } from "../../util/util";
+import { PickerSheet } from "../PickerSheet/PickerSheet";
 
 interface SelectorProps<Id extends string, Name extends string> {
   autoSelect?: boolean;
@@ -52,7 +50,6 @@ export function Selector<Id extends string, Name extends string>({
   style,
   viewOnly,
 }: SelectorProps<Id, Name>) {
-  const phonePicker = usePhonePicker();
   const shouldAutoSelect = !!autoSelect && options.length <= 1;
 
   useEffect(() => {
@@ -98,67 +95,22 @@ export function Selector<Id extends string, Name extends string>({
     return innerValue;
   }
 
-  // In the phone / TV tile layouts the choice opens the picker sheet.
-  if (phonePicker) {
-    return (
-      <PickerSheet
-        label={hoverMenuLabel}
-        items={options.map((option) => ({
-          id: option.id,
-          label: option.name,
-          searchText: option.name,
-        }))}
-        onSelect={(id) => toggleItem(id, true)}
-        disabled={viewOnly}
-        compact
-      />
-    );
-  }
-
-  const innerStyle: CSSProperties = {
-    padding: rem(8),
-    gap: rem(4),
-    alignItems: "stretch",
-    justifyContent: "flex-start",
-    maxWidth: "88vw",
-    overflowX: "auto",
-    ...(style ?? {}),
-  };
-
-  if (options.length > itemsPerColumn) {
-    innerStyle.display = "grid";
-    innerStyle.gridAutoFlow = "column";
-    innerStyle.gridTemplateRows = `repeat(${itemsPerColumn}, auto)`;
-  }
-
+  // A list to choose from opens the picker sheet on every screen.
   return (
-    <ClientOnlyHoverMenu
+    <PickerSheet
       label={hoverMenuLabel}
-      borderless={borderless}
-      style={{ minWidth: "100%" }}
-      buttonStyle={hoverMenuStyle}
-      renderProps={(closeFn) => (
-        <div className="flexColumn" style={innerStyle}>
-          {options.map((option) => {
-            return (
-              <button
-                key={option.id}
-                className={fadedOptions.includes(option.id) ? "faded" : ""}
-                style={{ fontSize: rem(14) }}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  closeFn();
-                  toggleItem(option.id, true);
-                }}
-                disabled={viewOnly}
-              >
-                {option.name}
-              </button>
-            );
-          })}
-          {options.length === 0 ? "No options available" : null}
-        </div>
-      )}
-    ></ClientOnlyHoverMenu>
+      items={options.map((option) => ({
+        id: option.id,
+        label: fadedOptions.includes(option.id) ? (
+          <span style={{ opacity: 0.5 }}>{option.name}</span>
+        ) : (
+          option.name
+        ),
+        searchText: option.name,
+      }))}
+      onSelect={(id) => toggleItem(id, true)}
+      disabled={viewOnly}
+      compact
+    />
   );
 }

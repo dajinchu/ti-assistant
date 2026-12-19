@@ -5,7 +5,7 @@ import {
   useRelics,
   useViewOnly,
 } from "../../context/dataHooks";
-import { ClientOnlyHoverMenu } from "../../HoverMenu";
+import { PickerSheet } from "../PickerSheet/PickerSheet";
 import { InfoRow } from "../../InfoRow";
 import { SelectableRow } from "../../SelectableRow";
 import { getPurgedRelic } from "../../util/actionLog";
@@ -50,7 +50,7 @@ export default function PurgeRelic({
   let innerContent;
   if (!purgedRelic) {
     innerContent = (
-      <ClientOnlyHoverMenu
+      <PickerSheet
         label={
           <FormattedMessage
             id="Components.Purge Relic.Title"
@@ -58,46 +58,23 @@ export default function PurgeRelic({
             defaultMessage="Purge Relic"
           />
         }
-        buttonStyle={{ fontSize: rem(14) }}
-        renderProps={(innerCloseFn) => (
-          <div
-            style={{
-              display: "grid",
-              gridAutoFlow: "column",
-              gridTemplateRows: `repeat(${Math.min(11, ownedRelics.length)}, auto)`,
-              padding: rem(8),
-              gap: rem(4),
-              alignItems: "stretch",
-              maxWidth: "88vw",
-              overflowX: "auto",
-            }}
-          >
-            {ownedRelics.map((relic) => {
-              return (
-                <button
-                  key={relic.id}
-                  onClick={() => {
-                    innerCloseFn();
-                    const gainVP = unravel && relic.owner !== factionId;
-                    dataUpdate(Events.PurgeRelicEvent(relic.id, gainVP));
-                  }}
-                  style={{
-                    display: "flex",
-                    justifyContent: "flex-start",
-                    alignItems: "center",
-                    fontSize: rem(16),
-                    gap: rem(8),
-                  }}
-                  disabled={viewOnly}
-                >
-                  <FactionIcon factionId={relic.owner} size={16} />
-                  {relic.name}
-                </button>
-              );
-            })}
-          </div>
-        )}
-      ></ClientOnlyHoverMenu>
+        items={ownedRelics.map((relic) => ({
+          id: relic.id,
+          label: relic.name,
+          searchText: relic.name,
+          icon: <FactionIcon factionId={relic.owner} size={16} />,
+        }))}
+        onSelect={(relicId) => {
+          const relic = relics[relicId];
+          if (!relic) {
+            return;
+          }
+          const gainVP = unravel && relic.owner !== factionId;
+          dataUpdate(Events.PurgeRelicEvent(relic.id, gainVP));
+        }}
+        disabled={viewOnly}
+        compact
+      />
     );
   } else {
     const relic = relics[purgedRelic];

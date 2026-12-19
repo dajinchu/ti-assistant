@@ -354,6 +354,14 @@ unless noted.
 | **Dock** | `Strip.module.scss` `.Dock` | GIVE + Another Action + End Turn, all in End Turn's frame; only End Turn is lit. Before an action is picked GIVE is a slim full-width bar. In flow above the nav, not fixed. |
 | **Confirm** | TV `.Confirm` | The one heavy-beam primary on the TV. |
 
+**Modal or dropdown (every screen).** Choosing from a list opens a
+`PickerSheet`: more than about five options, options with descriptions, or
+anything that might want search. The generic `Selector` and the objective
+pickers always do. A dropdown (`HoverMenu`) is only for a short inline menu of
+about two to four short labels where staying beside the trigger matters (the
+"Start of Agenda Phase" ability menu). An open `HoverMenu` panel is portalled
+to the body, so no ancestor's overflow can clip it.
+
 **Per-player controls in secondary cells (TV):** a card whose secondary has
 a control of its own (Technology's Research Tech) passes it to Secondary rows
 as `extra`; each cell then holds the player's row and their control side by

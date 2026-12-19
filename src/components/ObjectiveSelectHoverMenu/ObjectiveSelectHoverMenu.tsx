@@ -1,16 +1,6 @@
 import { CSSProperties, ReactNode } from "react";
-import { useIntl } from "react-intl";
-import { ClientOnlyHoverMenu } from "../../HoverMenu";
 import { useViewOnly } from "../../context/dataHooks";
-import PickerOrMenu from "../PickerSheet/PickerSheet";
-import ObjectiveCard from "../ObjectiveRow/ObjectiveCard";
-import styles from "./ObjectiveSelectHoverMenu.module.scss";
-
-interface ObjectiveGridCSSProperties extends CSSProperties {
-  "--font-size": string;
-  "--num-items": number;
-  "--per-column": number;
-}
+import { PickerSheet } from "../PickerSheet/PickerSheet";
 
 interface ObjectiveSelectHoverMenuProps {
   action: (objectiveId: ObjectiveId) => void;
@@ -21,7 +11,7 @@ interface ObjectiveSelectHoverMenuProps {
   buttonStyle?: CSSProperties;
 }
 
-// The order objective pickers list their choices in, on desktop and phone.
+// The order objective pickers list their choices in.
 export function sortObjectivesByName(objectives: Objective[]) {
   return [...objectives].sort((a, b) => {
     if (a.name > b.name) {
@@ -31,71 +21,25 @@ export function sortObjectivesByName(objectives: Objective[]) {
   });
 }
 
+// Objectives have descriptions, so the choice opens the picker sheet on every
+// screen.
 export default function ObjectiveSelectHoverMenu({
   action,
-  fontSize = "1rem",
   label,
   objectives,
-  perColumn = 5,
-  buttonStyle = {},
 }: ObjectiveSelectHoverMenuProps) {
   const viewOnly = useViewOnly();
 
-  const objectiveGridCSSProperties: ObjectiveGridCSSProperties = {
-    "--font-size": fontSize,
-    "--num-items": objectives.length,
-    "--per-column": perColumn,
-  };
-
-  const sortedObjectives = sortObjectivesByName(objectives);
-
   return (
-    <PickerOrMenu
+    <PickerSheet
       label={label}
-      items={sortedObjectives.map((objective) => ({
+      items={sortObjectivesByName(objectives).map((objective) => ({
         id: objective.id,
         label: objective.name,
         secondary: objective.description,
       }))}
       onSelect={action}
       disabled={viewOnly}
-      fallback={
-        <ClientOnlyHoverMenu
-          label={label}
-          renderProps={(closeFn) => (
-            <div
-              className={styles.Container}
-              style={objectiveGridCSSProperties}
-            >
-              <div
-                className={styles.ObjectiveGrid}
-                style={objectiveGridCSSProperties}
-              >
-                {sortedObjectives.map((objective) => {
-                  return (
-                    <button
-                      key={objective.id}
-                      className={`${styles.ObjectiveButton}`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        action(objective.id);
-                      }}
-                      disabled={viewOnly}
-                      style={{ padding: "0.25rem", fontSize }}
-                    >
-                      <ObjectiveCard
-                        objectiveId={objective.id}
-                        hideZoomButton
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-          buttonStyle={buttonStyle}
-        ></ClientOnlyHoverMenu>
-      }
     />
   );
 }

@@ -9,6 +9,8 @@ import {
   useRef,
   useState,
 } from "react";
+// @ts-ignore -- @types/react-dom is not installed.
+import { createPortal } from "react-dom";
 import styles from "./HoverMenu.module.scss";
 
 // TODO: Clean up this component.
@@ -86,80 +88,79 @@ export function HoverMenu({
 }: PropsWithChildren<HoverMenuProps>) {
   const edged = borderColor !== "var(--interactive-bg)";
   const menu = useRef<HTMLDivElement>(null);
+  const anchor = useRef<HTMLDivElement>(null);
   const innerMenu = useRef<HTMLDivElement>(null);
   const [direction, setDirection] = useState("down");
   const [side, setSide] = useState("right");
   const [closing, setClosing] = useState(false);
+  // Open while hovered, or while focus is inside (a tap, or a click that has
+  // not been dismissed yet).
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const open = hovered || focused;
 
-  const rect = menu.current?.getBoundingClientRect();
-  const innerHeight = innerMenu.current?.clientHeight;
-  const innerWidth = innerMenu.current?.clientWidth;
-
-  useLayoutEffect(() => {
-    // For some reason, need to grab the current here rather than using the
-    // "cached version" above.
-    const menuCurrent = menu.current as HTMLDivElement;
-    const innerCurrent = innerMenu.current as HTMLDivElement;
-    const rect = menuCurrent.getBoundingClientRect();
-    if (
-      rect.top + innerCurrent.clientHeight > window.innerHeight - 4 &&
-      rect.bottom - innerCurrent.clientHeight > 0
-    ) {
-      setDirection("up");
-    } else {
-      setDirection("down");
-    }
-    if (
-      rect.left + innerCurrent.clientWidth > window.innerWidth - 4 &&
-      rect.right - innerCurrent.clientWidth > 0
-    ) {
-      setSide("left");
-    } else {
-      setSide("right");
-    }
-  }, [rect, innerHeight, innerWidth]);
-
-  useEffect(() => {
-    function determineDirection() {
-      // For some reason, need to grab the current here rather than using the
-      // "cached version" above.
-      const menuCurrent = menu.current as HTMLDivElement;
-      const innerCurrent = innerMenu.current as HTMLDivElement;
-      const rect = menuCurrent.getBoundingClientRect();
-      if (
-        rect.top + innerCurrent.clientHeight > window.innerHeight - 4 &&
-        rect.bottom - innerCurrent.clientHeight > 0
-      ) {
-        setDirection("up");
-      } else {
-        setDirection("down");
-      }
-      if (
-        rect.left + innerCurrent.clientWidth > window.innerWidth - 4 &&
-        rect.right - innerCurrent.clientWidth > 0
-      ) {
-        setSide("left");
-      } else {
-        setSide("right");
-      }
-    }
-    window.addEventListener("resize", determineDirection);
-
-    return () => {
-      window.removeEventListener("resize", determineDirection);
-    };
-  }, []);
-
-  function closeFn() {
-    if (!menu.current) {
+  // The open panel is portalled to the body so no ancestor's overflow can
+  // clip it. `anchor` is a fixed box laid exactly over the trigger; the panel
+  // is placed inside it the way it used to sit inside the trigger.
+  function place() {
+    const menuCurrent = menu.current;
+    const anchorCurrent = anchor.current;
+    const innerCurrent = innerMenu.current;
+    if (!menuCurrent || !anchorCurrent || !innerCurrent) {
       return;
     }
-    menu.current.classList.remove("hover");
-    // :focus-within also holds the menu open, so let go of focus inside it.
-    const focused = document.activeElement;
-    if (focused instanceof HTMLElement && menu.current.contains(focused)) {
-      focused.blur();
+    const rect = menuCurrent.getBoundingClientRect();
+    anchorCurrent.style.left = `${rect.left}px`;
+    anchorCurrent.style.top = `${rect.top}px`;
+    anchorCurrent.style.width = `${rect.width}px`;
+    anchorCurrent.style.height = `${rect.height}px`;
+    setDirection(
+      rect.top + innerCurrent.clientHeight > window.innerHeight - 4 &&
+        rect.bottom - innerCurrent.clientHeight > 0
+        ? "up"
+        : "down",
+    );
+    setSide(
+      rect.left + innerCurrent.clientWidth > window.innerWidth - 4 &&
+        rect.right - innerCurrent.clientWidth > 0
+        ? "left"
+        : "right",
+    );
+  }
+
+  useLayoutEffect(() => {
+    if (open) {
+      place();
     }
+  });
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+    };
+  }, [open]);
+
+  function inside(node: Node | null) {
+    return (
+      !!node &&
+      (!!menu.current?.contains(node) || !!anchor.current?.contains(node))
+    );
+  }
+
+  function closeFn() {
+    // :focus-within also holds the menu open, so let go of focus inside it.
+    const focusedElement = document.activeElement;
+    if (focusedElement instanceof HTMLElement && inside(focusedElement)) {
+      focusedElement.blur();
+    }
+    setHovered(false);
+    setFocused(false);
     setClosing(true);
     setTimeout(() => setClosing(false), 200);
   }
@@ -167,21 +168,13 @@ export function HoverMenu({
   // Touch screens never send mouseleave, so a tap outside the menu (or Escape)
   // closes it without having to pick something.
   useEffect(() => {
-    function isOpen() {
-      const current = menu.current;
-      return (
-        !!current &&
-        (current.classList.contains("hover") ||
-          current.contains(document.activeElement))
-      );
-    }
     function onPointerDown(event: PointerEvent) {
-      if (isOpen() && !menu.current?.contains(event.target as Node)) {
+      if (open && !inside(event.target as Node)) {
         closeFn();
       }
     }
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape" && isOpen()) {
+      if (event.key === "Escape" && open) {
         // Tells a modal underneath that this Escape was used up.
         event.preventDefault();
         closeFn();
@@ -235,38 +228,27 @@ export function HoverMenu({
     (direction === "up" ? " up" : "") +
     (side === "left" ? " left" : "");
 
-  return (
+  const panel = (
     <div
-      className="hoverParent largeFont "
-      onMouseEnter={() => {
-        if (!menu.current || closing) {
-          return;
-        }
-        menu.current.classList.add("hover");
+      className="hoverParent hover largeFont"
+      ref={anchor}
+      style={{
+        ...buttonDefaultStyle,
+        ...buttonStyle,
+        position: "fixed",
+        zIndex: 1005,
+        left: -9999,
+        top: 0,
+        width: 0,
+        height: 0,
+        pointerEvents: "none",
       }}
-      onMouseLeave={() => {
-        if (!menu.current) {
-          return;
-        }
-        menu.current.classList.remove("hover");
-      }}
-      onClick={() => {
-        if (!menu.current || closing) {
-          return;
-        }
-        menu.current.classList.add("hover");
-      }}
-      ref={menu}
-      style={{ ...buttonDefaultStyle, ...buttonStyle }}
     >
       <div
-        className={`${styles.hoverLabel} ${edged ? styles.edged : ""}`}
-          data-part="hover-label"
-        style={{ "--edge-color": borderColor } as CSSProperties}
+        className={classNames}
+        style={{ ...hoverMenuStyle, pointerEvents: "auto" }}
+        ref={innerMenu}
       >
-        {label}
-      </div>
-      <div className={classNames} style={hoverMenuStyle} ref={innerMenu}>
         {direction === "down" ? (
           <div
             className={`${styles.innerHoverLabel} ${edged ? styles.edged : ""}`}
@@ -297,6 +279,44 @@ export function HoverMenu({
           </div>
         ) : null}
       </div>
+    </div>
+  );
+
+  return (
+    <div
+      className={"hoverParent largeFont" + (open ? " hover" : "")}
+      onMouseEnter={() => {
+        if (!closing) {
+          setHovered(true);
+        }
+      }}
+      onMouseLeave={() => setHovered(false)}
+      onClick={() => {
+        if (!closing) {
+          setHovered(true);
+        }
+      }}
+      onFocus={() => {
+        if (!closing) {
+          setFocused(true);
+        }
+      }}
+      onBlur={(event) => {
+        if (!inside(event.relatedTarget as Node | null)) {
+          setFocused(false);
+        }
+      }}
+      ref={menu}
+      style={{ ...buttonDefaultStyle, ...buttonStyle }}
+    >
+      <div
+        className={`${styles.hoverLabel} ${edged ? styles.edged : ""}`}
+        data-part="hover-label"
+        style={{ "--edge-color": borderColor } as CSSProperties}
+      >
+        {label}
+      </div>
+      {open ? createPortal(panel, document.body) : null}
     </div>
   );
 }
