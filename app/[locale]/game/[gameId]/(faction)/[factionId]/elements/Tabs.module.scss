@@ -670,31 +670,15 @@ button.HeadResearch,
   padding-left: 0.25rem;
 }
 
-// A hero that is unlocked and unspent: the row is lit gold (star, name, tag),
-// so it doesn't read like the agent's READY tag.
-.InfoItem.heroLit {
-  border: var(--beam) solid var(--neon-gold);
-  box-shadow:
-    0 0 4.8px color-mix(in srgb, var(--neon-gold) 50%, transparent),
-    inset 0 0 4.8px color-mix(in srgb, var(--neon-gold) 25%, transparent);
-  color: var(--neon-gold);
-  .DetailMain {
-    color: var(--neon-gold);
-    text-shadow: var(--glow-1);
-  }
-  .Tag {
-    color: var(--neon-gold);
-    border-color: var(--neon-gold);
-    text-shadow: var(--glow-1);
-  }
-}
-
 .HeroSeal {
   flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  color: var(--neon-gold);
-  stroke-width: var(--beam);
+  width: 1.1rem;
+  height: 1.05rem;
   overflow: visible;
   filter: url(#phosphor);
+  path {
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: var(--beam);
+  }
 }

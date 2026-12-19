@@ -389,14 +389,14 @@ function InfoItem({
   tag?: React.ReactNode;
   dim?: boolean;
   edge?: string;
-  // A hero that is unlocked and unspent: lit gold.
+  // A hero that is unlocked and unspent: the stripe glyph before the name.
   hero?: boolean;
   stats?: React.ReactNode;
   body?: React.ReactNode;
 }) {
   return (
     <div
-      className={`${styles.InfoItem} ${dim ? styles.dimmed : ""} ${edge ? styles.tinted : ""} ${hero ? styles.heroLit : ""}`}
+      className={`${styles.InfoItem} ${dim ? styles.dimmed : ""} ${edge ? styles.tinted : ""}`}
       style={edge ? ({ "--edge": edge } as CSSProperties) : undefined}
     >
       <div className={styles.InfoTop}>
@@ -819,21 +819,18 @@ function PlayerDetail({
   );
 }
 
-// The gold star on a lit hero row; the same star as the mark, without its
-// moment (the row is only on the Factions tab, never where the score happens).
+// The three hero stripes before the name of a readied hero; the same glyph as
+// the mark, without its moment.
 function HeroSeal() {
   return (
-    <svg
-      className={styles.HeroSeal}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      aria-hidden
-    >
-      <path
-        d="M12 2 L14.6 9.4 L22 12 L14.6 14.6 L12 22 L9.4 14.6 L2 12 L9.4 9.4 Z"
-        vectorEffect="non-scaling-stroke"
-      />
+    <svg className={styles.HeroSeal} viewBox="0 0 26 24" aria-hidden>
+      {[1, 9.5, 18].map((x) => (
+        <path
+          key={x}
+          d={`M${x + 5} 2 L${x + 7.2} 2 L${x + 2.2} 22 L${x} 22 Z`}
+          vectorEffect="non-scaling-stroke"
+        />
+      ))}
     </svg>
   );
 }
