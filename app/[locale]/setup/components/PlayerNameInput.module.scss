@@ -1,4 +1,5 @@
-.PlayerNameInput {
+input.PlayerNameInput,
+input.PlayerNameInput:focus {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -8,8 +9,20 @@
   font-family: var(--primary-font);
   font-variant: normal;
   letter-spacing: 0;
-  background-color: var(--panel-3);
-  border-color: var(--panel-4);
+  // A line to write on, not a filled box.
+  background-color: transparent;
+  border: 0;
+  border-bottom: var(--beam) solid
+    color-mix(in srgb, var(--hue-act) 35%, transparent);
+  color: var(--c, var(--neon-ink));
+  font-weight: 700;
+}
+
+input.PlayerNameInput:focus {
+  border: 0;
+  border-bottom: var(--beam) solid var(--neon-cyan);
+  box-shadow: none;
+  outline: none;
 }
 
 .PlayerNameInput::placeholder {

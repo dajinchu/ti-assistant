@@ -1003,7 +1003,7 @@ function FactionSelect({
 
   return (
     <div
-      className={`${styles.Player} ${mobile ? "" : styles.card}`}
+      className={`${styles.Player} ${mobile ? "" : styles.card} ${faction.color ? styles.colored : ""}`}
       style={
         {
           "--c": faction.color ? factionColor : undefined,

@@ -117,43 +117,61 @@ input.MapString {
 }
 
 .Player {
-  --c: var(--panel-4);
+  --c: var(--neon-ink);
 
   position: relative;
   display: grid;
-  grid-template-columns: 1.375rem minmax(0, 0.8fr) minmax(0, 1.5fr) 1.875rem;
-  grid-template-areas: "seat name faction swatch";
-  gap: 0.375rem;
+  // Two lines everywhere: name over faction, so a faction's name fits.
+  grid-template-columns: 1.75rem minmax(0, 1fr) 1.875rem;
+  grid-template-areas:
+    "seat name swatch"
+    "seat faction faction";
+  gap: 0.125rem 0.375rem;
   align-items: center;
   width: 100%;
-  padding: 0.3125rem 0.375rem 0.3125rem 0.25rem;
-  background-color: var(--panel-1);
-  border: 1px solid var(--hidden-border);
+  padding: 0.5rem 0;
+  background-color: transparent;
+  border: 0;
   border-radius: 0;
 }
 
-.Seat {
+// Phone: seats are rows on hairlines inside the Players window.
+.Player + .Player {
+  border-top: var(--beam-hair) solid var(--neon-line);
+}
+
+// The seat number is the row's numeral, as on the initiative list. It is
+// also the "make speaker" key: the speaker's numeral lights gold.
+button.Seat,
+button.Seat:not(:disabled):hover {
   grid-area: seat;
   justify-self: stretch;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 1.75rem;
+  height: 2rem;
+  min-height: 0;
   padding: 0;
-  font-family: var(--main-font);
+  font-family: var(--numeral-font);
   font-weight: 700;
-  font-size: 0.9375rem;
+  font-size: 1.25rem;
   color: var(--muted-text);
-  background-color: var(--panel-2);
+  background-color: transparent;
+  border: 0;
   box-shadow: none;
 }
 
-button.Seat:not(:disabled):active {
-  box-shadow: none;
+@media (hover: hover) {
+  button.Seat:not(:disabled):hover {
+    color: var(--neon-gold);
+  }
 }
 
-.Seat.speaker {
-  @include neon.selected(var(--neon-gold));
+button.Seat.speaker,
+button.Seat.speaker:not(:disabled):hover {
+  color: var(--neon-gold);
+  border: 0;
+  @include neon.glow(2, var(--neon-gold));
 }
 
 .SpeakerTag {
@@ -182,12 +200,19 @@ button.Seat:not(:disabled):active {
   min-width: 0;
 }
 
-button.FactionButton {
+// The faction is the line under the name: no box, a lit underline like the
+// name field above it.
+button.FactionButton,
+button.FactionButton:not(:disabled):hover {
   min-height: 2.125rem;
   padding: 0 0.5rem;
   font-size: 0.875rem;
-  box-shadow: 0 0.125rem 0 var(--ledge-color);
   color: var(--dimmed-text);
+  background-color: transparent;
+  border: 0;
+  border-bottom: var(--beam) solid
+    color-mix(in srgb, var(--hue-act) 35%, transparent);
+  box-shadow: none;
 
   > span:first-child {
     flex: 1 1 auto;
@@ -196,12 +221,35 @@ button.FactionButton {
   }
 }
 
-.Player[style*="--c: var"] button.FactionButton {
+// Desktop: the hover menu's label is the same underlined line.
+.Faction :global([data-part="hover-label"]) {
+  display: flex;
+  align-items: center;
+  min-height: 2.125rem;
+  padding: 0 0.5rem;
+  font-size: 0.875rem;
+  color: var(--dimmed-text);
+  border: 0;
+  border-bottom: var(--beam) solid
+    color-mix(in srgb, var(--hue-act) 35%, transparent);
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .Faction :global([data-part="hover-label"]):hover {
+    border-bottom-color: var(--neon-cyan);
+  }
+}
+
+// A picked faction reads in the player's colour: emblem and name.
+.Player.colored button.FactionButton,
+.Player.colored .FactionLabel {
   color: var(--c);
 }
 
 .FactionLabel {
   font-size: 0.875rem;
+  font-weight: 700;
   display: flex;
   align-items: center;
   gap: 0.375rem;
@@ -244,18 +292,22 @@ button.Remove {
   }
 }
 
+// The colour swatch is a ring: dashed while unset, then a ring in the
+// player's colour around a small lit dot.
 .Dot {
   display: block;
+  box-sizing: border-box;
   width: 1.125rem;
   height: 1.125rem;
   margin: 0.125rem auto;
   border-radius: 50%;
-  border: 2px dashed var(--panel-4);
+  border: var(--beam) dashed var(--muted-text);
 }
 
 .Dot.set {
-  border: 2px solid color-mix(in srgb, var(--neon-ink) 25%, transparent);
-  background-color: var(--c);
+  border: var(--beam) solid var(--c);
+  background: radial-gradient(circle, var(--c) 0 32%, transparent 36%);
+  filter: url(#phosphor);
 }
 
 .Partner {
@@ -557,12 +609,10 @@ button.StartButton {
 
   // Seat card: name on top, faction and colour below.
   .card {
+    @include neon.frame(color-mix(in srgb, var(--hue-frame) 70%, transparent));
     width: 100%;
     max-width: 22rem;
-    grid-template-columns: 1.375rem minmax(0, 1fr) 1.875rem;
-    grid-template-areas:
-      "seat name swatch"
-      "seat faction faction";
+    padding: 0.625rem 0.75rem 0.625rem 0.375rem;
     row-gap: 0.3125rem;
   }
 
