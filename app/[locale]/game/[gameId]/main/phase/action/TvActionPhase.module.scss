@@ -7,7 +7,7 @@
   grid-template-columns: minmax(0, 54fr) minmax(0, 80fr) minmax(0, 40fr);
   gap: 1.33rem;
   width: 100%;
-  min-height: calc(100dvh - 9.8rem);
+  min-height: calc(100dvh - var(--tv-band-h) - 2.4rem);
   padding-top: var(--tv-phase-top);
 }
 
@@ -327,18 +327,14 @@
   display: none;
 }
 
-// Skip Turn is live but not the call to action while nothing is picked: its
-// window and type drop to the base line, so the lit keys lead.
-.Confirm:has(.Skip) {
-  // Off, but still a line you can see across a room (and on a projector).
+// Nothing picked: End Turn is off, frame and type at the base line.
+.Confirm.Idle {
   --wc: color-mix(in srgb, var(--hue-frame) 75%, transparent);
+  --frame-beam: var(--beam);
 }
 
-.EndTurn.EndTurn.Skip {
-  // neon-ok: outranks the shared hover/base rule
+.Confirm.Idle .EndTurn.EndTurn:disabled { // neon-ok: outranks the shared button colour
   color: var(--dimmed-text);
-  text-shadow: none;
-  font-size: 1.5rem;
 }
 
 .Modes > :not(:has(input:checked)) > * {
@@ -358,16 +354,6 @@
       0 0 0.75rem color-mix(in srgb, var(--neon-cyan) 65%, transparent),
       inset 0 0 0.5rem color-mix(in srgb, var(--neon-cyan) 35%, transparent);
   }
-
-  // Skip Turn rests at the base line; the pointer lights it like any control.
-  .Confirm:has(.Skip:hover) {
-    --wc: var(--neon-cyan);
-  }
-
-  .EndTurn.EndTurn.Skip:hover {
-    // neon-ok: outranks the resting Skip rule above
-    color: var(--neon-ink);
-  }
 }
 
 .Content {
@@ -379,17 +365,13 @@
 }
 
 .GiveTile {
-  grid-column: auto;
-  order: 0;
-  min-height: 7.4rem;
+  flex: none;
+  align-self: stretch;
+  width: 5rem;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 0.6rem 0.5rem;
-}
-
-.GiveTile {
-  order: 1;
+  padding: 0.25rem;
 }
 
 // The tile icon above the section's button.
@@ -398,9 +380,9 @@
   content: "";
   display: block;
   align-self: center;
-  width: 2.6rem;
-  height: 2.6rem;
-  margin-bottom: 0.4rem;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-bottom: 0.2rem;
   // A coloured SVG background (not a mask) so the glow isn't clipped.
   background: var(--icon) center / contain no-repeat;
   filter: url(#phosphor);
@@ -426,9 +408,9 @@
   pointer-events: none;
   font-family: var(--main-font);
   font-weight: 700;
-  font-size: 0.83rem;
+  font-size: 0.6875rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.12em;
 }
 
 .GiveTile > :global(.hoverParent) {
@@ -458,7 +440,8 @@
 .Confirm {
   --wc: var(--hue-act);
   --frame-beam: var(--beam-heavy);
-  flex: none;
+  flex: 1 1 0;
+  min-width: 0;
   min-height: 6.25rem;
   justify-content: center;
 }
@@ -473,9 +456,9 @@
   box-shadow: none;
   font-family: var(--main-font);
   font-weight: 700;
-  font-size: 2.4rem;
+  font-size: 2rem;
   -webkit-text-stroke: 1px currentColor;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
   text-align: center;
   justify-content: center;
   padding: 0;
@@ -490,66 +473,127 @@
   @include neon.hover-hatch;
 }
 
-.EndTurn.Skip {
-  // A live control, one step below End Turn: plain ink, base glow, smaller.
-  font-size: 2rem;
-  color: var(--neon-ink);
-  -webkit-text-stroke: 0;
-}
-
 .EndTurn:disabled {
   color: var(--dimmed-text);
   text-shadow: none;
 }
 
-// ===== Take another action / advance =====
-.BottomRow {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+// ===== Row 1: Give, Take another action, Confirm =====
+// Matches the phone dock: End Turn is the big lit commit; Give and Take
+// Another Action are narrow, unlit companions in the same notched frames.
+.ConfirmRow {
+  display: flex;
+  align-items: stretch;
   gap: 0.85rem;
-  min-height: 3.75rem;
 }
 
-.Another.Another, // neon-ok: outranks the shared hover/base rule
-.Advance {
+// Give: a narrow key at the row's start (the shared GiveKey, or the Mahact
+// tile); empty when there is nothing to give, so the others fill the row.
+.GiveSlot {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+}
+
+.GiveSlot:empty {
+  display: none;
+}
+
+.GiveSlot.GiveSlot.GiveSlot > :global([data-part="give"]) { // neon-ok: outranks the shared hover rule
+  height: auto;
+}
+
+.Another.Another { // neon-ok: outranks the shared hover/base rule
+  flex: none;
+  width: 8.5rem;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0.25rem 0.6rem;
   border: 0;
   background: transparent;
   box-shadow: none;
   font-family: var(--main-font);
   font-weight: 700;
-  font-size: 1rem;
-  letter-spacing: 0.06em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-
-// Read from across the room: a heavy beam and full-size type.
-.Another {
-  --wc: var(--hue-act);
-  --frame-beam: var(--beam-heavy);
-}
-
-.Another > .Label {
-  position: relative;
-  z-index: 1;
-}
-
-// Nothing picked yet: Take Another Action is off, frame and type at the base line.
-// Off until an action is picked: the structure hue, not the faint divider
-// line, so it stays visible on a washed-out projector.
-.Another.Another:disabled { // neon-ok: outranks the shared button colour
+  text-align: center;
+  // Unlit, like Give; hover lights it.
   --wc: color-mix(in srgb, var(--hue-frame) 75%, transparent);
   --frame-beam: var(--beam);
   color: var(--muted-text);
   text-shadow: none;
 }
 
+.Another > .Label {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+// Nothing picked yet: off, the type a step dimmer.
+.Another.Another:disabled { // neon-ok: outranks the shared button colour
+  color: var(--dimmed-text);
+}
+
+// ===== Row 2: TV-only overrides (not game actions; for fixing things) =====
+.OverrideRow {
+  display: flex;
+  align-items: stretch;
+  gap: 0.85rem;
+  min-height: 2.6rem;
+}
+
+.SkipKey.SkipKey { // neon-ok: outranks the shared button rule
+  flex: none;
+  width: 8.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--neon-line);
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted-text);
+  text-shadow: none;
+  font-family: var(--main-font);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) {
+  .SkipKey.SkipKey:not(:disabled):hover { // neon-ok: outranks the shared hover rule
+    color: var(--neon-ink);
+    border-color: var(--hue-frame);
+  }
+}
+
+// Advance to Status: the one guarded override; the lock stays, the red is
+// quiet and the outline plain.
 .Advance {
-  --wc: var(--hue-frame);
-  color: #ff5a6a;
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--neon-line);
+  --wc: var(--neon-line);
+  --frame-beam: var(--beam);
+  color: color-mix(in srgb, #ff5a6a 70%, var(--muted-text));
+  font-family: var(--main-font);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.Advance > :global(.nf) {
+  display: none;
 }
 
 .Advance > :not(:global(.nf)) {
@@ -562,10 +606,10 @@
   border: 0 !important; // neon-ok: beats an inline style
   background-color: transparent !important; // neon-ok: beats an inline style
   box-shadow: none !important; // neon-ok: beats an inline style
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: #ff5a6a;
+  color: inherit;
   white-space: normal;
 }
 
@@ -724,26 +768,6 @@
   opacity: 0;
 }
 
-// Strategic / component turns: Give as a short full-width strip under the
-// action content (trades can happen on any turn).
-.GiveTile.GiveStrip {
-  min-height: 3.4rem;
-  margin-top: 0.5rem;
-  padding: 0.5rem 1rem;
-  flex: none;
-}
-
-.GiveStrip .GiveFace {
-  flex-direction: row;
-  gap: 0.75rem;
-}
-
-.GiveStrip .GiveIcon {
-  width: 1.6rem;
-  height: 1.6rem;
-  margin-bottom: 0;
-}
-
 // Component mode: the picker list is long. Scroll it inside the Actions
 // window (sized so the page stays one screen) instead of the page.
 // The list grows from zero to fill whatever the window has left, so it never
@@ -867,7 +891,7 @@
 // tiles shrink) and scrolls inside the window only as a last resort.
 .Tv.Tv {
   // neon-ok: outranks the shared hover/base rule
-  height: calc(100dvh - 9.8rem);
+  height: calc(100dvh - var(--tv-band-h) - 2.4rem);
   min-height: 0;
   grid-template-rows: minmax(0, 1fr);
 }
@@ -895,16 +919,6 @@
   flex: none;
 }
 
-// Give: the shared strip (Give.module.scss) as is, under the content.
-.GiveNotesLine {
-  flex: none;
-  width: 100%;
-}
-
-.GiveNotesLine:empty {
-  display: none;
-}
-
 // Windows with a tab need the tab's height between them, or the tab sits on
 // the frame above.
 .Centre.Centre {
@@ -927,10 +941,6 @@
   @include neon.frame-hover("button");
 }
 
-.Advance {
-  @include neon.frame-hover("button");
-}
-
 @media (hover: hover) {
   .Another.Another:not(:disabled):hover > :global(.nf) { // neon-ok: outranks the shared hover/base rule
     filter: url(#phosphor) brightness(1.6);
@@ -946,6 +956,7 @@
 
   .Another.Another:not(:disabled):hover { // neon-ok: outranks the shared hover/base rule
     box-shadow: none;
+    color: var(--neon-ink);
     text-shadow: var(--glow-2);
   }
 }

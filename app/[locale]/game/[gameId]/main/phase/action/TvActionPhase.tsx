@@ -321,51 +321,13 @@ function ActionsColumn({ activeFactionId }: { activeFactionId: FactionId }) {
             <AdditionalActions factionId={activeFactionId} />
           )}
         </div>
-        <TvGive factionId={activeFactionId} />
         <Card label="End of Turn" style={{ width: "100%" }}>
           <ExpeditionSelector factionId={activeFactionId} />
         </Card>
       </div>
 
-      <div className={`${styles.Window} ${styles.Confirm}`}>
-        <span className="nf" aria-hidden>
-          <i />
-        </span>
-        <div className={`nfTab ${styles.Tab}`}>
-          <FormattedMessage
-            id="neonConfirm"
-            description="Tab title of the window holding the End Turn button."
-            defaultMessage="Confirm"
-          />
-        </div>
-        {selectedAction ? (
-          <button
-            className={styles.EndTurn}
-            onClick={() => dataUpdate(Events.EndTurnEvent({}))}
-            disabled={viewOnly || waitingForSpeaker}
-          >
-            <FormattedMessage
-              id="NxpzKH"
-              description="Text on a button that will end the player's turn."
-              defaultMessage="End Turn"
-            />
-          </button>
-        ) : (
-          <button
-            className={`${styles.EndTurn} ${styles.Skip}`}
-            onClick={() => dataUpdate(Events.EndTurnEvent({ skipTurn: true }))}
-            disabled={viewOnly}
-          >
-            <FormattedMessage
-              id="EfG8OO"
-              description="Text on a button that will skip a player's turn."
-              defaultMessage="Skip Turn"
-            />
-          </button>
-        )}
-      </div>
-
-      <div className={styles.BottomRow}>
+      <div className={styles.ConfirmRow}>
+        <TvGive factionId={activeFactionId} />
         <button
           className={styles.Another}
           onClick={() => dataUpdate(Events.EndTurnEvent({ samePlayer: true }))}
@@ -381,6 +343,47 @@ function ActionsColumn({ activeFactionId }: { activeFactionId: FactionId }) {
               defaultMessage="Take Another Action"
             />
           </span>
+        </button>
+        <div
+          className={`${styles.Window} ${styles.Confirm} ${
+            selectedAction ? "" : styles.Idle
+          }`}
+        >
+          <span className="nf" aria-hidden>
+            <i />
+          </span>
+          <div className={`nfTab ${styles.Tab}`}>
+            <FormattedMessage
+              id="neonConfirm"
+              description="Tab title of the window holding the End Turn button."
+              defaultMessage="Confirm"
+            />
+          </div>
+          <button
+            className={styles.EndTurn}
+            onClick={() => dataUpdate(Events.EndTurnEvent({}))}
+            disabled={viewOnly || !selectedAction || waitingForSpeaker}
+          >
+            <FormattedMessage
+              id="NxpzKH"
+              description="Text on a button that will end the player's turn."
+              defaultMessage="End Turn"
+            />
+          </button>
+        </div>
+      </div>
+
+      <div className={styles.OverrideRow}>
+        <button
+          className={styles.SkipKey}
+          onClick={() => dataUpdate(Events.EndTurnEvent({ skipTurn: true }))}
+          disabled={viewOnly}
+        >
+          <FormattedMessage
+            id="EfG8OO"
+            description="Text on a button that will skip a player's turn."
+            defaultMessage="Skip Turn"
+          />
         </button>
         <div className={styles.Advance}>
           <span className="nf" aria-hidden>
@@ -571,7 +574,7 @@ function TimeBar({
 function TvGive({ factionId }: { factionId: FactionId }) {
   if (factionId === "Mahact Gene-Sorcerers") {
     return (
-      <div className={`${styles.GiveTile} ${styles.GiveStrip}`}>
+      <div className={`${styles.GiveTile}`}>
         <span className={styles.GiveFace} aria-hidden>
           <span className={styles.GiveIcon} />
           <FormattedMessage
@@ -585,7 +588,7 @@ function TvGive({ factionId }: { factionId: FactionId }) {
     );
   }
   return (
-    <div className={styles.GiveNotesLine}>
+    <div className={styles.GiveSlot}>
       <GiveNotes factionId={factionId} />
     </div>
   );
