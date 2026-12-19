@@ -3,8 +3,9 @@ import { ModalContext } from "../../context/contexts";
 import { useActiveCombat, useCombats } from "../../context/dataHooks";
 import CombatHelper from "./CombatHelper";
 
-// Combats the helper was already opened for on this device. Cleared once no
-// combat is active, so the key only has to be stable while a combat runs.
+// Combats the window was already opened for on this device, keyed by how many
+// combats have started. Never cleared: the log can flicker through "no
+// combat" while it loads, which would open the window a second time.
 const openedCombats = new Set<string>();
 let startedOnThisDevice = false;
 
@@ -21,7 +22,6 @@ export function useCombatHelperAutoOpen(factionId?: FactionId) {
 
   useEffect(() => {
     if (!activeCombat) {
-      openedCombats.clear();
       return;
     }
     const key = `${combats.length}-${activeCombat.type}-${activeCombat.attacker}-${activeCombat.defender}`;
