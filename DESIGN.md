@@ -268,9 +268,9 @@ area densely. They're rare on purpose.
   must fit **one screen without scrolling**. Check every TV change at 1920×1080.
 - **Phone** is a single column that also fits one screen on the turn tab
   (checked at 390×664, 740 and 844). Choices open a **PickerSheet**
-  (`PhonePickerProvider` / `usePhonePicker()`), not hover menus. A long,
-  searchable picker is a full **page** (a lit title line with a ‹ back key);
-  short ones stay bottom sheets.
+  (`PhonePickerProvider` / `usePhonePicker()`), not hover menus. On the
+  phone every sheet is a full **page** (a lit title line with a ‹ back key),
+  short or long: one grammar for every picker.
 - **Phone grammar: a menu page with one commit.** Every element is a window,
   a row or text. Steps are rows on hairlines (label, count, `›`); the chosen
   mode gets corner brackets, not a box; nothing is framed inside a window.
@@ -347,11 +347,11 @@ unless noted.
 | **Running combat** | `CombatSection .Active` | Type and clock on top; attacker over defender on the left; Combat Helper (selected) and End Combat stacked on the right. |
 | **Finished combat** | `CombatSection .Finished` | One line: type tab, the two players, duration on the right. |
 | **Extra row** | `__Plain` rows (relics, frontier, Nekro, Muaat, Martyr) | Full width, icon left, outlined buttons; never squeezed. |
-| **Give strip** | `GiveNotes` | One line in every mode: label, then one outlined button per note. |
+| **Give** | `GiveNotes` | TV: one line in every mode, label then one outlined button per note. Phone: a GIVE key in the dock that opens a sheet of recipients per note. |
 | **Strategy card** | `StrategyPanels` | Primary body, then a Done (`neon.primary`). The body folds once done (Politics waits for a new speaker). |
 | **Secondary rows** | `SecondaryRows` | Three cells across, one per player: emblem, name, state. |
 | **Picker sheet** | `PickerSheet` | Slide-up list of outlined rows (`--beam`), hover lights the row, picked row `neon.selected`. |
-| **Dock** | `Strip.module.scss` `.Dock` | Take Another Action + End Turn. In flow above the nav, not fixed. |
+| **Dock** | `Strip.module.scss` `.Dock` | GIVE + Another Action + End Turn, all in End Turn's frame; only End Turn is lit. Before an action is picked GIVE is a slim full-width bar. In flow above the nav, not fixed. |
 | **Confirm** | TV `.Confirm` | The one heavy-beam primary on the TV. |
 
 **Per-player controls in secondary cells (TV):** a card whose secondary has

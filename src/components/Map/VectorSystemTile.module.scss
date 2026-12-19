@@ -247,3 +247,20 @@
     ); // neon-ok: crisp map stroke
   }
 }
+
+// The tile number along the bottom edge: a dim label, like the printed one.
+// Dropped on small tiles, where it would be a smudge.
+.Num {
+  fill: color-mix(in srgb, var(--vt-hue) 55%, var(--muted-text));
+  stroke: none;
+  font-family: var(--numeral-font);
+  font-weight: 700;
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+}
+
+@container (max-width: 72px) {
+  .Num {
+    display: none;
+  }
+}

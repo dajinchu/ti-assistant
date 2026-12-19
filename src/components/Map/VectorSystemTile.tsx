@@ -682,6 +682,21 @@ interface TileStyle extends CSSProperties {
   "--vt-hue"?: string;
 }
 
+// The anomalies a system holds, for the tile and its hover card.
+export function systemAnomalies(
+  systemId: string,
+  system: Optional<BaseSystem>,
+  planetCount: number,
+): (AnomalyKind | "UNKNOWN")[] {
+  const mecatol = system?.type === "MECATOL" || systemId === "112";
+  return (
+    ANOMALIES[systemId] ??
+    (system?.type === "RED" && planetCount === 0 && !mecatol
+      ? ["UNKNOWN"]
+      : [])
+  );
+}
+
 export default function VectorSystemTile({
   systemId,
   system,
@@ -700,11 +715,7 @@ export default function VectorSystemTile({
     SYSTEM_FACTIONS[systemId] ??
     planets.find((planet) => planet.faction)?.faction;
   const homeLike = system?.type === "HOME" || !!factionId;
-  const anomalies: (AnomalyKind | "UNKNOWN")[] =
-    ANOMALIES[systemId] ??
-    (system?.type === "RED" && planets.length === 0 && !mecatol
-      ? ["UNKNOWN"]
-      : []);
+  const anomalies = systemAnomalies(systemId, system, planets.length);
   const red = system?.type === "RED" && !mecatol && !factionId;
   const hazard = red && anomalies.length > 0;
   const nexus = system?.type === "NEXUS";
@@ -910,6 +921,12 @@ export default function VectorSystemTile({
             r={wormholeR}
           />
         ))}
+        {systemId !== "299" ? (
+          // The printed tile number, small along the bottom edge.
+          <text className={styles.Num} x={CX} y={83} textAnchor="middle">
+            {systemId}
+          </text>
+        ) : null}
       </svg>
     </div>
   );

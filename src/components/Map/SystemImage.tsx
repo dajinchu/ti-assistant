@@ -3,6 +3,7 @@ import { Optional } from "../../util/types/types";
 import styles from "./GameMap.module.scss";
 import PlanetOverlay, { OverlayDetails } from "./PlanetOverlay";
 import { useSystem } from "../../context/dataHooks";
+import SystemInfo from "./SystemInfo";
 import SystemTileArt from "./SystemTileArt";
 
 function getRotationClass(key: string) {
@@ -124,7 +125,7 @@ export default function SystemImage({
 
   return (
     <div
-      className={`flexRow ${classNames}`}
+      className={`flexRow systemHover ${classNames}`}
       style={{
         position: "relative",
         width: "100%",
@@ -153,6 +154,7 @@ export default function SystemImage({
         planets={planets}
         systemNumber={systemNumber}
       />
+      {classNames ? null : <SystemInfo systemNumber={systemNumber} />}
     </div>
   );
 }

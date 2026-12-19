@@ -85,3 +85,9 @@
   stroke-width: 1.5px;
   vector-effect: non-scaling-stroke;
 }
+
+// The tile under the pointer rises above its neighbours so its hover card
+// isn't covered by the tiles drawn after it.
+.Cell:hover {
+  z-index: 5;
+}

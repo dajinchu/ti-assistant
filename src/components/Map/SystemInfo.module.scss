@@ -1,0 +1,98 @@
+// The system hover card: a small window above the tile, in the structure hue.
+// Only with a real pointer; touch has no hover to show it.
+.Info {
+  display: none;
+  position: absolute;
+  bottom: 82%;
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  min-width: 10rem;
+  max-width: 16rem;
+  padding: 0.375rem 0.5rem 0.4375rem;
+  flex-direction: column;
+  gap: 0.25rem;
+  background-color: var(--background-color);
+  border: var(--beam) solid var(--hue-frame);
+  box-shadow: 0 0 0.4rem color-mix(in srgb, var(--hue-frame) 45%, transparent);
+  pointer-events: none;
+  font-family: var(--primary-font);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-align: left;
+  color: var(--neon-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :global(.systemHover):hover > .Info {
+    display: flex;
+  }
+}
+
+.Head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-bottom: 0.1875rem;
+  border-bottom: var(--beam-hair) solid var(--neon-line);
+}
+
+.Num {
+  font-family: var(--tab-font);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  color: var(--neon-violet);
+}
+
+.Tags {
+  font-size: 0.6875rem;
+  color: var(--neon-red);
+}
+
+.Wormholes {
+  font-weight: 700;
+  color: var(--neon-ink);
+}
+
+// Nothing under the heading: no rule to separate it from.
+.Head:only-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.Planet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  column-gap: 0.375rem;
+  align-items: baseline;
+}
+
+.Name {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.Res,
+.Inf {
+  font-family: var(--numeral-font);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.Res {
+  color: var(--gold-text);
+}
+
+.Inf {
+  color: #72d4f7;
+}
+
+.Notes {
+  grid-column: 1 / -1;
+  font-size: 0.6875rem;
+  color: var(--muted-text);
+}

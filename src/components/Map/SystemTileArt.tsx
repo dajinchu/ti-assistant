@@ -12,7 +12,7 @@ export function useMapTiles(): MapTiles {
   return settings["map-tiles"] ?? "VECTOR";
 }
 
-function getTilePlanets(
+export function getTilePlanets(
   systemNumber: string,
   systems: Partial<Record<string, BaseSystem>>,
   planets: Partial<Record<PlanetId, BasePlanet>>,

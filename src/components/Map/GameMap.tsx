@@ -309,7 +309,7 @@ export default function GameMap({
           }
           return (
             <div
-              className="flexRow"
+              className={`flexRow ${styles.Cell}`}
               key={index}
               style={{
                 position: "absolute",
