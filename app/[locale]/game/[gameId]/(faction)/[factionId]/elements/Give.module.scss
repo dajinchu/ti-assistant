@@ -69,6 +69,15 @@
   @include neon.frame(color-mix(in srgb, var(--hue-frame) 55%, transparent));
 }
 
+// Hover: the frame draws heavy and the label lights.
+@media (hover: hover) {
+  .GiveKey:not(:disabled):hover {
+    --frame-beam: var(--beam-heavy);
+    color: var(--neon-ink);
+    text-shadow: var(--glow-2);
+  }
+}
+
 .GiveKey > svg {
   width: 1.375rem;
   height: 1.375rem;

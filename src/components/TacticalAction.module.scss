@@ -628,3 +628,26 @@
     font-size: 0.875rem;
   }
 }
+
+// A tile is one big control: hovering its button draws the tile's frame
+// heavy and bright, and the label glows.
+@media (hover: hover) {
+  :global([data-ctx="tiles"])
+    .Rows
+    > .Row:has(button[data-part="trigger"]:not(:disabled):hover) {
+    --frame-beam: var(--beam-heavy);
+  }
+
+  :global([data-ctx="tiles"])
+    .Rows
+    > .Row:has(button[data-part="trigger"]:not(:disabled):hover)::before {
+    filter: url(#phosphor) brightness(1.4);
+  }
+
+  :global([data-ctx="tiles"])
+    .RowBody
+    button[data-part="trigger"]:not(:disabled):hover {
+    box-shadow: none;
+    text-shadow: var(--glow-2);
+  }
+}

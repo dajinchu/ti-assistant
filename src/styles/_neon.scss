@@ -66,6 +66,25 @@
   }
 }
 
+// Hover for a control drawn by a window frame (.nf) rather than its own
+// border: the frame draws heavy and brightens. Include it on the framed element with the
+// selector of its hovered control, e.g. `@include frame-hover("> .Body > button")`.
+// The control's own edge glow is dropped: a rectangle doesn't follow the
+// frame's chamfers.
+@mixin frame-hover($control: "button") {
+  @media (hover: hover) {
+    &:has(#{$control}:not(:disabled):hover) > :global(.nf) {
+      --frame-beam: var(--beam-heavy);
+      filter: url(#phosphor) brightness(1.4);
+    }
+
+    #{$control}:not(:disabled):hover {
+      box-shadow: none;
+      text-shadow: var(--glow-2);
+    }
+  }
+}
+
 // Four corner brackets drawn on the element's own background (no
 // pseudo-element), over the corners of its border. Used to mark the row in
 // focus in a list.

@@ -949,3 +949,33 @@
   padding: 0.4rem;
   margin: -0.4rem;
 }
+
+// Hover on the framed controls lights their frames (the buttons have no edge
+// of their own to light).
+.Confirm {
+  @include neon.frame-hover("button");
+}
+
+.Advance {
+  @include neon.frame-hover("button");
+}
+
+@media (hover: hover) {
+  .Another.Another:not(:disabled):hover > :global(.nf) { // neon-ok: outranks the shared hover/base rule
+    --frame-beam: var(--beam-heavy);
+    filter: url(#phosphor) brightness(1.4);
+  }
+
+  // End Turn already draws heavy: its type flares instead.
+  .Confirm .EndTurn.EndTurn:not(:disabled):hover { // neon-ok: outranks the shared hover/base rule
+    color: color-mix(in srgb, var(--neon-cyan) 55%, var(--neon-ink));
+    text-shadow:
+      0 0 0.6rem color-mix(in srgb, currentColor 90%, transparent),
+      0 0 1.6rem color-mix(in srgb, currentColor 55%, transparent);
+  }
+
+  .Another.Another:not(:disabled):hover { // neon-ok: outranks the shared hover/base rule
+    box-shadow: none;
+    text-shadow: var(--glow-2);
+  }
+}
