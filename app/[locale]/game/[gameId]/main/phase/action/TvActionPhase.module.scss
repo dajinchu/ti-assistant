@@ -384,6 +384,27 @@
     inset 0 0 0.3rem color-mix(in srgb, var(--neon-cyan) 20%, transparent);
 }
 
+// Lit keys still answer the pointer: hover brightens the beam and the type.
+@media (hover: hover) {
+  .Modes > :not(:has(input:checked)) > :not(:disabled):hover {
+    color: var(--neon-cyan);
+    text-shadow: var(--glow-2);
+    box-shadow:
+      0 0 0.75rem color-mix(in srgb, var(--neon-cyan) 65%, transparent),
+      inset 0 0 0.5rem color-mix(in srgb, var(--neon-cyan) 35%, transparent);
+  }
+
+  // Skip Turn rests at the base line; the pointer lights it like any control.
+  .Confirm:has(.Skip:hover) {
+    --wc: var(--neon-cyan);
+  }
+
+  .EndTurn.EndTurn.Skip:hover {
+    // neon-ok: outranks the resting Skip rule above
+    color: var(--neon-ink);
+  }
+}
+
 .Content {
   display: flex;
   flex-direction: column;
