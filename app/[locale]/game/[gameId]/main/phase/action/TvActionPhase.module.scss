@@ -366,12 +366,13 @@
 // Skip Turn is live but not the call to action while nothing is picked: its
 // window and type drop to the base line, so the lit keys lead.
 .Confirm:has(.Skip) {
-  --wc: var(--neon-line);
+  // Off, but still a line you can see across a room (and on a projector).
+  --wc: color-mix(in srgb, var(--hue-frame) 75%, transparent);
 }
 
 .EndTurn.EndTurn.Skip {
   // neon-ok: outranks the shared hover/base rule
-  color: var(--muted-text);
+  color: var(--dimmed-text);
   text-shadow: none;
   font-size: 1.5rem;
 }
@@ -556,12 +557,15 @@
   box-shadow: none;
   font-family: var(--main-font);
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
+// Read from across the room: a heavy beam and full-size type.
 .Another {
   --wc: var(--hue-act);
+  --frame-beam: var(--beam-heavy);
 }
 
 .Another > .Label {
@@ -570,9 +574,12 @@
 }
 
 // Nothing picked yet: Take Another Action is off, frame and type at the base line.
+// Off until an action is picked: the structure hue, not the faint divider
+// line, so it stays visible on a washed-out projector.
 .Another.Another:disabled { // neon-ok: outranks the shared button colour
-  --wc: var(--neon-line);
-  color: var(--disabled-fg);
+  --wc: color-mix(in srgb, var(--hue-frame) 75%, transparent);
+  --frame-beam: var(--beam);
+  color: var(--muted-text);
   text-shadow: none;
 }
 
@@ -962,8 +969,7 @@
 
 @media (hover: hover) {
   .Another.Another:not(:disabled):hover > :global(.nf) { // neon-ok: outranks the shared hover/base rule
-    --frame-beam: var(--beam-heavy);
-    filter: url(#phosphor) brightness(1.4);
+    filter: url(#phosphor) brightness(1.6);
   }
 
   // End Turn already draws heavy: its type flares instead.
