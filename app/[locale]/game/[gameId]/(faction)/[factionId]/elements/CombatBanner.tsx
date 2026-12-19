@@ -18,7 +18,7 @@ function Opponent({ factionId }: { factionId: FactionId }) {
 }
 
 // When the viewer is in the active combat: what kind, against whom, and a
-// button back into the combat helper (it opens by itself once, then can be
+// button back into the combat window (it opens by itself once, then can be
 // closed).
 export default function CombatBanner({ factionId }: { factionId: FactionId }) {
   const combat = useActiveCombat();
@@ -72,9 +72,9 @@ export default function CombatBanner({ factionId }: { factionId: FactionId }) {
         onClick={() => openModal(<CombatHelper />)}
       >
         <FormattedMessage
-          id="ajKJpO"
-          description="Text on a button that opens the combat helper."
-          defaultMessage="Combat Helper"
+          id="aedXPm"
+          description="Text on a button that opens the combat window."
+          defaultMessage="Open Combat"
         />
       </button>
     </NeonWindow>

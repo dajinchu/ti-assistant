@@ -11315,9 +11315,9 @@
     "defaultMessage": "Install",
     "description": "Button that installs the app on the device."
   },
-  "ajKJpO": {
-    "defaultMessage": "Combat Helper",
-    "description": "Text on a button that opens the combat helper."
+  "aedXPm": {
+    "defaultMessage": "Open Combat",
+    "description": "Text on a button that opens the combat window."
   },
   "as4lhc": {
     "defaultMessage": "Purged {count, plural, one {Tech} other {Techs}}",

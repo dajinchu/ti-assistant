@@ -78,50 +78,25 @@ export default function CombatSection({
         style={{ width: "100%", gap: rem(8), alignItems: "flex-start" }}
       >
         {activeCombat ? (
-          <div className={styles.Active} data-results="combat">
+          <button
+            type="button"
+            className={styles.Active}
+            data-results="combat"
+            onClick={() => openModal(<CombatHelper />)}
+          >
             <span className={styles.ActiveType}>
               <CombatTypeName type={activeCombat.type} />
             </span>
             <span className={styles.ActiveTime}>
               <CombatDuration combat={activeCombat} />
             </span>
-            <div className={styles.Versus}>
+            <span className={styles.Versus}>
               <CombatParticipant factionId={activeCombat.attacker} size={22} />
               <span className={styles.Vs}>vs</span>
               <CombatParticipant factionId={activeCombat.defender} size={22} />
-            </div>
-            <div className={styles.ActiveButtons}>
-              <button
-                className={styles.Helper}
-                onClick={() => openModal(<CombatHelper />)}
-              >
-                <FormattedMessage
-                  id="ajKJpO"
-                  description="Text on a button that opens the combat helper."
-                  defaultMessage="Combat Helper"
-                />
-              </button>
-              <button
-                className={styles.End}
-                disabled={viewOnly}
-                onClick={() =>
-                  dataUpdate(
-                    Events.EndCombatEvent(
-                      activeCombat.type,
-                      activeCombat.attacker,
-                      activeCombat.defender,
-                    ),
-                  )
-                }
-              >
-                <FormattedMessage
-                  id="0uJeam"
-                  description="Text on a button that ends the current combat."
-                  defaultMessage="End Combat"
-                />
-              </button>
-            </div>
-          </div>
+            </span>
+            <span className={styles.Chevron} aria-hidden="true" />
+          </button>
         ) : viewOnly ? null : (
           <PickerOrMenu
             label={
