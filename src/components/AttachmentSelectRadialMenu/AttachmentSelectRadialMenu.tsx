@@ -74,7 +74,7 @@ export default function AttachmentSelectRadialMenu({
     setTimeout(() => setClosing(false), 200);
   }
 
-  let borderColor = "var(--interactive-bg)";
+  let borderColor = "var(--neon-cyan)";
   if (
     selectedAttachment &&
     attachmentData[selectedAttachment]?.attribute?.includes("-skip")

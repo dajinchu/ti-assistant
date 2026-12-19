@@ -5847,6 +5847,10 @@
     "defaultMessage": "Begin Combat",
     "description": "Text on a button that opens a list of opponents to start a combat with."
   },
+  "RkwsFT": {
+    "defaultMessage": "Earlier this turn",
+    "description": "Small heading over the combats that already ended this turn."
+  },
   "OOsf97": {
     "defaultMessage": "Copy link",
     "description": "Button that copies the page address to the clipboard."

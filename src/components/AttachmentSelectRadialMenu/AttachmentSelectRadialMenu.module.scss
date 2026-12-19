@@ -1,6 +1,15 @@
 @use "../../styles/neon";
 .hoverParent {
   position: relative;
+  // The empty picker's "x" is drawn in the control's colour, not the dim
+  // selected tone.
+  --selected-bg: var(--neon-cyan);
+}
+
+// The closed picker is a lit control: its ring glows on hover like any other
+// control (the open radial draws its own options).
+.hoverParent:not(.hover):hover > div:last-child {
+  @include neon.hover-hatch;
 }
 
 .hoverParent.hover {

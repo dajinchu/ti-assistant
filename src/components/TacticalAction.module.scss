@@ -412,7 +412,7 @@
 
   :global([data-ctx="tiles"])
     .Rows
-    > .Row:has([data-results="planets"])
+    > .Row:has([data-results="planets"], [data-results="combat-done"])
     .RowBody
     button[data-part="trigger"] {
     min-height: 2.4rem;
@@ -459,9 +459,12 @@
 // (the container query below). Take Control joins them when a combat has
 // taken the first row.
 :global([data-ctx="tiles"]) .Rows > .Tile,
+// A launcher tile (Begin Combat, Take Control) with no half-width partner is
+// full width too: when either launcher has results (a combat running, planets
+// taken) it is full width, so the other would be left alone on its row.
 :global([data-ctx="tiles"])
-  .Rows:has(> .Row:first-child [data-results])
-  > .Row:nth-child(2):not(.Plain) {
+  .Rows:has(> .Row:not(.Plain):not(.Tile) [data-results])
+  > .Row:not(.Plain):not(.Tile) {
   grid-column: 1 / -1;
   min-height: 3.25rem;
 }

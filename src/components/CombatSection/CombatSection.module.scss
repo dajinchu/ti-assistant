@@ -51,46 +51,26 @@ button.OpponentRow {
 }
 
 // ===== Neon: a combat in progress =====
-// One compact block: type and clock on top, attacker and defender down the
-// left, Combat Helper and End Combat beside them on the right.
+// The headline of the tile: the combat's name and clock on top, the matchup
+// and the Combat Helper / End Combat keys under it.
 .Active {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(6.5rem, auto);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.25rem 0.6rem;
+  gap: 0.3rem 0.75rem;
   width: 100%;
   min-width: 0;
   text-align: left;
 }
 
-.Versus,
-.ActiveButtons {
-  display: contents;
-}
-
 .ActiveType {
-  @include neon.tab;
   grid-area: 1 / 1;
-  font-size: 0.62rem;
-  color: var(--hue-frame);
-  text-shadow: 0 0 4.8px color-mix(in srgb, var(--hue-frame) 75%, transparent);
-}
-
-// Attacker over defender, each marked with its side colour.
-.Versus > .Participant {
-  grid-column: 1;
-  grid-row: 2;
-  min-width: 0;
-  font-size: 0.95rem;
+  font-family: var(--main-font);
+  font-size: 0.8125rem;
   font-weight: 700;
-}
-
-.Versus > .Participant ~ .Participant {
-  grid-row: 3;
-}
-
-.Vs {
-  display: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--neon-ink);
 }
 
 .ActiveTime {
@@ -101,17 +81,50 @@ button.OpponentRow {
 .ActiveTime * {
   width: auto !important; // neon-ok: beats an inline style
   font-family: var(--numeral-font) !important; // neon-ok: beats an inline style
-  font-size: 1.1rem !important; // neon-ok: beats an inline style
+  font-size: 1.4rem !important; // neon-ok: beats an inline style
   color: var(--neon-ink);
   text-shadow: 0 0 4.8px color-mix(in srgb, var(--hue-frame) 75%, transparent);
 }
 
-.ActiveButtons > .Helper {
-  grid-area: 2 / 2;
+.Versus {
+  grid-area: 2 / 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
-.ActiveButtons > .End {
-  grid-area: 3 / 2;
+.Versus > .Participant {
+  min-width: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+// A side is its emblem and the player's name (the faction is the emblem).
+.Versus .Participant [data-part="label-player"] ~ [data-part="label-dot"],
+.Versus .Participant [data-part="label-player"] ~ [data-part="label-faction"],
+.Finished .Participant [data-part="label-player"] ~ [data-part="label-dot"],
+.Finished .Participant [data-part="label-player"] ~ [data-part="label-faction"] {
+  display: none;
+}
+
+.Versus .Participant [data-part="label-player"],
+.Finished .Participant [data-part="label-player"] {
+  max-width: none;
+}
+
+.Vs {
+  flex: none;
+  color: var(--dimmed-text);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ActiveButtons {
+  grid-area: 2 / 2;
+  display: flex;
+  gap: 0.4rem;
 }
 
 .ActiveButtons button {
@@ -128,7 +141,7 @@ button.OpponentRow {
   text-transform: uppercase;
   min-width: 0;
   text-align: center;
-  white-space: normal;
+  white-space: nowrap;
   line-height: 1.15;
 }
 
@@ -138,56 +151,79 @@ button.OpponentRow {
 
 .ActiveButtons button.End {
   border: var(--beam) solid
-    color-mix(in srgb, var(--wc, var(--neon-cyan)) 50%, transparent);
-  color: var(--neon-ink);
+    color-mix(in srgb, var(--wc, var(--neon-cyan)) 35%, transparent);
+  color: var(--neon-dim);
 }
 
 .ActiveButtons button.End:not(:disabled):hover {
   border-color: var(--neon-ink);
+  color: var(--neon-ink);
 }
 
-// ===== Neon: a finished combat, one line =====
-.Finished {
+// ===== Neon: earlier combats, a quiet log under the headline =====
+.Log {
   display: flex;
-  align-items: center;
-  gap: 0.4rem;
+  flex-direction: column;
+  gap: 0.2rem;
   width: 100%;
   min-width: 0;
-  font-size: 0.85rem;
-  font-weight: 700;
+  margin-top: 0.25rem;
+  padding-top: 0.35rem;
+  border-top: var(--beam-hair) solid var(--neon-line);
 }
 
-.Finished > .Participant {
-  flex: 0 1 auto;
+.LogHead {
+  font-family: var(--main-font);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neon-dim);
+}
+
+.Finished {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--neon-dim);
+}
+
+.FinishedType {
+  flex: none;
+  min-width: 7.5em; // both types line up their matchups
+}
+
+.FinishedType::after {
+  content: " \00b7";
+}
+
+.FinishedSides {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-// The line is short: the player's name stands for the side when there is one.
-.Finished > .Participant [data-part="label-player"] ~ [data-part="label-dot"],
-.Finished
-  > .Participant
-  [data-part="label-player"]
-  ~ [data-part="label-faction"] {
-  display: none;
+// The line is short: the player's name stands for the side when there is one,
+// quietly (no player colour, no bold).
+.Finished .Participant {
+  font-weight: 500;
+  color: inherit;
 }
 
-.Finished > .Participant [data-part="label-player"] {
-  max-width: none;
+.Finished .Participant * {
+  color: inherit !important; // neon-ok: the log is one dim tone, not player colours
 }
 
-.FinishedType {
-  @include neon.tab;
-  flex: none;
-  font-size: 0.62rem;
-  color: var(--hue-frame);
-}
 
 .FinishedVs {
   flex: none;
-  color: var(--dimmed-text);
   font-size: 0.7rem;
 }
 
@@ -199,18 +235,31 @@ button.OpponentRow {
 .FinishedTime * {
   width: auto !important; // neon-ok: beats an inline style
   font-family: var(--numeral-font) !important; // neon-ok: beats an inline style
-  font-size: 0.85rem !important; // neon-ok: beats an inline style
-  color: var(--neon-ink);
+  font-size: 0.75rem !important; // neon-ok: beats an inline style
+  color: var(--neon-dim);
 }
 
 // ===== Phone: thumb-sized buttons, readable labels =====
 @media (max-width: 700px) {
+  // Narrow: the matchup gets its own line, the keys share the one below.
+  .Versus {
+    grid-area: 2 / 1 / 2 / 3;
+  }
+
+  .ActiveButtons {
+    grid-area: 3 / 1 / 3 / 3;
+  }
+
+  .ActiveButtons button {
+    flex: 1 1 0;
+  }
+
   .ActiveButtons button {
     min-height: 2.75rem; // neon-ok: primary controls, at least 44px
   }
 
-  .ActiveType,
-  .FinishedType {
+  .LogHead,
+  .Finished {
     font-size: 0.7rem; // neon-ok: above the 10.5px phone floor
   }
 }

@@ -77,21 +77,18 @@ export default function CombatSection({
         className="flexColumn"
         style={{ width: "100%", gap: rem(8), alignItems: "flex-start" }}
       >
-        {finishedCombats.map((combat, index) => (
-          <FinishedCombat key={index} combat={combat} />
-        ))}
         {activeCombat ? (
           <div className={styles.Active} data-results="combat">
             <span className={styles.ActiveType}>
               <CombatTypeName type={activeCombat.type} />
             </span>
+            <span className={styles.ActiveTime}>
+              <CombatDuration combat={activeCombat} />
+            </span>
             <div className={styles.Versus}>
               <CombatParticipant factionId={activeCombat.attacker} size={22} />
               <span className={styles.Vs}>vs</span>
               <CombatParticipant factionId={activeCombat.defender} size={22} />
-              <span className={styles.ActiveTime}>
-                <CombatDuration combat={activeCombat} />
-              </span>
             </div>
             <div className={styles.ActiveButtons}>
               <button
@@ -195,6 +192,20 @@ export default function CombatSection({
             }
           />
         )}
+        {finishedCombats.length > 0 ? (
+          <div className={styles.Log} data-results="combat-done">
+            <span className={styles.LogHead}>
+              <FormattedMessage
+                id="RkwsFT"
+                description="Small heading over the combats that already ended this turn."
+                defaultMessage="Earlier this turn"
+              />
+            </span>
+            {finishedCombats.map((combat, index) => (
+              <FinishedCombat key={index} combat={combat} />
+            ))}
+          </div>
+        ) : null}
       </div>
     </Card>
   );
@@ -283,13 +294,15 @@ export function CombatDuration({ combat }: { combat: Combat }) {
 
 function FinishedCombat({ combat }: { combat: Combat }) {
   return (
-    <div className={styles.Finished} data-results="combat-done">
+    <div className={styles.Finished}>
       <span className={styles.FinishedType}>
         <CombatTypeName type={combat.type} />
       </span>
-      <CombatParticipant factionId={combat.attacker} size={18} />
-      <span className={styles.FinishedVs}>vs</span>
-      <CombatParticipant factionId={combat.defender} size={18} />
+      <span className={styles.FinishedSides}>
+        <CombatParticipant factionId={combat.attacker} size={0} />
+        <span className={styles.FinishedVs}>vs</span>
+        <CombatParticipant factionId={combat.defender} size={0} />
+      </span>
       <span className={styles.FinishedTime}>
         <TimerDisplay
           time={getCombatDuration(
