@@ -127,8 +127,10 @@
     font-weight: 700;
     text-transform: uppercase;
     padding-inline: 0.25rem !important; // neon-ok: beats an inline style
-    // Clear the frame's top notch.
-    padding-top: 0.3rem !important; // neon-ok: beats an inline style
+    padding-block: 0 !important; // neon-ok: beats an inline style
+    display: flex;
+    align-items: center;
+    justify-content: center;
     // End Turn's frame, unlit: End Turn is the one lit control on the page.
     @include neon.frame(color-mix(in srgb, var(--hue-frame) 55%, transparent));
     text-shadow: none;

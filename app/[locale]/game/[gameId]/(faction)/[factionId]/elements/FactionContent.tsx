@@ -63,11 +63,17 @@ function NavItem({
   );
 }
 
-// "More": the Other tab holds every faction and the rest of the game info.
+// The table: Mecatol's hex in the middle, a seat for each player around it.
 function PlayersIcon() {
   return (
     <BeamSVG viewBox="0 0 24 24" width={null} height={null} aria-hidden>
-      <path d="M3 10h4v4H3zM10 10h4v4h-4zM17 10h4v4h-4z" />
+      <path d="M16.2 12 14.1 15.64H9.9L7.8 12 9.9 8.36H14.1Z" />
+      <circle cx="12" cy="3" r="1.8" />
+      <circle cx="19.8" cy="7.5" r="1.8" />
+      <circle cx="19.8" cy="16.5" r="1.8" />
+      <circle cx="12" cy="21" r="1.8" />
+      <circle cx="4.2" cy="16.5" r="1.8" />
+      <circle cx="4.2" cy="7.5" r="1.8" />
     </BeamSVG>
   );
 }
