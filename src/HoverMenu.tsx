@@ -219,6 +219,8 @@ export function HoverMenu({
     gap: 0,
     left: side === "right" ? 0 : "auto",
     right: side === "left" ? 0 : "auto",
+    // Never narrower than the trigger it covers, or the trigger peeks out.
+    minWidth: "100%",
     ...style,
   };
 

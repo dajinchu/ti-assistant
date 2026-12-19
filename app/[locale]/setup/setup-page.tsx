@@ -1065,7 +1065,7 @@ function FactionSelect({
                   )}, minmax(0, 1fr))`,
                   gap: rem(4),
                   padding: rem(8),
-                  maxWidth: `min(80vw, ${rem(700)})`,
+                  maxWidth: `min(90vw, ${rem(900)})`,
                   overflowX: "auto",
                 }}
               >
