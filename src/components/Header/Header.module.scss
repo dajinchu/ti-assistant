@@ -387,7 +387,11 @@
       transparent
     ) !important; // neon-ok: beats the frame rule above
     color: var(--disabled-fg);
-    --foreground-color: var(--disabled-fg); // the glyph strokes in this
+  }
+
+  .SysButtons > :global(button:disabled) :global(svg),
+  .SysButtons > * > :global(button:disabled) :global(svg) {
+    stroke: var(--disabled-fg);
   }
 }
 
