@@ -415,41 +415,14 @@
   overflow: visible;
 }
 
-:global([data-ctx="tiles"]:not(:has([data-results])))
-  .Rows
-  > .Row:not(.Plain):nth-child(3) {
-  grid-column: 1 / -1;
-}
-
-// Wide tile: icon on the left, label beside it. Same icon column and label
-// offset as the short tiles (the container query below), so every row lines up.
-:global([data-ctx="tiles"]:not(:has([data-results])))
-  .Rows
-  > .Row:not(.Plain):nth-child(3)
-  > .RowIcon {
-  top: 50%;
-  left: 0.9rem;
-  transform: translateY(-50%);
-  width: 1.75rem;
-  height: 1.75rem;
-}
-
-:global([data-ctx="tiles"]:not(:has([data-results])))
-  .Rows
-  > .Row:not(.Plain):nth-child(3)
-  .RowBody
-  button[data-part="trigger"] {
-  align-items: center;
-  justify-content: flex-start;
-  padding: 0.3rem 0.4rem 0.3rem 3.1rem;
-  font-size: min(0.8125rem, 3.3vw);
-  line-height: 1.15;
-  text-align: left;
-}
-
-// A lone picker tile (Explore Frontier) takes the full row, so it never
-// leaves a half-width orphan whatever tiles sit above it.
-:global([data-ctx="tiles"]) .Rows > .Tile {
+// Full-width tiles (Score Objective, Explore Frontier) never leave a
+// half-width orphan whatever sits above them; they read as one compact tile
+// (the container query below). Take Control joins them when a combat has
+// taken the first row.
+:global([data-ctx="tiles"]) .Rows > .Tile,
+:global([data-ctx="tiles"])
+  .Rows:has(> .Row:first-child [data-results])
+  > .Row:nth-child(2):not(.Plain) {
   grid-column: 1 / -1;
 }
 
@@ -576,29 +549,11 @@
   }
 }
 
-// Phone list: undo the TV's wide third tile (icon inset, label padded right of
-// it) and its size containment, so every step row lines up the same.
+// Phone list: undo the TV tiles' size containment, so every step row lines up
+// the same.
 @media only screen and (max-width: 44rem) {
   :global([data-ctx="tiles"]) .Rows > .Row:not(.Plain):not(:has([data-results])) {
     container-type: normal;
-  }
-
-  :global([data-ctx="tiles"]:not(:has([data-results])))
-    .Rows
-    > .Row:not(.Plain):nth-child(3)
-    > .RowIcon {
-    position: static;
-    transform: none;
-    width: 1.375rem;
-    height: 1.375rem;
-  }
-
-  :global([data-ctx="tiles"]:not(:has([data-results])))
-    .Rows
-    > .Row:not(.Plain):nth-child(3)
-    .RowBody
-    button[data-part="trigger"] {
-    padding: 0 0.875rem 0 0.625rem;
   }
 }
 

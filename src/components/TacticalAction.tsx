@@ -241,6 +241,7 @@ export function TacticalAction({
           </TacticalRow>
           <Conditional appSection="OBJECTIVES">
             <TacticalRow
+              tile
               icon={
                 <ObjectivesMenuSVG
                   color="currentColor"
