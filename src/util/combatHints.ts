@@ -11,7 +11,12 @@ import { getLeaders } from "../../server/data/leaders";
 import { getTechs } from "../../server/data/techs";
 import { buildMergeFunction } from "./expansions";
 import { hasTech } from "./api/techs";
-import { bombardment, planetaryShield, spaceCannon } from "./strings";
+import {
+  antiFighterBarrage,
+  bombardment,
+  planetaryShield,
+  spaceCannon,
+} from "./strings";
 import { Optional } from "./types/types";
 import { objectKeys } from "./util";
 
@@ -43,6 +48,7 @@ const UNIT_ABILITY_STEPS: CombatStep[] = [
   "SPACE_CANNON_OFFENSE",
   "SPACE_CANNON_DEFENSE",
   "BOMBARDMENT",
+  "ANTI_FIGHTER_BARRAGE",
 ];
 
 export const GROUND_UNIT_TYPES: UnitType[] = ["Mech", "Infantry", "PDS"];
@@ -186,6 +192,24 @@ export function getCombatHints({
   const spaceCannonText = spaceCannon("", intl).trim();
   const bombardmentText = bombardment("", intl).trim();
   const planetaryShieldText = planetaryShield(intl);
+  const antiFighterBarrageText = antiFighterBarrage("", intl).trim();
+  // Units that roll a combat die every round, in the order of the Units tab.
+  const rollTypes =
+    combatType === "SPACE" ? SPACE_UNIT_TYPES : GROUND_UNIT_TYPES;
+  for (const type of rollTypes) {
+    const unit = units[type];
+    const combat = unit?.stats.combat;
+    if (!unit || combat === undefined) {
+      continue;
+    }
+    addHint(hints, "ROLL_DICE", {
+      key: `unit-${unit.type}-combat`,
+      kind: "UNIT",
+      name: `${unit.name} · ${combat}`,
+      description: unit.description,
+      unit,
+    });
+  }
   for (const unit of Object.values(units)) {
     for (const ability of unit.abilities ?? []) {
       const hint: CombatHint = {
@@ -200,6 +224,10 @@ export function getCombatHints({
           addHint(hints, "SPACE_CANNON_OFFENSE", hint);
         } else if (!isAttacker) {
           addHint(hints, "SPACE_CANNON_DEFENSE", hint);
+        }
+      } else if (ability.startsWith(antiFighterBarrageText)) {
+        if (combatType === "SPACE") {
+          addHint(hints, "ANTI_FIGHTER_BARRAGE", hint);
         }
       } else if (ability.startsWith(bombardmentText)) {
         if (combatType === "GROUND" && isAttacker) {
@@ -253,7 +281,14 @@ export function getCombatHints({
     }
     for (const step of steps) {
       // Unit abilities already cover these steps.
-      if (hint.unit && UNIT_ABILITY_STEPS.includes(step)) {
+      if (
+        hint.unit &&
+        UNIT_ABILITY_STEPS.includes(step) &&
+        (step !== "ANTI_FIGHTER_BARRAGE" ||
+          (hint.unit.abilities ?? []).some((ability) =>
+            ability.startsWith(antiFighterBarrageText),
+          ))
+      ) {
         continue;
       }
       addHint(hints, step, hint);

@@ -45,10 +45,30 @@
 }
 
 .Steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.Column {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  text-align: left;
+  min-width: 0;
+}
+
+.Group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.FooterKeys {
+  display: flex;
+  gap: 0.75rem;
+  margin-left: auto;
 }
 
 .Step {
@@ -267,16 +287,23 @@
     width: min(72rem, 80vw);
   }
 
-  .Steps {
-    display: block;
-    column-count: 2;
+  // Each-round steps beside the after-combat step; a divider never leaves
+  // the steps it heads.
+  .Steps.rounds {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
     column-gap: 1.5rem;
   }
+}
 
-  .Steps > * {
-    break-inside: avoid;
-    margin-bottom: 0.5rem;
-  }
+.FooterKeys button:not(:global(.primary)) {
+  font-family: var(--main-font);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.4rem 1.25rem;
+  white-space: nowrap;
 }
 
 // ===== Neon: attacker / defender windows, a lit step list =====
@@ -332,8 +359,9 @@
   background: transparent;
 }
 
-// Steps where something applies are lit; the rest stay dim.
-.Step:not(.empty) {
+// Every step reads as live, whether or not anything is listed under it.
+.Step.Step {
+  // neon-ok: outranks the shared hover/base rule
   border-color: color-mix(in srgb, var(--neon-cyan) 55%, transparent);
 }
 
@@ -345,7 +373,8 @@
   color: var(--neon-dim);
 }
 
-.Step:not(.empty) .StepNumber {
+.Step.Step .StepNumber {
+  // neon-ok: outranks the shared hover/base rule
   color: var(--neon-cyan);
 }
 
@@ -353,14 +382,6 @@
   // neon-ok: outranks the shared hover/base rule
   font-size: 0.95rem;
   letter-spacing: 0.06em;
-  color: var(--neon-ink);
-}
-
-.Step.empty .StepName {
-  color: var(--neon-dim);
-}
-
-.Step:not(.empty) .StepName {
   color: var(--neon-cyan);
   text-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-cyan) 75%, transparent);
 }
@@ -553,7 +574,30 @@
     padding-inline: 1rem;
   }
 
+  .FooterKeys button:not(:global(.primary)) {
+    min-height: 2.75rem; // neon-ok: secondary key, at least 44px
+    padding-inline: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  .Footer.Footer {
+    // neon-ok: outranks the shared hover/base rule
+    gap: 0.5rem;
+  }
+
+  .FooterKeys {
+    gap: 0.5rem;
+  }
+
+  .Duration * {
+    font-size: 1.5rem !important; // neon-ok: beats the TV size above
+  }
+
   .Footer.Footer :global(.primary) {
+    // neon-ok: outranks the shared hover/base rule
+    letter-spacing: 0.06em;
+    padding-inline: 0.75rem;
+    white-space: nowrap;
     min-height: 2.75rem; // neon-ok: primary control, at least 44px
   }
 }

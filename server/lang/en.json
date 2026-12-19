@@ -11919,6 +11919,10 @@
     "defaultMessage": "Researched {count, plural, one {Tech} other {Techs}}",
     "description": "Label for a section listing researched techs."
   },
+  "wLA33h": {
+    "defaultMessage": "Next",
+    "description": "Text on a button that goes to the next page."
+  },
   "wLqIX/": {
     "defaultMessage": "Exploration",
     "description": "Type label for an exploration component."

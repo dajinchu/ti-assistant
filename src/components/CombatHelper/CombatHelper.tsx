@@ -1,4 +1,11 @@
-import { CSSProperties, Fragment, ReactNode, use, useEffect, useRef, useState } from "react";
+import {
+  CSSProperties,
+  ReactNode,
+  use,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { CombatStep } from "../../../server/data/combat";
 import { ModalContext } from "../../context/contexts";
@@ -45,6 +52,8 @@ import BeamTrace from "../BeamTrace/BeamTrace";
 import styles from "./CombatHelper.module.scss";
 
 type Tab = "STEPS" | "UNITS";
+// Before the first round, then the steps that repeat each round and after.
+type Page = "PRE" | "ROUNDS";
 
 interface StepGroup {
   label?: ReactNode;
@@ -56,7 +65,6 @@ const SPACE_STEPS: StepGroup[] = [
     steps: ["SPACE_CANNON_OFFENSE", "START_OF_COMBAT", "ANTI_FIGHTER_BARRAGE"],
   },
   {
-    label: <EachRoundLabel />,
     steps: ["ANNOUNCE_RETREATS", "ROLL_DICE", "ASSIGN_HITS", "RETREAT"],
   },
   { label: <AfterCombatLabel />, steps: ["END_OF_COMBAT"] },
@@ -71,7 +79,7 @@ const GROUND_STEPS: StepGroup[] = [
       "START_OF_COMBAT",
     ],
   },
-  { label: <EachRoundLabel />, steps: ["ROLL_DICE", "ASSIGN_HITS"] },
+  { steps: ["ROLL_DICE", "ASSIGN_HITS"] },
   { label: <AfterCombatLabel />, steps: ["END_OF_COMBAT"] },
 ];
 
@@ -87,6 +95,7 @@ export default function CombatHelper() {
   const techs = useTechs();
   const viewOnly = useViewOnly();
   const [tab, setTab] = useState<Tab>("STEPS");
+  const [page, setPage] = useState<Page>("PRE");
 
   useFactionCombatTimer(activeCombat?.attacker, !!activeCombat);
   useFactionCombatTimer(activeCombat?.defender, !!activeCombat);
@@ -142,7 +151,24 @@ export default function CombatHelper() {
   });
 
   const stepGroups = activeCombat.type === "SPACE" ? SPACE_STEPS : GROUND_STEPS;
-  let stepNumber = 0;
+  // The first group is the pre-combat page; the rest repeat each round.
+  // On TV the each-round page is two columns, split after Roll Dice, so a
+  // divider always sits above the steps it heads.
+  const pageColumns: StepGroup[][] = (() => {
+    if (page === "PRE") {
+      return [stepGroups.slice(0, 1)];
+    }
+    const [rounds = { steps: [] }, ...after] = stepGroups.slice(1);
+    const split = rounds.steps.indexOf("ROLL_DICE") + 1;
+    return [
+      [{ steps: rounds.steps.slice(0, split) }],
+      [{ steps: rounds.steps.slice(split) }, ...after],
+    ];
+  })();
+  // Numbers run on across pages.
+  let stepNumber = stepGroups
+    .slice(0, page === "PRE" ? 0 : 1)
+    .reduce((count, group) => count + group.steps.length, 0);
 
   return (
     <ModalContent
@@ -220,51 +246,54 @@ export default function CombatHelper() {
         <div className={styles.Scroll}>
           {tab === "STEPS" ? (
             <>
-              <div className={styles.Steps}>
-                {stepGroups.map((group, groupIndex) => (
-                  <Fragment key={groupIndex}>
-                    {group.label ? (
-                      <div className={styles.RoundLabel}>{group.label}</div>
-                    ) : null}
-                    {group.steps.map((step) => {
-                      stepNumber++;
-                      const forAttacker = attackerHints[step] ?? [];
-                      const forDefender = defenderHints[step] ?? [];
-                      const notes = promissories[step] ?? [];
-                      const empty =
-                        forAttacker.length === 0 &&
-                        forDefender.length === 0 &&
-                        notes.length === 0;
-                      return (
-                        <div
-                          key={step}
-                          className={`${styles.Step} ${empty ? styles.empty : ""}`}
-                        >
-                          <span className={styles.StepNumber}>
-                            {stepNumber}
-                          </span>
-                          <span className={styles.StepName}>
-                            <StepName step={step} />
-                          </span>
-                          {!empty ? (
-                            <div className={styles.StepHints}>
-                              <FactionHints
-                                factionId={activeCombat.attacker}
-                                hints={forAttacker}
-                                side="attacker"
-                              />
-                              <FactionHints
-                                factionId={activeCombat.defender}
-                                hints={forDefender}
-                                side="defender"
-                              />
-                              <PromissoryHints hints={notes} />
+              <div
+                className={`${styles.Steps} ${page === "ROUNDS" ? styles.rounds : ""}`}
+              >
+                {pageColumns.map((column, columnIndex) => (
+                  <div key={columnIndex} className={styles.Column}>
+                    {column.map((group, groupIndex) => (
+                      <div key={groupIndex} className={styles.Group}>
+                        {group.label ? (
+                          <div className={styles.RoundLabel}>{group.label}</div>
+                        ) : null}
+                        {group.steps.map((step) => {
+                          stepNumber++;
+                          const forAttacker = attackerHints[step] ?? [];
+                          const forDefender = defenderHints[step] ?? [];
+                          const notes = promissories[step] ?? [];
+                          const hasHints =
+                            forAttacker.length > 0 ||
+                            forDefender.length > 0 ||
+                            notes.length > 0;
+                          return (
+                            <div key={step} className={styles.Step}>
+                              <span className={styles.StepNumber}>
+                                {stepNumber}
+                              </span>
+                              <span className={styles.StepName}>
+                                <StepName step={step} />
+                              </span>
+                              {hasHints ? (
+                                <div className={styles.StepHints}>
+                                  <FactionHints
+                                    factionId={activeCombat.attacker}
+                                    hints={forAttacker}
+                                    side="attacker"
+                                  />
+                                  <FactionHints
+                                    factionId={activeCombat.defender}
+                                    hints={forDefender}
+                                    side="defender"
+                                  />
+                                  <PromissoryHints hints={notes} />
+                                </div>
+                              ) : null}
                             </div>
-                          ) : null}
-                        </div>
-                      );
-                    })}
-                  </Fragment>
+                          );
+                        })}
+                      </div>
+                    ))}
+                  </div>
                 ))}
               </div>
             </>
@@ -289,6 +318,29 @@ export default function CombatHelper() {
           <span className={styles.Duration}>
             <CombatDuration combat={activeCombat} />
           </span>
+          <div className={styles.FooterKeys}>
+            {tab === "STEPS" ? (
+              page === "PRE" ? (
+                <button onClick={() => setPage("ROUNDS")}>
+                  <FormattedMessage
+                    id="wLA33h"
+                    description="Text on a button that goes to the next page."
+                    defaultMessage="Next"
+                  />{" "}
+                  ›
+                </button>
+              ) : (
+                <button onClick={() => setPage("PRE")}>
+                  ‹{" "}
+                  <FormattedMessage
+                    id="LNmymU"
+                    description="Text on a button that goes back to the previous page."
+                    defaultMessage="Back"
+                  />
+                </button>
+              )
+            ) : null}
+          </div>
           <button
             className="primary"
             style={{ fontSize: rem(18) }}
@@ -483,16 +535,6 @@ function UnitTable({
         })}
       </tbody>
     </table>
-  );
-}
-
-function EachRoundLabel() {
-  return (
-    <FormattedMessage
-      id="YLIAUQ"
-      description="Label for combat steps that repeat every combat round."
-      defaultMessage="Each round"
-    />
   );
 }
 
