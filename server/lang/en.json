@@ -127,6 +127,10 @@
     "defaultMessage": "End Combat",
     "description": "Text on a button that ends the current combat."
   },
+  "0yt0jx": {
+    "defaultMessage": "Combat Rounds",
+    "description": "Text on a button that goes from the pre-combat steps to the steps of each combat round."
+  },
   "1FJW5b": {
     "defaultMessage": "Passed",
     "description": "Shows that the viewing player has passed and takes no more turns this round."
@@ -3654,6 +3658,10 @@
   "EAsvAe": {
     "defaultMessage": "Elect {outcomeType}",
     "description": "Text explaining what players should be voting for."
+  },
+  "EF8PY1": {
+    "defaultMessage": "Before combat",
+    "description": "Label for combat steps that happen before the combat rounds."
   },
   "EYPr+f": {
     "defaultMessage": "Extra votes",
@@ -11918,10 +11926,6 @@
   "wHhicR": {
     "defaultMessage": "Researched {count, plural, one {Tech} other {Techs}}",
     "description": "Label for a section listing researched techs."
-  },
-  "wLA33h": {
-    "defaultMessage": "Next",
-    "description": "Text on a button that goes to the next page."
   },
   "wLqIX/": {
     "defaultMessage": "Exploration",

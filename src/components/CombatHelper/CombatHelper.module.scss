@@ -65,6 +65,11 @@
   min-width: 0;
 }
 
+// A divider across the top of the page, above every column.
+.Span {
+  grid-column: 1 / -1;
+}
+
 .FooterKeys {
   display: flex;
   gap: 0.75rem;
@@ -145,7 +150,7 @@
   padding: 0.1rem 0.45rem;
   max-width: 100%;
   text-align: left;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .HintTag {
@@ -585,8 +590,24 @@
     gap: 0.5rem;
   }
 
+  // Three keys and the timer don't fit one row: the keys take their own row.
+  .Footer.Footer {
+    // neon-ok: outranks the shared hover/base rule
+    flex-wrap: wrap;
+  }
+
   .FooterKeys {
+    flex: 1 1 100%;
     gap: 0.5rem;
+  }
+
+  .FooterKeys button {
+    flex: 0 0 auto;
+  }
+
+  .FooterKeys button:global(.primary) {
+    flex: 1 1 auto;
+    min-width: 0;
   }
 
   .Duration * {
@@ -595,9 +616,93 @@
 
   .Footer.Footer :global(.primary) {
     // neon-ok: outranks the shared hover/base rule
-    letter-spacing: 0.06em;
-    padding-inline: 0.75rem;
+    letter-spacing: 0.03em;
+    padding-inline: 0.5rem;
     white-space: nowrap;
     min-height: 2.75rem; // neon-ok: primary control, at least 44px
   }
+}
+
+// ===== Roll Dice: one row per unit, a column per player =====
+.Dice {
+  grid-column: 2;
+  margin-top: 0.3rem;
+}
+
+.DiceMark {
+  margin-left: 0.2rem;
+  font-size: 0.8rem;
+}
+
+.DiceNote {
+  margin: 0.3rem 0 0;
+  font-family: var(--main-font);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--side);
+
+  b {
+    font-weight: 700;
+  }
+}
+
+.DiceTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--main-font);
+  text-align: left;
+
+  th {
+    @include neon.tab;
+    width: 28%;
+    text-align: left;
+    padding: 0.2rem 0.4rem;
+    color: var(--side);
+    border-bottom: 1px solid var(--neon-line);
+  }
+
+  td {
+    padding: 0.1rem 0.4rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--neon-faint);
+    color: var(--side, var(--neon-ink));
+    white-space: nowrap;
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+.DiceUnit {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--neon-ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.DiceValue {
+  font-family: var(--numeral-font);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.DiceCount {
+  margin-left: 0.3rem;
+  font-family: var(--numeral-font);
+  font-size: 0.85rem;
+  color: var(--neon-dim);
+}
+
+.DiceName {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--neon-dim);
+}
+
+.DiceNone {
+  color: var(--neon-dim);
 }

@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
-import { CombatStep } from "../../../server/data/combat";
+import { CombatStep, getGenericUnits } from "../../../server/data/combat";
 import { ModalContext } from "../../context/contexts";
 import {
   useActiveCombat,
@@ -32,6 +32,7 @@ import {
   GROUND_UNIT_TYPES,
   SPACE_UNIT_TYPES,
 } from "../../util/combatHints";
+import { Optional } from "../../util/types/types";
 import { leaderTypeString } from "../../util/strings";
 import { rem } from "../../util/util";
 import Chip from "../Chip/Chip";
@@ -150,6 +151,7 @@ export default function CombatHelper() {
     factions,
   });
 
+  const prePage = tab === "STEPS" && page === "PRE";
   const stepGroups = activeCombat.type === "SPACE" ? SPACE_STEPS : GROUND_STEPS;
   // The first group is the pre-combat page; the rest repeat each round.
   // On TV the each-round page is two columns, split after Roll Dice, so a
@@ -249,6 +251,9 @@ export default function CombatHelper() {
               <div
                 className={`${styles.Steps} ${page === "ROUNDS" ? styles.rounds : ""}`}
               >
+                <div className={`${styles.RoundLabel} ${styles.Span}`}>
+                  {page === "PRE" ? <BeforeCombatLabel /> : <EachRoundLabel />}
+                </div>
                 {pageColumns.map((column, columnIndex) => (
                   <div key={columnIndex} className={styles.Column}>
                     {column.map((group, groupIndex) => (
@@ -258,8 +263,17 @@ export default function CombatHelper() {
                         ) : null}
                         {group.steps.map((step) => {
                           stepNumber++;
-                          const forAttacker = attackerHints[step] ?? [];
-                          const forDefender = defenderHints[step] ?? [];
+                          // The dice table already lists every unit's combat value.
+                          const covered = (hint: CombatHint) =>
+                            step === "ROLL_DICE" &&
+                            hint.kind === "UNIT" &&
+                            hint.unit?.stats.combat !== undefined;
+                          const forAttacker = (
+                            attackerHints[step] ?? []
+                          ).filter((hint) => !covered(hint));
+                          const forDefender = (
+                            defenderHints[step] ?? []
+                          ).filter((hint) => !covered(hint));
                           const notes = promissories[step] ?? [];
                           const hasHints =
                             forAttacker.length > 0 ||
@@ -273,6 +287,17 @@ export default function CombatHelper() {
                               <span className={styles.StepName}>
                                 <StepName step={step} />
                               </span>
+                              {step === "ROLL_DICE" ? (
+                                <DiceTable
+                                  attacker={attacker}
+                                  defender={defender}
+                                  types={
+                                    activeCombat.type === "SPACE"
+                                      ? SPACE_UNIT_TYPES
+                                      : GROUND_UNIT_TYPES
+                                  }
+                                />
+                              ) : null}
                               {hasHints ? (
                                 <div className={styles.StepHints}>
                                   <FactionHints
@@ -319,48 +344,53 @@ export default function CombatHelper() {
             <CombatDuration combat={activeCombat} />
           </span>
           <div className={styles.FooterKeys}>
-            {tab === "STEPS" ? (
-              page === "PRE" ? (
-                <button onClick={() => setPage("ROUNDS")}>
-                  <FormattedMessage
-                    id="wLA33h"
-                    description="Text on a button that goes to the next page."
-                    defaultMessage="Next"
-                  />{" "}
-                  ›
-                </button>
-              ) : (
-                <button onClick={() => setPage("PRE")}>
-                  ‹{" "}
-                  <FormattedMessage
-                    id="LNmymU"
-                    description="Text on a button that goes back to the previous page."
-                    defaultMessage="Back"
-                  />
-                </button>
-              )
+            {tab === "STEPS" && page === "ROUNDS" ? (
+              <button onClick={() => setPage("PRE")}>
+                ‹{" "}
+                <FormattedMessage
+                  id="LNmymU"
+                  description="Text on a button that goes back to the previous page."
+                  defaultMessage="Back"
+                />
+              </button>
+            ) : null}
+            {/* Combat can end before any round (a Space Cannon wipe-out), so
+                on the pre-combat page this is the quiet key. */}
+            <button
+              className={prePage ? undefined : "primary"}
+              style={prePage ? undefined : { fontSize: rem(18) }}
+              disabled={viewOnly}
+              onClick={() =>
+                dataUpdate(
+                  Events.EndCombatEvent(
+                    activeCombat.type,
+                    activeCombat.attacker,
+                    activeCombat.defender,
+                  ),
+                )
+              }
+            >
+              <FormattedMessage
+                id="0uJeam"
+                description="Text on a button that ends the current combat."
+                defaultMessage="End Combat"
+              />
+            </button>
+            {prePage ? (
+              <button
+                className="primary"
+                style={{ fontSize: rem(18) }}
+                onClick={() => setPage("ROUNDS")}
+              >
+                <FormattedMessage
+                  id="0yt0jx"
+                  description="Text on a button that goes from the pre-combat steps to the steps of each combat round."
+                  defaultMessage="Combat Rounds"
+                />{" "}
+                ›
+              </button>
             ) : null}
           </div>
-          <button
-            className="primary"
-            style={{ fontSize: rem(18) }}
-            disabled={viewOnly}
-            onClick={() =>
-              dataUpdate(
-                Events.EndCombatEvent(
-                  activeCombat.type,
-                  activeCombat.attacker,
-                  activeCombat.defender,
-                ),
-              )
-            }
-          >
-            <FormattedMessage
-              id="0uJeam"
-              description="Text on a button that ends the current combat."
-              defaultMessage="End Combat"
-            />
-          </button>
         </div>
       </div>
     </ModalContent>
@@ -490,6 +520,129 @@ function CombatHintDetails({ hint }: { hint: CombatHint }) {
   );
 }
 
+// "5 (x2)" reads as a value and a dice count.
+function splitCombat(combat: number | string) {
+  const match = String(combat).match(/^\s*(\S+?)\s*\(x(\d+)\)\s*$/);
+  return match
+    ? { value: match[1], dice: match[2] }
+    : { value: String(combat), dice: undefined };
+}
+
+// Units whose rule text changes how they roll in combat (extra or fewer dice,
+// modifiers, rerolls). The data holds this only as text, so match the wording;
+// their cell gets a marker and the text goes under the table.
+const ROLL_RULE =
+  /combat(?: or| and)?(?: (?:unit )?ability)? rolls?|rolls? (?:a number of dice|\d (?:additional|less) (?:combat )?di[ce]+)|after you roll a die during|reroll/i;
+
+// The rule text to show, from the unit's text ability.
+function rollRule(unit: Optional<Unit>) {
+  const text = [unit?.description, ...(unit?.abilities ?? [])]
+    .filter((line): line is string => !!line && ROLL_RULE.test(line))
+    .join(" ")
+    .replace(/\{br\}/g, " ");
+  return unit && text ? text : undefined;
+}
+
+// Each player's combat value for every unit that rolls each round.
+function DiceTable({
+  attacker,
+  defender,
+  types,
+}: {
+  attacker: Faction;
+  defender: Faction;
+  types: UnitType[];
+}) {
+  const intl = useIntl();
+  const techs = useTechs();
+  const generic = getGenericUnits(intl);
+  const attackerColor = useFactionColors(attacker.id).color;
+  const defenderColor = useFactionColors(defender.id).color;
+  const attackerUnits = getFactionUnits(attacker, techs, intl);
+  const defenderUnits = getFactionUnits(defender, techs, intl);
+  const rows = types.filter(
+    (type) =>
+      attackerUnits[type]?.stats.combat !== undefined ||
+      defenderUnits[type]?.stats.combat !== undefined,
+  );
+  const cell = (unit: Optional<Unit>, type: UnitType) => {
+    const combat = unit?.stats.combat;
+    if (!unit || combat === undefined) {
+      return <span className={styles.DiceNone}>–</span>;
+    }
+    const { value, dice } = splitCombat(combat);
+    const marked = rollRule(unit) !== undefined;
+    // Faction units and renamed cards carry their own name.
+    const own = generic[type]?.name;
+    const name = own && unit.name.startsWith(own) ? undefined : unit.name;
+    return (
+      <>
+        <span className={styles.DiceValue}>{value}</span>
+        {dice ? <span className={styles.DiceCount}>×{dice}</span> : null}
+        {marked ? <span className={styles.DiceMark}>★</span> : null}
+        {name ? <span className={styles.DiceName}>{name}</span> : null}
+      </>
+    );
+  };
+  const notes = (
+    [
+      [attacker.id, attackerColor, attackerUnits],
+      [defender.id, defenderColor, defenderUnits],
+    ] as const
+  ).flatMap(([id, color, units]) =>
+    rows.flatMap((type) => {
+      const unit = units[type];
+      const text = unit?.stats.combat !== undefined && rollRule(unit);
+      return unit && text
+        ? [{ key: `${id}-${type}`, color, name: unit.name, text }]
+        : [];
+    }),
+  );
+  return (
+    <div className={styles.Dice}>
+      <table className={styles.DiceTable}>
+        <thead>
+          <tr>
+            <th />
+            <th style={{ "--side": attackerColor } as CSSProperties}>
+              <FactionIcon factionId={attacker.id} size={18} />
+            </th>
+            <th style={{ "--side": defenderColor } as CSSProperties}>
+              <FactionIcon factionId={defender.id} size={18} />
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((type) => (
+            <tr key={type}>
+              <td className={styles.DiceUnit}>
+                <UnitIcon type={type} size={14} />
+                {generic[type]?.name ?? type}
+              </td>
+              <td style={{ "--side": attackerColor } as CSSProperties}>
+                {cell(attackerUnits[type], type)}
+              </td>
+              <td style={{ "--side": defenderColor } as CSSProperties}>
+                {cell(defenderUnits[type], type)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {notes.map((note) => (
+        <p
+          key={note.key}
+          className={styles.DiceNote}
+          style={{ "--side": note.color } as CSSProperties}
+        >
+          <span className={styles.DiceMark}>★</span> <b>{note.name}</b>{" "}
+          {note.text}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 function UnitTable({
   faction,
   types,
@@ -535,6 +688,26 @@ function UnitTable({
         })}
       </tbody>
     </table>
+  );
+}
+
+function EachRoundLabel() {
+  return (
+    <FormattedMessage
+      id="YLIAUQ"
+      description="Label for combat steps that repeat every combat round."
+      defaultMessage="Each round"
+    />
+  );
+}
+
+function BeforeCombatLabel() {
+  return (
+    <FormattedMessage
+      id="EF8PY1"
+      description="Label for combat steps that happen before the combat rounds."
+      defaultMessage="Before combat"
+    />
   );
 }
 

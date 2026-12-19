@@ -193,23 +193,6 @@ export function getCombatHints({
   const bombardmentText = bombardment("", intl).trim();
   const planetaryShieldText = planetaryShield(intl);
   const antiFighterBarrageText = antiFighterBarrage("", intl).trim();
-  // Units that roll a combat die every round, in the order of the Units tab.
-  const rollTypes =
-    combatType === "SPACE" ? SPACE_UNIT_TYPES : GROUND_UNIT_TYPES;
-  for (const type of rollTypes) {
-    const unit = units[type];
-    const combat = unit?.stats.combat;
-    if (!unit || combat === undefined) {
-      continue;
-    }
-    addHint(hints, "ROLL_DICE", {
-      key: `unit-${unit.type}-combat`,
-      kind: "UNIT",
-      name: `${unit.name} · ${combat}`,
-      description: unit.description,
-      unit,
-    });
-  }
   for (const unit of Object.values(units)) {
     for (const ability of unit.abilities ?? []) {
       const hint: CombatHint = {
