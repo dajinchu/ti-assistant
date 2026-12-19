@@ -338,9 +338,9 @@ function ActionsColumn({ activeFactionId }: { activeFactionId: FactionId }) {
           </span>
           <span className={styles.Label}>
             <FormattedMessage
-              id="5ChhqO"
-              description="Text on a button that will let the player take another action."
-              defaultMessage="Take Another Action"
+              id="neonAnotherShort"
+              description="Short text on a narrow button that lets the player take another action."
+              defaultMessage="Another Action"
             />
           </span>
         </button>
