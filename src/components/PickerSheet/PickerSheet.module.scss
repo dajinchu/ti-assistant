@@ -369,6 +369,13 @@ button.Trigger .Chevron {
     animation: fadeIn 0.14s ease-out;
   }
 
+  // A full-page sheet is a page: it is just there, like any navigation, so a
+  // tap never reads as lag.
+  .Overlay:has(> .Sheet.tall),
+  .Sheet.tall {
+    animation: none;
+  }
+
   .Sheet > :global(.nf) {
     filter: drop-shadow(0 0 0.15rem color-mix(in srgb, var(--wc) 70%, transparent)); // neon-ok: SVG filter re-renders on the CPU each keyboard frame in Safari
   }
