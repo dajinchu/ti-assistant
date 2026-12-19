@@ -257,7 +257,7 @@ export function TacticalAction({
             </TacticalRow>
           ) : null}
           {showFrontier ? (
-            <TacticalRow plain icon={<RelicMenuSVG color="currentColor" />}>
+            <TacticalRow tile icon={<RelicMenuSVG color="currentColor" />}>
               {frontierExploration}
             </TacticalRow>
           ) : null}
@@ -323,14 +323,20 @@ export function TacticalAction({
 
 // One step of the turn: an icon, then the section's button and what it did.
 // A plain row holds something that is not a Card; it hides itself when empty.
+// A tile row holds just a picker button (no Card): it looks like the card rows.
 export function TacticalRow({
   icon,
   plain = false,
+  tile = false,
   children,
-}: PropsWithChildren<{ icon: React.ReactNode; plain?: boolean }>) {
+}: PropsWithChildren<{
+  icon: React.ReactNode;
+  plain?: boolean;
+  tile?: boolean;
+}>) {
   return (
     <div
-      className={`${styles.Row} ${plain ? styles.Plain : ""}`}
+      className={`${styles.Row} ${plain ? styles.Plain : ""} ${tile ? styles.Tile : ""}`}
       data-plain={plain || undefined}
     >
       <span className={styles.RowIcon} aria-hidden="true">

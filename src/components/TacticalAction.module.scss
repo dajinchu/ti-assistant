@@ -50,7 +50,7 @@
 }
 
 // Nothing to do or show in this step.
-.Row:not(.Plain):not(:has([data-part="card-body"]:not(:empty))) {
+.Row:not(.Plain):not(.Tile):not(:has([data-part="card-body"]:not(:empty))) {
   display: none;
 }
 
@@ -120,7 +120,7 @@
 }
 
 // Rows holding things that are not Cards (relics, tech, Muaat hero, Martyr).
-.Row.Plain:has(> .RowBody:empty) {
+.Row:is(.Plain, .Tile):has(> .RowBody:empty) {
   display: none;
 }
 
@@ -445,6 +445,12 @@
   font-size: min(0.8125rem, 3.3vw);
   line-height: 1.15;
   text-align: left;
+}
+
+// A lone picker tile (Explore Frontier) takes the full row, so it never
+// leaves a half-width orphan whatever tiles sit above it.
+:global([data-ctx="tiles"]) .Rows > .Tile {
+  grid-column: 1 / -1;
 }
 
 // Each tile reads its own height: tall tiles stack the icon over the label,
