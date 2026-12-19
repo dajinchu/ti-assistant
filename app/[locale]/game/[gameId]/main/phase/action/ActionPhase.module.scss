@@ -529,6 +529,52 @@ button.SecCell.skipped {
   }
 }
 
+// ===== Phone, once picked: one line, every choice still one tap =====
+// The rows fold into a single strip in the same order: the pick lit in its
+// brackets, the others beside it to switch to. A strategy card you didn't
+// pick shows just its number when space is short, so the strip fits one line.
+@media only screen and (max-width: 44rem) {
+  :global([data-ctx="modes"]) .ActionPicker:has(input:checked) {
+    flex-wrap: nowrap;
+  }
+
+  :global([data-ctx="modes"]) .ActionPicker:has(input:checked) > label,
+  :global([data-ctx="modes"]) .ActionPicker:has(input:checked) > label:has(.CardChip) {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: 0.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    border-bottom: 0;
+  }
+
+  :global([data-ctx="modes"]) .ActionPicker:has(input:checked) > label:has(.CardChip):not(:has(input:checked)) {
+    flex: 0 0 auto;
+    padding-inline: 0.625rem;
+    font-size: 1rem;
+  }
+
+  // Only when there are four or more choices (two cards, or Pass): with
+  // three the names fit.
+  :global([data-ctx="modes"])
+    .ActionPicker:has(input:checked):has(> label:nth-child(4))
+    > label:not(:has(input:checked))
+    .CardName {
+    display: none;
+  }
+
+  :global([data-ctx="modes"]) .ActionPicker:has(input:checked) > label:has(input:checked) {
+    flex: 1 0 auto;
+    padding: 0.375rem 0.625rem;
+  }
+
+  :global([data-ctx="modes"]) .ActionPicker:has(input:checked) .CardName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 // Inside the Action window the frame bounds the rows; no rules of its own.
 @media only screen and (max-width: 44rem) {
   :global([data-ctx="modes"]) .ActionPicker:not(:has(input:checked)) {

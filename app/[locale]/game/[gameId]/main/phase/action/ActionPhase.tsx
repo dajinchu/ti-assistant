@@ -214,7 +214,7 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
           >
             <span className={styles.CardChip}>
               <StrategyCardNumber number={strategyCardNumber(card)} />
-              {card.name}
+              <span className={styles.CardName}>{card.name}</span>
             </span>
           </Chip>
         );
