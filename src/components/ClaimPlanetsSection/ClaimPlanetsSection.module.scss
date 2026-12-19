@@ -30,3 +30,43 @@ div.ClaimPlanetsSection {
     align-items: flex-start;
   }
 }
+
+// TV tiles: each taken planet is one tight row (remove, name and type,
+// resources, then the explore-attachment picker), not spread across the tile.
+@media only screen and (min-width: 44.0625rem) {
+  :global([data-ctx="tiles"]) div.ClaimedPlanetsSection {
+    display: flex;
+    flex-direction: column;
+  }
+
+  :global([data-ctx="tiles"]) div.ClaimedPlanetRow {
+    display: block;
+  }
+
+  // Remove, name and resources, then the picker, in one line.
+  :global([data-ctx="tiles"]) .ClaimedPlanetRow > :global(.flexRow) {
+    display: flex !important; // neon-ok: replaces the inline subgrid
+    align-items: center !important; // neon-ok: same
+    justify-content: flex-start !important; // neon-ok: same
+    gap: 0.75rem;
+  }
+
+  :global([data-ctx="tiles"]) .ClaimedPlanetRow > :global(.flexRow) > :first-child {
+    width: auto !important; // neon-ok: same
+  }
+
+  :global([data-ctx="tiles"]) .ClaimedPlanetRow :global(.hiddenButtonParent) {
+    justify-content: flex-start !important; // neon-ok: the row's inline space-between spreads it across the tile
+    gap: 0.5rem !important; // neon-ok: same
+    width: auto !important; // neon-ok: same
+  }
+
+  // Empty spacer cells (attach button, attributes) would only add gaps.
+  :global([data-ctx="tiles"]) .ClaimedPlanetRow :global(.hiddenButtonParent) > div:empty {
+    display: none;
+  }
+
+  :global([data-ctx="tiles"]) .ClaimedPlanetRow :global(.hiddenButtonParent) > [style*="flex-basis: 50%"] {
+    flex: 0 1 auto !important; // neon-ok: name block keeps its own width
+  }
+}

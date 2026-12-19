@@ -371,7 +371,7 @@
 }
 
 :global([data-ctx="tiles"]) .Rows > .Row:has([data-results]) > .RowIcon {
-  top: 1.1rem;
+  top: 0.55rem;
   left: 1.6rem;
   transform: translateX(-50%);
   width: 2.1rem;
@@ -403,6 +403,26 @@
   min-height: 0;
 }
 
+// TV: a step with results is a compact tile: icon left, title beside it on
+// one line, the results underneath lined up with the title.
+@media only screen and (min-width: 44.0625rem) {
+  :global([data-ctx="tiles"]) .Rows.Rows > .Row.Row:has([data-results]) > .RowBody { // neon-ok: outranks the generic results-row padding above
+    padding: 0.4rem 0.7rem 0.5rem 3.3rem;
+  }
+
+  :global([data-ctx="tiles"])
+    .Rows
+    > .Row:has([data-results="planets"])
+    .RowBody
+    button[data-part="trigger"] {
+    min-height: 2.4rem;
+    margin-top: 0;
+    padding: 0.3rem 0;
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
 // An empty tile shrinks to one readable line; a tile with results (a running
 // combat, planets taken) is as tall as its results.
 :global([data-ctx="tiles"]) .Rows > .Row:not(.Plain) {
@@ -410,9 +430,28 @@
   overflow: hidden;
 }
 
-:global([data-ctx="tiles"]) .Rows > .Row:has([data-results]) {
-  min-height: auto;
-  overflow: visible;
+// TV: a half-width launcher tile (Begin Combat, Take Control) is a fixed
+// height with the icon above the label; it never stretches to fill the
+// window. Full-width tiles (below) stay one compact line.
+@media only screen and (min-width: 44.0625rem) {
+  :global([data-ctx="tiles"]) .Rows > .Row:not(.Plain):not(.Tile) {
+    min-height: 6.75rem;
+  }
+}
+
+// The launcher tile's icon and label (only a tile this tall: a full-width one
+// is a compact line, below).
+@container tile (min-height: 6.6rem) {
+  :global([data-ctx="tiles"]) .Rows > .Row > .RowIcon {
+    top: 0.85rem;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  :global([data-ctx="tiles"]) .RowBody button[data-part="trigger"] {
+    padding-top: 3.2rem;
+    padding-bottom: 0.6rem;
+  }
 }
 
 // Full-width tiles (Score Objective, Explore Frontier) never leave a
@@ -424,6 +463,7 @@
   .Rows:has(> .Row:first-child [data-results])
   > .Row:nth-child(2):not(.Plain) {
   grid-column: 1 / -1;
+  min-height: 3.25rem;
 }
 
 // Each tile reads its own height: tall tiles stack the icon over the label,
