@@ -236,7 +236,7 @@ export function HoverMenu({
         ...buttonDefaultStyle,
         ...buttonStyle,
         position: "fixed",
-        zIndex: 1005,
+        zIndex: 3200, // above every modal (GenericModal is 1200 * level)
         left: -9999,
         top: 0,
         width: 0,
