@@ -345,7 +345,7 @@ export default function Footer({
               selectedFaction={speaker}
               factions={orderedFactionIds}
               invalidFactions={[speaker]}
-              size={40}
+              size={32}
               onSelect={async (factionId, _) => {
                 if (!factionId) {
                   return;

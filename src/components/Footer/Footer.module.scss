@@ -218,8 +218,14 @@ div.UpdateBox {
     row-gap: 0;
     height: 100%;
     // Clear the frame's beam and its bevelled bottom-right corner.
-    padding: 0.55rem 1.1rem 0.4rem 0.8rem;
+    padding: 0.5rem 1.1rem 0.55rem 0.8rem;
     box-sizing: border-box;
+  }
+
+  // The band is only 4.4rem tall: draw the glyphs a little smaller so the
+  // labels clear the frame's bottom beam (the glyphs carry inline sizes).
+  :global(body:has([data-tv-band])) .UpdateBox .UpdateBoxElement > button {
+    zoom: 0.82;
   }
 
   // Unboxed: each update is its glyph and label, no cell frame. Hover / focus
