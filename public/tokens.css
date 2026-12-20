@@ -119,31 +119,32 @@
     --base-faction-color: oklch(0.66 0.37 0);
 
     --red-hue: 29;
-    --orange-hue: 55;
-    --yellow-hue: 98;
-    --green-hue: 142;
+    --orange-hue: 45;
+    --yellow-hue: 92;
+    --green-hue: 162;
     --blue-hue: 260;
-    --purple-hue: 297;
+    --purple-hue: 305;
     --magenta-hue: 352;
 
-    /* Faction colours match the physical plastic. Orange and yellow are
-       lighter and more saturated than the other six: at the shared 0.66
-       lightness they both read as the same mustard. */
+    /* Faction colours match the physical plastic (hues sampled from a photo
+       of the eight colour sets): orange leans red, green is emerald, purple
+       is violet. Orange and yellow are lighter than the rest so they don't
+       both read as mustard. Black stays grey to show on the dark panels. */
     --red-faction-color: oklch(0.66 0.22 29);
-    --orange-faction-color: oklch(0.74 0.18 55);
-    --yellow-faction-color: oklch(0.88 0.18 98);
-    --green-faction-color: oklch(0.66 0.22 142);
+    --orange-faction-color: oklch(0.72 0.19 45);
+    --yellow-faction-color: oklch(0.86 0.17 92);
+    --green-faction-color: oklch(0.7 0.17 162);
     --blue-faction-color: oklch(0.66 0.18 260);
-    --purple-faction-color: oklch(0.66 0.2 297);
+    --purple-faction-color: oklch(0.64 0.2 305);
     --magenta-faction-color: oklch(0.66 0.24 352);
     --black-faction-color: oklch(0.66 0 0);
 
     --red-faction-border: oklch(0.3 0.12 29);
-    --orange-faction-border: oklch(0.32 0.08 55);
-    --yellow-faction-border: oklch(0.36 0.08 98);
-    --green-faction-border: oklch(0.3 0.1 142);
+    --orange-faction-border: oklch(0.32 0.09 45);
+    --yellow-faction-border: oklch(0.36 0.08 92);
+    --green-faction-border: oklch(0.3 0.08 162);
     --blue-faction-border: oklch(0.3 0.12 260);
-    --purple-faction-border: oklch(0.3 0.16 297);
+    --purple-faction-border: oklch(0.3 0.16 305);
     --magenta-faction-border: oklch(0.3 0.12 352);
     --black-faction-border: oklch(0.3 0 0);
 
