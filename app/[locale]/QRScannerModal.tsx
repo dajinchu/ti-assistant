@@ -6,8 +6,8 @@ import { useIntl } from "react-intl";
 import { gamePath, parseGameInput } from "../../src/util/lastGame";
 import styles from "./home-page.module.scss";
 
-// Camera view that decodes a game QR code. The decoder (qr-scanner, which uses
-// the native BarcodeDetector where available) is loaded only when this opens.
+// Camera view that decodes a game QR code. The decoder (qr-scanner) is loaded
+// only when this opens.
 export default function QRScannerModal({ onClose }: { onClose: () => void }) {
   const intl = useIntl();
   const router = useRouter();
@@ -68,6 +68,12 @@ export default function QRScannerModal({ onClose }: { onClose: () => void }) {
         if (cancelled) {
           return;
         }
+        // The in-game QR codes are light modules on a dark background. The
+        // native BarcodeDetector cannot read inverted codes, so use the
+        // bundled decoder everywhere and have it try inverted frames too.
+        (
+          QrScanner as unknown as { _disableBarcodeDetector: boolean }
+        )._disableBarcodeDetector = true;
         const instance = new QrScanner(
           video,
           (result) => {
@@ -90,6 +96,7 @@ export default function QRScannerModal({ onClose }: { onClose: () => void }) {
             maxScansPerSecond: 8,
           },
         );
+        instance.setInversionMode("both");
         scanner = instance;
         await instance.start();
       } catch (err) {
