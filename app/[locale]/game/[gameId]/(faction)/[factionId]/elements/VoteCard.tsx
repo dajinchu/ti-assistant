@@ -473,11 +473,8 @@ export function VoteCard({
             title={undoLabel}
             onClick={() => {
               setDraft(undefined);
-              if (abstained) {
-                send(undefined, 0, 0);
-              } else {
-                send(target, 0, extra);
-              }
+              // No target removes this player's vote entry, as on main.
+              send(undefined, 0, 0);
             }}
           >
             <UndoSVG />

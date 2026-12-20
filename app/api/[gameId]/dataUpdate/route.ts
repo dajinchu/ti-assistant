@@ -213,35 +213,54 @@ export async function POST(
     gameTime = serverGameTime;
   }
 
-  try {
-    let numAttempts = 3;
-    let shouldRetry = true;
-    while (shouldRetry && numAttempts > 0) {
-      if (!data.action) {
-        return new Response("Missing info", {
-          status: 422,
-        });
-      }
+  if (!data.action) {
+    return new Response("Missing info", {
+      status: 422,
+    });
+  }
 
-      shouldRetry = await updateInTransaction(
+  // Several devices (for instance every phone voting at once) write the same
+  // game document, so a transaction can lose to another one. Retry with a
+  // jittered, growing backoff before giving up.
+  const MAX_ATTEMPTS = 6;
+  let rejected = false;
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    try {
+      rejected = await updateInTransaction(
         db,
         gameRef,
         timerRef,
         data,
         gameTime,
       );
-      if (shouldRetry) {
-        // Backoff after failures to potentially allow other updates to complete.
-        await new Promise((r) => setTimeout(r, 100));
+      lastError = undefined;
+      if (!rejected) {
+        break;
       }
-      numAttempts--;
+    } catch (e) {
+      lastError = e;
     }
-    if (shouldRetry && numAttempts === 0) {
-      throw new Error("Could not complete transaction.");
+    if (attempt < MAX_ATTEMPTS) {
+      await new Promise((r) =>
+        setTimeout(r, attempt * 120 * (0.5 + Math.random())),
+      );
     }
-  } catch (e) {
-    console.log("Transaction failed", e);
-    return NextResponse.error();
+  }
+  if (lastError !== undefined) {
+    console.log("Transaction failed", lastError);
+    // Not saved; the client may send it again.
+    return NextResponse.json(
+      { message: "Could not complete transaction." },
+      { status: 503 },
+    );
+  }
+  if (rejected) {
+    // The action did not validate against the current game.
+    return NextResponse.json(
+      { message: "Action not applicable." },
+      { status: 409 },
+    );
   }
 
   // TODO: Consider returning something else.
@@ -810,7 +829,16 @@ function updateInTransaction(
       timerUpdates["Obsidian-secondary"] = "DELETE";
       timerUpdates["Obsidian-combat"] = "DELETE";
     }
-    t.update(timerRef, convertToServerUpdates(timerUpdates));
+    // Skip the write when it would change nothing, so a vote does not also
+    // contend on the timers document.
+    if (
+      Object.entries(timerUpdates).some(
+        ([k, v]) =>
+          k !== "paused" || (v === "DELETE" && timers.paused !== undefined),
+      )
+    ) {
+      t.update(timerRef, convertToServerUpdates(timerUpdates));
+    }
 
     return false;
   });

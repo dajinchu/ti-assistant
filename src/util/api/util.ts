@@ -41,6 +41,11 @@ export async function getter(url: string) {
   return await res.json();
 }
 
+// The server answers 503 when its transaction kept losing to other devices
+// writing at the same moment. The change was not saved, so it is safe to send
+// again; any other failure is final.
+const RETRY_DELAYS = [250, 600, 1200];
+
 export async function poster(
   url: string,
   data: any,
@@ -49,21 +54,38 @@ export async function poster(
 ): Promise<any> {
   data.gameTime = gameTime;
   data.timestamp = timestamp;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
-    body: JSON.stringify(data),
-  });
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+      body: JSON.stringify(data),
+    });
 
-  const val = await res.json();
+    if (res.status === 503 && attempt < RETRY_DELAYS.length) {
+      const delay = (RETRY_DELAYS[attempt] ?? 500) * (0.75 + Math.random() / 2);
+      await new Promise((r) => setTimeout(r, delay));
+      continue;
+    }
 
-  if (res.status !== 200) {
-    throw new Error(val.message);
+    const val = await res.json().catch(() => ({}));
+
+    if (res.status !== 200) {
+      throw new PostError(res.status, val.message);
+    }
+    return val;
   }
-  return val;
+}
+
+export class PostError extends Error {
+  constructor(
+    public status: number,
+    message?: string,
+  ) {
+    super(message ?? `Request failed (${status})`);
+  }
 }
 
 export function hasScoredObjective(factionId: FactionId, objective: Objective) {

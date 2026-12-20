@@ -1,0 +1,21 @@
+@use "../../styles/neon";
+
+.Toast {
+  position: fixed;
+  z-index: 3500;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 6rem);
+  transform: translateX(-50%);
+  padding: 0.625rem 1.25rem;
+  border: var(--beam) solid var(--neon-pink);
+  background-color: var(--background-color);
+  color: var(--neon-pink);
+  font-family: var(--main-font);
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 4.8px color-mix(in srgb, var(--neon-pink) 65%, transparent);
+  @include neon.glow(1, var(--neon-pink));
+  pointer-events: none;
+}

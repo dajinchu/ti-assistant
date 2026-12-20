@@ -3,6 +3,7 @@ import { DatabaseFnsContext } from "../../context/contexts";
 import { getHandler } from "./gameLog";
 import { updateGameData } from "./handler";
 import { updateActionLog } from "./update";
+import { reportUpdateFailed } from "./updateError";
 import { poster } from "./util";
 
 export function useDataUpdate() {
@@ -51,7 +52,8 @@ export function useDataUpdate() {
 
     try {
       return await updatePromise;
-    } catch (_) {
+    } catch (error) {
+      reportUpdateFailed(error);
       databaseFns.reset();
     }
   };

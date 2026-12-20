@@ -11,6 +11,7 @@ import {
   TIASession,
 } from "../../../../server/util/fetch";
 import DataInitializer from "../../../../src/context/DataWrapper";
+import UpdateErrorToast from "../../../../src/components/UpdateErrorToast/UpdateErrorToast";
 import FactionColorVars from "../../../../src/components/FactionIcon/FactionColorVars";
 import { getSessionIdFromCookie } from "../../../../src/util/server";
 import { Optional } from "../../../../src/util/types/types";
@@ -78,6 +79,7 @@ export default async function Layout({
           <DynamicSidebars />
           <RememberGame />
           <InstallTakeover />
+          <UpdateErrorToast />
           {children}
         </DataInitializer>
       </Existing>

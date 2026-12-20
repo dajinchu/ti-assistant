@@ -5,6 +5,7 @@ import { getOppositeHandler } from "./opposite";
 import { updateActionLog } from "./update";
 import { LogTop, clearRedo, popRedo, pushRedo } from "../redo";
 import { getHandler } from "./gameLog";
+import { reportUpdateFailed } from "./updateError";
 import { poster } from "./util";
 
 export function useUndo() {
@@ -75,8 +76,9 @@ export function useUndo() {
 
     try {
       return await updatePromise;
-    } catch (_) {
+    } catch (error) {
       clearRedo();
+      reportUpdateFailed(error);
       databaseFns.reset();
     }
   };
@@ -117,8 +119,9 @@ export function useRedo() {
 
     try {
       return await poster(`/api/${gameId}/dataUpdate`, sent, now, gameTime);
-    } catch (_) {
+    } catch (error) {
       clearRedo();
+      reportUpdateFailed(error);
       databaseFns.reset();
     }
   };

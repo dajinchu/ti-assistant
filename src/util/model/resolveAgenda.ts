@@ -43,6 +43,20 @@ export class ResolveAgendaHandler implements Handler {
     ) {
       updates[`state.agendaNum`] = (this.gameData.state.agendaNum ?? 0) + 1;
     }
+    // While planets are tracked, availableVotes is a one-agenda correction to
+    // a player's influence, so it ends with the agenda. (When planets are
+    // hidden it is the player's whole vote count, as on main, and stays.)
+    if (
+      this.data.event.resolvedBy !== "UNDO" &&
+      this.gameData.state.phase === "AGENDA" &&
+      !this.gameData.options.hide?.includes("PLANETS")
+    ) {
+      for (const [id, faction] of Object.entries(this.gameData.factions)) {
+        if (faction?.availableVotes) {
+          updates[`factions.${id}.availableVotes`] = "DELETE";
+        }
+      }
+    }
     const cache = createIntlCache();
     const intl = createIntl({ locale: "en" }, cache);
 
