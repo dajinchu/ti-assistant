@@ -26,12 +26,14 @@ export function useDataUpdate() {
       gameTime,
     );
 
+    let applied = false;
     databaseFns.update((storedGameData) => {
       const handler = getHandler(storedGameData, data);
 
       if (!handler || !handler.validate()) {
         return storedGameData;
       }
+      applied = true;
 
       updateGameData(storedGameData, handler.getUpdates());
       const gameTimer = storedGameData.timers?.game;
@@ -43,6 +45,9 @@ export function useDataUpdate() {
 
       return storedGameData;
     }, "CLIENT");
+    if (applied) {
+      databaseFns.trackPending(updatePromise);
+    }
 
     try {
       return await updatePromise;

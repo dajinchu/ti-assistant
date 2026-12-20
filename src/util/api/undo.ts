@@ -70,6 +70,7 @@ export function useUndo() {
       !!undone && afterLog[0]?.timestampMillis !== undone.timestampMillis;
     if (applied) {
       pushRedo(gameId, undone.data, expectedTop);
+      databaseFns.trackPending(updatePromise);
     }
 
     try {

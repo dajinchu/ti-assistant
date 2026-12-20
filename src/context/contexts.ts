@@ -53,6 +53,9 @@ export interface DatabaseFns {
   ) => Optional<BaseData[T]>;
   setViewOnly: (value: boolean) => void;
   update: (updateFn: UpdateFn<StoredGameData>, source: UpdateSource) => void;
+  // Marks a local (optimistic) update as in flight until `request` settles, so
+  // server snapshots that predate it cannot wipe it from the screen.
+  trackPending: (request: Promise<unknown>) => void;
   subscribe: (callbackFn: CallbackFn<any>, path: string) => EmptyFn;
 
   // Maybe don't need.
@@ -69,6 +72,7 @@ const DummyDatabaseFns: DatabaseFns = {
   getBaseValue: () => undefined,
   setViewOnly: (_: boolean) => {},
   update: () => {},
+  trackPending: () => {},
   saveTimers: () => {},
   subscribe: () => {
     return () => {};
