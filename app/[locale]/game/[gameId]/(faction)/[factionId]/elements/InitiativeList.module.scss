@@ -85,6 +85,8 @@
 
 .used .CardName {
   color: var(--passed-text);
+  text-decoration: line-through;
+  text-decoration-thickness: 0.1rem;
 }
 
 .Row.passed:not(.active) .CardName {
@@ -93,4 +95,6 @@
 
 .Row.passed .used .CardName {
   color: var(--passed-text);
+  text-decoration: line-through;
+  text-decoration-thickness: 0.1rem;
 }

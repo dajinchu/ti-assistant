@@ -222,7 +222,7 @@ function InitiativeRow({
               >
                 <StrategyCardNumber number={strategyCardNumber(card)} />
                 <span className={styles.Slash}>/</span>
-                {card.name}
+                <span className={styles.CardName}>{card.name}</span>
               </span>
             ))}
           </span>

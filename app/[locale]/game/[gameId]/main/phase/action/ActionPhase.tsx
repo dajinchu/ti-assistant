@@ -178,10 +178,8 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
 
   // Narrow screens lay these out on a six-column grid: unused strategy cards
   // share the top row, the other actions share the row below.
-  const unusedCards = getStrategyCardsForFaction(
-    strategyCards,
-    factionId,
-  ).filter((card) => !card.used);
+  // Spent cards keep their place, struck through and not selectable.
+  const unusedCards = getStrategyCardsForFaction(strategyCards, factionId);
   const canPass = canFactionPass(factionId);
   const cardSpan = {
     "--span": unusedCards.length === 1 ? 6 : unusedCards.length === 2 ? 3 : 2,
@@ -195,16 +193,13 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
       style={{ maxWidth: "100%", flexWrap: "wrap" }}
     >
       {getStrategyCardsForFaction(strategyCards, factionId).map((card) => {
-        if (card.used) {
-          return null;
-        }
         return (
           <Chip
             key={card.id}
-            selected={selectedAction === card.id}
+            selected={!card.used && selectedAction === card.id}
             fontSize={chipFont}
             toggleFn={() => toggleAction(card.id)}
-            disabled={viewOnly}
+            disabled={viewOnly || !!card.used}
             style={
               {
                 ...cardSpan,
@@ -212,7 +207,9 @@ export function FactionActionButtons({ factionId }: FactionActionButtonsProps) {
               } as CSSProperties
             }
           >
-            <span className={styles.CardChip}>
+            <span
+              className={`${styles.CardChip} ${card.used ? styles.Spent : ""}`}
+            >
               <StrategyCardNumber number={strategyCardNumber(card)} />
               <span className={styles.CardName}>{card.name}</span>
             </span>

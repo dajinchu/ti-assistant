@@ -170,6 +170,12 @@
   gap: 0.4rem;
 }
 
+// A card whose strategic action is already taken.
+.CardChip.Spent > * {
+  text-decoration: line-through;
+  text-decoration-thickness: 0.12rem;
+}
+
 .FrameWrapper {
   width: 100%;
 }
@@ -534,4 +540,9 @@ button.SecCell.skipped {
     padding: 0.15rem 0.75rem;
     font-size: 0.85rem;
   }
+}
+
+// Keep a spent card's key legible on the projector; Chip dims disabled keys.
+.ActionPicker > :has(.Spent) {
+  opacity: 0.65 !important; // neon-ok: beats Chip's disabled dimming
 }
