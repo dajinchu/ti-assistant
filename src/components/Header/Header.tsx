@@ -25,6 +25,7 @@ import { computeVPs } from "../../util/factions";
 import { phaseString } from "../../util/strings";
 import { rem } from "../../util/util";
 import GameTimer, { PauseIconButton } from "../GameTimer/GameTimer";
+import { MapButton } from "../QRCode/QRCodeButton";
 import QRCodeButtonWrapper, {
   UndoButtonWrapper,
 } from "../QRCode/QRCodeButtonWrapper";
@@ -350,6 +351,7 @@ function TvBand() {
         <div className={styles.SysButtons}>
           {phase !== "SETUP" && phase !== "END" ? <PauseIconButton /> : null}
           <UndoButtonWrapper keepSlot />
+          <MapButton />
           <SettingsButton />
         </div>
       </div>

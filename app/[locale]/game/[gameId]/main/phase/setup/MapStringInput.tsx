@@ -53,10 +53,12 @@ export default function MapStringInput() {
       className="smallFont"
       style={{
         width: `min(75vw, ${rem(268)})`,
+        maxWidth: "100%",
+        boxSizing: "border-box",
       }}
       pattern={"((([0-9]{1,4}((A|B)[0-5]?)?)|(P[1-8])|(-1))($|\\s))+"}
       placeholder={
-        userMapString !== ""
+        userMapString
           ? userMapString
           : intl.formatMessage({
               id: "UJSVtn",
