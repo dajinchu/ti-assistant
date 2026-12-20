@@ -119,18 +119,19 @@
     --base-faction-color: oklch(0.66 0.37 0);
 
     --red-hue: 29;
-    --orange-hue: 70;
-    --yellow-hue: 95;
+    --orange-hue: 55;
+    --yellow-hue: 98;
     --green-hue: 142;
     --blue-hue: 260;
     --purple-hue: 297;
     --magenta-hue: 352;
 
-    /* Faction colours match the physical plastic: keep them exactly as in the
-       original app. Don't brighten or re-hue them for the neon look. */
+    /* Faction colours match the physical plastic. Orange and yellow are
+       lighter and more saturated than the other six: at the shared 0.66
+       lightness they both read as the same mustard. */
     --red-faction-color: oklch(0.66 0.22 29);
-    --orange-faction-color: oklch(0.66 0.14 70);
-    --yellow-faction-color: oklch(0.66 0.13 90);
+    --orange-faction-color: oklch(0.74 0.18 55);
+    --yellow-faction-color: oklch(0.88 0.18 98);
     --green-faction-color: oklch(0.66 0.22 142);
     --blue-faction-color: oklch(0.66 0.18 260);
     --purple-faction-color: oklch(0.66 0.2 297);
@@ -138,8 +139,8 @@
     --black-faction-color: oklch(0.66 0 0);
 
     --red-faction-border: oklch(0.3 0.12 29);
-    --orange-faction-border: oklch(0.3 0.06 70);
-    --yellow-faction-border: oklch(0.3 0.06 90);
+    --orange-faction-border: oklch(0.32 0.08 55);
+    --yellow-faction-border: oklch(0.36 0.08 98);
     --green-faction-border: oklch(0.3 0.1 142);
     --blue-faction-border: oklch(0.3 0.12 260);
     --purple-faction-border: oklch(0.3 0.16 297);
