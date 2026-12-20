@@ -10,17 +10,7 @@ import {
   useNumFactions,
 } from "../../context/factionDataHooks";
 import SynergySVG from "../../icons/ui/Synergy";
-import CarrierSVG from "../../icons/units/Carrier";
-import CruiserSVG from "../../icons/units/Cruiser";
-import DestroyerSVG from "../../icons/units/Destroyer";
-import DreadnoughtSVG from "../../icons/units/Dreadnought";
-import FighterSVG from "../../icons/units/Fighter";
-import FlagshipSVG from "../../icons/units/Flagship";
-import InfantrySVG from "../../icons/units/Infantry";
-import MechSVG from "../../icons/units/Mech";
-import PDSSVG from "../../icons/units/PDS";
-import SpaceDockSVG from "../../icons/units/SpaceDock";
-import WarSunSVG from "../../icons/units/WarSun";
+import UnitIcon from "../Units/Icons";
 import { useDataUpdate } from "../../util/api/dataUpdate";
 import { Events } from "../../util/api/events";
 import { getFactionColor } from "../../util/factions";
@@ -370,7 +360,7 @@ export default function StartingComponents({
                 }}
               >
                 <Strings.Units unit={unit} count={number} />
-                <UnitIcon unit={unit} color={getFactionColor(faction)} />
+                <UnitIcon type={unit} color={getFactionColor(faction)} />
               </div>
             );
           })}
@@ -379,35 +369,6 @@ export default function StartingComponents({
     </div>
   );
 }
-function UnitIcon({ unit, color }: { unit: UnitType; color: string }) {
-  const iconColor = "var(--foreground-color)";
-  const size = 14;
-  switch (unit) {
-    case "Carrier":
-      return <CarrierSVG size={size} color={iconColor} />;
-    case "Cruiser":
-      return <CruiserSVG size={size} color={iconColor} />;
-    case "Destroyer":
-      return <DestroyerSVG size={size} color={iconColor} />;
-    case "Dreadnought":
-      return <DreadnoughtSVG size={size} color={iconColor} />;
-    case "Fighter":
-      return <FighterSVG size={size} color={iconColor} />;
-    case "Flagship":
-      return <FlagshipSVG size={size} color={iconColor} />;
-    case "Infantry":
-      return <InfantrySVG size={size} color={iconColor} />;
-    case "Mech":
-      return <MechSVG size={size} color={iconColor} />;
-    case "PDS":
-      return <PDSSVG size={size} color={iconColor} />;
-    case "Space Dock":
-      return <SpaceDockSVG size={size} color={iconColor} />;
-    case "War Sun":
-      return <WarSunSVG size={size} color={iconColor} />;
-  }
-}
-
 function TFFactionSelect({
   factionId,
   type,
