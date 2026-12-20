@@ -173,11 +173,13 @@
 }
 
 .Cards {
+  // Two cards (3-4 players) stack, the second under the first, so neither
+  // name is cut off.
   display: flex;
-  align-items: center;
-  gap: 0.7rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
   min-width: 0;
-  overflow: hidden;
 }
 
 .CardTag {
